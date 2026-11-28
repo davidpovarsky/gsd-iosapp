@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "kind": "GSDWatchTargetSourceProjection",
+  "baseSourceSHA": "a6d4d78899b990216468cb9d3cec2c11c74a552e",
+  "candidateSourceSHA": "2e758a1d33473fb3f5fbc4ed8b4325533f395114",
+  "baseTree": "a1f061a7b8ce7dad7f23651711042d3ee81c4a3d",
+  "candidateTree": "1f8cae48dbe456ed5ddf111b41431bc367ce717d",
+  "trackedFiles": 1210,
+  "unchangedFiles": 1207,
+  "unchangedProjectionSHA256": "c1859b2f8014916159e8a239af7670f1aa8c6db29948d3546988670e1d719d86",
+  "changedFiles": {
+    "Watch/CaptureView.swift": {
+      "before": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "2f698414509f166f8dae66f43877bf615952cc35",
+        "bytes": 4015,
+        "sha256": "a31fbe17682601ef36cc9725d65c07ebb87e3c1115b14fff2b8a17d5d25546a1"
+      },
+      "after": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "7740b2910f4da43f37f89810f6b8867597ab48d4",
+        "bytes": 4017,
+        "sha256": "757452f6e6f385d4f27050467b2d6ab43f9668aa755008061bc3a9f2732cf448"
+      }
+    },
+    "Watch/DoFirstView.swift": {
+      "before": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "efbc3de18261adc4ec13fc98c9a39023f2cf8b8d",
+        "bytes": 4827,
+        "sha256": "ce5ff1fe59419719b7924e0015d39b51ec93722a09a808b43d8ca876ec76a677"
+      },
+      "after": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "73030217dacc4ecf75d8776728906efc6a738655",
+        "bytes": 5093,
+        "sha256": "3d687bbc7cd95968fe7f00125075eca0e38550fbac579d99f423023bea39f3ca"
+      }
+    },
+    "Watch/TodayView.swift": {
+      "before": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "9492abeb59c019c402faae9aab80f59c1249a769",
+        "bytes": 4337,
+        "sha256": "a29b9e231a7386d7bd6aa7ee30a1416aff88b653b6fddc5dc7afa94a4f692e5d"
+      },
+      "after": {
+        "mode": "100644",
+        "kind": "blob",
+        "oid": "e5afd4c817f79b86d9e4f9b06063a8d39dac84f3",
+        "bytes": 4510,
+        "sha256": "21eb3ed30915e84a9ca046c0a709c2ff755dee8879639f8358d8672788fcf023"
+      }
+    }
+  },
+  "projectYAMLBlob": "38b04ec8f59fc933e53fd224e62744bb71723478",
+  "generatedProjectBlob": "6742f819049d79ac6a2920f8550ec3eff9efd15c",
+  "targetMembership": {
+    "Watch/CaptureView.swift": [
+      "GSDWatch"
+    ],
+    "Watch/DoFirstView.swift": [
+      "GSDWatch"
+    ],
+    "Watch/TodayView.swift": [
+      "GSDWatch"
+    ]
+  },
+  "targetGraphBinding": "Exact independently reviewed project.yml and generated project blobs",
+  "phoneEmbedsWatch": true,
+  "sdkRevision": "018981a3af55f4e524c3c3886003991eb243e7c3",
+  "watchSharedUnchanged": true,
+  "scope": "Exact source applicability only; original native receipts retain their actual source identities",
+  "nativeExecutions": 0,
+  "nativeEvidenceRelabeled": false,
+  "oldPhoneBundleQualifiesIntegratedWatchEmbedding": false,
+  "newIntegratedArchiveRequired": true,
+  "physicalWatchAcceptance": false,
+  "reverseTransportAcceptance": false,
+  "releaseReady": false,
+  "moduleSHA256": "f4fd9d4e5e1b1fb068bdb52a7e12cb1ee72b8d8be2b20069d165f7d229e2237e",
+  "priorProposal": {
+    "path": "/mnt/development/projects/evidence/gsd-watch-source-applicability-20261128/source-projection-proposal.json",
+    "sha256": "57110565a9cc654ef10a8ada7ecd927d08962a36f68e25745d617c9cff2f9c00"
+  },
+  "rootReview": "Target source graph reviewed and explicit binding added; strict Watch intake and all original final gates still required"
+}

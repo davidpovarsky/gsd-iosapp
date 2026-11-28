@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "kind": "GSDCompletedBuild50DeliveryEvidenceIndex",
+  "recordedDateUTC": "2026-11-28",
+  "scope": "Completed GSD archive/export/Apple validation/upload/processing/existing-group delivery. Separate original physical, personal-account and Watch transport criteria remain open.",
+  "release": {
+    "repository": "davidpovarsky/gsd-iosapp",
+    "sourceSHA": "2e758a1d33473fb3f5fbc4ed8b4325533f395114",
+    "sourceTree": "1f8cae48dbe456ed5ddf111b41431bc367ce717d",
+    "phoneNativeBaseSHA": "a6d4d78899b990216468cb9d3cec2c11c74a552e",
+    "watchNativeSourceSHA": "2e758a1d33473fb3f5fbc4ed8b4325533f395114",
+    "sdkRevision": "018981a3af55f4e524c3c3886003991eb243e7c3",
+    "kitRevision": "6aebe22f8b0d9764083628cd26c76442e23d8e64",
+    "appID": "6838520892",
+    "bundleID": "com.itorah.gsd",
+    "teamID": "NA6HPWARQ2",
+    "version": "4.1.0",
+    "buildNumber": "50",
+    "appleBuildUUID": "f0b8c0da-fcc1-4a9e-898f-f0c4c40b2b88",
+    "ipa": {
+      "path": "/Users/m1/builds/gsd-lorvex-integration-20261127/release/gsd-2e758a1-build50-attempt2/export/GSD.ipa",
+      "sha256": "432e5193dcba4a0643b922ed4a97d7fa31394972e05ac0a60e11823aecf048fe",
+      "bytes": 32650396
+    }
+  },
+  "results": {
+    "archive": {
+      "exitCode": 0,
+      "endedUTC": "2026-11-28T22:18:48.883Z"
+    },
+    "export": {
+      "exitCode": 0,
+      "endedUTC": "2026-11-28T22:18:54.140Z"
+    },
+    "appleValidation": {
+      "exitCode": 0,
+      "endedUTC": "2026-11-28T22:20:03.745Z"
+    },
+    "integratedArchiveGuard": {
+      "passed": true,
+      "ranBeforeUpload": true,
+      "actualChangedWatchSourcesCompiled": 3,
+      "signedTargets": 5,
+      "oldPhoneBundleUsedAsCorrectedWatchProof": false
+    },
+    "upload": {
+      "exitCode": 0,
+      "endedUTC": "2026-11-28T22:22:15.312Z"
+    },
+    "macOwner": {
+      "status": "passed",
+      "closedUTC": "2026-11-28T22:22:51.673Z"
+    },
+    "sshSupervisor": {
+      "status": "passed",
+      "closedUTC": "2026-11-28T22:22:52.887Z"
+    },
+    "appleProcessing": {
+      "processingState": "VALID",
+      "expired": false
+    },
+    "distribution": {
+      "existingGroupID": "791ccd13-9b19-46c4-b1c6-380887f27edb",
+      "existingGroupName": "GSD Owner Testing",
+      "isInternalGroup": true,
+      "associationPOSTCount": 1,
+      "associationHTTPStatus": 204,
+      "documentedRoute": "POST /v1/betaGroups/{id}/relationships/builds",
+      "readbackRoute": "GET /v1/betaGroups?filter[builds]={buildUUID}",
+      "exactExistingGroupReturned": true,
+      "finalInternalBuildState": "IN_BETA_TESTING",
+      "observedByUTC": "2026-11-28T22:43:57Z",
+      "newGroupCreated": false,
+      "testerMembershipChanged": false
+    }
+  },
+  "preservedEvidence": {
+    "fullFinalValidation": {
+      "path": "/Users/m1/builds/gsd-lorvex-integration-20261127/release/controllers/v13-final-intake-20261127/final-composition-20261128/release50-retry2-signal-owner-v5/full-validation-r1/receipt.json",
+      "sha256": "7f0999b0ab5099e245ec0126dd92d1afb504b5e325519d954722887964729a69"
+    },
+    "fullFinalValidationStdout": {
+      "path": "/Users/m1/builds/gsd-lorvex-integration-20261127/release/controllers/v13-final-intake-20261127/final-composition-20261128/release50-retry2-signal-owner-v5/full-validation-r1/stdout.json",
+      "sha256": "a0d5a409d596445c2601951decbcf39037eb03ce2be8d9866b114757a1099589"
+    },
+    "sourceProjection": {
+      "path": "/Users/m1/builds/gsd-lorvex-integration-20261127/release/source-side-gsd-20261128/assembly-root-v2/source-projection-v2.json",
+      "sha256": "a63d86aff8b344e62b81619e2f59383a0942bf0e0711e5fd82e1434e8f8b330a"
+    },
+    "sourceProjectionModule": {
+      "path": "/Users/m1/builds/gsd-lorvex-integration-20261127/release/source-side-gsd-20261128/assembly-root-v2/gsd_watch_target_source_projection_v2.py",
+      "sha256": "f4fd9d4e5e1b1fb068bdb52a7e12cb1ee72b8d8be2b20069d165f7d229e2237e"
+    },
+    "sourceProjectionSpec": {
+      "path": "/Users/m1/builds/gsd-lorvex-integration-20261127/release/source-side-gsd-20261128/assembly-root-v2/SPEC.md",
+      "sha256": "67d533974151f6d899fb34282c4b791815d42d868479c68ed090cddd49279f22"
+    },
+    "sourceRoleManifest": {
+      "path": "/Users/m1/builds/gsd-lorvex-integration-20261127/release/source-side-gsd-20261128/assembly-root-v2/source-side-fields-v2.json",
+      "sha256": "74b48e138cbd4cfc86f2303acdcc67ebd91967febe352fdfafba98d4961ddfe1"
+    },
+    "releaseExecution": {
+      "path": "/Users/m1/builds/gsd-lorvex-integration-20261127/release/controllers/v13-final-intake-20261127/final-composition-20261128/release50-execution-attempt2/receipt.json",
+      "sha256": "03b9fc5ac47cc74cc4e7cacab929c4bcb74dbc1b30e0048075f6bef2c8deaca2"
+    },
+    "macProcessClosure": {
+      "path": "/Users/m1/builds/gsd-lorvex-integration-20261127/release/controllers/v13-final-intake-20261127/final-composition-20261128/release50-execution-attempt2/owned-processes.json",
+      "sha256": "2a33d31adb6b88c31d5c5c13cc8574b4eb0fe536c81dc17ceef0b700feb648da"
+    },
+    "releaseStatus": {
+      "path": "/Users/m1/builds/gsd-lorvex-integration-20261127/release/gsd-2e758a1-build50-attempt2/release-status.json",
+      "sha256": "1dd649f7e95c04071dfaf29050f41671f00e5857e82a9bb0e693cde67224dfc2"
+    },
+    "oracleSSHClosure": {
+      "path": "/mnt/development/projects/evidence/gsd-completion-20261127/final-composition-20261128/release50-ssh-session-attempt2/receipt.json",
+      "sha256": "1e446072489f87fc6c1657b8b866d69778298c421aa88e16aa75ad9cf07ca3aa",
+      "host": "tora-social-oracle"
+    },
+    "finalASCReadback": {
+      "path": "/Users/m1/builds/gsd-lorvex-integration-20261127/release/controllers/v13-final-intake-20261127/final-composition-20261128/release50-existing-group-association-r1/receipt.json",
+      "sha256": "9e786b4dd5bfae19994fe5a1fd22d3de528daf826b8af7deab983f7a68d12dec"
+    },
+    "ascOracleIntake": {
+      "directory": "/mnt/development/projects/evidence/gsd-completion-20261127/release50-terminal-intake-20261128",
+      "receiptSHA256": "eb0062d5a3e1005e2a254e44250f9d872c910a04355c87790769c87e52bbcd3c",
+      "files": 24,
+      "compressedBytes": 20480
+    }
+  },
+  "immutableEarlierOutcomes": {
+    "firstArchiveFailure": {
+      "receiptSHA256": "3f2d1d7773bd66055b14cd609bdada43756e1b42e0a2c2e6904bd703c28a5e79",
+      "exportAttempted": false,
+      "uploadAttempted": false
+    },
+    "unsupportedASCRead": {
+      "path": "/Users/m1/builds/gsd-lorvex-integration-20261127/release/controllers/v13-final-intake-20261127/final-composition-20261128/release50-asc-readback-r1/receipt.json",
+      "sha256": "e5f2b8464ddd6430a830d2082ad1ab0972fb5f1cc61620a7ecb7a9d7cef3cc29"
+    },
+    "supportedASCPendingGroup": {
+      "path": "/Users/m1/builds/gsd-lorvex-integration-20261127/release/controllers/v13-final-intake-20261127/final-composition-20261128/release50-asc-readback-r2/receipt.json",
+      "sha256": "8679cb425e0679a114837445142b576f96a72025f8a47be72f8dc17ebc35d6f9"
+    },
+    "historicalSourceProjectionStillUnchanged": true
+  },
+  "acceptanceBoundaries": {
+    "actualSourceIdentitiesPreserved": true,
+    "nativeEvidenceRelabeled": false,
+    "watchExactNativeTests": 2,
+    "watchLocalChecksPerLanguage": 4,
+    "watchLocalChecks": [
+      "nativeWatchHomeLocalized",
+      "nativeCaptureFormSaved",
+      "localOutboxContainsExactCapture",
+      "coldRelaunchPreservedLocalCapture"
+    ],
+    "originalSevenCheckAcceptance": false,
+    "uniformProductionSource": false,
+    "physicalWatchAcceptance": false,
+    "reverseTransportAcceptance": false,
+    "personalResponseCompleted": false,
+    "physicalInstallationClaimed": false,
+    "freshIntegratedArchiveRequirementActuallySatisfied": true,
+    "hebrewFitLimitation": {
+      "description": "Minimap covers part of the bottom-right card/title. Existing pan/open interaction gates passed; no unobscured Fit claim.",
+      "image": {
+        "path": "/Users/m1/builds/gsd-visual-50-20261125/evidence/final-native-pinch-fixture-90c2fe9/flow-board-gestures-iphone-he-attempt2/attachments/B317E5CF-A479-4732-9BF9-EA72A71C86A2.png",
+        "sha256": "6b2a20586efbebae3b7a0e84a22ec829e6749b93ef8ac054382df12e590b94fc"
+      }
+    }
+  },
+  "storageCustody": {
+    "acceptedUniqueReferences": 8207,
+    "releaseInventoryMembers": 257,
+    "generatedCacheRootsRetired": 4,
+    "allocatedBytesRemoved": 1107156992,
+    "observedFreeByteIncrease": 1097834496,
+    "protectedBeforeAndAfterUnchanged": true,
+    "receipt": {
+      "path": "/Users/m1/builds/gsd-release-cache-retirement-20261128/execution-r1/receipt.json",
+      "sha256": "699dd975cdf3a23948601a9f37053ad3f2e03706c6b764313997f90657697fc4"
+    },
+    "oracleCopy": {
+      "directory": "/mnt/development/manifests/storage-recovery-20261128/mac-gsd-release-cache-retirement",
+      "custodySHA256": "47e0d0440e1ad1f1a62e09dd17ccf00a1c440e8362473805eff5305e25df7ebf"
+    },
+    "acceptedSimulatorIDsAlreadyAbsent": 26,
+    "newDeviceDeletionCredit": false
+  },
+  "tasks": {
+    "completedGSDDelivery": "1220883210518955",
+    "combinedParentStillOpen": "1220883442886052",
+    "physicalGSDStillOpen": "1220773422959000",
+    "personalAIResponseStillOpen": "1220820292511448",
+    "personalPluginConnectionStillOpen": "1220828170561422",
+    "lorvexReleaseStillOpen": "1220883367387140"
+  },
+  "publication": {
+    "intendedBranch": "docs/gsd-build50-delivery-20261128",
+    "parentSourceSHA": "2e758a1d33473fb3f5fbc4ed8b4325533f395114",
+    "baseTree": "1f8cae48dbe456ed5ddf111b41431bc367ce717d",
+    "existingTrackedPathsToPreserve": 1210,
+    "addedEvidenceOnly": true,
+    "noNewNativeRun": true,
+    "noBuildOrWorkflowDispatch": true,
+    "originalPrivateEvidenceRemainsAuthoritative": true
+  }
+}

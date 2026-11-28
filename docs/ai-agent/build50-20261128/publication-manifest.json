@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "kind": "GSDAddedDeliveryDocumentationManifest",
+  "baseCommit": "2e758a1d33473fb3f5fbc4ed8b4325533f395114",
+  "baseTree": "1f8cae48dbe456ed5ddf111b41431bc367ce717d",
+  "preservedExistingTrackedPaths": 1210,
+  "files": [
+    {
+      "path": "docs/ai-agent/GSD_BUILD50_DELIVERY_20261128.md",
+      "bytes": 9973,
+      "sha256": "77288c9a817bb6aa5e38d9469b09deddb35b575e0e77c12b23d21a3efd7b8f08",
+      "gitBlobSHA": "4f4381c6a5374484c0ccbff343e0021c67e1f9ad",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ai-agent/build50-20261128/SPEC.md",
+      "bytes": 1432,
+      "sha256": "67d533974151f6d899fb34282c4b791815d42d868479c68ed090cddd49279f22",
+      "gitBlobSHA": "381d5087ee0bc7aebe1ebefa50aebaa178a2ea2d",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ai-agent/build50-20261128/coordination-review-attestation.json",
+      "bytes": 2603,
+      "sha256": "faf28b71be77a7342d7a494206e280c81d565d4d8035932ce775e2f457e31c27",
+      "gitBlobSHA": "37d7006c041785d61a3321cf1cb20769ee82e842",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ai-agent/build50-20261128/gsd_watch_target_source_projection_v2.py",
+      "bytes": 4498,
+      "sha256": "f4fd9d4e5e1b1fb068bdb52a7e12cb1ee72b8d8be2b20069d165f7d229e2237e",
+      "gitBlobSHA": "0c1f5102ecfbabac737177a24d8c352b70b9a5a1",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ai-agent/build50-20261128/release-evidence.json",
+      "bytes": 9712,
+      "sha256": "e513c874d058a5d14d7efa52f08e7a94b2f839cd69ffc43419fc68510075e71c",
+      "gitBlobSHA": "51307e8dc2ff47b92e6afcfa1e7b2990655f7d26",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/ai-agent/build50-20261128/source-projection-v2.json",
+      "bytes": 3445,
+      "sha256": "a63d86aff8b344e62b81619e2f59383a0942bf0e0711e5fd82e1434e8f8b330a",
+      "gitBlobSHA": "174167d03be80338b734d21a2ab254c1f09c429a",
+      "mode": "100644"
+    }
+  ],
+  "manifestExcludesItself": true,
+  "sourceProjectionOriginalBytesPreserved": true,
+  "sourceAndNativeTestsExecutedByPublication": 0
+}

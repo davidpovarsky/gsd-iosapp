@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "kind": "CoordinationReviewAttestation",
+  "writtenDateUTC": "2026-11-28",
+  "scope": "A new documentation record of retained in-session peer review messages. This is not a historical sealed review receipt and is not a new source review or test run.",
+  "authorLane": "/root/gsd_lorvex",
+  "coordinator": "/root",
+  "independentReviewer": "/root/cherri_pureline",
+  "acceptedScopes": [
+    {
+      "item": "Six-module native composition",
+      "proposalSHA256Prefix": "c365b0d2",
+      "decision": "accepted in retained reviewer and coordinator messages",
+      "constraints": [
+        "Global Network4/Flow4/Matrix2 inventory remains exact",
+        "Presentation4 devices/8 nonces retain original strict reader",
+        "SystemOS3 and strict Watch v5 replay retain actual phone a6/Watch2e identities",
+        "Fresh integrated2e archive required separately",
+        "Physical/reverse acceptance remains false"
+      ]
+    },
+    {
+      "item": "Exact role-bound source layout and branch ledger",
+      "adapterSHA256Prefix": "f87f13d5",
+      "ledgerSHA256Prefix": "16acd01f",
+      "manifestSHA256": "74b48e138cbd4cfc86f2303acdcc67ebd91967febe352fdfafba98d4961ddfe1",
+      "decision": "accepted in retained reviewer and coordinator messages",
+      "constraints": [
+        "Two exact registered source roles",
+        "Original row/signing predicates remain intact",
+        "Actual 85-to-90 ref delta and 866 ancestry reviewed",
+        "Three Watch production files and three fixture-only exclusions retained"
+      ]
+    },
+    {
+      "item": "Watch target projection v2",
+      "moduleSHA256": "f4fd9d4e5e1b1fb068bdb52a7e12cb1ee72b8d8be2b20069d165f7d229e2237e",
+      "projectionSHA256": "a63d86aff8b344e62b81619e2f59383a0942bf0e0711e5fd82e1434e8f8b330a",
+      "coordinatorDecision": "Exact target graph pins and membership accepted for scoped source applicability; original release and native gates preserved"
+    }
+  ],
+  "reviewerFollowup": {
+    "originalReviewFileLocated": false,
+    "statement": "The reviewer checked retained evidence and composition/source-layout directories and could not locate an existing separate GSD review receipt file. Earlier acceptances were conveyed in the coordination mailbox. The reviewer instructed this lane to use the retained proposal, source-layout, ledger and approvals without inventing a file receipt. No review or tests were repeated."
+  },
+  "historicalReviewReceiptClaimed": false,
+  "newIndependentReviewClaimed": false,
+  "nativeExecutionCredit": 0,
+  "actualReleaseEvidenceIndex": "release-evidence.json"
+}
