@@ -758,7 +758,7 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - Owner: GSD app agent; Asana1220994920621397; branch feat/gsd-rich-content-20261129 from released source plus delivery docs8362c8df.
 - [x] Inspect actual model/editor/store/wire/reminder flows and original SDK API; freeze optional richContent string/absent-empty wire contract.
 - [x] Write behavior-first compatibility tests using existing baseline APIs (backup and remote decode).
-- [ ] Execute focused baseline red, implement persistence/host/editor/AI actions, and execute focused green.
+- [x] Execute focused baseline red, implement persistence/host/editor/AI actions, and execute focused green.
 - [ ] Coordinator native iPhone/iPad English/Hebrew + existing regression/release gates and TestFlight.
 - Resuming from here: original SDK owner implements shared document renderer/editor; root owns cloud paths and native budgets. GSD reminders use Task content and existing scoped task-open path. No SDK install, simulator, archive or release performed by this checkpoint.
 
@@ -778,3 +778,11 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - PASS: 57/57 native agent tests (31 Swift Testing + 26 XCTest), no skips, at c881c65 with original SDK c259. Includes all 39 prior agent tests and 18 rich-content cases.
 - Final SDK 0452 projection, local table acknowledgement, and approval-copy deltas add four targeted cases (61 expected); final proof pending.
 - GSDScreenshots / GSDScreenshotTests / RichTaskContentTests cover six original templates, full document Undo/Redo, original table and form state save/reopen, no render-side mutation, and an explicit canonical task action. Coordinator owns iPhone/iPad EN/HE execution and TestFlight build 51.
+
+### Original SDK and native acceptance checkpoint — 2026-11-29
+
+- Final original SDK pin is 0452bec5bf14953020ff247fa6fdaae3509907c3, with the canonical eight-product profile and unchanged original installer digest. The host bootstrap now runs the original portable asset sync helper after successful install, and its read-only check after successful native SDK verification. One lock therefore governs native rendering and cloud authoring.
+- Full native agent suite: 61/61 PASS at ca78d89 with final SDK. The subsequent complete 13-case rich-content action suite at a71c999 adds the stale-editor preservation case; 49 unchanged consumer cases are reused, for 62 covered cases. Source/input/receipt hashes are recorded in the coordinator's package-source-witness-f5277f4.json.
+- Mandatory native auth/account/sync/deletion gate: 119/119 PASS, zero skips, at f5277f4. Its GuardedServer test double now allows exactly the new rich_content field, matching the real guarded backend; all existing version, conflict and session assertions remain intact. The opted-in cloud test used disposable accounts on the existing production baseline and does not prove rich production deployment.
+- Real iPhone evidence identified a nested-sheet lifetime defect. Rich presentation now belongs to the stable TaskEditor/SavedEditor roots, and the reserved new-task identity is State. The original SDK renderer was unchanged. The actual canonical action UI case passes after this fix; mixed-component and all four device/language lanes remain coordinator gates.
+- The simulator build and both existing compiled bundle/runtime entitlement audits pass for all five bundles at f5277f4, build 51, version 4.1.0. Receipts are retained under compiled-audit-f5277f4. Distribution archive, production rich cloud activation/readback, complete UI acceptance and TestFlight are still separate coordinator gates at this checkpoint.

@@ -15,6 +15,20 @@ HOST = Path(__file__).resolve().parents[1]
 INSTALLER_PATH = "Scripts/SDK/install.py"
 
 
+
+def run_installer(installer: Path) -> int:
+    result = subprocess.call([sys.executable, str(installer), "--host-root", str(HOST), *sys.argv[1:]])
+    if result:
+        return result
+    # Both native rendering and portable cloud authoring consume the same original
+    # SDK pin. The helper copies immutable original Git objects without a fork.
+    portable = [sys.executable, str(HOST / "cloud/sync-hanlin-sdk.py"),
+                "--sdk-checkout", str(HOST / "Vendor/HanlinSDK")]
+    if "--check" in sys.argv[1:]:
+        portable.append("--check")
+    return subprocess.call(portable)
+
+
 def main() -> int:
     lock = json.loads((HOST / "HanlinSDK.lock.json").read_text(encoding="utf-8"))
     revision = lock.get("revision", "")
@@ -26,7 +40,7 @@ def main() -> int:
         raise ValueError("Hanlin SDK requires its canonical installer digest")
     installed = HOST / "Vendor/HanlinSDK" / INSTALLER_PATH
     if installed.is_file() and hashlib.sha256(installed.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == expected:
-        return subprocess.call([sys.executable, str(installed), "--host-root", str(HOST), *sys.argv[1:]])
+        return run_installer(installed)
     if "--check" in sys.argv[1:]:
         raise RuntimeError("Run scripts/install_hanlin_sdk.py before checking the installation")
     url = f"https://raw.githubusercontent.com/davidpovarsky/hanlin-ai/{revision}/{INSTALLER_PATH}"
@@ -38,7 +52,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="gsd-hanlin-sdk-") as directory:
         installer = Path(directory) / "install.py"
         installer.write_bytes(source)
-        return subprocess.call([sys.executable, str(installer), "--host-root", str(HOST), *sys.argv[1:]])
+        return run_installer(installer)
 
 
 if __name__ == "__main__":
