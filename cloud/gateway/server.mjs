@@ -537,6 +537,11 @@ export function createGateway({
       'Authorization':req.headers.authorization||'',
       'Content-Type':req.headers['content-type']||'application/json'
     };
+    // Preserve the parsed request's body framing. Node does not add chunked framing
+    // by default for DELETE; piping bytes without it can lose the guarded version
+    // and leave stray bytes on a reused upstream connection.
+    if(typeof req.headers['content-length']==='string')headers['Content-Length']=req.headers['content-length'];
+    else if(req.headers['transfer-encoding'])headers['Transfer-Encoding']='chunked';
     const upstream=http.request(forwarded,{method:req.method,headers,timeout:60000},response=>{
       const allowedHeaders=['content-type','cache-control','etag','last-modified'];
       const result={};
