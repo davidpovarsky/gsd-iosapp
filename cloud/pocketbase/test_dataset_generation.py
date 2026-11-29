@@ -130,8 +130,10 @@ class Fixture:
         for profile in (["baseline", "candidate"] if self.args.phase == "green" else ["baseline"]):
             names = self.git("ls-tree", "-r", "--name-only", BASELINE, "cloud/gateway", "cloud/pocketbase/pb_hooks", "cloud/pocketbase/pb_migrations").decode().splitlines()
             if profile == "candidate":
-                names = sorted(set(names) | {str(p.relative_to(self.source)) for folder in ("pb_hooks", "pb_migrations")
-                                             for p in (self.source / "cloud/pocketbase" / folder).glob("*.js")})
+                # Include the current gateway's tracked runtime assets, including SDK imports.
+                gateway = set(self.git("ls-files", "cloud/gateway").decode().splitlines())
+                names = sorted(set(names) | gateway | {str(p.relative_to(self.source)) for folder in ("pb_hooks", "pb_migrations")
+                                                       for p in (self.source / "cloud/pocketbase" / folder).glob("*.js")})
             for rel in names:
                 if not rel.endswith((".js", ".mjs", ".json")):
                     continue
