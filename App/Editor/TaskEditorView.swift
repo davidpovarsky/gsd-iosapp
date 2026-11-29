@@ -2,6 +2,7 @@ import SwiftUI
 import UIKit
 import GSDModel
 import GSDStore
+import HanlinChatUI
 
 struct TaskEditorView: View {
     @Environment(TaskStore.self) private var store
@@ -21,6 +22,7 @@ struct TaskEditorView: View {
     @State private var description: String
     @State private var richContent: String?
     @State private var showingRichEditor = false
+    @State private var richController = HanlinRichDocumentController()
     @State private var quadrant: Quadrant
     @State private var tags: [String]
     @State private var tagDraft = ""
@@ -116,10 +118,11 @@ struct TaskEditorView: View {
     }
 
     private var hasUnsavedChanges: Bool {
-        baseline.map { currentDraft.isDirty(since: $0) } ?? false
+        richController.hasPendingChanges || (baseline.map { currentDraft.isDirty(since: $0) } ?? false)
     }
 
     private func requestCancel() {
+        guard !isSaving, !richController.isCommitting else { return }
         if hasUnsavedChanges { confirmingDiscard = true } else { dismiss() }
     }
 
@@ -127,7 +130,8 @@ struct TaskEditorView: View {
     /// picker, and it can repeat while a save is running, so those states disable it too.
     private var canSave: Bool {
         !title.trimmingCharacters(in: .whitespaces).isEmpty
-            && !isSaving && !confirmingDiscard && !showingDependencyPicker && !showingRichEditor
+            && !isSaving && !richController.isCommitting && !confirmingDiscard
+            && !showingDependencyPicker && !showingRichEditor
     }
 
     var body: some View {
@@ -193,6 +197,7 @@ struct TaskEditorView: View {
                         }
                     }
                 }
+                .disabled(isSaving)
                 .scrollContentBackground(.hidden)
                 .background(Surface.paper)
                 .accessibilityIdentifier("task-editor")
@@ -208,6 +213,7 @@ struct TaskEditorView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "Cancel"), action: requestCancel)
+                        .disabled(isSaving || richController.isCommitting)
                         .accessibilityIdentifier("editor-cancel")
                 }
                 ToolbarItem(placement: .confirmationAction) {
@@ -221,7 +227,7 @@ struct TaskEditorView: View {
             .onAppear { if baseline == nil { baseline = currentDraft } }
             // A swipe-down would drop the draft with no prompt (SwiftUI has no hook for the
             // attempt), so while there are edits the sheet closes only through Cancel or Save.
-            .interactiveDismissDisabled(hasUnsavedChanges)
+            .interactiveDismissDisabled(isSaving || richController.isCommitting || hasUnsavedChanges)
             // An alert, not a confirmationDialog: on iOS 26 a dialog anchors to Cancel as a popover and
             // drops its cancel-role row, which leaves no visible "Keep Editing".
             .alert(String(localized: "Discard changes?"), isPresented: $confirmingDiscard) {
@@ -247,7 +253,8 @@ struct TaskEditorView: View {
     private func richContentSurface(_ presentation: TaskRichContentSection.Presentation = .section) -> some View {
         TaskRichContentSection(taskID: editingTaskID, isExistingTask: original != nil,
             isSaved: original?.isSaved ?? false, openedAs: original, richContent: $richContent,
-            description: $description, isEditorPresented: $showingRichEditor, presentation: presentation)
+            description: $description, isEditorPresented: $showingRichEditor,
+            controller: richController, presentation: presentation)
     }
 
     /// Visible only at the iPhone medium detent: due date, subtasks, dependencies and
@@ -607,56 +614,58 @@ struct TaskEditorView: View {
     private func save() {
         guard canSave else { return }
         isSaving = true
-        // Flush typed-but-unsubmitted draft entries: the tag/subtask fields only commit
-        // on return (or a trailing comma, for tags), so tapping Save with a pending draft
-        // would otherwise silently drop it. Both adders no-op when their draft is empty.
-        addTag()
-        addSubtask()
-        var task: Task
-        if let original {
-            // Keep these tidy-ups in step with `EditorMerge.untouched`, which the merge compares
-            // against so they don't count as edits.
-            task = original
-            task.title = title.trimmingCharacters(in: .whitespaces)
-            task.description = description
-            task.richContent = richContent
-            task.urgent = quadrant.isUrgent
-            task.important = quadrant.isImportant
-            task.tags = tags
-            // C2: due date + recurrence
-            task.dueDate = dueDate
-            // Phase-4: the editor's reminder controls drive these (§9). Clearing the due date
-            // also clears the reminder (a reminder is meaningless without a due date).
-            // D-10: the offset is always a number and Off keeps it. This stays in step with
-            // `EditorMerge.untouched`, which resolves a null offset the same way.
-            task.notificationEnabled = dueDate != nil && notificationEnabled
-            task.notifyBefore = notifyBefore ?? store.notificationSettings.defaultReminder
-            task.recurrence = recurrence
-            task.snoozedUntil = snoozedUntil
-            task.estimatedMinutes = FieldLimits.normalizedEstimate(Int(estimateText))
-            // C3: subtasks
-            task.subtasks = subtasks
-            // C4: dependencies
-            task.dependencies = dependencies
-        } else {
-            let now = Date.now
-            task = Task(id: editingTaskID,
-                        title: title.trimmingCharacters(in: .whitespaces),
-                        description: description,
-                        urgent: quadrant.isUrgent, important: quadrant.isImportant,
-                        createdAt: now, updatedAt: now,
-                        dueDate: dueDate,
-                        recurrence: recurrence,
-                        tags: tags,
-                        subtasks: subtasks,
-                        dependencies: dependencies,
-                        notifyBefore: notifyBefore,   // nil here: the store resolves it to the Default reminder (D-10)
-                        notificationEnabled: dueDate != nil && notificationEnabled,
-                        snoozedUntil: snoozedUntil,
-                        estimatedMinutes: FieldLimits.normalizedEstimate(Int(estimateText)), richContent: richContent)
-        }
         _Concurrency.Task { @MainActor in
             do {
+                // The original renderer acknowledges every pending field before this draft is read.
+                try await richController.commitPendingChanges()
+                // Flush typed-but-unsubmitted draft entries: the tag/subtask fields only commit
+                // on return (or a trailing comma, for tags), so tapping Save with a pending draft
+                // would otherwise silently drop it. Both adders no-op when their draft is empty.
+                addTag()
+                addSubtask()
+                var task: Task
+                if let original {
+                    // Keep these tidy-ups in step with `EditorMerge.untouched`, which the merge compares
+                    // against so they don't count as edits.
+                    task = original
+                    task.title = title.trimmingCharacters(in: .whitespaces)
+                    task.description = description
+                    task.richContent = richContent
+                    task.urgent = quadrant.isUrgent
+                    task.important = quadrant.isImportant
+                    task.tags = tags
+                    // C2: due date + recurrence
+                    task.dueDate = dueDate
+                    // Phase-4: the editor's reminder controls drive these (§9). Clearing the due date
+                    // also clears the reminder (a reminder is meaningless without a due date).
+                    // D-10: the offset is always a number and Off keeps it. This stays in step with
+                    // `EditorMerge.untouched`, which resolves a null offset the same way.
+                    task.notificationEnabled = dueDate != nil && notificationEnabled
+                    task.notifyBefore = notifyBefore ?? store.notificationSettings.defaultReminder
+                    task.recurrence = recurrence
+                    task.snoozedUntil = snoozedUntil
+                    task.estimatedMinutes = FieldLimits.normalizedEstimate(Int(estimateText))
+                    // C3: subtasks
+                    task.subtasks = subtasks
+                    // C4: dependencies
+                    task.dependencies = dependencies
+                } else {
+                    let now = Date.now
+                    task = Task(id: editingTaskID,
+                                title: title.trimmingCharacters(in: .whitespaces),
+                                description: description,
+                                urgent: quadrant.isUrgent, important: quadrant.isImportant,
+                                createdAt: now, updatedAt: now,
+                                dueDate: dueDate,
+                                recurrence: recurrence,
+                                tags: tags,
+                                subtasks: subtasks,
+                                dependencies: dependencies,
+                                notifyBefore: notifyBefore,   // nil here: the store resolves it to the Default reminder (D-10)
+                                notificationEnabled: dueDate != nil && notificationEnabled,
+                                snoozedUntil: snoozedUntil,
+                                estimatedMinutes: FieldLimits.normalizedEstimate(Int(estimateText)), richContent: richContent)
+                }
                 if let original {
                     // Merge onto the row as it is now, so a completion or edit synced in while the
                     // sheet was open survives (parity C10).

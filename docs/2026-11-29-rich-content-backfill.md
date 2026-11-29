@@ -56,7 +56,7 @@ Final core proof ran for 87.23 seconds using the original jobs-2 runner. All 345
 
 Acceptance includes advanced old cursors, stale pending rows, explicit clears, opaque-byte preservation, conflicting notes with an explicit resolution, conditional-write races, library pending-payload repair, active-to-library movement, restore movement, later legacy imports and absent remote versions. Test logs, red and green receipts, XML, runner and final source manifest are retained at /mnt/development/projects/evidence/gsd-lorvex-rich-content-20261129/gsd-backfill-core and on the Mac at /Users/m1/builds/gsd-rich-content-20261129/backfill-core. The evidence manifest SHA256 is 22dc277997f0077e64e3f051261e9dabead4214098ca542093616f60ca41aa87.
 
-Final app binaries, rich UI/device gates, cloud cold-launch acceptance and release gates remain separate. Earlier f527/e636 app evidence remains historical. The original SDK owner is repairing a separately demonstrated input-state echo race; final iOS and Catalyst builds wait for that reviewed original SDK pin. Production cloud activation is also a required release gate.
+That core checkpoint did not establish final app binaries, rich UI/device gates, cloud cold-launch acceptance, production activation or release readiness. Earlier f527/e636 app evidence remains historical; later proofs and separately demonstrated SDK input failures are recorded below.
 
 ## Review questions
 
@@ -72,8 +72,29 @@ Backfill commit 19aaa91f79999c106a6bb0f8e981735da537b35c is followed by the appr
 
 The independent cloud proof is 37 of 37 Node tests plus 9 real isolated PocketBase HTTP groups. Its receipt is /mnt/development/projects/evidence/gsd-lorvex-rich-content-20261129/gsd-rich-clear-4d12d51a-http.json (SHA256 a82479e0ce5da5d24bca68379e6156a6bfc935f8ea851072c0be37d0cdc65180). This is candidate-cloud evidence, not production activation.
 
-## Original SDK input correction
+## First original SDK input correction (historical)
 
-The final original SDK revision is f8bb9565b45a5b26327b0c02b9c88d393caf20ee. It fixes the independently reproduced native input/state echo race in the shared original renderer. GSD consumes that immutable revision through its existing canonical installer; no host renderer or input workaround was added. The installer and its check both passed on Oracle. The shared portable codec and catalog bytes are unchanged; SOURCE.json now records the new revision automatically.
+The first input-correction candidate used original SDK revision f8bb9565b45a5b26327b0c02b9c88d393caf20ee. It fixes the independently reproduced native input/state echo race in the shared original renderer. GSD consumes that immutable revision through its existing canonical installer; no host renderer or input workaround was added. The installer and its check both passed on Oracle. The shared portable codec and catalog bytes are unchanged; SOURCE.json now records the new revision automatically.
 
 All selected OpenUI resources, including THIRD_PARTY_NOTICES.md and bridge.js.LEGAL.txt, match the original revision byte for byte. bridge.js SHA256 is f57229b984eefb69d4262acab4c12a2792fc25de0d16a47f975e52b27eaedb2b; the new lock SHA256 is 8d2f6f609f1b9a6d1c70cf0b9a0cea4d5aaadd81c2adb12e247f1795c641b9e8. The SDK owner proved 17 JavaScript bridge cases, 11 original template cases and 4 Swift cases with actual macOS SwiftUI/WebKit compilation. Those are shared-SDK proofs; final GSD app and UI gates still require the newly built app. All 345 GSDKit files remain exactly the previously tested core manifest.
+
+
+## Required core coverage and production follow-up
+
+The original required set contains 119 method names. A method-by-method comparison found 97 covered by the final 203 execution, another 21 covered by the approved exact-source auth proof, and one remaining real-cloud method. That final method, `CloudNativeSystemTests.closedNativePullOfflinePushNewDeviceAndAccountIsolation()`, subsequently passed against the explicit production `/gsd-cloud` endpoint with the original assertions and strict synthetic-account teardown. It reused the accepted binary with `--skip-build`; all 345 core inputs and the binary hash were unchanged before and after.
+
+The complete 119-of-119 coverage witness is `native-required-core-final/core-required-method-union-live-final.json` under the Oracle evidence root, SHA256 `4ffad7a4d7e2f8a8c80fe8e254e6154beb06cfb5aeda3e5b90aeb1cab0cbd18b`. Its exact live receipt is `cloud-native-final-receipt.json`, SHA256 `0d633fbc3639523cc530be92eab1c3fe90eb7321cebb65eaa993e4ed37887130`. The 203, 46 and 1 proof sets overlap; they are not a claim of 250 unique methods.
+
+The root's production activation acceptance also passed, including its owned fixture cleanup. Its retained `production-cutover-20261129/gsd/live-r1/production-acceptance-final.json` has SHA256 `73824acc9f1be673076b986ee71365c7ccd06fcb3fef775cf2bb180f9a82feb1`. These proofs do not substitute for the original cold-launch app UI case, signed product audits, Catalyst or TestFlight gates.
+
+## Observed rich editor save-boundary failure
+
+The signed 2ccebcc5/f8bb9565 app built successfully and passed the original five-target/runtime audits. Its native canonical-action case passed, and the original React table edit to 75 survived canonical save/reopen. The mixed case then failed because the native form value reopened as `Persisted ` instead of `Persisted answer`.
+
+The actual recording shows the complete value at 274.2 seconds before Done and at 274.9 seconds during dismissal; the reopened task at 342.0 seconds shows the prefix. The intermediate outer-preview frame does not expose the field, so the video alone does not distinguish inner dismissal from outer renderer mounting. The failure is retained as failure evidence, not accepted as a release pass.
+
+The final original SDK candidate is `54a37cc06628858f07f81325a20b582f9cebf729`, tree `8c1874d5015b8ae0d718983fd97ce5038fd61633`. Its exact tested source passed 21 JavaScript, 30 Swift and 11 original-template cases, including the own-echo/String boundary, immediate commit, explicit restoration, detached dirty sections and invalid-state recovery. Those shared-SDK proofs are separate from actual GSD UI acceptance.
+
+GSD's original installer and unmodified check passed for that pin. All nine bundled OpenUI resources match the original Git objects, including legal notices; the bridge SHA256 is `cb923f48478eb748c3c124fa7077c637bb99328a1e5d7e64e0af44196f677dba`. Cloud factory/catalog runtime bytes are unchanged; only their mechanically generated SOURCE provenance changed. The installer/check receipt is `final-sdk-54a37cc0/receipt.json` under the Oracle evidence root, SHA256 `3da03205d0814444b70410f66bf4e46ecde5fb694f6e523bbd99c4da470345e3`.
+
+GSD's matching save boundary and provenance cache are described in the rich-content ADR. Final native validation must use this reviewed original SDK pin and the actual rebuilt host. The prior app, runner, synthetic data, source binding, video and receipts are preserved independently; no earlier native pass is relabeled as proof for the new binary.

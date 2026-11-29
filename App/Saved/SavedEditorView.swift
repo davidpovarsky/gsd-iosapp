@@ -1,6 +1,7 @@
 import SwiftUI
 import GSDModel
 import GSDStore
+import HanlinChatUI
 
 enum SavedEditorTarget: Identifiable {
     case notes(Task)
@@ -18,6 +19,7 @@ struct SavedEditorView: View {
     @State private var notes: String
     @State private var richContent: String?
     @State private var showingRichEditor = false
+    @State private var richController = HanlinRichDocumentController()
     @State private var confirmingDiscard = false
     @State private var quadrant: Quadrant
     @State private var dueDate: Date?
@@ -41,7 +43,9 @@ struct SavedEditorView: View {
 
     private var notesTooLong: Bool { notes.utf16.count > FieldLimits.descriptionMax }
 
-    private var hasChanges: Bool { notes != target.task.description || richContent != target.task.richContent }
+    private var hasChanges: Bool {
+        richController.hasPendingChanges || notes != target.task.description || richContent != target.task.richContent
+    }
 
     var body: some View {
         NavigationStack {
@@ -53,6 +57,7 @@ struct SavedEditorView: View {
                     richContentSurface()
                 } else { returnSection }
             }
+            .disabled(isSaving)
             .scrollContentBackground(.hidden)
             .background(Surface.paper)
             .tint(Surface.tint)
@@ -62,12 +67,13 @@ struct SavedEditorView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "Cancel")) {
                         if target.isNotes && hasChanges { confirmingDiscard = true } else { dismiss() }
-                    }.disabled(isSaving)
+                    }.disabled(isSaving || richController.isCommitting)
                 }
                 if target.isNotes {
                     ToolbarItem(placement: .confirmationAction) {
                         Button(isSaving ? String(localized: "Saving…") : String(localized: "Save"), action: save)
-                            .disabled(isSaving || notesTooLong || !hasChanges || showingRichEditor || confirmingDiscard)
+                            .disabled(isSaving || richController.isCommitting || notesTooLong || !hasChanges
+                                      || showingRichEditor || confirmingDiscard)
                             .accessibilityIdentifier("saved-editor-save")
                     }
                 }
@@ -77,7 +83,7 @@ struct SavedEditorView: View {
         .sheet(isPresented: $showingRichEditor) {
             richContentSurface(.editor).environment(store)
         }
-        .interactiveDismissDisabled(isSaving || (target.isNotes && hasChanges))
+        .interactiveDismissDisabled(isSaving || richController.isCommitting || (target.isNotes && hasChanges))
         .alert(String(localized: "Discard changes?"), isPresented: $confirmingDiscard) {
             Button(String(localized: "Discard Changes"), role: .destructive) { dismiss() }
             Button(String(localized: "Keep Editing"), role: .cancel) {}
@@ -92,7 +98,7 @@ struct SavedEditorView: View {
     private func richContentSurface(_ presentation: TaskRichContentSection.Presentation = .section) -> some View {
         TaskRichContentSection(taskID: target.task.id, isExistingTask: true, isSaved: true,
             openedAs: target.task, richContent: $richContent, description: $notes,
-            isEditorPresented: $showingRichEditor, presentation: presentation)
+            isEditorPresented: $showingRichEditor, controller: richController, presentation: presentation)
     }
 
     private var notesSection: some View {
@@ -163,11 +169,14 @@ struct SavedEditorView: View {
     }
 
     private func save() {
-        guard !isSaving, !showingRichEditor, !confirmingDiscard, !target.isNotes || !notesTooLong else { return }
+        guard !isSaving, !richController.isCommitting, !showingRichEditor, !confirmingDiscard,
+              !target.isNotes || !notesTooLong else { return }
         isSaving = true
         _Concurrency.Task { @MainActor in
             do {
                 if target.isNotes {
+                    // Read the bound content only after the original renderer has committed its fields.
+                    try await richController.commitPendingChanges()
                     guard let current = try await store.fetchTask(id: target.task.id), current.isSaved else {
                         throw TaskStoreError.savedItemUnavailable
                     }

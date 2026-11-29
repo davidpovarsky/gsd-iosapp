@@ -17,12 +17,26 @@ struct TaskRichContentSection: View {
     @Binding var richContent: String?
     @Binding var description: String
     @Binding var isEditorPresented: Bool
+    let controller: HanlinRichDocumentController
     var presentation: Presentation = .section
     @State private var failure: String?
     @State private var confirmingClear = false
+    @State private var preparingEditor = false
+    @State private var lastRendererDocument: RendererDocument?
+
+    private struct RendererDocument {
+        let value: HanlinRichDocument
+        let encoded: String
+    }
 
     private var document: HanlinRichDocument? {
-        try? GSDRichContent.document(taskID: taskID, richContent: richContent, description: description)
+        // Preserve the original SDK's transient emission provenance across our
+        // String storage boundary. Actual external bytes still use the codec.
+        if let cached = lastRendererDocument, let richContent,
+           cached.encoded.utf8.elementsEqual(richContent.utf8) {
+            return cached.value
+        }
+        return try? GSDRichContent.document(taskID: taskID, richContent: richContent, description: description)
     }
 
     var body: some View {
@@ -36,14 +50,14 @@ struct TaskRichContentSection: View {
         Section {
             if let document {
                 if richContent?.isEmpty == false {
-                    HanlinRichDocumentView(document: document, onChange: acceptChange, perform: perform)
+                    HanlinRichDocumentView(document: document, controller: controller,
+                                           onChange: acceptChange, perform: perform)
                 }
-                Button {
-                    isEditorPresented = true
-                } label: {
+                Button(action: openEditor) {
                     Label(richContent?.isEmpty != false ? String(localized: "Add rich content") : String(localized: "Edit rich content"),
                           systemImage: "doc.richtext")
                 }
+                .disabled(preparingEditor || controller.isCommitting)
                 .accessibilityIdentifier("task-rich-content-edit")
             } else {
                 if !description.isEmpty { Text(description).textSelection(.enabled) }
@@ -53,6 +67,7 @@ struct TaskRichContentSection: View {
             }
             if richContent?.isEmpty == false || (isExistingTask && richContent == nil) {
                 Button(String(localized: "Use plain notes"), role: .destructive) { confirmingClear = true }
+                    .disabled(preparingEditor || controller.isCommitting)
                     .accessibilityIdentifier("task-rich-content-clear")
             }
             if let failure {
@@ -67,10 +82,37 @@ struct TaskRichContentSection: View {
             }
         }
         .alert(String(localized: "Use plain notes?"), isPresented: $confirmingClear) {
-            Button(String(localized: "Use plain notes"), role: .destructive) { richContent = ""; failure = nil }
+            Button(String(localized: "Use plain notes"), role: .destructive, action: usePlainNotes)
             Button(String(localized: "Cancel"), role: .cancel) {}
         } message: {
             Text(String(localized: "Keep the notes shown on this device. When you save, they will replace any rich content for this task, including its cloud copy when you sync."))
+        }
+    }
+
+    private func openEditor() {
+        guard !preparingEditor, !controller.isCommitting else { return }
+        preparingEditor = true
+        _Concurrency.Task { @MainActor in
+            defer { preparingEditor = false }
+            do {
+                // The nested editor must start from the latest acknowledged preview value.
+                try await controller.commitPendingChanges()
+                failure = nil
+                isEditorPresented = true
+            } catch { failure = error.localizedDescription }
+        }
+    }
+
+    private func usePlainNotes() {
+        _Concurrency.Task { @MainActor in
+            do {
+                try await controller.commitPendingChanges()
+                let plain = try GSDRichContent.document(taskID: taskID, richContent: "", description: description)
+                try controller.replaceDocument(plain)
+                lastRendererDocument = nil
+                richContent = ""
+                failure = nil
+            } catch { failure = error.localizedDescription }
         }
     }
 
@@ -91,6 +133,7 @@ struct TaskRichContentSection: View {
         let normalized = try next.updatingSnapshot(next.snapshot)
         try normalized.validate(expectedIdentity: GSDRichContent.identity(taskID: taskID))
         let encoded = try normalized.encodedJSON()
+        lastRendererDocument = RendererDocument(value: normalized, encoded: encoded)
         richContent = encoded
         description = GSDRichContent.fallback(normalized.plainText)
         failure = nil
@@ -136,6 +179,8 @@ struct TaskRichContentSection: View {
 private struct TaskRichContentEditor: View {
     @Environment(\.dismiss) private var dismiss
     @State private var history: GSDRichDocumentHistory
+    @State private var controller = HanlinRichDocumentController()
+    @State private var isSaving = false
     @State private var confirmingDiscard = false
     @State private var failure: String?
     private let initial: HanlinRichDocument
@@ -154,17 +199,50 @@ private struct TaskRichContentEditor: View {
         Binding(get: { history.document }, set: { history.apply($0) })
     }
 
+    private var hasUnsavedChanges: Bool {
+        controller.hasPendingChanges || history.document != initial
+    }
+
+    private func saveAndDismiss() {
+        guard !isSaving, !controller.isCommitting, !confirmingDiscard else { return }
+        isSaving = true
+        failure = nil
+        _Concurrency.Task { @MainActor in
+            do {
+                try await controller.commitPendingChanges()
+                // The acknowledgement updates history through the original Binding before this read.
+                // Merely opening/closing must preserve legacy absence and unchanged raw content.
+                if history.document != initial { try save(history.document) }
+                dismiss()
+            } catch {
+                failure = error.localizedDescription
+                isSaving = false
+            }
+        }
+    }
+
+    private func restoreHistory(_ proposed: GSDRichDocumentHistory) {
+        guard !isSaving, !controller.isCommitting, !controller.hasPendingChanges else { return }
+        do {
+            // Explicit restoration is distinct from a delayed echo of an emitted document.
+            try controller.replaceDocument(proposed.document)
+            history = proposed
+            failure = nil
+        } catch { failure = error.localizedDescription }
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    HanlinRichDocumentEditor(document: document, actions: actions) { action in
+                    HanlinRichDocumentEditor(document: document, controller: controller, actions: actions) { action in
                         try await perform(action, history.document)
                     }
                     if let failure { Text(failure).foregroundStyle(Surface.alert) }
                 }
                 .padding()
             }
+            .disabled(isSaving)
             .accessibilityIdentifier("task-rich-editor-scroll")
             .background(Surface.paper)
             .navigationTitle(String(localized: "Rich content"))
@@ -172,25 +250,31 @@ private struct TaskRichContentEditor: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(String(localized: "Cancel")) {
-                        if history.document == initial { dismiss() } else { confirmingDiscard = true }
+                        if hasUnsavedChanges { confirmingDiscard = true } else { dismiss() }
                     }
+                    .disabled(isSaving || controller.isCommitting)
                     .accessibilityIdentifier("task-rich-editor-cancel")
                 }
                 ToolbarItemGroup(placement: .bottomBar) {
-                    Button { history.undo() } label: { Label(String(localized: "Undo"), systemImage: "arrow.uturn.backward") }
-                        .disabled(!history.canUndo).accessibilityIdentifier("task-rich-editor-undo")
-                    Button { history.redo() } label: { Label(String(localized: "Redo"), systemImage: "arrow.uturn.forward") }
-                        .disabled(!history.canRedo).accessibilityIdentifier("task-rich-editor-redo")
+                    Button {
+                        var proposed = history; proposed.undo(); restoreHistory(proposed)
+                    } label: { Label(String(localized: "Undo"), systemImage: "arrow.uturn.backward") }
+                        .disabled(isSaving || controller.isCommitting || controller.hasPendingChanges || !history.canUndo)
+                        .accessibilityIdentifier("task-rich-editor-undo")
+                    Button {
+                        var proposed = history; proposed.redo(); restoreHistory(proposed)
+                    } label: { Label(String(localized: "Redo"), systemImage: "arrow.uturn.forward") }
+                        .disabled(isSaving || controller.isCommitting || controller.hasPendingChanges || !history.canRedo)
+                        .accessibilityIdentifier("task-rich-editor-redo")
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(String(localized: "Done")) {
-                        do { try save(history.document); dismiss() } catch { failure = error.localizedDescription }
-                    }
+                    Button(isSaving ? String(localized: "Saving…") : String(localized: "Done"), action: saveAndDismiss)
+                    .disabled(isSaving || controller.isCommitting || confirmingDiscard)
                     .accessibilityIdentifier("task-rich-editor-done")
                 }
             }
             .editorBarNeverMinimizes()
-            .interactiveDismissDisabled(history.document != initial)
+            .interactiveDismissDisabled(isSaving || controller.isCommitting || hasUnsavedChanges)
             .alert(String(localized: "Discard changes?"), isPresented: $confirmingDiscard) {
                 Button(String(localized: "Discard Changes"), role: .destructive) { dismiss() }
                 Button(String(localized: "Keep Editing"), role: .cancel) {}

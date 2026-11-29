@@ -38,6 +38,17 @@ final class RichTaskContentTests: XCTestCase {
         reveal(field, app: app, container: "task-editor")
         XCTAssertEqual(field.value as? String, "Persisted answer",
                        "The original SDK field snapshot must survive the canonical task save")
+        // The task preview is interactive too. Save immediately after normal typing:
+        // this exercises the outer boundary without a delay that could hide a missing acknowledgement.
+        field.tap()
+        app.typeKey("a", modifierFlags: .command)
+        app.typeText("Saved from the task editor")
+        app.buttons["editor-save"].tap()
+        XCTAssertTrue(element(app, "task-editor").waitForNonExistence(timeout: 5))
+        reopen(app, title: "Rich content acceptance")
+        reveal(field, app: app, container: "task-editor")
+        XCTAssertEqual(field.value as? String, "Saved from the task editor",
+                       "Direct task-preview edits must be acknowledged before the task is saved")
         openContent(app)
         XCTAssertTrue(app.buttons["hanlin-rich-document-arrange"].waitForExistence(timeout: 5),
                       "The saved mixed document remains editable")

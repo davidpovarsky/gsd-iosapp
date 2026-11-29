@@ -12,7 +12,7 @@ This preserves offline use, previous notes and original SDK updates without intr
 
 ## Final authoring and interaction contract
 
-The host pins original Hanlin SDK `0452bec5bf14953020ff247fa6fdaae3509907c3` and its canonical eight-product profile. `updatingSnapshot(document.snapshot)` normalizes the original SDK readable projection before encoding and the 600-UTF16 notification fallback. Full readable text remains in the document and is searchable through the original decoder. The model/store retain opaque raw documents without an SDK dependency.
+The root `HanlinSDK.lock.json` pins the original Hanlin SDK and its canonical eight-product profile. `updatingSnapshot(document.snapshot)` normalizes the original SDK readable projection before encoding and the 600-UTF16 notification fallback. Full readable text remains in the document and is searchable through the original decoder. The model/store retain opaque raw documents without an SDK dependency.
 
 AI authoring preserves component state by default; `reset_state` (`rich_reset_state` on create/update) explicitly replaces it. Unsupported documents require explicit clear before replacement. An explicit description supplied alongside rich source must equal the final projected short fallback. Approval copy distinguishes preserving values, resetting values, and removing rich content.
 
@@ -23,3 +23,16 @@ The editor uses the original Hanlin renderer and friendly template editor. GSD o
 `scripts/install_hanlin_sdk.py` still verifies and executes the original installer bytes pinned in HanlinSDK.lock.json. After success it invokes `cloud/sync-hanlin-sdk.py` against the genuine installed Git checkout; `--check` checks both consumers without writing. The portable factory/catalog are exact original Git objects with provenance hashes. Updating the single SDK pin does not require a separately maintained document codec or renderer.
 
 The task and Saved editor NavigationStack roots own nested rich editor presentation. The content Section supplies the same bindings and action handling in summary/editor modes but does not own a sheet from a recyclable Form row. New-task identity is held in State for the editing session. Full original-document history remains local to the editor, and accepting the editor updates the parent draft before the canonical task save boundary.
+
+
+## Draft acknowledgement and intentional replacement
+
+Each displayed editor or interactive preview owns an original `HanlinRichDocumentController`. Done and the canonical task/Saved Save await `commitPendingChanges()` before reading the latest bound document or constructing the task draft. Opening the nested editor and converting to plain notes use the same boundary. A failed acknowledgement leaves the draft open and reports the failure; disappearance does not save, and Cancel remains an explicit discard.
+
+GSD's model stores an opaque String. The outer preview therefore retains the exact normalized document value beside its encoded bytes during an original SDK onChange callback. It reuses that in-memory value only while the current stored bytes still match. A genuinely different external String is decoded normally. This preserves transient SDK emission provenance without adding anything to the persisted format or creating a second state model.
+
+Undo/Redo first prepare a copy of the complete document history, then call the original controller's `replaceDocument`. The host assigns the proposed history only after replacement succeeds, without creating another undo entry. An explicit plain-note conversion replaces the renderer's current document before recording the existing empty-string clear intent.
+
+Pending edits participate in dirty/discard and interactive-dismiss guards. After a successful acknowledgement, Done invokes the parent save closure only for a semantically changed document; merely opening and closing an unread legacy task does not manufacture a rich body or rewrite unchanged raw content.
+
+The original SDK acknowledges the shared part scope before invoking an action callback. Host callbacks read the resulting bound snapshot, retain identity/part/action validation, and do not call the commit barrier from inside perform. The existing canonical TaskStore mutation paths remain the authority.
