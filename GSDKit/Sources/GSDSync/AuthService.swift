@@ -14,12 +14,21 @@ public struct AuthService: Sendable {
     private let sessionState: SessionState
 
     private final class SessionState: Sendable {
-        let revision = Mutex<UInt64>(0)
+        let value: Mutex<Session>
+        init(token: String?) { value = Mutex(Session(token: token)) }
+    }
+
+    private struct Session: Sendable {
+        var revision: UInt64 = 0
+        var token: String?
+        var renewalSequence: UInt64 = 0
+        var renewal: AuthResult?
     }
 
     private struct SessionLease: Sendable {
         let revision: UInt64
         let token: String?
+        let renewalSequence: UInt64
     }
 
     /// Refresh proactively while a PocketBase token still has days of validity left.
@@ -28,7 +37,7 @@ public struct AuthService: Sendable {
                 now: @escaping @Sendable () -> Date = { Date() }) {
         self.client = client; self.presenter = presenter; self.tokenStore = tokenStore
         self.config = config; self.refreshSkew = refreshSkew; self.now = now
-        sessionState = SessionState()
+        sessionState = SessionState(token: tokenStore.load())
     }
 
     public func signIn(provider: String) async throws -> AuthResult {
@@ -79,8 +88,9 @@ public struct AuthService: Sendable {
     }
 
     public func signOut() {
-        sessionState.revision.withLock { revision in
-            revision &+= 1
+        sessionState.value.withLock { state in
+            state.revision &+= 1
+            state.token = nil; state.renewal = nil
             tokenStore.clear()
         }
     }
@@ -88,8 +98,9 @@ public struct AuthService: Sendable {
     /// Install an already validated token after the user resolves the pending-account dialog.
     /// Keeping this boundary shared with sign-out also fences a byte-identical reauthentication.
     public func adoptSessionToken(_ token: String) {
-        sessionState.revision.withLock { revision in
-            revision &+= 1
+        sessionState.value.withLock { state in
+            state.revision &+= 1
+            state.token = token; state.renewal = nil
             tokenStore.save(token)
         }
     }
@@ -106,18 +117,18 @@ public struct AuthService: Sendable {
     private func validToken(for lease: SessionLease) async throws -> String? {
         try _Concurrency.Task.checkCancellation()
         guard let token = lease.token else { return nil }
-        try requireCurrent(lease)
+        if let renewed = try currentRenewal(for: lease) { return renewed.token }
         guard JWT.expiresWithin(refreshSkew, of: token, now: now()) else { return token }
         do {
             return try await refresh(for: lease).token
         } catch {
             try _Concurrency.Task.checkCancellation()
             if error is CancellationError || error is AuthError { throw error }
-            let canFallBack = sessionState.revision.withLock { revision in
-                revision == lease.revision && tokenStore.load() == token &&
-                    !JWT.expiresWithin(0, of: token, now: now())
+            let fallback = try sessionState.value.withLock { state -> String? in
+                if let renewed = try renewal(for: lease, in: state) { return renewed.token }
+                return JWT.expiresWithin(0, of: token, now: now()) ? nil : token
             }
-            if canFallBack { return token }
+            if let fallback { return fallback }
             throw error
         }
     }
@@ -157,7 +168,7 @@ public struct AuthService: Sendable {
 
     private func refresh(for lease: SessionLease) async throws -> AuthResult {
         guard let token = lease.token else { throw AuthError.notSignedIn }
-        try requireCurrent(lease)
+        if let renewed = try currentRenewal(for: lease) { return renewed }
         do {
             let result = try await client.authRefresh(token: token)
             if let owner = JWT.userId(token) {
@@ -165,35 +176,74 @@ public struct AuthService: Sendable {
                     throw AuthError.stateMismatch
                 }
             }
-            try replaceToken(result.token, expecting: lease)
-            return result
+            return try commitRenewal(result, expecting: lease)
         } catch {
-            try requireCurrent(lease)
+            if error is AuthError || error is CancellationError {
+                try requireCurrent(lease)
+                throw error
+            }
+            if let renewed = try currentRenewal(for: lease) { return renewed }
             if Self.isAuthRejection(error) { try replaceToken(nil, expecting: lease) }
             throw error
         }
     }
 
     private func captureSession(startingSignIn: Bool = false) -> SessionLease {
-        sessionState.revision.withLock { revision in
-            if startingSignIn { revision &+= 1 }
-            return SessionLease(revision: revision, token: tokenStore.load())
+        sessionState.value.withLock { state in
+            let token = tokenStore.load()
+            if startingSignIn || token != state.token {
+                state.revision &+= 1
+                state.renewal = nil
+            }
+            state.token = token
+            return SessionLease(revision: state.revision, token: token,
+                                renewalSequence: state.renewalSequence)
+        }
+    }
+
+    /// Only this service's authenticated renewals can advance a captured lease. The current
+    /// token must still match that proven result; an external write is never accepted by owner ID.
+    private func renewal(for lease: SessionLease, in state: Session) throws -> AuthResult? {
+        guard state.revision == lease.revision, tokenStore.load() == state.token else { throw AuthError.cancelled }
+        if state.renewalSequence != lease.renewalSequence {
+            guard let result = state.renewal, result.token == state.token else { throw AuthError.cancelled }
+            return result
+        }
+        guard state.token == lease.token else { throw AuthError.cancelled }
+        return nil
+    }
+
+    private func currentRenewal(for lease: SessionLease) throws -> AuthResult? {
+        try _Concurrency.Task.checkCancellation()
+        return try sessionState.value.withLock { try renewal(for: lease, in: $0) }
+    }
+
+    private func commitRenewal(_ result: AuthResult, expecting lease: SessionLease) throws -> AuthResult {
+        try _Concurrency.Task.checkCancellation()
+        return try sessionState.value.withLock { state in
+            if let renewed = try renewal(for: lease, in: state) { return renewed }
+            tokenStore.save(result.token)
+            state.token = result.token
+            state.renewalSequence &+= 1
+            state.renewal = result
+            return result
         }
     }
 
     private func requireCurrent(_ lease: SessionLease) throws {
         try _Concurrency.Task.checkCancellation()
-        try sessionState.revision.withLock { revision in
-            guard revision == lease.revision, tokenStore.load() == lease.token else { throw AuthError.cancelled }
+        try sessionState.value.withLock { state in
+            guard state.revision == lease.revision, tokenStore.load() == lease.token else { throw AuthError.cancelled }
         }
     }
 
     private func replaceToken(_ token: String?, expecting lease: SessionLease,
                               advanceRevision: Bool = false) throws {
         try _Concurrency.Task.checkCancellation()
-        try sessionState.revision.withLock { revision in
-            guard revision == lease.revision, tokenStore.load() == lease.token else { throw AuthError.cancelled }
-            if advanceRevision || token == nil { revision &+= 1 }
+        try sessionState.value.withLock { state in
+            guard state.revision == lease.revision, tokenStore.load() == lease.token else { throw AuthError.cancelled }
+            if advanceRevision || token == nil { state.revision &+= 1 }
+            state.token = token; state.renewal = nil
             if let token { tokenStore.save(token) } else { tokenStore.clear() }
         }
     }

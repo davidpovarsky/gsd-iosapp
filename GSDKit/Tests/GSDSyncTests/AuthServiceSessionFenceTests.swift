@@ -177,6 +177,111 @@ struct AuthServiceSessionFenceTests {
         #expect(store.load() == renewed)
     }
 
+    @Test(arguments: [401, 500])
+    func lateRefreshFailureReusesAuthenticatedSuccessor(status: Int) async throws {
+        let original = token("account-a", secondsLeft: 30)
+        let renewed = token("account-a", secondsLeft: 432_000)
+        let store = MemoryTokenStore(original)
+        let executor = PausedExecutor()
+        let service = makeService(store, executor)
+        let first = _Concurrency.Task { try await service.validToken() }
+        _ = await executor.waitForPending(0)
+        let second = _Concurrency.Task { try await service.validToken() }
+        _ = await executor.waitForPending(1)
+        try await executor.respond(1, body: response("account-a", token: renewed))
+        #expect(try await second.value == renewed)
+        try await executor.respond(0, body: Data(), status: status)
+        #expect(try await first.value == renewed)
+        #expect(store.load() == renewed)
+    }
+
+    @Test func oldestRefreshReusesLatestAuthenticatedRenewal() async throws {
+        let original = token("account-a", secondsLeft: 30)
+        let renewed = token("account-a", secondsLeft: 432_000)
+        let latest = token("account-a", secondsLeft: 431_999)
+        let store = MemoryTokenStore(original)
+        let executor = PausedExecutor()
+        let service = makeService(store, executor)
+        let first = _Concurrency.Task { try await service.validToken() }
+        _ = await executor.waitForPending(0)
+        let second = _Concurrency.Task { try await service.validToken() }
+        _ = await executor.waitForPending(1)
+        try await executor.respond(1, body: response("account-a", token: renewed))
+        #expect(try await second.value == renewed)
+        let third = _Concurrency.Task { try await service.validToken() }
+        let request = await executor.waitForPending(2)
+        #expect(request.value(forHTTPHeaderField: "Authorization") == renewed)
+        try await executor.respond(2, body: response("account-a", token: latest))
+        #expect(try await third.value == latest)
+        try await executor.respond(0, body: response("account-a", token: token("account-a")))
+        #expect(try await first.value == latest)
+        #expect(store.load() == latest)
+    }
+
+    @Test func renewedSessionStillRejectsExternalSameOwnerReplacement() async throws {
+        try await renewalBoundary(.externalReplacement)
+    }
+
+    @Test func renewedSessionStillFencesByteIdenticalAdoption() async throws {
+        try await renewalBoundary(.adoption)
+    }
+
+    @Test func cancelledWaiterCannotReturnAuthenticatedSuccessor() async throws {
+        try await renewalBoundary(.cancellation)
+    }
+
+    @Test func renewedSessionStillRejectsMismatchedLateResponse() async throws {
+        try await renewalBoundary(.mismatchedResponse)
+    }
+
+    @Test func cancelledRefreshCannotCommitSuccessfulResponse() async throws {
+        let original = token("account-a", secondsLeft: 30)
+        let store = MemoryTokenStore(original)
+        let executor = PausedExecutor()
+        let service = makeService(store, executor)
+        let operation = _Concurrency.Task {
+            do { _ = try await service.refresh(); return true } catch { return false }
+        }
+        _ = await executor.waitForPending(0)
+        operation.cancel()
+        try await executor.respond(0, body: response("account-a", token: token("account-a")))
+        #expect(await operation.value == false)
+        #expect(store.load() == original)
+    }
+
+    private enum RenewalBoundary {
+        case externalReplacement, adoption, cancellation, mismatchedResponse
+    }
+
+    private func renewalBoundary(_ boundary: RenewalBoundary) async throws {
+        let original = token("account-a", secondsLeft: 30)
+        let renewed = token("account-a", secondsLeft: 432_000)
+        let store = MemoryTokenStore(original)
+        let executor = PausedExecutor()
+        let service = makeService(store, executor)
+        let first = _Concurrency.Task {
+            do { _ = try await service.validToken(); return true } catch { return false }
+        }
+        _ = await executor.waitForPending(0)
+        let second = _Concurrency.Task { try await service.validToken() }
+        _ = await executor.waitForPending(1)
+        try await executor.respond(1, body: response("account-a", token: renewed))
+        #expect(try await second.value == renewed)
+        var expected = renewed
+        switch boundary {
+        case .externalReplacement:
+            expected = token("account-a")
+            store.save(expected)
+        case .adoption: service.adoptSessionToken(renewed)
+        case .cancellation: first.cancel()
+        case .mismatchedResponse: break
+        }
+        let responseOwner = boundary == .mismatchedResponse ? "account-b" : "account-a"
+        try await executor.respond(0, body: response(responseOwner, token: token(responseOwner)))
+        #expect(await first.value == false)
+        #expect(store.load() == expected)
+    }
+
     private func refreshRace(status: Int = 200, signOut: Bool = false,
                              viaValidToken: Bool = false) async throws {
         let original = token("account-a", secondsLeft: 30)
