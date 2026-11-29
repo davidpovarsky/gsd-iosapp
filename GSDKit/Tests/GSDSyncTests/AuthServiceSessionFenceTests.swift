@@ -157,6 +157,26 @@ struct AuthServiceSessionFenceTests {
         #expect(store.load() == original)
     }
 
+    @Test func concurrentValidTokenRefreshesReuseTheAuthenticatedSuccessor() async throws {
+        let original = token("account-a", secondsLeft: 30)
+        let renewed = token("account-a", secondsLeft: 432_000)
+        let store = MemoryTokenStore(original)
+        let executor = PausedExecutor()
+        let service = makeService(store, executor)
+        let copy = service
+        let first = _Concurrency.Task { try await service.validToken() }
+        let firstRequest = await executor.waitForPending(0)
+        let second = _Concurrency.Task { try await copy.validToken() }
+        let secondRequest = await executor.waitForPending(1)
+        #expect(firstRequest.value(forHTTPHeaderField: "Authorization") == original)
+        #expect(secondRequest.value(forHTTPHeaderField: "Authorization") == original)
+        try await executor.respond(1, body: response("account-a", token: renewed))
+        #expect(try await second.value == renewed)
+        try await executor.respond(0, body: response("account-a", token: token("account-a")))
+        #expect(try await first.value == renewed)
+        #expect(store.load() == renewed)
+    }
+
     private func refreshRace(status: Int = 200, signOut: Bool = false,
                              viaValidToken: Bool = false) async throws {
         let original = token("account-a", secondsLeft: 30)
