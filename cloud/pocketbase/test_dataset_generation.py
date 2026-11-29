@@ -314,9 +314,10 @@ migrate((app) => {
         self.check("red_account_orphan_invariant_violated", self.rows("SELECT task_id FROM tasks WHERE owner=?", (b["id"],)) == [(orphan,)],
                    expectedOrphans=0, observedOrphans=1)
 
-    def digest(self, table, owner=None):
+    def digest(self, table, owner=None, columns=None):
         assert table in ("users", "tasks", "gsd_library")
-        query = "SELECT * FROM " + table + (" WHERE owner=?" if owner else "") + " ORDER BY id"
+        projection = "*" if columns is None else ",".join('"' + name.replace('"', '""') + '"' for name in columns)
+        query = "SELECT " + projection + " FROM " + table + (" WHERE owner=?" if owner else "") + " ORDER BY id"
         rows = self.rows(query, (owner,) if owner else ())
         return {"count": len(rows), "sha256": hashlib.sha256(json.dumps(rows, separators=(",", ":")).encode()).hexdigest()}
 
@@ -339,11 +340,17 @@ migrate((app) => {
         with sqlite3.connect(self.root / "pb_data/data.db") as database:
             database.execute("INSERT INTO tasks(id,owner,task_id,title) VALUES(?,?,?,?)",
                              ("fixtureorphan01", "missingowner001", "historical-orphan", "preserve historical orphan"))
-        before = {table: self.digest(table) for table in ("users", "tasks", "gsd_library")}
+        # Compare every original column even when an additive migration introduces new fields.
+        columns = {table: [row[1] for row in self.rows("PRAGMA table_info(" + table + ")")]
+                   for table in ("users", "tasks", "gsd_library")}
+        before = {table: self.digest(table, columns=columns[table]) for table in columns}
         self.profile = "candidate"
         self.start()
-        after = {table: self.digest(table) for table in before}
-        self.check("populated_upgrade_preserves_all_original_rows", before == after, before=before, after=after)
+        after = {table: self.digest(table, columns=columns[table]) for table in before}
+        self.check("populated_upgrade_preserves_all_original_rows", before == after, before=before, after=after,
+                   original_columns=columns)
+        self.check("populated_upgrade_initializes_rich_content_as_empty",
+                   self.rows("SELECT DISTINCT rich_content FROM tasks") == [("",)])
         self.check("historical_orphan_preserved_by_migration", self.rows("SELECT task_id FROM tasks WHERE owner='missingowner001'") == [("historical-orphan",)])
         self.check("private_metadata_starts_empty", self.rows("SELECT count(*) FROM gsd_dataset_state")[0][0] == 0 and self.rows("SELECT count(*) FROM gsd_dataset_resets")[0][0] == 0)
         self.check("existing_jwt_and_default_generation_work", self.request("GET", "/api/gsd/dataset", token=a["token"]) == {"generation": "0"})
