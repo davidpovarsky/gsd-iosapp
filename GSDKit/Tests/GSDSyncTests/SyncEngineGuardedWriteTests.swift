@@ -12,7 +12,7 @@ import GSDStore
 /// stores the sent version.
 actor GuardedServer: RequestExecuting {
     static let allowedKeys: Set<String> = [
-        "owner", "task_id", "title", "description", "urgent", "important", "quadrant", "due_date",
+        "owner", "task_id", "title", "description", "rich_content", "urgent", "important", "quadrant", "due_date",
         "completed", "completed_at", "recurrence", "tags", "subtasks", "dependencies",
         "notification_enabled", "notification_sent", "notify_before", "last_notification_at",
         "estimated_minutes", "time_spent", "time_entries", "snoozed_until", "saved_at", "focus_date",

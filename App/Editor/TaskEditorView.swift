@@ -53,7 +53,7 @@ struct TaskEditorView: View {
     private let original: Task?
     /// Stable id for this editing session. For new tasks, reserved once so
     /// the dependency graph the picker validates against matches the persisted task (C4).
-    private let editingTaskID: String
+    @State private var editingTaskID: String
 
     /// Whether the presenting root is compact. Decides the sheet shape (see `body`); passed in
     /// because a sheet's own environment reads compact even on a full-width iPad.
@@ -77,7 +77,7 @@ struct TaskEditorView: View {
             _subtasks = State(initialValue: [])
             _dependencies = State(initialValue: [])
             original = nil
-            editingTaskID = IDGenerator.generate(size: IDGenerator.Size.task)
+            _editingTaskID = State(initialValue: IDGenerator.generate(size: IDGenerator.Size.task))
         case .edit(let t):
             _title = State(initialValue: t.title)
             _description = State(initialValue: t.description)
@@ -93,7 +93,7 @@ struct TaskEditorView: View {
             _subtasks = State(initialValue: t.subtasks)
             _dependencies = State(initialValue: t.dependencies)
             original = t
-            editingTaskID = t.id
+            _editingTaskID = State(initialValue: t.id)
         }
     }
 
@@ -177,9 +177,7 @@ struct TaskEditorView: View {
                                     .accessibilityIdentifier("editor-description")
                             }
                         }
-                        TaskRichContentSection(taskID: editingTaskID, isExistingTask: original != nil,
-                            isSaved: original?.isSaved ?? false, openedAs: original, richContent: $richContent,
-                            description: $description, isEditorPresented: $showingRichEditor)
+                        richContentSurface()
                         linksSection
                         dueDateSection
                         recurrenceSection
@@ -233,6 +231,9 @@ struct TaskEditorView: View {
                 Text(String(localized: "Your edits to this task will be lost."))
             }
         }
+        .sheet(isPresented: $showingRichEditor) {
+            richContentSurface(.editor).environment(store)
+        }
         .sheet(isPresented: $showingDependencyPicker) {
             DependencyPickerView(
                 editingTaskID: editingTaskID,
@@ -241,6 +242,12 @@ struct TaskEditorView: View {
             )
             .environment(store)  // Catalyst: re-inject store across the (nested) sheet boundary
         }
+    }
+
+    private func richContentSurface(_ presentation: TaskRichContentSection.Presentation = .section) -> some View {
+        TaskRichContentSection(taskID: editingTaskID, isExistingTask: original != nil,
+            isSaved: original?.isSaved ?? false, openedAs: original, richContent: $richContent,
+            description: $description, isEditorPresented: $showingRichEditor, presentation: presentation)
     }
 
     /// Visible only at the iPhone medium detent: due date, subtasks, dependencies and

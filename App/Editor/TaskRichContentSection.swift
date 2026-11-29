@@ -7,6 +7,7 @@ import HanlinChatUI
 
 /// The same content is shown when opening a task, its reminder, or Saved notes.
 struct TaskRichContentSection: View {
+    enum Presentation { case section, editor }
     @Environment(TaskStore.self) private var store
     @Environment(\.openURL) private var openURL
     let taskID: String
@@ -16,6 +17,7 @@ struct TaskRichContentSection: View {
     @Binding var richContent: String?
     @Binding var description: String
     @Binding var isEditorPresented: Bool
+    var presentation: Presentation = .section
     @State private var failure: String?
     @State private var confirmingClear = false
 
@@ -24,6 +26,13 @@ struct TaskRichContentSection: View {
     }
 
     var body: some View {
+        switch presentation {
+        case .section: section
+        case .editor: editor
+        }
+    }
+
+    private var section: some View {
         Section {
             if let document {
                 if richContent?.isEmpty == false {
@@ -57,18 +66,24 @@ struct TaskRichContentSection: View {
                 Text(String(localized: "Add text, checklists, cards, tables, charts or forms inside this task and its reminder."))
             }
         }
-        .sheet(isPresented: $isEditorPresented) {
-            if let document {
-                TaskRichContentEditor(document: document,
-                    actions: isExistingTask ? GSDRichContent.actions.filter { !isSaved || $0.id == "save_content" } : [],
-                    save: accept, perform: perform)
-            }
-        }
         .alert(String(localized: "Use plain notes?"), isPresented: $confirmingClear) {
             Button(String(localized: "Use plain notes"), role: .destructive) { richContent = nil; failure = nil }
             Button(String(localized: "Cancel"), role: .cancel) {}
         } message: {
             Text(String(localized: "Keep the short task note and remove the rich document when you save."))
+        }
+    }
+
+    // Presentation is owned by the stable task/saved editor root. A Form section
+    // can leave the rendered row tree while a nested sheet is being presented.
+    @ViewBuilder private var editor: some View {
+        if let document {
+            TaskRichContentEditor(document: document,
+                actions: isExistingTask ? GSDRichContent.actions.filter { !isSaved || $0.id == "save_content" } : [],
+                save: accept, perform: perform)
+        } else {
+            ContentUnavailableView(String(localized: "Rich content"), systemImage: "doc.richtext",
+                description: Text(String(localized: "This content needs a newer version of GSD. Your original content is preserved.")))
         }
     }
 
@@ -150,6 +165,7 @@ private struct TaskRichContentEditor: View {
                 }
                 .padding()
             }
+            .accessibilityIdentifier("task-rich-editor-scroll")
             .background(Surface.paper)
             .navigationTitle(String(localized: "Rich content"))
             .navigationBarTitleDisplayMode(.inline)

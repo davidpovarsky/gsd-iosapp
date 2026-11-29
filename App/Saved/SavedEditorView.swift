@@ -50,8 +50,7 @@ struct SavedEditorView: View {
                     .listRowBackground(Surface.surface)
                 if target.isNotes {
                     if richContent == nil { notesSection }
-                    TaskRichContentSection(taskID: target.task.id, isExistingTask: true, isSaved: true, openedAs: target.task,
-                        richContent: $richContent, description: $notes, isEditorPresented: $showingRichEditor)
+                    richContentSurface()
                 } else { returnSection }
             }
             .scrollContentBackground(.hidden)
@@ -75,6 +74,9 @@ struct SavedEditorView: View {
             }
             .editorBarNeverMinimizes()
         }
+        .sheet(isPresented: $showingRichEditor) {
+            richContentSurface(.editor).environment(store)
+        }
         .interactiveDismissDisabled(isSaving || (target.isNotes && hasChanges))
         .alert(String(localized: "Discard changes?"), isPresented: $confirmingDiscard) {
             Button(String(localized: "Discard Changes"), role: .destructive) { dismiss() }
@@ -85,6 +87,12 @@ struct SavedEditorView: View {
         .taskActionFailureAlert($failure)
         .onAppear { notesFocused = target.isNotes && richContent == nil }
         .accessibilityIdentifier("saved-editor")
+    }
+
+    private func richContentSurface(_ presentation: TaskRichContentSection.Presentation = .section) -> some View {
+        TaskRichContentSection(taskID: target.task.id, isExistingTask: true, isSaved: true,
+            openedAs: target.task, richContent: $richContent, description: $notes,
+            isEditorPresented: $showingRichEditor, presentation: presentation)
     }
 
     private var notesSection: some View {

@@ -119,13 +119,17 @@ final class RichTaskContentTests: XCTestCase {
         let edit = app.buttons["task-rich-content-edit"]
         reveal(edit, app: app, container: "task-editor")
         edit.tap()
-        XCTAssertTrue(element(app, "task-rich-editor").waitForExistence(timeout: 5))
+        XCTAssertTrue(element(app, "task-rich-editor").waitForExistence(timeout: 10))
+        waitForFrame(app.buttons["task-rich-editor-done"])
+        waitForFrame(app.scrollViews["task-rich-editor-scroll"])
     }
 
     private func openTemplate(_ app: XCUIApplication, _ template: String) {
         let add = app.buttons["hanlin-rich-document-add"]
-        for _ in 0..<16 where !add.isHittable { element(app, "task-rich-editor").swipeDown() }
-        XCTAssertTrue(add.isHittable); add.tap()
+        waitForFrame(add)
+        let scroll = app.scrollViews["task-rich-editor-scroll"]
+        for _ in 0..<16 where !isHittable(add) { scroll.swipeDown() }
+        XCTAssertTrue(isHittable(add)); add.tap()
         let choice = app.buttons["hanlin-rich-template-\(template)"]
         XCTAssertTrue(choice.waitForExistence(timeout: 5)); choice.tap()
     }
@@ -169,13 +173,28 @@ final class RichTaskContentTests: XCTestCase {
 
     private func reveal(_ target: XCUIElement, app: XCUIApplication, container: String) {
         let expand = app.buttons["editor-show-all-details"]
-        if expand.exists && !target.isHittable { expand.tap() }
-        let root = element(app, container)
-        for _ in 0..<28 where !target.isHittable {
+        if expand.exists && !isHittable(target) { expand.tap() }
+        let root = container == "task-rich-editor" ? app.scrollViews["task-rich-editor-scroll"] : element(app, container)
+        waitForFrame(root)
+        for _ in 0..<28 where !isHittable(target) {
             root.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.36))
                 .press(forDuration: 0.05, thenDragTo: root.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)))
         }
-        XCTAssertTrue(target.isHittable, "Could not reach the real content control")
+        XCTAssertTrue(isHittable(target), "Could not reach the real content control")
+    }
+
+    private func waitForFrame(_ element: XCUIElement) {
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate { object, _ in
+            guard let element = object as? XCUIElement, element.exists else { return false }
+            return !element.frame.isEmpty && !element.frame.isNull
+        }, object: element)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed,
+                       "The presented content control must have a real layout frame")
+    }
+
+    private func isHittable(_ element: XCUIElement) -> Bool {
+        guard element.exists, !element.frame.isEmpty, !element.frame.isNull else { return false }
+        return element.isHittable
     }
 
     private func element(_ app: XCUIApplication, _ id: String) -> XCUIElement {
