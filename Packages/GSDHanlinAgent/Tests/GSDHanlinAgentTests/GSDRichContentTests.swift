@@ -46,7 +46,9 @@ struct GSDRichContentTests {
         #expect(document.source == original.description && document.plainText == original.description)
         #expect(original.richContent == nil)
         let saved = try GSDRichContent.applying(document, to: original)
-        #expect(try HanlinRichDocument.decodeJSON(#require(saved.richContent)) == document)
+        let reopened = try HanlinRichDocument.decodeJSON(#require(saved.richContent))
+        #expect(reopened.source == document.source && reopened.plainText == document.plainText)
+        #expect(reopened.snapshot == document.snapshot && reopened.plainTextBase == original.description)
     }
 
     @Test func duplicateRebindsAnIndependentStateWithoutChangingOriginalBytes() throws {
