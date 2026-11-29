@@ -18,7 +18,7 @@ INSTALLER_PATH = "Scripts/SDK/install.py"
 
 def run_installer(installer: Path) -> int:
     result = subprocess.call([sys.executable, str(installer), "--host-root", str(HOST), *sys.argv[1:]])
-    if result:
+    if result or any(flag in sys.argv[1:] for flag in ("-h", "--help")):
         return result
     # Both native rendering and portable cloud authoring consume the same original
     # SDK pin. The helper copies immutable original Git objects without a fork.
