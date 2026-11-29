@@ -7,7 +7,7 @@
 - Exact composite GSDKit manifest: cc1f0a4e203aa3359b9496979fd704a5056425bf5c47794496dd63fd0b8b92ae, all 345 files checked against canonical backfill plus the approved auth pair.
 - Done: backfill 19aaa91f, ordered auth 59ce036a / 539fba96, then cloud 6afabc4c / 81039c2c. All 345 final core files match the green manifest; auth bytes and the entire cloud tree match their independently approved source. Prior app binaries remain historical.
 - Auth renewal has its independent 46/46 passing proof. Cloud fixes have 37/37 unit tests and 9 actual isolated HTTP groups passing.
-- Hold iOS/Catalyst rebuild until the original SDK typing-race fix is reviewed and pinned. Final rich UI, live cloud cold-launch, production activation and release gates remain.
+- The original SDK typing-race fix is now pinned at f8bb9565b45a5b26327b0c02b9c88d393caf20ee. Canonical install/check and portable provenance passed; original notice/legal/runtime assets match Git bytes. Await coordinated native admission for the final five-target iOS build, Catalyst compile and 21 UI executions. Production activation and signed release gates remain.
 - Spec and evidence: [rich content backfill](../docs/2026-11-29-rich-content-backfill.md).
 
 ## GSD Hanlin MCP build repair (2026-11-23)
