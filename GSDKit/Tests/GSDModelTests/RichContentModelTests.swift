@@ -41,7 +41,7 @@ struct RichContentModelTests {
         let original = task("old document")
         var edited = original; edited.description = "Plain replacement"
         let merged = EditorMerge.merge(current: original, original: original, edited: edited)
-        #expect(merged.richContent == nil)
+        #expect(merged.richContent == "")
         #expect(merged.description == "Plain replacement")
     }
 
@@ -53,6 +53,15 @@ struct RichContentModelTests {
         #expect(next.id != original.id)
         #expect(next.richContent == original.richContent)
         #expect(next.description == original.description)
+    }
+
+    @Test func explicitNilClearBecomesKnownPlainButUnrelatedEditKeepsUnreadNil() {
+        let original = task("opened document")
+        var cleared = original; cleared.richContent = nil
+        #expect(EditorMerge.merge(current: original, original: original, edited: cleared).richContent == "")
+        let unread = task()
+        var renamed = unread; renamed.title = "Renamed"
+        #expect(EditorMerge.merge(current: unread, original: unread, edited: renamed).richContent == nil)
     }
 
     @Test func backupPreservesFutureAndMalformedDocumentsInEveryStore() throws {

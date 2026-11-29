@@ -6,7 +6,9 @@ public struct Task: Codable, Sendable, Identifiable, Equatable {
     public var id: String
     public var title: String
     public var description: String
-    /// Original Hanlin document JSON. The domain preserves it without depending on a renderer.
+    /// Original Hanlin document JSON, preserved without depending on a renderer.
+    /// Nil means this row has never read/authored the field; an empty string is an explicit
+    /// choice of plain notes. Keep that distinction through backups, queues and sync.
     public var richContent: String?
     public var urgent: Bool
     public var important: Bool

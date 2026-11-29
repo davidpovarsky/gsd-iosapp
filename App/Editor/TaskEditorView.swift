@@ -170,7 +170,7 @@ struct TaskEditorView: View {
                             }
                         }
                         Section(String(localized: "Tags")) { tagField }
-                        if richContent == nil {
+                        if richContent?.isEmpty != false {
                             Section(String(localized: "Notes")) {
                                 TextField(String(localized: "Description"), text: $description, axis: .vertical)
                                     .lineLimit(3...8)

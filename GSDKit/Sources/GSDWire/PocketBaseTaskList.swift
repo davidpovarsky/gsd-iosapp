@@ -46,6 +46,17 @@ extension PocketBaseClient {
         try await listAll(PocketBaseTaskRecord.self, updatedSince: since, token: token, perPage: perPage).items
     }
 
+    /// A legacy row imported after the pull cursor still needs its remote content before a push.
+    /// Read only that listed record; the sync engine checks identity and the exact listed version.
+    package func taskRecord(recordId: String, token: String) async throws -> PocketBaseTaskRecord {
+        let safe = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "_-"))
+        guard !recordId.isEmpty, recordId.unicodeScalars.allSatisfy({ safe.contains($0) }) else {
+            throw PocketBaseError.decoding("Invalid task record id")
+        }
+        return try await send(authedRequest(path: "/api/collections/tasks/records/\(recordId)", method: "GET", token: token),
+                              as: PocketBaseTaskRecord.self)
+    }
+
     /// Every task record the account holds, or a throw. Unlike `listTasks`, a record that won't
     /// decode fails the listing: a caller that forgets what the listing lacks (resurrect on sight,
     /// rule 5) must not mistake an unreadable record for a missing one.

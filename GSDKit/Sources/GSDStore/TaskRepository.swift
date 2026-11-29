@@ -16,6 +16,9 @@ public protocol TaskRepository: Sendable {
     func upsert(_ task: Task) async throws
     func fetchAll() async throws -> [Task]
     func fetch(id: String) async throws -> Task?
+    /// Replace an existing row only if its complete persisted value still matches the read.
+    /// Backfill uses this without stamping or queueing; a concurrent edit or removal wins.
+    func replaceIfUnchanged(_ replacement: Task, expected: Task) async throws -> Bool
     /// One write that sets only `notifyBefore`, and only where it is still null (D-10). The sync
     /// drain settles a legacy null this way, so a local write that lands in between is never
     /// reverted by a whole-row save. Touches no other column, not even `updatedAt`.
@@ -67,6 +70,20 @@ public final class GRDBTaskRepository: TaskRepository {
         try await dbWriter.read { db in
             guard let record = try TaskRecord.fetchOne(db, key: id) else { return nil }
             return try record.toDomain()
+        }
+    }
+
+    public func replaceIfUnchanged(_ replacement: Task, expected: Task) async throws -> Bool {
+        guard replacement.id == expected.id else { return false }
+        return try await dbWriter.write { db in
+            guard let row = try TaskRecord.fetchOne(db, key: expected.id) else { return false }
+            let current = try row.toDomain()
+            guard current == expected,
+                  current.richContent.map({ Array($0.utf8) }) == expected.richContent.map({ Array($0.utf8) }) else {
+                return false
+            }
+            try TaskRecord(replacement).update(db)
+            return true
         }
     }
 

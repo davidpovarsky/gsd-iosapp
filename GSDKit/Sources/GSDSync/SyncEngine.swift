@@ -72,6 +72,8 @@ public actor SyncEngine {
     private let defaultReminder: @Sendable () -> Int
     private var isSyncing = false
     private var isErasing = false      // §3.4: suppresses pull during a destructive erase/replace drain (Group D)
+    /// Reuse this run's authenticated full record only at the exact version push just listed.
+    private var observedTaskBodies: [String: PocketBaseTaskRecord] = [:]
 
     /// `rawToken` reads the STORED token without validation/refresh. `health()` uses it so an
     /// expired-but-present session can still be reported as "session expired" (the validating
@@ -170,6 +172,10 @@ public actor SyncEngine {
 
     private static func failureMessage(_ error: any Error) -> String {
         switch error {
+        case let conflict as RichContentBackfillConflict:
+            return conflict.localizedDescription
+        case let changed as SyncBackfillChanged:
+            return changed.localizedDescription
         case let generation as SyncQueueGenerationError:
             return generation.localizedDescription
         case is DatasetResetJournalError:
@@ -199,6 +205,7 @@ public actor SyncEngine {
         for record in records {
             guard let remoteUpdated = WireDate.parse(record.clientUpdatedAt) else { continue }
             let local = try await tasks.fetch(id: record.taskId)
+            if local?.richContent == nil { observedTaskBodies[record.taskId] = record }
             if try await hasQueuedWriteHoldingOff(record, remoteUpdated: remoteUpdated) {
                 try await fillUnread(local, from: record, storedVersion: storedVersion, owner: owner)
                 continue
@@ -219,8 +226,11 @@ public actor SyncEngine {
             // remote is the version this device already holds; it is merged only while backfilling.
             let ingested = LWW.capped(remoteUpdated, now: now())
             let decision = LWW.resolve(localUpdatedAt: local?.updatedAt, remoteClientUpdatedAt: ingested)
-            if decision == .keepLocal { try await fillUnread(local, from: record, storedVersion: storedVersion, owner: owner) }
-            let accepted = local == nil || decision == .takeRemote || (storedVersion != nil && decision == .noOp)
+            if decision == .keepLocal || decision == .noOp {
+                let filled = try await fillUnread(local, from: record, storedVersion: storedVersion, owner: owner)
+                if decision == .noOp, filled { applied += 1 }
+            }
+            let accepted = local == nil || decision == .takeRemote
             guard accepted else { continue }
             if local != nil && decision == .takeRemote { conflicts += 1 }   // a real conflict resolved in remote's favor
             var incoming = TaskWireMapper.toDomain(record, mergingInto: local)
@@ -232,15 +242,73 @@ public actor SyncEngine {
         return (applied, conflicts, maxApplied)
     }
 
-    /// Backfill only. A local row that wins this pull, because it's newer or because a queued write
-    /// holds off a far-future remote, is what the next push sends. So it first takes the synced fields
-    /// its build never read (`SyncBackfill`, C4-4), keeping its stamp. Nothing is queued or counted.
-    private func fillUnread(_ local: Task?, from record: PocketBaseTaskRecord, storedVersion: Int?, owner: String?) async throws {
-        guard let storedVersion, let local else { return }
-        let remote = TaskWireMapper.toDomain(record, mergingInto: nil)
-        guard let filled = SyncBackfill.fillingUnreadFields(of: local, from: remote, storedVersion: storedVersion) else { return }
+    /// Repair without replacing an edit that arrived after the read. Rich content has an explicit
+    /// unread state even after contract 5 (for example, a newly imported legacy backup).
+    @discardableResult
+    private func fillUnread(_ local: Task?, from record: PocketBaseTaskRecord, storedVersion: Int?, owner: String?) async throws -> Bool {
+        try await fillUnread(local, from: TaskWireMapper.toDomain(record, mergingInto: nil),
+                             storedVersion: storedVersion, owner: owner)
+    }
+
+    @discardableResult
+    private func fillUnread(_ local: Task?, from remote: Task, storedVersion: Int?, owner: String?) async throws -> Bool {
+        var candidate = local
+        for _ in 0..<3 {
+            guard let current = candidate else { return false }
+            let filled: Task?
+            do {
+                filled = try SyncBackfill.fillingUnreadFields(of: current, from: remote,
+                                                              storedVersion: storedVersion ?? SyncCursor.contractVersion)
+            } catch let conflict as RichContentBackfillConflict {
+                let fresh = try await tasks.fetch(id: current.id)
+                try fence(owner)
+                if fresh != current { candidate = fresh; continue }
+                throw conflict
+            }
+            guard let filled else { return false }
+            try fence(owner)
+            if try await tasks.replaceIfUnchanged(filled, expected: current) { return true }
+            try fence(owner)
+            candidate = try await tasks.fetch(id: current.id)
+        }
+        throw SyncBackfillChanged()
+    }
+
+    /// A task imported after the cursor may never have appeared in this run's pull. Do not send
+    /// its fallback until the corresponding full record is known. A changed remote version defers
+    /// this row just like guarded 412, without consuming it or charging a retry.
+    private func prepareUnreadContent(_ current: Task, listed: RemoteIndexEntry, token: String, owner: String) async throws -> Bool {
+        guard current.richContent == nil else { return true }
+        guard let record = try await verifiedTaskBody(taskID: current.id, listed: listed, token: token, owner: owner) else {
+            return false
+        }
+        try await fillUnread(current, from: record, storedVersion: nil, owner: owner)
+        return true
+    }
+
+    private func verifiedTaskBody(taskID: String, listed: RemoteIndexEntry, token: String, owner: String) async throws -> PocketBaseTaskRecord? {
+        // PocketBase getString and guarded DELETE both treat an absent version as "" (R15).
+        let expectedVersion = listed.version ?? ""
+        let record: PocketBaseTaskRecord
+        if let cached = observedTaskBodies[taskID], cached.id == listed.recordId,
+           cached.taskId == taskID, cached.owner == owner, cached.clientUpdatedAt == expectedVersion {
+            record = cached
+        } else {
+            do { record = try await client.taskRecord(recordId: listed.recordId, token: token) }
+            catch let error as PocketBaseError {
+                switch error {
+                case .http(404, _), .pocketBase(404, _): return nil
+                default: throw error
+                }
+            }
+        }
         try fence(owner)
-        try await tasks.upsert(filled)
+        guard record.id == listed.recordId, record.taskId == taskID, record.owner == owner else {
+            throw SyncIdentityMismatch()
+        }
+        guard record.clientUpdatedAt == expectedVersion else { return nil }
+        observedTaskBodies[taskID] = record
+        return record
     }
 
     /// A far-future stamp must not overwrite a row whose edit is still queued (S-AND-02). The web's
@@ -343,9 +411,26 @@ public actor SyncEngine {
             do {
                 switch item.operation {
                 case .delete:
+                    // An archive/trash operation may have arrived after syncLibrary captured its
+                    // rows. Preserve its unread body before the active cloud copy is removed.
+                    if let remote, let library,
+                       let buried = try await tombstones.buriedTask(id: item.taskId), buried.richContent == nil {
+                        guard let record = try await verifiedTaskBody(taskID: item.taskId, listed: remote,
+                                                                      token: token, owner: owner) else { continue }
+                        try fence(owner)
+                        let captured = try await library.capture(owner: owner, now: now())
+                        let copies = captured.filter { $0.item.entityId == item.taskId && !$0.item.deleted
+                            && ["archive", "trash"].contains($0.item.kind) }
+                        guard !copies.isEmpty else { throw SyncBackfillChanged() }
+                        let remoteTask = TaskWireMapper.toDomain(record, mergingInto: nil)
+                        for copy in copies {
+                            _ = try await fillUnreadLibrary(copy, from: remoteTask, library: library, owner: owner)
+                        }
+                    }
                     // R15: the raw listed string, or "" when the field is absent, because the hook reads
                     // an absent version as "". A value over 64 characters gets a 400 and is charged below.
                     if let remote {
+                        try fence(owner)
                         try await client.deleteTaskGuarded(recordId: remote.recordId, expectedVersion: remote.version ?? "", token: token,
                                                            disposition: library == nil ? nil : (item.payload == nil ? "trash" : "archive"),
                                                            deletedAt: library == nil ? nil : WireDate.format(Date(timeIntervalSince1970: Double(item.timestamp) / 1000)))
@@ -356,7 +441,11 @@ public actor SyncEngine {
                 case .create, .update:
                     guard var payload = item.payload else { break }
                     try await resolveNotifyBefore(of: &payload, owner: owner)
-                    let current = try await tasks.fetch(id: item.taskId)   // placement comes from the row, not the payload
+                    var current = try await tasks.fetch(id: item.taskId)   // placement comes from the row, not the payload
+                    if let unread = current, unread.richContent == nil, let remote {
+                        guard try await prepareUnreadContent(unread, listed: remote, token: token, owner: owner) else { continue }
+                        current = try await tasks.fetch(id: item.taskId)
+                    }
                     let wire = TaskWireMapper.toWire(payload, current: current, owner: owner, deviceId: deviceId,
                                                      recordId: remote?.recordId ?? "",
                                                      defaultReminder: defaultReminder())
@@ -369,6 +458,7 @@ public actor SyncEngine {
                                                            record: guarded, token: token)
                         // A second write to this task in the same push expects the version this one stored.
                         index[item.taskId] = RemoteIndexEntry(recordId: listed.recordId, version: guarded.clientUpdatedAt, deviceId: deviceId)
+                        observedTaskBodies[item.taskId] = guarded
                         writtenThisPush[item.taskId] = guarded.clientUpdatedAt
                         // F1: the server holds the bumped stamp, so the local row takes it too, or a later
                         // archive would carry the old one and read the server's copy as a newer edit.
@@ -518,7 +608,8 @@ public actor SyncEngine {
     public func sync(trigger: SyncTrigger) async -> SyncResult {
         guard !isSyncing else { return SyncResult(skipped: true) }
         isSyncing = true
-        defer { isSyncing = false }
+        observedTaskBodies.removeAll()
+        defer { isSyncing = false; observedTaskBodies.removeAll() }
 
         var result = SyncResult()
         let token: String
@@ -562,7 +653,6 @@ public actor SyncEngine {
                                                                  backfillingFrom: backfill ? cursor.storedVersion() : nil,
                                                                  owner: owner)
             try fence(owner)
-            if backfill { cursor.markBackfilled() }
             // Tasks deleted while signed out come back before the push, so it never sees them. A step
             // that fails forgets nothing (rule 5), and it mustn't hold back the user's own edits, so
             // it's logged and the run goes on to the push, as web does, unless it ends the run.
@@ -576,6 +666,8 @@ public actor SyncEngine {
             // policy. Publishing it earlier would remove the server copy we need to restore.
             try await syncLibrary(token: token, owner: owner)
             let (pushed, failed) = try await push(token: token, owner: owner)
+            try fence(owner)
+            if backfill { cursor.markBackfilled() }
             result.pushed = pushed; result.failed = failed
             result.deleted = try await reconcileDeletions(token: token, owner: owner)    // destructive — last
             try fence(owner)                                               // sign-out cleared the cursor; keep it clear
@@ -605,7 +697,8 @@ public actor SyncEngine {
     private func drain(suppressPull: Bool, trigger: SyncTrigger) async -> SyncResult {
         guard !isSyncing else { return SyncResult(skipped: true) }
         isSyncing = true; isErasing = suppressPull
-        defer { isSyncing = false; isErasing = false }
+        observedTaskBodies.removeAll()
+        defer { isSyncing = false; isErasing = false; observedTaskBodies.removeAll() }
         var result = SyncResult()
         let token: String
         do {
@@ -936,19 +1029,48 @@ public actor SyncEngine {
     private func syncLibrary(token: String, owner: String) async throws {
         guard let library else { return }
         try fence(owner)
-        let changes = try await library.capture(owner: owner, now: now())
-        let local = Dictionary(uniqueKeysWithValues: changes.map { ($0.item.key, $0) })
+        var changes = try await library.capture(owner: owner, now: now())
+        // Library PUT removes a same/older active cloud task inside the server transaction.
+        // Repair unread buried rows from that active copy before publishing their payloads.
+        var activeIndex: [String: RemoteIndexEntry]?
+        for position in changes.indices {
+            let change = changes[position]
+            guard !change.item.deleted, ["archive", "trash"].contains(change.item.kind),
+                  try libraryTask(change.item).richContent == nil else { continue }
+            if activeIndex == nil { activeIndex = try await client.remoteIndex(token: token) }
+            try fence(owner)
+            guard let listed = activeIndex?[change.item.entityId] else { continue }
+            guard let record = try await verifiedTaskBody(taskID: change.item.entityId, listed: listed,
+                                                          token: token, owner: owner) else { throw SyncBackfillChanged() }
+            changes[position] = try await fillUnreadLibrary(change, from: TaskWireMapper.toDomain(record, mergingInto: nil),
+                                                           library: library, owner: owner)
+        }
+        let positions = Dictionary(uniqueKeysWithValues: changes.indices.map { (changes[$0].item.key, $0) })
         let remote = try await client.listLibrary(token: token)
         let index = Dictionary(uniqueKeysWithValues: remote.map { ($0.key, $0) })
         for item in remote {
             guard item.owner == owner, let stamp = WireDate.parse(item.clientUpdatedAt) else {
                 throw SyncIdentityMismatch()
             }
-            let previous = local[item.key]
+            let position = positions[item.key]
+            let previous = position.map { changes[$0] }
             let localStamp = previous.flatMap { WireDate.parse($0.item.clientUpdatedAt) }
-            if previous?.pending == true, LWW.isPastCeiling(stamp, now: now()) { continue }
             let ingested = LWW.capped(stamp, now: now())
-            if let localStamp, localStamp >= ingested { continue }
+            let heldOff = previous?.pending == true && LWW.isPastCeiling(stamp, now: now())
+            let keepsLocal = heldOff || localStamp.map({ $0 >= ingested }) == true
+            if !item.deleted, ["archive", "trash"].contains(item.kind),
+               let live = try await tasks.fetch(id: item.entityId), live.richContent == nil,
+               live.updatedAt > ingested || (previous?.item.deleted == true && keepsLocal) {
+                // A restore must obtain its content before publishing the library tombstone.
+                // apply() also keeps a newer live row when this device has no library metadata.
+                try await fillUnread(live, from: libraryTask(item), storedVersion: nil, owner: owner)
+            }
+            if keepsLocal {
+                if let previous, let position {
+                    changes[position] = try await fillUnreadLibrary(previous, from: item, library: library, owner: owner)
+                }
+                continue
+            }
             try fence(owner)
             try await library.apply(item, owner: owner, stampedAt: ingested)
         }
@@ -972,6 +1094,32 @@ public actor SyncEngine {
                 }
             }
         }
+    }
+
+    private func fillUnreadLibrary(_ change: CloudLibraryChange, from remote: CloudLibraryItem,
+                                   library: any CloudLibraryRepository, owner: String) async throws -> CloudLibraryChange {
+        guard !change.item.deleted, !remote.deleted, ["archive", "trash"].contains(remote.kind) else { return change }
+        return try await fillUnreadLibrary(change, from: libraryTask(remote), library: library, owner: owner)
+    }
+
+    private func fillUnreadLibrary(_ change: CloudLibraryChange, from remoteTask: Task,
+                                   library: any CloudLibraryRepository, owner: String) async throws -> CloudLibraryChange {
+        let localTask = try libraryTask(change.item)
+        guard localTask.id == remoteTask.id else { throw SyncIdentityMismatch() }
+        guard let filled = try SyncBackfill.fillingUnreadContent(of: localTask, from: remoteTask),
+              let raw = filled.richContent else { return change }
+        try fence(owner)
+        guard let repaired = try await library.backfillRichContent(raw, expected: change, owner: owner) else {
+            throw SyncBackfillChanged()
+        }
+        return repaired
+    }
+
+    private func libraryTask(_ item: CloudLibraryItem) throws -> Task {
+        let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .millisecondsSince1970
+        let task = try decoder.decode(Task.self, from: Data(item.payload.utf8))
+        guard task.id == item.entityId else { throw SyncIdentityMismatch() }
+        return task
     }
 
     // MARK: History (§7.7)

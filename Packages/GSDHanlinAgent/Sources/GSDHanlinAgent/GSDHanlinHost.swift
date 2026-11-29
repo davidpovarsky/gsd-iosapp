@@ -327,7 +327,7 @@ public actor GSDHanlinHost: HanlinHostIntegration {
             if let title = a.title { task.title = title }
             if let description = a.description, description != task.description {
                 task.description = description
-                if a.richSource == nil { task.richContent = nil }
+                if a.richSource == nil { task.richContent = "" }
             }
             if let urgent = a.urgent { task.urgent = urgent }
             if let important = a.important { task.important = important }
@@ -345,7 +345,7 @@ public actor GSDHanlinHost: HanlinHostIntegration {
                 throw HanlinHostError.invalidArguments
             }
             var edited = original
-            if a.clear == true { edited.richContent = nil }
+            if a.clear == true { edited.richContent = "" }
             else if let source = a.source, let plainText = a.plainText {
                 edited = try GSDRichContent.replacing(task: original, source: source, plainText: plainText, resetState: a.resetState == true)
             } else { throw GSDRichContentError.invalidArguments }
@@ -458,7 +458,7 @@ public actor GSDHanlinHost: HanlinHostIntegration {
     }
 
     private static func applyingRichArguments(_ args: GSDHanlinArguments, to task: GSDModel.Task) throws -> GSDModel.Task {
-        if args.clearRichContent == true { var cleared = task; cleared.richContent = nil; return cleared }
+        if args.clearRichContent == true { var cleared = task; cleared.richContent = ""; return cleared }
         guard let source = args.richSource, let plainText = args.richPlainText else { return task }
         let result = try GSDRichContent.replacing(task: task, source: source, plainText: plainText, resetState: args.richResetState == true)
         if let description = args.description, description != result.description { throw GSDRichContentError.invalidArguments }

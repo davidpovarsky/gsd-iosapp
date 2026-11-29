@@ -19,39 +19,39 @@ struct SyncBackfillTests {
     }
 
     @Test func aRowAnOlderBuildStoredTakesTheServersSavedAtAndKeepsEverythingElse() throws {
-        let filled = try #require(SyncBackfill.fillingUnreadFields(of: local(), from: remote, storedVersion: 2))
+        let filled = try #require(try SyncBackfill.fillingUnreadFields(of: local(), from: remote, storedVersion: 2))
         var expected = local()
         expected.savedAt = savedOnWeb
         #expect(filled == expected)                                    // stamp, title, and flags stay local
     }
 
-    @Test func aMissingVersionReadsAsOlderThanSaved() {
-        #expect(SyncBackfill.fillingUnreadFields(of: local(), from: remote, storedVersion: 0)?.savedAt == savedOnWeb)
+    @Test func aMissingVersionReadsAsOlderThanSaved() throws {
+        #expect(try SyncBackfill.fillingUnreadFields(of: local(), from: remote, storedVersion: 0)?.savedAt == savedOnWeb)
     }
 
-    @Test func aRowPulledUnderContractThreeKeepsItsReturn() {
-        #expect(SyncBackfill.fillingUnreadFields(of: local(), from: remote, storedVersion: 3) == nil)
+    @Test func aRowPulledUnderContractThreeKeepsItsReturn() throws {
+        #expect(try SyncBackfill.fillingUnreadFields(of: local(), from: remote, storedVersion: 3) == nil)
     }
 
-    @Test func nothingToCopyWhenTheServerHasNoPlacement() {
+    @Test func nothingToCopyWhenTheServerHasNoPlacement() throws {
         var unsaved = remote
         unsaved.savedAt = nil
-        #expect(SyncBackfill.fillingUnreadFields(of: local(), from: unsaved, storedVersion: 2) == nil)
+        #expect(try SyncBackfill.fillingUnreadFields(of: local(), from: unsaved, storedVersion: 2) == nil)
     }
 
-    @Test func aRowThatAlreadyHasAPlacementKeepsIt() {
+    @Test func aRowThatAlreadyHasAPlacementKeepsIt() throws {
         var saved = local()
         saved.savedAt = editedHere
-        #expect(SyncBackfill.fillingUnreadFields(of: saved, from: remote, storedVersion: 2) == nil)
+        #expect(try SyncBackfill.fillingUnreadFields(of: saved, from: remote, storedVersion: 2) == nil)
     }
 
-    @Test func aCompletedRowIsNotSaved() {
-        #expect(SyncBackfill.fillingUnreadFields(of: local(completed: true), from: remote, storedVersion: 2) == nil)
+    @Test func aCompletedRowIsNotSaved() throws {
+        #expect(try SyncBackfill.fillingUnreadFields(of: local(completed: true), from: remote, storedVersion: 2) == nil)
     }
 
-    @Test func aRowWithARunningTimerIsNotSaved() {
+    @Test func aRowWithARunningTimerIsNotSaved() throws {
         let running = TimeEntry(id: "e1", startedAt: editedHere)
-        #expect(SyncBackfill.fillingUnreadFields(of: local(timeEntries: [running]), from: remote, storedVersion: 2) == nil)
+        #expect(try SyncBackfill.fillingUnreadFields(of: local(timeEntries: [running]), from: remote, storedVersion: 2) == nil)
     }
 }
 
@@ -66,29 +66,29 @@ extension SyncBackfillTests {
     }
 
     @Test func aRowPulledUnderContractThreeTakesTheServersPickAndKeepsEverythingElse() throws {
-        let filled = try #require(SyncBackfill.fillingUnreadFields(of: local(), from: picked, storedVersion: 3))
+        let filled = try #require(try SyncBackfill.fillingUnreadFields(of: local(), from: picked, storedVersion: 3))
         var expected = local()
         expected.focusDate = "2026-10-20"
         expected.focusRank = 2
         #expect(filled == expected)
     }
 
-    @Test func aRowPulledUnderContractFourKeepsItsUnpick() {
-        #expect(SyncBackfill.fillingUnreadFields(of: local(), from: picked, storedVersion: 4) == nil)
+    @Test func aRowPulledUnderContractFourKeepsItsUnpick() throws {
+        #expect(try SyncBackfill.fillingUnreadFields(of: local(), from: picked, storedVersion: 4) == nil)
     }
 
-    @Test func aRowThatAlreadyHasAPickKeepsIt() {
+    @Test func aRowThatAlreadyHasAPickKeepsIt() throws {
         var mine = local()
         mine.focusDate = "2026-10-21"
         mine.focusRank = 1
-        #expect(SyncBackfill.fillingUnreadFields(of: mine, from: picked, storedVersion: 3) == nil)
+        #expect(try SyncBackfill.fillingUnreadFields(of: mine, from: picked, storedVersion: 3) == nil)
     }
 
     /// SPEC-1: a pick on a completed row is inert, and skipping the copy would let the push clear it.
     @Test func aCompletedRowStillTakesThePickButNotThePlacement() throws {
         var both = picked
         both.savedAt = savedOnWeb
-        let filled = try #require(SyncBackfill.fillingUnreadFields(of: local(completed: true), from: both, storedVersion: 2))
+        let filled = try #require(try SyncBackfill.fillingUnreadFields(of: local(completed: true), from: both, storedVersion: 2))
         #expect(filled.focusDate == "2026-10-20" && filled.focusRank == 2)
         #expect(filled.savedAt == nil)
     }

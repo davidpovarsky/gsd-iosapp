@@ -92,7 +92,7 @@ struct GSDRichContentToolTests {
         let cleared = await host.invokeRemoteTool(name: "set_rich_content",
             argumentsJSON: Data(#"{"id":"future-doc","clear":true}"#.utf8), remoteRequestID: "future-clear")
         #expect(!cleared.isError)
-        #expect(try await store.fetchTask(id: task.id)?.richContent == nil)
+        #expect(try await store.fetchTask(id: task.id)?.richContent == "")
     }
 
     @Test func invalidPairsAndOversizedUTF8CannotCreateTasks() async throws {

@@ -29,7 +29,7 @@ struct RichContentWireTests {
         remote.richContent = nil
         #expect(TaskWireMapper.toDomain(remote, mergingInto: local).richContent == local.richContent)
         remote.richContent = ""
-        #expect(TaskWireMapper.toDomain(remote, mergingInto: local).richContent == nil)
+        #expect(TaskWireMapper.toDomain(remote, mergingInto: local).richContent == "")
     }
 
     @Test func staleQueuedPayloadUsesLiveContentPair() {
@@ -49,7 +49,7 @@ struct RichContentWireTests {
     }
 
     @Test func explicitNativeClearIsAnEmptyWireValue() {
-        let wire = TaskWireMapper.toWire(task(nil), owner: "owner", deviceId: "device", defaultReminder: 0)
+        let wire = TaskWireMapper.toWire(task(""), owner: "owner", deviceId: "device", defaultReminder: 0)
         #expect(wire.richContent == "")
     }
 }

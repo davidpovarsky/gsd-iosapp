@@ -18207,6 +18207,39 @@
           }
         }
       }
+    },
+    "The notes for “%@” differ from the cloud. Open or restore this task, then choose Use plain notes to keep these notes, or edit its rich content.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההערות של ״%@״ שונות מהעותק בענן. פתח או שחזר את המשימה, ואז בחר ״שימוש בהערות פשוטות״ כדי לשמור את ההערות האלה, או ערוך את התוכן העשיר."
+          }
+        }
+      }
+    },
+    "A task changed while syncing. Try syncing again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "משימה השתנתה בזמן הסנכרון. נסה לסנכרן שוב."
+          }
+        }
+      }
+    },
+    "Keep the notes shown on this device. When you save, they will replace any rich content for this task, including its cloud copy when you sync.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמור את ההערות המוצגות במכשיר הזה. עם השמירה הן יחליפו את התוכן העשיר של המשימה, כולל העותק שבענן בסנכרון הבא."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

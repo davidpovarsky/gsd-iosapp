@@ -44,6 +44,9 @@ actor UnreadServer: RequestExecuting {
         methods.append(method)
         if method == "GET" {
             if listingFails { return (Data(#"{"message":"unavailable"}"#.utf8), response(request, status: 503)) }
+            if request.url?.path == "/api/collections/tasks/records/rec_a" {
+                return (try JSONSerialization.data(withJSONObject: record), response(request, status: 200))
+            }
             let items: [[String: Any]] = listed(by: request) ? [record] : []
             let page: [String: Any] = ["page": 1, "perPage": 200, "totalItems": items.count, "totalPages": 1, "items": items]
             return (try JSONSerialization.data(withJSONObject: page), response(request, status: 200))

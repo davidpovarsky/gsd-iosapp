@@ -6,6 +6,9 @@ public protocol CloudLibraryRepository: Sendable {
     func capture(owner: String, now: Date) async throws -> [CloudLibraryChange]
     func apply(_ item: CloudLibraryItem, owner: String, stampedAt: Date) async throws
     func acknowledge(_ item: CloudLibraryItem, owner: String) async throws
+    /// Repair an unread field and its pending payload atomically, preserving placement/version.
+    /// Nil means the row or sync metadata changed since capture; the caller must read again.
+    func backfillRichContent(_ content: String, expected: CloudLibraryChange, owner: String) async throws -> CloudLibraryChange?
 }
 
 private struct LibraryState: Codable, FetchableRecord, PersistableRecord {
@@ -91,6 +94,33 @@ public final class GRDBCloudLibraryRepository: CloudLibraryRepository {
                 UPDATE cloudLibrarySync SET pending = 0
                 WHERE owner = ? AND kind = ? AND entityId = ? AND version = ? AND payload = ? AND deleted = ?
                 """, arguments: [owner, item.kind, item.entityId, item.clientUpdatedAt, item.payload, item.deleted])
+        }
+    }
+
+    public func backfillRichContent(_ content: String, expected: CloudLibraryChange, owner: String) async throws -> CloudLibraryChange? {
+        let item = expected.item
+        guard !item.deleted, ["archive", "trash"].contains(item.kind) else { return nil }
+        return try await writer.write { db in
+            guard var state = try LibraryState.filter(Column("owner") == owner && Column("kind") == item.kind
+                                                       && Column("entityId") == item.entityId).fetchOne(db),
+                  state.item == item, state.pending == expected.pending,
+                  state.payload.utf8.elementsEqual(item.payload.utf8) else { return nil }
+            var task = try Self.decode(GSDModel.Task.self, item.payload)
+            guard task.id == item.entityId, task.richContent == nil else { return nil }
+            let stored: GSDModel.Task?
+            if item.kind == "archive" {
+                stored = try ArchivedTaskRecord.fetchOne(db, key: item.entityId)?.toDomain()
+            } else {
+                stored = try DeletedTaskRecord.fetchOne(db, key: item.entityId)?.toDomain()
+            }
+            guard let stored, stored == task, stored.richContent == nil else { return nil }
+            task.richContent = content
+            let table = item.kind == "archive" ? "archivedTasks" : "deletedTasks"
+            try db.execute(sql: "UPDATE \(table) SET richContent = ? WHERE id = ? AND richContent IS NULL",
+                           arguments: [content, item.entityId])
+            state.payload = try Self.encode(task)
+            try state.update(db, columns: ["payload"])
+            return CloudLibraryChange(item: state.item, pending: state.pending)
         }
     }
 

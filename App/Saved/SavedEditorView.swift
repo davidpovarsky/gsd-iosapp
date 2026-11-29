@@ -49,7 +49,7 @@ struct SavedEditorView: View {
                 Section { Text(target.task.title).font(.serif(.title3)).foregroundStyle(Surface.ink) }
                     .listRowBackground(Surface.surface)
                 if target.isNotes {
-                    if richContent == nil { notesSection }
+                    if richContent?.isEmpty != false { notesSection }
                     richContentSurface()
                 } else { returnSection }
             }
@@ -85,7 +85,7 @@ struct SavedEditorView: View {
         .presentationDetents([.large])
         .presentationSizing(.form)
         .taskActionFailureAlert($failure)
-        .onAppear { notesFocused = target.isNotes && richContent == nil }
+        .onAppear { notesFocused = target.isNotes && richContent?.isEmpty != false }
         .accessibilityIdentifier("saved-editor")
     }
 

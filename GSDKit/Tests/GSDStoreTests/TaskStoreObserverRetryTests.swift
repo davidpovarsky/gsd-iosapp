@@ -28,6 +28,7 @@ struct TaskStoreObserverRetryTests {
         func fetchAll() async throws -> [Task] { [] }
         func fetch(id: String) async throws -> Task? { nil }
         func setNotifyBeforeIfNull(id: String, value: Int) async throws {}
+        func replaceIfUnchanged(_ replacement: GSDModel.Task, expected: GSDModel.Task) async throws -> Bool { false }
         func restampIfUnchanged(id: String, from: Date, to: Date) async throws -> Bool { false }
         func delete(id: String) async throws {}
         func replaceAll(_ tasks: [Task]) async throws {}

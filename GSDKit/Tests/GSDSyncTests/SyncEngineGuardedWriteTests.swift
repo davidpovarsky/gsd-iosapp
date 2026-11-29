@@ -64,6 +64,11 @@ actor GuardedServer: RequestExecuting {
         if path.hasSuffix("/auth-refresh") {
             return reply(request, 200, #"{"token":"fresh","record":{"id":"u1","email":"e@x"}}"#)
         }
+        if method == "GET", path.hasPrefix("/api/collections/tasks/records/") {
+            let recordId = String(path.dropFirst("/api/collections/tasks/records/".count))
+            guard let record = records[recordId] else { return reply(request, 404, #"{"message":"missing"}"#) }
+            return reply(request, 200, String(decoding: try JSONSerialization.data(withJSONObject: record), as: UTF8.self))
+        }
         if method == "GET" {
             let items = records.values.sorted { ($0["id"] as? String ?? "") < ($1["id"] as? String ?? "") }
             let page: [String: Any] = ["page": 1, "perPage": 200, "totalItems": items.count, "totalPages": 1, "items": items]

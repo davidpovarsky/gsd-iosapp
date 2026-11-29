@@ -97,3 +97,10 @@ Acceptance and verification:
 - Agent tests prove valid original SDK document generation, AI author/edit, canonical actions, identity/action rejection and bounds without mutating a task on validation failure.
 - Native iPhone/iPad English/Hebrew scenarios insert/edit mixed content through friendly controls, interact, save/reopen, launch from the actual task/reminder route, and verify canonical completion. Existing collection/native/system gates remain mandatory.
 - Coordinator integrates the exact SDK revision and host commit, executes required native/release gates, signs and uploads the new TestFlight build. No release success is inferred from source edits.
+
+## Rich content upgrade correction (2026-11-29)
+
+The owner-authorized rich-content rollout also requires the tri-state body and
+contract-5 backfill described in [the scoped spec](../docs/2026-11-29-rich-content-backfill.md).
+Its constraints and acceptance cover pending writes, archive/trash movement,
+restores, opaque future documents, explicit clears and concurrent local edits.

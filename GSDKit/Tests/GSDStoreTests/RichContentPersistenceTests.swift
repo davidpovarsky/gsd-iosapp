@@ -43,9 +43,9 @@ struct RichContentPersistenceTests {
         let repo = GRDBTaskRepository(reopened)
         let restored = try #require(try await repo.fetch(id: "rich-store"))
         #expect(restored == task())
-        var cleared = restored; cleared.richContent = nil
+        var cleared = restored; cleared.richContent = ""
         try await repo.upsert(cleared)
-        #expect(try await repo.fetch(id: restored.id)?.richContent == nil)
+        #expect(try await repo.fetch(id: restored.id)?.richContent == "")
     }
 
     @Test func trashRestoreAndArchiveRestorePreserveContent() async throws {
@@ -62,6 +62,51 @@ struct RichContentPersistenceTests {
         #expect(try await archive.fetchAll().first?.richContent == document)
         try await archive.restore(id: original.id)
         #expect(try await repo.fetch(id: original.id)?.richContent == document)
+    }
+
+    @Test func unreadRepairDoesNotReplaceAConcurrentClearOrResurrectRemovedRow() async throws {
+        let db = try AppDatabase.inMemory(), repo = GRDBTaskRepository(db)
+        var original = task(); original.richContent = nil
+        try await repo.upsert(original)
+        let expected = try #require(try await repo.fetch(id: original.id))
+        var replacement = expected; replacement.richContent = document
+        var cleared = expected; cleared.richContent = ""
+        try await repo.upsert(cleared)
+        #expect(try await repo.replaceIfUnchanged(replacement, expected: expected) == false)
+        #expect(try await repo.fetch(id: original.id)?.richContent == "")
+        try await repo.delete(id: original.id)
+        #expect(try await repo.replaceIfUnchanged(replacement, expected: expected) == false)
+        #expect(try await repo.fetch(id: original.id) == nil)
+    }
+
+    @Test func conditionalRepairComparesOpaqueDocumentBytesAsWellAsTaskEquality() async throws {
+        let db = try AppDatabase.inMemory(), repo = GRDBTaskRepository(db)
+        var original = task(); original.richContent = "{\"unknown\":\"é\"}"
+        try await repo.upsert(original)
+        let expected = try #require(try await repo.fetch(id: original.id))
+        var concurrent = expected; concurrent.richContent = "{\"unknown\":\"e\u{301}\"}"
+        #expect(expected == concurrent) // Swift strings compare canonical Unicode equivalence.
+        try await repo.upsert(concurrent)
+        var replacement = expected; replacement.focusRank = 1; replacement.focusDate = "2026-11-29"
+        #expect(try await repo.replaceIfUnchanged(replacement, expected: expected) == false)
+        let kept = try #require(try await repo.fetch(id: original.id)?.richContent)
+        #expect(Array(kept.utf8) == Array(concurrent.richContent!.utf8))
+    }
+
+    @Test func libraryRepairKeepsPendingMetadataAndRejectsAConcurrentClear() async throws {
+        let db = try AppDatabase.inMemory(), archive = GRDBArchiveRepository(db)
+        let library = GRDBCloudLibraryRepository(db)
+        var unread = task(); unread.richContent = nil
+        try await archive.archive(unread, at: now)
+        let captured = try #require(try await library.capture(owner: "owner", now: now).first)
+        var clear = unread; clear.richContent = ""
+        try await archive.archive(clear, at: now)
+        #expect(try await library.backfillRichContent(document, expected: captured, owner: "owner") == nil)
+        #expect(try await archive.fetchAll().first?.richContent == "")
+        let refreshed = try #require(try await library.capture(owner: "owner", now: now).first)
+        #expect(refreshed.pending)
+        let decoder = JSONDecoder(); decoder.dateDecodingStrategy = .millisecondsSince1970
+        #expect(try decoder.decode(Task.self, from: Data(refreshed.item.payload.utf8)).richContent == "")
     }
 
     @Test @MainActor func saveQueuesTheMergedContentAndReschedulesItsCanonicalReminder() async throws {

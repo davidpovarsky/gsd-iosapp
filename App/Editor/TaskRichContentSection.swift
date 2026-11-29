@@ -41,7 +41,7 @@ struct TaskRichContentSection: View {
                 Button {
                     isEditorPresented = true
                 } label: {
-                    Label(richContent == nil ? String(localized: "Add rich content") : String(localized: "Edit rich content"),
+                    Label(richContent?.isEmpty != false ? String(localized: "Add rich content") : String(localized: "Edit rich content"),
                           systemImage: "doc.richtext")
                 }
                 .accessibilityIdentifier("task-rich-content-edit")
@@ -51,7 +51,7 @@ struct TaskRichContentSection: View {
                     .font(.callout).foregroundStyle(.secondary)
                     .accessibilityIdentifier("task-rich-content-unavailable")
             }
-            if richContent != nil {
+            if richContent?.isEmpty == false || (isExistingTask && richContent == nil) {
                 Button(String(localized: "Use plain notes"), role: .destructive) { confirmingClear = true }
                     .accessibilityIdentifier("task-rich-content-clear")
             }
@@ -62,15 +62,15 @@ struct TaskRichContentSection: View {
         } header: {
             Text(String(localized: "Rich content"))
         } footer: {
-            if richContent == nil {
+            if richContent?.isEmpty != false {
                 Text(String(localized: "Add text, checklists, cards, tables, charts or forms inside this task and its reminder."))
             }
         }
         .alert(String(localized: "Use plain notes?"), isPresented: $confirmingClear) {
-            Button(String(localized: "Use plain notes"), role: .destructive) { richContent = nil; failure = nil }
+            Button(String(localized: "Use plain notes"), role: .destructive) { richContent = ""; failure = nil }
             Button(String(localized: "Cancel"), role: .cancel) {}
         } message: {
-            Text(String(localized: "Keep the short task note and remove the rich document when you save."))
+            Text(String(localized: "Keep the notes shown on this device. When you save, they will replace any rich content for this task, including its cloud copy when you sync."))
         }
     }
 

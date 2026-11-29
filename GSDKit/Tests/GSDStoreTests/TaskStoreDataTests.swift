@@ -70,6 +70,7 @@ struct TaskStoreDataTests {
         func fetchAll() async throws -> [Task] { try await base.fetchAll() }
         func fetch(id: String) async throws -> Task? { try await base.fetch(id: id) }
         func setNotifyBeforeIfNull(id: String, value: Int) async throws { try await base.setNotifyBeforeIfNull(id: id, value: value) }
+        func replaceIfUnchanged(_ replacement: GSDModel.Task, expected: GSDModel.Task) async throws -> Bool { try await base.replaceIfUnchanged(replacement, expected: expected) }
         func restampIfUnchanged(id: String, from: Date, to: Date) async throws -> Bool {
             try await base.restampIfUnchanged(id: id, from: from, to: to)
         }
@@ -90,6 +91,7 @@ struct TaskStoreDataTests {
         func fetchAll() async throws -> [Task] { try await base.fetchAll() }
         func fetch(id: String) async throws -> Task? { try await base.fetch(id: id) }
         func setNotifyBeforeIfNull(id: String, value: Int) async throws { try await base.setNotifyBeforeIfNull(id: id, value: value) }
+        func replaceIfUnchanged(_ replacement: GSDModel.Task, expected: GSDModel.Task) async throws -> Bool { try await base.replaceIfUnchanged(replacement, expected: expected) }
         func restampIfUnchanged(id: String, from: Date, to: Date) async throws -> Bool {
             try await base.restampIfUnchanged(id: id, from: from, to: to)
         }

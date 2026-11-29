@@ -1,3 +1,15 @@
+## Rich content backfill (2026-11-29)
+
+### Resuming From Here
+
+- Final core green: 203/203 methods passed, no skips; original guarded-write/session/account/reminder assertions retained.
+- Initial red (7 failures), movement red (5 failures) and R15 red (1 failure) are retained with the final evidence. The expanded 195/203 candidate is retained too; only its mock detail route needed correction.
+- Exact composite GSDKit manifest: cc1f0a4e203aa3359b9496979fd704a5056425bf5c47794496dd63fd0b8b92ae, all 345 files checked against canonical backfill plus the approved auth pair.
+- Commit this coherent backfill checkpoint, then integrate auth commits 566f82ae / 4b7dfb3b and cloud commits 7c319619 / 4d12d51a in that order. Recheck exact source equality, without relabeling old app binaries.
+- Auth renewal has its independent 46/46 passing proof. Cloud fixes have 37/37 unit tests and 9 actual isolated HTTP groups passing.
+- Hold iOS/Catalyst rebuild until the original SDK typing-race fix is reviewed and pinned. Final rich UI, live cloud cold-launch, production activation and release gates remain.
+- Spec and evidence: [rich content backfill](../docs/2026-11-29-rich-content-backfill.md).
+
 ## GSD Hanlin MCP build repair (2026-11-23)
 
 ### Resuming From Here
