@@ -13,6 +13,9 @@ public struct GSDTaskRichContentActions {
     public func perform(_ action: PresentationAction, document: HanlinRichDocument,
                         taskID: String) async throws -> PresentationValue {
         try GSDRichContent.validate(action: action, document: document, taskID: taskID)
+        if GSDRichContent.isLocalStateCommit(action) {
+            return .object(["accepted": .bool(true), "scope": .string("document")])
+        }
         guard let actionID = action.richDocumentActionID,
               GSDRichContent.actions.contains(where: { $0.id == actionID }) else {
             throw GSDRichContentError.invalidAction

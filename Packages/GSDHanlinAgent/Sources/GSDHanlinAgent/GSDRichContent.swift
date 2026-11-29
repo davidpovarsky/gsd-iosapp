@@ -38,10 +38,11 @@ public enum GSDRichContent {
     }
 
     public static func applying(_ document: HanlinRichDocument, to task: GSDModel.Task) throws -> GSDModel.Task {
-        try document.validate(expectedIdentity: identity(taskID: task.id))
+        let normalized = try document.updatingSnapshot(document.snapshot)
+        try normalized.validate(expectedIdentity: identity(taskID: task.id))
         var edited = task
-        edited.richContent = try document.encodedJSON()
-        edited.description = fallback(document.plainText)
+        edited.richContent = try normalized.encodedJSON()
+        edited.description = fallback(normalized.plainText)
         return edited
     }
 
@@ -81,6 +82,18 @@ public enum GSDRichContent {
             .init(id: "start_timer", title: String(localized: "Start timer")),
             .init(id: "stop_timer", title: String(localized: "Stop timer"))
         ]
+    }
+
+    /// Exact original EditableTable event. Its field values arrive through the
+    /// SDK state callback; acknowledging this never executes a canonical mutation.
+    public static func isLocalStateCommit(_ action: PresentationAction) -> Bool {
+        guard action.name == "action", action.parameters["kind"] == .string("action"),
+              case .object(let event)? = action.parameters["event"],
+              event["type"] == .string("continue_conversation"),
+              case .object(let params)? = event["params"], params.isEmpty,
+              event["humanFriendlyMessage"] == .string("Save Changes"),
+              case .string(let formName)? = event["formName"], !formName.isEmpty else { return false }
+        return true
     }
 
     public static func validate(action: PresentationAction, document: HanlinRichDocument, taskID: String) throws {

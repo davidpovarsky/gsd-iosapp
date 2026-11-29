@@ -18043,17 +18043,6 @@
         }
       }
     },
-    "Keep the readable notes and remove the interactive components when you save.": {
-      "extractionState": "manual",
-      "localizations": {
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ההערות הקריאות יישמרו, והרכיבים האינטראקטיביים יוסרו בעת השמירה."
-          }
-        }
-      }
-    },
     "Provide content and readable text, or clear the rich content.": {
       "extractionState": "manual",
       "localizations": {
@@ -18193,6 +18182,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "השינויים שביצעת בתוכן יאבדו."
+          }
+        }
+      }
+    },
+    "Keep the short task note and remove the rich document when you save.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההערה הקצרה של המשימה תישמר, והמסמך העשיר יוסר בעת השמירה."
+          }
+        }
+      }
+    },
+    " · Remove rich content": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · הסרת התוכן העשיר"
           }
         }
       }

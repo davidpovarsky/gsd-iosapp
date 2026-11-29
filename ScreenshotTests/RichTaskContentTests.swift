@@ -19,6 +19,7 @@ final class RichTaskContentTests: XCTestCase {
         insert(app, template: "card", title: "Project card", content: "Keep the project context")
         insert(app, template: "table", firstColumn: "Item", secondColumn: "Value",
                row: "Travel", value: "25")
+        editTableValue(app)
         insert(app, template: "chart", title: "Work chart", row: "Progress", value: "40")
         insert(app, template: "form", title: "Follow up", row: "Contact")
         let field = app.textFields.matching(NSPredicate(
@@ -31,6 +32,9 @@ final class RichTaskContentTests: XCTestCase {
         XCTAssertTrue(element(app, "task-editor").waitForNonExistence(timeout: 5))
 
         reopen(app, title: "Rich content acceptance")
+        let savedCell = app.webViews.staticTexts["75"].firstMatch
+        reveal(savedCell, app: app, container: "task-editor")
+        XCTAssertTrue(savedCell.exists, "The original React table snapshot must survive save and reopen")
         reveal(field, app: app, container: "task-editor")
         XCTAssertEqual(field.value as? String, "Persisted answer",
                        "The original SDK field snapshot must survive the canonical task save")
@@ -60,6 +64,11 @@ final class RichTaskContentTests: XCTestCase {
         app.buttons["task-rich-editor-done"].tap()
         app.buttons["editor-save"].tap()
         XCTAssertTrue(element(app, "task-editor").waitForNonExistence(timeout: 5))
+        let activeCard = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH 'task-card-' AND label CONTAINS 'Rich action acceptance'")).firstMatch
+        XCTAssertTrue(activeCard.waitForExistence(timeout: 5))
+        XCTAssertTrue(activeCard.label.contains(isHebrew ? "פעילה" : "active"),
+                      "Rendering the content action must not execute it")
         reopen(app, title: "Rich action acceptance")
         let action = app.buttons[title].firstMatch
         reveal(action, app: app, container: "task-editor")
@@ -134,6 +143,19 @@ final class RichTaskContentTests: XCTestCase {
         app.buttons["hanlin-rich-insert-confirm"].tap()
         XCTAssertTrue(app.buttons["hanlin-rich-insert-confirm"].waitForNonExistence(timeout: 5))
         XCTAssertFalse(element(app, "hanlin-rich-insert-error").exists)
+    }
+
+    private func editTableValue(_ app: XCUIApplication) {
+        let cell = app.webViews.staticTexts["25"].firstMatch
+        reveal(cell, app: app, container: "task-rich-editor")
+        cell.tap(); cell.tap()
+        let input = app.webViews.textFields.matching(NSPredicate(format: "value == '25'")).firstMatch
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        input.tap(); input.typeKey("a", modifierFlags: .command); input.typeText("75\n")
+        let save = app.webViews.buttons["Save Changes"].firstMatch
+        reveal(save, app: app, container: "task-rich-editor")
+        save.tap()
+        XCTAssertTrue(app.webViews.staticTexts["75"].firstMatch.waitForExistence(timeout: 5))
     }
 
     private func reopen(_ app: XCUIApplication, title: String) {

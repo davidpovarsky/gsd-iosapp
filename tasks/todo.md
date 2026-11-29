@@ -773,3 +773,8 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - Added full-document draft undo/redo, safe legacy/future-document behavior, canonical scoped actions, full readable text search, and reset-state AI tools.
 - Core persistence/wire focused gate: 49/49 PASS at 3c16d442. Host baseline: 3 expected failures at 48bf711. Final native host and app UI gates pending.
 - Build 51 reserved by the coordinator after live App Store Connect readback. No TestFlight delivery claimed yet.
+
+### Native host proof
+- PASS: 57/57 native agent tests (31 Swift Testing + 26 XCTest), no skips, at c881c65 with original SDK c259. Includes all 39 prior agent tests and 18 rich-content cases.
+- Final SDK 0452 projection, local table acknowledgement, and approval-copy deltas add four targeted cases (61 expected); final proof pending.
+- GSDScreenshots / GSDScreenshotTests / RichTaskContentTests cover six original templates, full document Undo/Redo, original table and form state save/reopen, no render-side mutation, and an explicit canonical task action. Coordinator owns iPhone/iPad EN/HE execution and TestFlight build 51.

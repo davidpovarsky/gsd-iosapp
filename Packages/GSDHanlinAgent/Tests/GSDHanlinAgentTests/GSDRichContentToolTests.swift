@@ -7,7 +7,7 @@ import HanlinHostContracts
 
 @MainActor
 struct GSDRichContentToolTests {
-    private func fixture() throws -> (TaskStore, GSDHanlinHost) {
+    private func fixture(authorizer: @escaping GSDHanlinHost.WriteAuthorizer = { _ in true }) throws -> (TaskStore, GSDHanlinHost) {
         let db = try AppDatabase.inMemory()
         let store = TaskStore(repository: GRDBTaskRepository(db),
             smartViewRepository: GRDBSmartViewRepository(db),
@@ -16,7 +16,7 @@ struct GSDRichContentToolTests {
         let namespace = try HanlinConversationNamespace(app: "gsd", account: "rich-tests",
             workspace: "local", space: "tasks")
         let context = HanlinHostContext(namespace: namespace, sceneID: UUID(), generation: UUID())
-        return (store, GSDHanlinHost(store: store, context: context, writeAuthorizer: { _ in true }))
+        return (store, GSDHanlinHost(store: store, context: context, writeAuthorizer: authorizer))
     }
 
     @Test func approvedCreateAuthorsRichContentInTheCanonicalTask() async throws {
@@ -151,6 +151,61 @@ struct GSDRichContentToolTests {
         #expect(row["hasRichContent"] as? Bool == true)
         #expect(row["richContent"] == nil)
         #expect(try await store.trashedTasks().first?.task.richContent == task.richContent)
+    }
+
+    @Test func explicitDescriptionMustMatchFinalProjectedFallback() async throws {
+        let (store, host) = try fixture()
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let task = GSDModel.Task(id: "rich-projection", title: "Contact", urgent: false, important: true,
+                                 createdAt: now, updatedAt: now)
+        var document = try GSDRichContent.make(taskID: task.id, source: "Notes", plainText: "Notes")
+        document.snapshot.values["contact"] = .string("Retained answer")
+        try await store.create(GSDRichContent.applying(document, to: task))
+        document.source = "Updated"; document.plainText = "Updated"
+        let projected = try document.updatingSnapshot(document.snapshot)
+        let expected = GSDRichContent.fallback(projected.plainText)
+        #expect(expected.contains("Retained answer") && expected != "Updated")
+        let invalid = await host.invokeRemoteTool(name: "update_task",
+            argumentsJSON: try JSONSerialization.data(withJSONObject: ["id": task.id, "rich_source": "Updated",
+                "rich_plain_text": "Updated", "description": "Updated"]), remoteRequestID: "projection-conflict")
+        #expect(invalid.isError)
+        let valid = await host.invokeRemoteTool(name: "update_task",
+            argumentsJSON: try JSONSerialization.data(withJSONObject: ["id": task.id, "rich_source": "Updated",
+                "rich_plain_text": "Updated", "description": expected]), remoteRequestID: "projection-matched")
+        #expect(!valid.isError)
+        #expect(try await store.fetchTask(id: task.id)?.description == expected)
+    }
+
+    private actor ApprovalDescriptions {
+        var messages: [String] = []
+        func approve(_ request: GSDHanlinWriteRequest) -> Bool {
+            messages.append(request.description); return true
+        }
+    }
+
+    @Test func approvalExplainsPreserveResetAndClearDistinctly() async throws {
+        let approvals = ApprovalDescriptions()
+        let (store, host) = try fixture(authorizer: { await approvals.approve($0) })
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let task = GSDModel.Task(id: "rich-approval", title: "Choices", urgent: false, important: true,
+                                 createdAt: now, updatedAt: now)
+        try await store.create(task)
+        let inputs: [[String: Any]] = [
+            ["id": task.id, "source": "Notes", "plain_text": "Notes"],
+            ["id": task.id, "source": "Notes", "plain_text": "Notes", "reset_state": true],
+            ["id": task.id, "clear": true]
+        ]
+        for (index, input) in inputs.enumerated() {
+            let result = await host.invokeRemoteTool(name: "set_rich_content",
+                argumentsJSON: try JSONSerialization.data(withJSONObject: input), remoteRequestID: "approval-choice-\(index)")
+            #expect(!result.isError)
+        }
+        let messages = await approvals.messages
+        #expect(messages.count == 3)
+        #expect(messages[0].contains("Keep component values"))
+        #expect(messages[1].contains("Reset component values"))
+        #expect(messages[2].contains("Remove rich content"))
+        #expect(!messages[2].contains("Keep component values"))
     }
 
 }

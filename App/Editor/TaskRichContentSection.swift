@@ -67,15 +67,16 @@ struct TaskRichContentSection: View {
             Button(String(localized: "Use plain notes"), role: .destructive) { richContent = nil; failure = nil }
             Button(String(localized: "Cancel"), role: .cancel) {}
         } message: {
-            Text(String(localized: "Keep the readable notes and remove the interactive components when you save."))
+            Text(String(localized: "Keep the short task note and remove the rich document when you save."))
         }
     }
 
     private func accept(_ next: HanlinRichDocument) throws {
-        try next.validate(expectedIdentity: GSDRichContent.identity(taskID: taskID))
-        let encoded = try next.encodedJSON()
+        let normalized = try next.updatingSnapshot(next.snapshot)
+        try normalized.validate(expectedIdentity: GSDRichContent.identity(taskID: taskID))
+        let encoded = try normalized.encodedJSON()
         richContent = encoded
-        description = GSDRichContent.fallback(next.plainText)
+        description = GSDRichContent.fallback(normalized.plainText)
         failure = nil
     }
 
@@ -91,7 +92,8 @@ struct TaskRichContentSection: View {
     private func perform(_ action: PresentationAction, document: HanlinRichDocument) async throws -> PresentationValue {
         try GSDRichContent.validate(action: action, document: document, taskID: taskID)
         if let url = action.richDocumentURL {
-            guard ["https", "http"].contains(url.scheme?.lowercased() ?? "") else {
+            guard ["https", "http"].contains(url.scheme?.lowercased() ?? ""),
+                  url.host != nil, url.user == nil, url.password == nil else {
                 throw GSDRichContentError.unsupportedURL
             }
             let accepted = await withCheckedContinuation { continuation in
@@ -99,6 +101,10 @@ struct TaskRichContentSection: View {
             }
             guard accepted else { throw GSDRichContentError.unsupportedURL }
             return .object(["opened": .bool(true)])
+        }
+        if GSDRichContent.isLocalStateCommit(action) {
+            return try await GSDTaskRichContentActions(store: store)
+                .perform(action, document: document, taskID: taskID)
         }
         guard isExistingTask else { throw GSDRichContentError.missingTask }
         let result = try await GSDTaskRichContentActions(store: store)

@@ -151,4 +151,39 @@ struct GSDRichContentTests {
         #expect(internalMatches.isEmpty)
     }
 
+    @Test func originalSnapshotProjectionDrivesTheNotificationFallback() throws {
+        var document = try GSDRichContent.make(taskID: "projection", source: "Contact notes", plainText: "Contact notes")
+        document.snapshot.values["contact"] = .string("Updated contact")
+        let saved = try GSDRichContent.applying(document, to: task("projection"))
+        #expect(saved.description.contains("Updated contact"))
+        let reopened = try GSDRichContent.document(for: saved)
+        #expect(reopened.plainText.contains("Updated contact"))
+        #expect(reopened.snapshot.values["contact"] == .string("Updated contact"))
+        #expect(reopened.source == "Contact notes")
+        let replaced = try GSDRichContent.replacing(task: saved, source: "New heading", plainText: "New heading")
+        #expect(replaced.description.contains("Updated contact"))
+        let reset = try GSDRichContent.replacing(task: saved, source: "New heading", plainText: "New heading", resetState: true)
+        #expect(reset.description == "New heading")
+    }
+
+    @Test func originalTableSaveAcknowledgesDraftStateWithoutMutatingCanonicalTasks() async throws {
+        let store = try store()
+        let document = try HanlinRichDocumentAuthoring.appending(.table,
+            input: .init(title: "Item | Value", content: "Travel | 25"),
+            to: GSDRichContent.make(taskID: "unsaved-table"))
+        let part = try #require(document.parts.last)
+        let action = PresentationAction(identity: document.identity, partID: part.id, name: "action",
+            parameters: ["kind": .string("action"), "event": .object([
+                "type": .string("continue_conversation"), "params": .object([:]),
+                "humanFriendlyMessage": .string("Save Changes"), "formName": .string("table"),
+                "formState": .object(["rows": .array([])])
+            ])])
+        #expect(GSDRichContent.isLocalStateCommit(action))
+        let result = try await GSDTaskRichContentActions(store: store)
+            .perform(action, document: document, taskID: "unsaved-table")
+        #expect(result == .object(["accepted": .bool(true), "scope": .string("document")]))
+        #expect(try await store.fetchAllTasks().isEmpty,
+                "A renderer-local table save must not create a task or invoke canonical task actions")
+    }
+
 }

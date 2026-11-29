@@ -432,7 +432,10 @@ public actor GSDHanlinHost: HanlinHostIntegration {
     }
 
     private static func richStateSummary(_ args: GSDHanlinArguments, tool: String) -> String {
-        guard tool == "set_rich_content" || args.richSource != nil else { return "" }
+        guard tool == "set_rich_content" || args.richSource != nil || args.clearRichContent == true else { return "" }
+        if (tool == "set_rich_content" ? args.clear : args.clearRichContent) == true {
+            return String(localized: " · Remove rich content")
+        }
         let reset = (tool == "set_rich_content" ? args.resetState : args.richResetState) == true
         return reset ? String(localized: " · Reset component values") : String(localized: " · Keep component values")
     }
