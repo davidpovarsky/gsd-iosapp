@@ -8144,7 +8144,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "סימון כדחופה"
+            "value": "סימון כדחוף"
           }
         }
       },
@@ -13074,7 +13074,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הפעלת שעון עצר"
+            "value": "הפעלת שעון"
           }
         }
       },
@@ -13193,7 +13193,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "עצירת שעון עצר"
+            "value": "עצירת שעון"
           }
         }
       },
@@ -15284,7 +15284,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "ביטול הפעולה"
+            "value": "ביטול פעולה"
           }
         }
       },
@@ -17973,6 +17973,226 @@
           "stringUnit": {
             "state": "translated",
             "value": "הפעולה נקטעה. יש לנסות שוב."
+          }
+        }
+      }
+    },
+    " · Keep component values": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · שמירת ערכי הרכיבים"
+          }
+        }
+      }
+    },
+    " · Reset component values": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · איפוס ערכי הרכיבים"
+          }
+        }
+      }
+    },
+    "Add rich content": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוספת תוכן עשיר"
+          }
+        }
+      }
+    },
+    "Add text, checklists, cards, tables, charts or forms inside this task and its reminder.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר להוסיף טקסט, רשימות סימון, כרטיסים, טבלאות, תרשימים או טפסים בתוך המשימה והתזכורת שלה."
+          }
+        }
+      }
+    },
+    "Complete task": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השלמת המשימה"
+          }
+        }
+      }
+    },
+    "Edit rich content": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עריכת תוכן עשיר"
+          }
+        }
+      }
+    },
+    "Keep the readable notes and remove the interactive components when you save.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ההערות הקריאות יישמרו, והרכיבים האינטראקטיביים יוסרו בעת השמירה."
+          }
+        }
+      }
+    },
+    "Provide content and readable text, or clear the rich content.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לספק תוכן וטקסט קריא, או להסיר את התוכן העשיר."
+          }
+        }
+      }
+    },
+    "Redo": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ביצוע מחדש"
+          }
+        }
+      }
+    },
+    "Reopen task": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת המשימה מחדש"
+          }
+        }
+      }
+    },
+    "Return this item to the matrix before using this action.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש להחזיר את הפריט למטריצה לפני הפעלת הפעולה הזאת."
+          }
+        }
+      }
+    },
+    "Rich content": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תוכן עשיר"
+          }
+        }
+      }
+    },
+    "Save content": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמירת התוכן"
+          }
+        }
+      }
+    },
+    "Save this task before using its content actions.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יש לשמור את המשימה לפני הפעלת הפעולות שבתוכן שלה."
+          }
+        }
+      }
+    },
+    "This content action is not available for this task.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפעולה הזו אינה זמינה עבור המשימה הזאת."
+          }
+        }
+      }
+    },
+    "This content needs a newer version of GSD. Your original content is preserved.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התוכן הזה דורש גרסה חדשה יותר של GSD. התוכן המקורי שלך נשמר."
+          }
+        }
+      }
+    },
+    "This link cannot be opened from task content.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אי אפשר לפתוח את הקישור הזה מתוך תוכן המשימה."
+          }
+        }
+      }
+    },
+    "Use plain notes": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שימוש בהערות פשוטות"
+          }
+        }
+      }
+    },
+    "Use plain notes?": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להשתמש בהערות פשוטות?"
+          }
+        }
+      }
+    },
+    "Your content edits will be lost.": {
+      "extractionState": "manual",
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "השינויים שביצעת בתוכן יאבדו."
           }
         }
       }

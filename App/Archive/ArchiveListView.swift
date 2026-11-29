@@ -1,3 +1,4 @@
+import GSDHanlinAgent
 import SwiftUI
 import GSDModel
 import GSDStore
@@ -18,7 +19,7 @@ struct ArchiveListView: View {
     private var results: [Task] {
         guard !searchText.trimmingCharacters(in: .whitespaces).isEmpty else { return store.archivedTasks }
         return TaskFilter.apply(FilterCriteria(searchQuery: searchText),
-                                to: store.archivedTasks, now: .now, calendar: .current, includingSaved: true)
+                                to: store.archivedTasks, now: .now, calendar: .current, includingSaved: true, contentSearchText: GSDRichContent.searchableText)
     }
 
     var body: some View {

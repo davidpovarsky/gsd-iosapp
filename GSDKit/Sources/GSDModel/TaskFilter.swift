@@ -5,7 +5,7 @@ import Foundation
 /// set (a blocker excluded by another criterion must still block). PROBE-VERIFIED dates.
 public enum TaskFilter {
     public static func apply(_ c: FilterCriteria, to tasks: [Task], now: Date, calendar: Calendar,
-                             includingSaved: Bool = false) -> [Task] {
+                             includingSaved: Bool = false, contentSearchText: (Task) -> String = { $0.description }) -> [Task] {
         let startToday = calendar.startOfDay(for: now)
         let weekEnd = calendar.date(byAdding: .day, value: 7, to: startToday)!   // [startToday, +7)
         let recentCutoff = calendar.date(byAdding: .day, value: -7, to: now)!    // rolling from now
@@ -35,7 +35,7 @@ public enum TaskFilter {
             if c.recentlyCompleted { guard task.completed, let at = task.completedAt, at >= recentCutoff, at <= now else { return false } }
             if c.readyToWork { guard !task.completed, graph.uncompletedBlockers(of: task.id).isEmpty else { return false } }
             if !query.isEmpty {
-                let hay = [task.title, task.description] + task.tags + task.subtasks.map(\.title)
+                let hay = [task.title, contentSearchText(task)] + task.tags + task.subtasks.map(\.title)
                 if !hay.contains(where: { $0.lowercased().contains(query) }) { return false }
             }
             return true

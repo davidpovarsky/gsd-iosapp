@@ -1,3 +1,4 @@
+import GSDHanlinAgent
 import SwiftUI
 import GSDModel
 import GSDStore
@@ -19,7 +20,7 @@ struct FilteredTaskListView: View {
         var criteria = view.criteria
         let trimmed = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmed.isEmpty { criteria.searchQuery = trimmed }   // overlay search on the view's criteria
-        return store.tasks(matching: criteria)
+        return store.tasks(matching: criteria, contentSearchText: GSDRichContent.searchableText)
     }
     private var graph: DependencyGraph { DependencyGraph(tasks: store.tasks) }
 

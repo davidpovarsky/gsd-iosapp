@@ -1,11 +1,14 @@
 {
-  "revision": "018981a3af55f4e524c3c3886003991eb243e7c3",
+  "revision": "c25904047894839275792e01c722d5b27cfadce4",
   "products": [
     "HanlinAgentCore",
     "HanlinHostContracts",
     "HanlinPersistenceAdapters",
     "HanlinPlatformContracts",
-    "HanlinChatCore"
+    "HanlinChatCore",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinChatUI"
   ],
   "installerSHA256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463"
 }

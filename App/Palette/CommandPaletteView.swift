@@ -1,3 +1,4 @@
+import GSDHanlinAgent
 import SwiftUI
 import GSDModel
 import GSDStore
@@ -103,7 +104,7 @@ struct CommandPaletteView: View {
 
     private var taskResults: [Task] {
         guard !q.isEmpty else { return [] }
-        return store.tasks.filter { match($0.title) || match($0.description) }.prefix(8).map { $0 }
+        return store.tasks.filter { match($0.title) || match(GSDRichContent.searchableText(for: $0)) }.prefix(8).map { $0 }
     }
     private var viewResults: [SmartView] {
         store.allViews.filter { match($0.name) }.prefix(8).map { $0 }

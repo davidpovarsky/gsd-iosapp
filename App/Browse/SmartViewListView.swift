@@ -1,3 +1,4 @@
+import GSDHanlinAgent
 import SwiftUI
 import GSDModel
 import GSDStore
@@ -164,7 +165,7 @@ struct SmartViewRow: View {
     /// system's selection fill, so its colors defer to the system's selected-content color.
     /// Default false (the Browse list) keeps the identity/ink colors.
     var selected: Bool = false
-    private var count: Int { store.tasks(matching: view.criteria).count }
+    private var count: Int { store.tasks(matching: view.criteria, contentSearchText: GSDRichContent.searchableText).count }
 
     var body: some View {
         HStack(spacing: 14) {
@@ -210,7 +211,7 @@ private struct BrowseSearchResults: View {
     @State private var confettiTrigger = 0
     @State private var actionFailure: TaskActionFailure?
 
-    private var tasks: [Task] { store.tasks(matching: FilterCriteria(status: .active, searchQuery: query)) }
+    private var tasks: [Task] { store.tasks(matching: FilterCriteria(status: .active, searchQuery: query), contentSearchText: GSDRichContent.searchableText) }
     private var graph: DependencyGraph { DependencyGraph(tasks: store.tasks) }
 
     var body: some View {

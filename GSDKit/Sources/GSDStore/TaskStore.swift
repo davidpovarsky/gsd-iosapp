@@ -737,8 +737,8 @@ public final class TaskStore {
 
     /// Tasks matching a `FilterCriteria` (product spec §5.9), resolved with the store's
     /// injected clock/calendar. Pure/derived — delegates to `TaskFilter`; never mutates.
-    public func tasks(matching criteria: FilterCriteria) -> [Task] {
-        TaskFilter.apply(criteria, to: tasks, now: clock(), calendar: calendar)
+    public func tasks(matching criteria: FilterCriteria, contentSearchText: (Task) -> String = { $0.description }) -> [Task] {
+        TaskFilter.apply(criteria, to: tasks, now: clock(), calendar: calendar, contentSearchText: contentSearchText)
     }
 
     /// The dashboard summary over the live task snapshot, resolved with the store's

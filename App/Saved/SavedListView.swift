@@ -1,3 +1,4 @@
+import GSDHanlinAgent
 import SwiftUI
 import GSDModel
 import GSDStore
@@ -14,7 +15,7 @@ struct SavedListView: View {
     private var results: [Task] {
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         return store.savedTasks.filter { task in
-            query.isEmpty || ([task.title, task.description] + task.tags).contains { $0.localizedStandardContains(query) }
+            query.isEmpty || ([task.title, GSDRichContent.searchableText(for: task)] + task.tags).contains { $0.localizedStandardContains(query) }
         }
     }
 

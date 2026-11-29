@@ -19,7 +19,9 @@ let package = Package(
             .product(name: "HanlinAgentCore", package: "HanlinSDK"),
             .product(name: "HanlinPersistenceAdapters", package: "HanlinSDK"),
             .product(name: "HanlinPlatformContracts", package: "HanlinSDK"),
-            .product(name: "HanlinChatCore", package: "HanlinSDK")
+            .product(name: "HanlinChatCore", package: "HanlinSDK"),
+            .product(name: "HanlinPresentationKit", package: "HanlinSDK"),
+            .product(name: "HanlinRichUI", package: "HanlinSDK")
         ]),
         .testTarget(name: "GSDHanlinAgentTests", dependencies: [
             "GSDHanlinAgent",
@@ -28,7 +30,9 @@ let package = Package(
             .product(name: "HanlinAgentCore", package: "HanlinSDK"),
             .product(name: "HanlinHostContracts", package: "HanlinSDK"),
             .product(name: "HanlinPersistenceAdapters", package: "HanlinSDK"),
-            .product(name: "HanlinChatCore", package: "HanlinSDK")
+            .product(name: "HanlinChatCore", package: "HanlinSDK"),
+            .product(name: "HanlinPresentationKit", package: "HanlinSDK"),
+            .product(name: "HanlinRichUI", package: "HanlinSDK")
         ])
     ],
     swiftLanguageModes: [.v6]

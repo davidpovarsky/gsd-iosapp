@@ -767,3 +767,9 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - Baseline03a60db4 compiled under Xcode27.0/27A266a and both behavior tests failed because backup/wire dropped richContent; exact red evidence /Users/m1/builds/gsd-rich-content-20261129/red-behavior. An earlier fixture delimiter compile failure remains retained separately.
 - Implemented optional opaque richContent, v11 SQLite migration for all3 task tables, archive/trash/recurrence/backup preservation, draft dirty tracking, content-pair merge and absent/empty/live-row wire rules. Added focused migration/reopen/outbox/reminder/merge/backup tests; green execution pending.
 - Resuming: run focused core green on the leased reused core cache, then finish original SDK host/AI/manual content editor and native acceptance. No app native/signing job authorized in this lane yet.
+
+## RICH02 host checkpoint — 2026-11-29
+- Original Hanlin SDK c2590404 (8 products) installed with canonical installer; task/reminder content editor and renderer use the original SDK.
+- Added full-document draft undo/redo, safe legacy/future-document behavior, canonical scoped actions, full readable text search, and reset-state AI tools.
+- Core persistence/wire focused gate: 49/49 PASS at 3c16d442. Host baseline: 3 expected failures at 48bf711. Final native host and app UI gates pending.
+- Build 51 reserved by the coordinator after live App Store Connect readback. No TestFlight delivery claimed yet.

@@ -1,3 +1,4 @@
+import GSDHanlinAgent
 @preconcurrency import CoreSpotlight
 import Foundation
 import GSDModel
@@ -35,7 +36,8 @@ final class SpotlightIndexer {
     private static func searchableItem(for task: Task) -> CSSearchableItem {
         let attributes = CSSearchableItemAttributeSet(contentType: .text)
         attributes.title = task.title
-        attributes.contentDescription = task.description.isEmpty ? task.quadrant.title : task.description
+        let content = GSDRichContent.searchableText(for: task)
+        attributes.contentDescription = content.isEmpty ? task.quadrant.title : content
         attributes.keywords = task.tags + [task.quadrant.title, "GSD"]
         // No relatedUniqueIdentifier: it links an item to a separately indexed
         // NSUserActivity (none here) — a dangling value misuses the field.

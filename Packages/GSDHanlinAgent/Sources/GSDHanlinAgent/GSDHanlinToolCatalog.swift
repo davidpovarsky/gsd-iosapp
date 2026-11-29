@@ -2,11 +2,13 @@ import Foundation
 import HanlinAgentCore
 import HanlinHostContracts
 import HanlinPlatformContracts
+import HanlinPresentationKit
 
 /// Every model-visible action is declared here. No wildcard tools or implicit writes.
 public enum GSDHanlinToolCatalog {
     public enum Field: Sendable {
         case text(Int)
+        case content(Int)
         case bool
         case int(Int, Int)
         case choice([String])
@@ -15,6 +17,7 @@ public enum GSDHanlinToolCatalog {
         func schema() -> [String: Any] {
             switch self {
             case .text(let max): return ["type": "string", "minLength": 1, "maxLength": max]
+            case .content(let max): return ["type": "string", "maxLength": max]
             case .bool: return ["type": "boolean"]
             case .int(let min, let max): return ["type": "integer", "minimum": min, "maximum": max]
             case .choice(let allowed): return ["type": "string", "enum": allowed]
@@ -47,7 +50,7 @@ public enum GSDHanlinToolCatalog {
         }
     }
 
-    // 23 scoped tools. Read results are JSON, mutations require host approval again
+    // 25 scoped tools. Read results are JSON, mutations require host approval again
     // even when the model/provider already approved its tool call.
     public static let specs: [Spec] = [
         .init("list_tasks", "List tasks", "Search and filter active GSD tasks",
@@ -57,6 +60,8 @@ public enum GSDHanlinToolCatalog {
         .init("get_task", "Get task", "Get one task by its exact local ID",
               fields: ["id": .text(128)], required: ["id"]),
         .init("get_dashboard", "Task dashboard", "Overview and totals grouped by priority and due date"),
+        .init("get_rich_content_catalog", "Rich content catalog",
+              "Read the original Hanlin component instructions, render targets, actions and limits before authoring rich_source or source. Use get_task to read a task's full current document."),
         .init("show_task_workspace", "Show live task workspace",
               "Display actual tasks as an interactive graph, quadrant board, timeline, network or table. "
                 + "Call after planning or creating linked tasks. Omit ids to follow all current matrix tasks; "
@@ -68,17 +73,29 @@ public enum GSDHanlinToolCatalog {
         .init("list_saved_tasks", "Saved tasks", "Read tasks saved for later"),
         .init("list_archived_tasks", "Archived tasks", "Read archived task records"),
         .init("list_trashed_tasks", "Trashed tasks", "Read recoverable trash records"),
-        .init("create_task", "Create task", "Create a task in GSD's canonical write path",
+        .init("create_task", "Create task", "Create a task in GSD's canonical write path. For mixed rich content, read get_rich_content_catalog first and provide rich_source plus rich_plain_text. rich_reset_state=true resets previous component values.",
               writes: true,
-              fields: ["title": .text(80), "description": .text(600), "urgent": .bool,
+              fields: ["title": .text(80), "description": .text(600),
+                       "rich_source": .content(HanlinRichDocument.maximumSourceBytes),
+                       "rich_plain_text": .content(HanlinRichDocument.maximumSourceBytes),
+                       "rich_reset_state": .bool, "clear_rich_content": .bool, "urgent": .bool,
                        "important": .bool, "due_at": .text(50),
                        "tags": .texts(20,30), "estimate_minutes": .int(1,10080)],
               required: ["title"]),
-        .init("update_task", "Update task", "Change editable fields without overwriting newer data",
+        .init("update_task", "Update task", "Change editable fields without overwriting newer data. Rich edits use rich_source plus rich_plain_text; clear_rich_content returns to readable plain notes. rich_reset_state=true resets previous component values.",
               writes: true,
               fields: ["id": .text(128), "title": .text(80), "description": .text(600),
+                       "rich_source": .content(HanlinRichDocument.maximumSourceBytes),
+                       "rich_plain_text": .content(HanlinRichDocument.maximumSourceBytes),
+                       "rich_reset_state": .bool, "clear_rich_content": .bool,
                        "urgent": .bool, "important": .bool, "due_at": .text(50),
                        "clear_due": .bool, "tags": .texts(20,30), "estimate_minutes": .int(1,10080)],
+              required: ["id"]),
+        .init("set_rich_content", "Edit rich task content",
+              "Replace mixed Markdown and original Hanlin OpenUI content inside one task/reminder. Read get_rich_content_catalog first. Provide source and plain_text together, or clear=true to retain readable notes without rich components. Existing field values are preserved unless reset_state=true is provided with source and plain_text. Unsupported documents must be explicitly cleared first.",
+              writes: true, fields: ["id": .text(128),
+                                    "source": .content(HanlinRichDocument.maximumSourceBytes),
+                                    "plain_text": .content(HanlinRichDocument.maximumSourceBytes), "reset_state": .bool, "clear": .bool],
               required: ["id"]),
         .init("set_completed", "Complete or reopen", "Set the completion state with recurrence handling",
               writes: true, fields: ["id": .text(128), "completed": .bool],

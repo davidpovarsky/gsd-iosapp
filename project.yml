@@ -108,6 +108,12 @@ targets:
         product: HanlinAgentCore
       - package: HanlinSDK
         product: HanlinHostContracts
+      - package: HanlinSDK
+        product: HanlinPresentationKit
+      - package: HanlinSDK
+        product: HanlinRichUI
+      - package: HanlinSDK
+        product: HanlinChatUI
       - package: GSDHanlinAgent
         product: GSDHanlinAgent
       - package: GSDKit

@@ -19,6 +19,8 @@ struct TaskEditorView: View {
 
     @State private var title: String
     @State private var description: String
+    @State private var richContent: String?
+    @State private var showingRichEditor = false
     @State private var quadrant: Quadrant
     @State private var tags: [String]
     @State private var tagDraft = ""
@@ -63,6 +65,7 @@ struct TaskEditorView: View {
         case .new(let q, let prefill):
             _title = State(initialValue: prefill?.title ?? "")
             _description = State(initialValue: prefill?.descriptionAdditions.joined(separator: "\n") ?? "")
+            _richContent = State(initialValue: nil)
             _quadrant = State(initialValue: prefill.map { Quadrant(urgent: $0.urgent, important: $0.important) } ?? q)
             _tags = State(initialValue: prefill?.tags ?? [])
             _dueDate = State(initialValue: nil)
@@ -78,6 +81,7 @@ struct TaskEditorView: View {
         case .edit(let t):
             _title = State(initialValue: t.title)
             _description = State(initialValue: t.description)
+            _richContent = State(initialValue: t.richContent)
             _quadrant = State(initialValue: t.quadrant)
             _tags = State(initialValue: t.tags)
             _dueDate = State(initialValue: t.dueDate)
@@ -108,7 +112,7 @@ struct TaskEditorView: View {
                     dueDate: dueDate, recurrence: recurrence, snoozedUntil: snoozedUntil,
                     notificationEnabled: notificationEnabled, notifyBefore: notifyBefore,
                     estimateText: estimateText, subtasks: subtasks, dependencies: dependencies,
-                    tagDraft: tagDraft, subtaskDraft: subtaskDraft)
+                    tagDraft: tagDraft, subtaskDraft: subtaskDraft, richContent: richContent)
     }
 
     private var hasUnsavedChanges: Bool {
@@ -123,7 +127,7 @@ struct TaskEditorView: View {
     /// picker, and it can repeat while a save is running, so those states disable it too.
     private var canSave: Bool {
         !title.trimmingCharacters(in: .whitespaces).isEmpty
-            && !isSaving && !confirmingDiscard && !showingDependencyPicker
+            && !isSaving && !confirmingDiscard && !showingDependencyPicker && !showingRichEditor
     }
 
     var body: some View {
@@ -166,11 +170,16 @@ struct TaskEditorView: View {
                             }
                         }
                         Section(String(localized: "Tags")) { tagField }
-                        Section(String(localized: "Notes")) {
-                            TextField(String(localized: "Description"), text: $description, axis: .vertical)
-                                .lineLimit(3...8)
-                                .accessibilityIdentifier("editor-description")
+                        if richContent == nil {
+                            Section(String(localized: "Notes")) {
+                                TextField(String(localized: "Description"), text: $description, axis: .vertical)
+                                    .lineLimit(3...8)
+                                    .accessibilityIdentifier("editor-description")
+                            }
                         }
+                        TaskRichContentSection(taskID: editingTaskID, isExistingTask: original != nil,
+                            isSaved: original?.isSaved ?? false, richContent: $richContent,
+                            description: $description, isEditorPresented: $showingRichEditor)
                         linksSection
                         dueDateSection
                         recurrenceSection
@@ -602,6 +611,7 @@ struct TaskEditorView: View {
             task = original
             task.title = title.trimmingCharacters(in: .whitespaces)
             task.description = description
+            task.richContent = richContent
             task.urgent = quadrant.isUrgent
             task.important = quadrant.isImportant
             task.tags = tags
@@ -635,7 +645,7 @@ struct TaskEditorView: View {
                         notifyBefore: notifyBefore,   // nil here: the store resolves it to the Default reminder (D-10)
                         notificationEnabled: dueDate != nil && notificationEnabled,
                         snoozedUntil: snoozedUntil,
-                        estimatedMinutes: FieldLimits.normalizedEstimate(Int(estimateText)))
+                        estimatedMinutes: FieldLimits.normalizedEstimate(Int(estimateText)), richContent: richContent)
         }
         _Concurrency.Task { @MainActor in
             do {

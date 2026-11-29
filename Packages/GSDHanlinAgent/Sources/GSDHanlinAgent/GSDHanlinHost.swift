@@ -4,6 +4,7 @@ import GSDStore
 import HanlinAgentCore
 import HanlinHostContracts
 import HanlinPlatformContracts
+import HanlinPresentationKit
 
 /// The app must display an actual user approval before this callback returns true.
 /// False is the safe default. Model-side approvals are NOT authorization to mutate GSD.
@@ -25,6 +26,13 @@ public struct GSDHanlinArguments: Decodable, Sendable {
     public var limit: Int?
     public var title: String?
     public var description: String?
+    public var source: String?
+    public var plainText: String?
+    public var richSource: String?
+    public var richPlainText: String?
+    public var clearRichContent: Bool?
+    public var resetState: Bool?
+    public var richResetState: Bool?
     public var urgent: Bool?
     public var important: Bool?
     public var dueAt: String?
@@ -125,10 +133,13 @@ public actor GSDHanlinHost: HanlinHostIntegration {
             return failed(invocation, "Tool parameters could not be decoded", effect: .notDispatched)
         }
 
+        do { try Self.validateRichArguments(args, tool: spec.alias) }
+        catch { return failed(invocation, error.localizedDescription, effect: .notDispatched) }
+
         if spec.writes {
             let approval = GSDHanlinWriteRequest(
                 tool: spec.alias, taskIDs: args.ids ?? args.id.map { [$0] } ?? [],
-                description: "\(spec.title): \(args.title ?? args.id ?? String(localized: "several tasks"))")
+                description: "\(spec.title): \(args.title ?? args.id ?? String(localized: "several tasks"))" + Self.richStateSummary(args, tool: spec.alias))
             // Explicit host consent, even if the provider/tool loop granted its own approval.
             let allowed = await writeAuthorizer(approval)
             guard allowed, activeContext == invocation.session.context,
@@ -172,7 +183,7 @@ public actor GSDHanlinHost: HanlinHostIntegration {
   ) async -> GSDHanlinRemoteToolResult {
     if let previous = remoteReceipts[remoteRequestID] { return previous }
     guard remoteRequestID.utf8.count >= 12, remoteRequestID.utf8.count <= 128,
-          argumentsJSON.count <= 50_000,
+          argumentsJSON.count <= HanlinRichDocument.maximumDocumentBytes * 2,
           let spec = GSDHanlinToolCatalog.specs.first(where: { $0.alias == name }),
           let schema = try? spec.schemaJSON() else {
       return .init(text: "Invalid remote tool or request identity", isError: true)
@@ -192,12 +203,15 @@ public actor GSDHanlinHost: HanlinHostIntegration {
       return .init(text: "Cannot decode arguments", isError: true)
     }
 
+    do { try Self.validateRichArguments(args, tool: name) }
+    catch { return .init(text: error.localizedDescription, isError: true) }
+
     if spec.writes {
       let request = GSDHanlinWriteRequest(
         tool: name,
         taskIDs: args.ids ?? args.id.map { [$0] } ?? [],
         description: spec.summary + ": " +
-          (args.title ?? args.id ?? String(localized: "current selection")))
+          (args.title ?? args.id ?? String(localized: "current selection")) + Self.richStateSummary(args, tool: name))
       guard await writeAuthorizer(request), !_Concurrency.Task<Never, Never>.isCancelled else {
         return .init(text: "Change declined or cancelled on the iPad", isError: true)
       }
@@ -243,10 +257,10 @@ public actor GSDHanlinHost: HanlinHostIntegration {
             }
             if let query = a.query {
                 tasks.removeAll { !$0.title.localizedStandardContains(query) &&
-                    !$0.description.localizedStandardContains(query) &&
+                    !GSDRichContent.searchableText(for: $0).localizedStandardContains(query) &&
                     !$0.tags.contains(where: { $0.localizedStandardContains(query) }) }
             }
-            return try Self.encode(Array(tasks.prefix(a.limit ?? 100)))
+            return try Self.encode(tasks.prefix(a.limit ?? 100).map(TaskSummary.init))
         case "get_task":
             guard let id = a.id, let task = try await store.fetchTask(id: id) else {
                 throw HanlinHostError.invalidArguments
@@ -257,6 +271,8 @@ public actor GSDHanlinHost: HanlinHostIntegration {
             let request = try GSDTaskWorkspaceRequest.validated(
                 presentation: a.presentation, title: a.title, taskIDs: a.ids, tasks: tasks)
             return try Self.encode(request)
+        case "get_rich_content_catalog":
+            return try Self.encode(GSDRichContent.catalog())
         case "get_dashboard":
             let tasks = try await store.fetchAllTasks()
             let now = Date()
@@ -280,21 +296,22 @@ public actor GSDHanlinHost: HanlinHostIntegration {
                 ViewSummary(id: $0.id, name: $0.name, icon: $0.icon, builtIn: $0.isBuiltIn)
             })
         case "list_saved_tasks":
-            return try Self.encode((try await store.fetchAllTasks()).filter(\.isSaved))
+            return try Self.encode((try await store.fetchAllTasks()).filter(\.isSaved).map(TaskSummary.init))
         case "list_archived_tasks":
-            return try Self.encode(await store.archivedTasks)
+            return try Self.encode(await store.archivedTasks.map(TaskSummary.init))
         case "list_trashed_tasks":
-            return try Self.encode(try await store.trashedTasks())
+            return try Self.encode(try await store.trashedTasks().map(TaskSummary.init))
         case "create_task":
             guard let title = a.title else { throw HanlinHostError.invalidArguments }
             let now = Date()
-            let task = GSDModel.Task(
+            var task = GSDModel.Task(
                 id: IDGenerator.generate(size: IDGenerator.Size.task),
                 title: title, description: a.description ?? "",
                 urgent: a.urgent ?? false, important: a.important ?? true,
                 createdAt: now, updatedAt: now,
                 dueDate: try Self.date(a.dueAt),
                 tags: a.tags ?? [], estimatedMinutes: a.estimateMinutes)
+            task = try Self.applyingRichArguments(a, to: task)
             try await store.create(task)
             return try Self.encode(task)
         case "update_task":
@@ -302,16 +319,31 @@ public actor GSDHanlinHost: HanlinHostIntegration {
             else { throw HanlinHostError.invalidArguments }
             var task = original
             if let title = a.title { task.title = title }
-            if let description = a.description { task.description = description }
+            if let description = a.description, description != task.description {
+                task.description = description
+                if a.richSource == nil { task.richContent = nil }
+            }
             if let urgent = a.urgent { task.urgent = urgent }
             if let important = a.important { task.important = important }
             if a.clearDue == true { task.dueDate = nil }
             else if let due = a.dueAt { task.dueDate = try Self.date(due) }
             if let tags = a.tags { task.tags = tags }
             if let estimate = a.estimateMinutes { task.estimatedMinutes = estimate }
+            task = try Self.applyingRichArguments(a, to: task)
             guard try await store.saveEdits(task, openedAs: original) else {
                 throw HanlinHostError.staleContext
             }
+            return try Self.encode(try await store.fetchTask(id: id))
+        case "set_rich_content":
+            guard let id = a.id, let original = try await store.fetchTask(id: id) else {
+                throw HanlinHostError.invalidArguments
+            }
+            var edited = original
+            if a.clear == true { edited.richContent = nil }
+            else if let source = a.source, let plainText = a.plainText {
+                edited = try GSDRichContent.replacing(task: original, source: source, plainText: plainText, resetState: a.resetState == true)
+            } else { throw GSDRichContentError.invalidArguments }
+            guard try await store.saveEdits(edited, openedAs: original) else { throw HanlinHostError.staleContext }
             return try Self.encode(try await store.fetchTask(id: id))
         case "set_completed":
             guard let id = a.id, let completed = a.completed,
@@ -376,6 +408,38 @@ public actor GSDHanlinHost: HanlinHostIntegration {
         }
     }
 
+    private static func richStateSummary(_ args: GSDHanlinArguments, tool: String) -> String {
+        guard tool == "set_rich_content" || args.richSource != nil else { return "" }
+        let reset = (tool == "set_rich_content" ? args.resetState : args.richResetState) == true
+        return reset ? String(localized: " · Reset component values") : String(localized: " · Keep component values")
+    }
+
+    private static func validateRichArguments(_ args: GSDHanlinArguments, tool: String) throws {
+        guard ["create_task", "update_task", "set_rich_content"].contains(tool) else { return }
+        let standalone = tool == "set_rich_content"
+        let source = standalone ? args.source : args.richSource
+        let plainText = standalone ? args.plainText : args.richPlainText
+        let clear = (standalone ? args.clear : args.clearRichContent) == true
+        let reset = (standalone ? args.resetState : args.richResetState) == true
+        if clear {
+            guard source == nil && plainText == nil && !reset else { throw GSDRichContentError.invalidArguments }
+            return
+        }
+        if !standalone && source == nil && plainText == nil && !reset { return }
+        guard let source, let plainText else { throw GSDRichContentError.invalidArguments }
+        if let description = args.description, description != GSDRichContent.fallback(plainText) {
+            throw GSDRichContentError.invalidArguments
+        }
+        let document = try GSDRichContent.make(taskID: args.id ?? "new-task", source: source, plainText: plainText)
+        _ = try document.encodedJSON()
+    }
+
+    private static func applyingRichArguments(_ args: GSDHanlinArguments, to task: GSDModel.Task) throws -> GSDModel.Task {
+        if args.clearRichContent == true { var cleared = task; cleared.richContent = nil; return cleared }
+        guard let source = args.richSource, let plainText = args.richPlainText else { return task }
+        return try GSDRichContent.replacing(task: task, source: source, plainText: plainText, resetState: args.richResetState == true)
+    }
+
     private static func quadrant(_ value: String) -> Quadrant? {
         switch value {
         case "do_first": .urgentImportant
@@ -407,6 +471,18 @@ public actor GSDHanlinHost: HanlinHostIntegration {
             throw HanlinHostError.outputLimitExceeded
         }
         return text
+    }
+
+    private struct TaskSummary: Encodable {
+        let task: GSDModel.Task
+        init(_ task: GSDModel.Task) { self.task = task }
+        private enum Keys: String, CodingKey { case hasRichContent }
+        func encode(to encoder: Encoder) throws {
+            var summary = task; summary.richContent = nil
+            try summary.encode(to: encoder)
+            var fields = encoder.container(keyedBy: Keys.self)
+            try fields.encode(task.richContent?.isEmpty == false, forKey: .hasRichContent)
+        }
     }
 
     private struct CompletionSummary: Encodable { let id: String; let completed: Bool }

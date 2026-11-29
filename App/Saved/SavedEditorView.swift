@@ -16,6 +16,9 @@ struct SavedEditorView: View {
     @Environment(\.dismiss) private var dismiss
     @FocusState private var notesFocused: Bool
     @State private var notes: String
+    @State private var richContent: String?
+    @State private var showingRichEditor = false
+    @State private var confirmingDiscard = false
     @State private var quadrant: Quadrant
     @State private var dueDate: Date?
     @State private var isSaving = false
@@ -28,6 +31,7 @@ struct SavedEditorView: View {
         self.target = target
         self.onSaved = onSaved
         _notes = State(initialValue: target.task.description)
+        _richContent = State(initialValue: target.task.richContent)
         _quadrant = State(initialValue: target.task.quadrant)
         _dueDate = State(initialValue: target.task.dueDate)
     }
@@ -37,12 +41,18 @@ struct SavedEditorView: View {
 
     private var notesTooLong: Bool { notes.utf16.count > FieldLimits.descriptionMax }
 
+    private var hasChanges: Bool { notes != target.task.description || richContent != target.task.richContent }
+
     var body: some View {
         NavigationStack {
             Form {
                 Section { Text(target.task.title).font(.serif(.title3)).foregroundStyle(Surface.ink) }
                     .listRowBackground(Surface.surface)
-                if target.isNotes { notesSection } else { returnSection }
+                if target.isNotes {
+                    if richContent == nil { notesSection }
+                    TaskRichContentSection(taskID: target.task.id, isExistingTask: true, isSaved: true,
+                        richContent: $richContent, description: $notes, isEditorPresented: $showingRichEditor)
+                } else { returnSection }
             }
             .scrollContentBackground(.hidden)
             .background(Surface.paper)
@@ -51,23 +61,29 @@ struct SavedEditorView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(String(localized: "Cancel")) { dismiss() }.disabled(isSaving)
+                    Button(String(localized: "Cancel")) {
+                        if target.isNotes && hasChanges { confirmingDiscard = true } else { dismiss() }
+                    }.disabled(isSaving)
                 }
                 if target.isNotes {
                     ToolbarItem(placement: .confirmationAction) {
                         Button(isSaving ? String(localized: "Saving…") : String(localized: "Save"), action: save)
-                            .disabled(isSaving || notesTooLong || notes == target.task.description)
+                            .disabled(isSaving || notesTooLong || !hasChanges || showingRichEditor || confirmingDiscard)
                             .accessibilityIdentifier("saved-editor-save")
                     }
                 }
             }
             .editorBarNeverMinimizes()
         }
-        .interactiveDismissDisabled(isSaving)
+        .interactiveDismissDisabled(isSaving || (target.isNotes && hasChanges))
+        .alert(String(localized: "Discard changes?"), isPresented: $confirmingDiscard) {
+            Button(String(localized: "Discard Changes"), role: .destructive) { dismiss() }
+            Button(String(localized: "Keep Editing"), role: .cancel) {}
+        } message: { Text(String(localized: "Your content edits will be lost.")) }
         .presentationDetents([.large])
         .presentationSizing(.form)
         .taskActionFailureAlert($failure)
-        .onAppear { notesFocused = target.isNotes }
+        .onAppear { notesFocused = target.isNotes && richContent == nil }
         .accessibilityIdentifier("saved-editor")
     }
 
@@ -139,11 +155,20 @@ struct SavedEditorView: View {
     }
 
     private func save() {
-        guard !isSaving, !target.isNotes || !notesTooLong else { return }
+        guard !isSaving, !showingRichEditor, !confirmingDiscard, !target.isNotes || !notesTooLong else { return }
         isSaving = true
         _Concurrency.Task { @MainActor in
             do {
-                if target.isNotes { try await store.updateSavedNotes(id: target.task.id, notes: notes) }
+                if target.isNotes {
+                    guard let current = try await store.fetchTask(id: target.task.id), current.isSaved else {
+                        throw TaskStoreError.savedItemUnavailable
+                    }
+                    var edited = target.task
+                    edited.description = notes; edited.richContent = richContent
+                    guard try await store.saveEdits(edited, openedAs: target.task) else {
+                        throw TaskStoreError.savedItemUnavailable
+                    }
+                }
                 else { try await store.returnToMatrix(id: target.task.id, quadrant: quadrant, dueDate: dueDate) }
                 onSaved?()
                 dismiss()
