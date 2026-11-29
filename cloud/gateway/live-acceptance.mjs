@@ -72,7 +72,7 @@ try {
   const a=await grant(accounts[0]),b=await grant(accounts[1]);
   const token=a.access_token;
   const listed=await request('/mcp',{jsonrpc:'2.0',id:2,method:'tools/list'},token);
-  assert.equal(listed.value.result.tools.length,22,'Cloud catalog');
+  assert.equal(listed.value.result.tools.length,24,'Cloud catalog');
   proof.checks.oauth_dcr_pkce_scopes=true;
   const title='בדיקת ענן ללא מכשיר '+randomBytes(4).toString('hex');
   const args={title,due_at:'2026-12-03T09:00:00Z',request_id:'acceptance-create'};
@@ -90,6 +90,26 @@ try {
   const updated=value(await call(token,'get_task',{id:task.taskId})).task;
   assert.ok(updated.due_date.startsWith('2026-12-04'),'Date persisted');
   assert.equal(value(await call(token,'list_tasks',{query:title})).total,1,'Search readback');
+  const richCatalog=value(await call(token,'get_rich_content_catalog'));
+  assert.ok(richCatalog.catalogs[0].componentNames.includes('Table'),'Original Hanlin table catalog');
+  const richArgs={id:task.taskId,source:'שלום\n\n```openui-lang renderTarget=swiftui\nroot = Stack([Table([Col("Item", ["Documents"]), Col("Quantity", [1], "number")])])\n```',
+    plain_text:'מסמכים: 1',request_id:'acceptance-rich-set'};
+  const rich=value(await call(token,'set_rich_content',richArgs));
+  assert.deepEqual(value(await call(token,'set_rich_content',richArgs)),rich,'Rich write replay');
+  const document=JSON.parse(rich.changes.rich_content);
+  assert.equal(document.snapshot.identity.appID,'gsd','Original document identity');
+  document.snapshot.values.packing={checked:true};
+  const nativeState=JSON.stringify(document);
+  assert.equal((await request('/api/gsd/tasks/'+updated.id,{expected_version:rich.changes.client_updated_at,
+    data:{rich_content:nativeState,client_updated_at:new Date(Date.now()+1000).toISOString()}},accounts[0].pbToken,{method:'PATCH'})).status,204,'Native renderer state sync');
+  assert.equal(value(await call(token,'get_task',{id:task.taskId})).task.rich_content,nativeState,'Native state exact readback');
+  const edited=value(await call(token,'set_rich_content',{id:task.taskId,source:richArgs.source+'\nUpdated',plain_text:'מסמכים ודרכון',request_id:'acceptance-rich-edit'}));
+  assert.equal(JSON.parse(edited.changes.rich_content).snapshot.values.packing.checked,true,'Cloud edit preserves native state');
+  const richSummary=value(await call(token,'list_tasks',{query:'דרכון'})).tasks[0];
+  assert.equal(richSummary.has_rich_content,true,'Rich content is searchable');
+  assert.equal(richSummary.rich_content,undefined,'List responses remain bounded');
+  assert.equal((await call(b.access_token,'set_rich_content',{id:task.taskId,clear:true})).isError,true,'Foreign rich write rejected');
+  proof.checks.original_sdk_rich_authoring_native_state_and_account_scope=true;
   const dependency=value(await call(token,'create_task',{title:'תלות לבדיקה',request_id:'acceptance-dependency'}));
   value(await call(token,'add_dependency',{id:task.taskId,dependency_id:dependency.taskId,request_id:'acceptance-link'}));
   assert.deepEqual(value(await call(token,'get_task',{id:task.taskId})).task.dependencies,[dependency.taskId]);
@@ -111,6 +131,10 @@ try {
   const removed=value(await call(a.access_token,'delete_task',deletion));
   assert.equal(removed.trashed,true,'Recoverable deletion');
   assert.ok(value(await call(a.access_token,'list_trashed_tasks')).tasks.some(t=>t.id===task.taskId),'Trash persisted');
+  const library=await request('/api/collections/gsd_library/records',undefined,accounts[0].pbToken);
+  const trashed=library.value.items.find(r=>r.kind==='trash'&&JSON.parse(r.payload).id===task.taskId);
+  assert.equal(JSON.parse(trashed.payload).richContent,edited.changes.rich_content,'Trash keeps full rich document');
+  proof.checks.rich_content_trash_round_trip=true;
   const saved=await fs.readFile(path.join(stateDir,'gateway-state.json'),'utf8');
   assert.ok(!saved.includes(title),'Receipt task text encrypted');
   app.server.closeAllConnections();await app.close();await start();
@@ -134,7 +158,7 @@ finally {
   proof.passed=proof.passed&&accounts.length===2&&proof.cleanup.every(x=>x.accountDeleted);
   proof.finished=new Date().toISOString();
   proof.source_sha256={};
-  for(const name of ['server.mjs','request-ledger.mjs','live-acceptance.mjs'])
+  for(const name of ['server.mjs','request-ledger.mjs','live-acceptance.mjs','rich-content.mjs','hanlin-sdk/rich_document.mjs','hanlin-sdk/Fixtures/RichDocument/catalog-template.json'])
     proof.source_sha256[name]=sha(await fs.readFile(new URL('./'+name,import.meta.url)));
   await fs.writeFile(receiptPath,JSON.stringify(proof,null,2)+'\n',{flag:'wx',mode:0o600});
 }

@@ -183,6 +183,10 @@
           "type": "string",
           "maxLength": 65536,
           "description": "Plain-text accessibility and notification fallback; the full text stays in the document, and the task description uses at most 600 UTF-16 units without splitting a character."
+        },
+        "rich_reset_state": {
+          "type": "boolean",
+          "description": "Explicitly reset saved interactive answers when replacing rich content. Default false preserves them."
         }
       },
       "required": [
@@ -254,6 +258,10 @@
         },
         "clear_rich_content": {
           "type": "boolean"
+        },
+        "rich_reset_state": {
+          "type": "boolean",
+          "description": "Explicitly reset saved interactive answers when replacing rich content. Default false preserves them."
         }
       },
       "required": [
@@ -595,7 +603,7 @@
   {
     "name": "set_rich_content",
     "title": "Set rich task content",
-    "description": "Set interactive content inside a task and its reminder using the original Hanlin SDK. Supply source and plain_text together, or clear=true. Existing interactive state is retained; malformed or future documents are preserved unless explicitly cleared.",
+    "description": "Set interactive content inside a task and its reminder using the original Hanlin SDK. Supply source and plain_text together, or clear=true. Existing interactive state is retained; malformed or future documents are preserved unless explicitly cleared. Set reset_state=true only when an intentional reset of saved interactive answers is wanted.",
     "writes": true,
     "inputSchema": {
       "type": "object",
@@ -617,6 +625,10 @@
         },
         "clear": {
           "type": "boolean"
+        },
+        "reset_state": {
+          "type": "boolean",
+          "description": "Explicitly reset saved interactive answers. Default false preserves them; changing a source default otherwise needs a fresh variable key."
         }
       },
       "required": [

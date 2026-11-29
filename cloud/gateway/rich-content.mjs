@@ -33,21 +33,21 @@ export function taskDocumentIdentity(taskID) {
     messageID:[hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-')};
 }
 
-export function richContentPatch(row, {source, plain_text, clear = false}) {
+export function richContentPatch(row, {source, plain_text, clear = false, reset_state = false}) {
   if (clear) {
-    if (source !== undefined || plain_text !== undefined) throw Error('Choose rich content or clear, not both');
+    if (source !== undefined || plain_text !== undefined || reset_state) throw Error('Choose rich content or clear, not both');
     return {rich_content:''};
   }
   if (typeof source !== 'string' || typeof plain_text !== 'string') throw Error('source and plain_text are required');
   const identity = taskDocumentIdentity(row.task_id);
   const previousDocument = row.rich_content ? reidentifyRichDocument(row.rich_content, identity) : null;
-  const document = createRichDocument({...identity, source, plainText:plain_text, previousDocument});
+  const document = createRichDocument({...identity, source, plainText:plain_text, previousDocument:reset_state?null:previousDocument});
   return {rich_content:encodeRichDocument(document), description:plainTextFallback(plain_text)};
 }
 
 export function optionalRichContentPatch(row, args) {
-  if (!('rich_source' in args) && !('rich_plain_text' in args) && args.clear_rich_content !== true) return {};
+  if (!('rich_source' in args) && !('rich_plain_text' in args) && args.clear_rich_content !== true && args.rich_reset_state !== true) return {};
   if (args.description !== undefined && args.rich_plain_text !== undefined && args.description !== plainTextFallback(args.rich_plain_text))
     throw Error('description must agree with the rich plain-text fallback');
-  return richContentPatch(row, {source:args.rich_source,plain_text:args.rich_plain_text,clear:args.clear_rich_content === true});
+  return richContentPatch(row, {source:args.rich_source,plain_text:args.rich_plain_text,clear:args.clear_rich_content === true,reset_state:args.rich_reset_state === true});
 }

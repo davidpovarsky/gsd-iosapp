@@ -41,6 +41,9 @@ test('interactive state survives authoring and recurring copies receive independ
   assert.deepEqual(decoded.snapshot.values,{packing:{done:true}});
   assert.deepEqual(decoded.snapshot.identity,taskDocumentIdentity('recurring-copy'));
   assert.equal(doc.snapshot.identity.messageID,taskDocumentIdentity('rich-wire').messageID);
+  const reset=richContentPatch({task_id:'rich-wire',rich_content:JSON.stringify(doc)},{source:'Fresh values',plain_text:'Fresh',reset_state:true});
+  assert.deepEqual(JSON.parse(reset.rich_content).snapshot.values,{});
+  assert.throws(()=>richContentPatch({task_id:'rich-wire',rich_content:'{"schemaVersion":99}'},{source:'Fresh values',plain_text:'Fresh',reset_state:true}),/unsupported_schema_version/);
 });
 test('full plain text is retained while native-compatible notification fallback preserves whole characters', () => {
   const plain='a'.repeat(599)+'👨‍👩‍👧‍👦'+' Remaining summary';
