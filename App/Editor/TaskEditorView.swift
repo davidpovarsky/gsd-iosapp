@@ -262,6 +262,7 @@ struct TaskEditorView: View {
         }
         .buttonStyle(.plain)
         .padding(.bottom, 6)
+        .accessibilityIdentifier("editor-show-all-details")
         .accessibilityHint(String(localized: "Expands the editor to show every section"))
     }
 

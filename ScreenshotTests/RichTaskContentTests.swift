@@ -1,0 +1,162 @@
+import XCTest
+
+/// Real editor controls and the original renderer, in isolated demo storage.
+/// The coordinator runs this on iPhone/iPad in English and Hebrew.
+@MainActor
+final class RichTaskContentTests: XCTestCase {
+    func testMixedContentAndInteractiveValuesSurviveSaveAndReopen() throws {
+        let app = try launch()
+        createTask(app, title: "Rich content acceptance")
+        openContent(app)
+        insert(app, template: "text", content: "A useful rich note")
+        XCTAssertTrue(element(app, "hanlin-rich-document").exists)
+        app.buttons["task-rich-editor-undo"].tap()
+        XCTAssertFalse(element(app, "hanlin-rich-document").exists)
+        app.buttons["task-rich-editor-redo"].tap()
+        XCTAssertTrue(element(app, "hanlin-rich-document").exists)
+
+        insert(app, template: "checklist", title: "Preparation", row: "Bring documents")
+        insert(app, template: "card", title: "Project card", content: "Keep the project context")
+        insert(app, template: "table", firstColumn: "Item", secondColumn: "Value",
+               row: "Travel", value: "25")
+        insert(app, template: "chart", title: "Work chart", row: "Progress", value: "40")
+        insert(app, template: "form", title: "Follow up", row: "Contact")
+        let field = app.textFields.matching(NSPredicate(
+            format: "identifier BEGINSWITH 'openui-native-Input-' AND identifier ENDSWITH '_field0'")).firstMatch
+        reveal(field, app: app, container: "task-rich-editor")
+        field.tap(); field.typeText("Persisted answer")
+        app.buttons["task-rich-editor-done"].tap()
+        XCTAssertTrue(element(app, "task-rich-editor").waitForNonExistence(timeout: 5))
+        app.buttons["editor-save"].tap()
+        XCTAssertTrue(element(app, "task-editor").waitForNonExistence(timeout: 5))
+
+        reopen(app, title: "Rich content acceptance")
+        reveal(field, app: app, container: "task-editor")
+        XCTAssertEqual(field.value as? String, "Persisted answer",
+                       "The original SDK field snapshot must survive the canonical task save")
+        openContent(app)
+        XCTAssertTrue(app.buttons["hanlin-rich-document-arrange"].waitForExistence(timeout: 5),
+                      "The saved mixed document remains editable")
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "rich-content-reopened"; screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+
+    func testContentActionCompletesTheCanonicalTask() throws {
+        let app = try launch()
+        createTask(app, title: "Rich action acceptance")
+        app.buttons["editor-save"].tap()
+        XCTAssertTrue(element(app, "task-editor").waitForNonExistence(timeout: 5))
+        reopen(app, title: "Rich action acceptance")
+        openContent(app)
+        openTemplate(app, "action")
+        let picker = element(app, "hanlin-rich-insert-action")
+        XCTAssertTrue(picker.waitForExistence(timeout: 5)); picker.tap()
+        let title = isHebrew ? "השלמת המשימה" : "Complete task"
+        let option = app.buttons[title].firstMatch
+        XCTAssertTrue(option.waitForExistence(timeout: 5)); option.tap()
+        app.buttons["hanlin-rich-insert-confirm"].tap()
+        XCTAssertTrue(app.buttons["hanlin-rich-insert-confirm"].waitForNonExistence(timeout: 5))
+        app.buttons["task-rich-editor-done"].tap()
+        app.buttons["editor-save"].tap()
+        XCTAssertTrue(element(app, "task-editor").waitForNonExistence(timeout: 5))
+        reopen(app, title: "Rich action acceptance")
+        let action = app.buttons[title].firstMatch
+        reveal(action, app: app, container: "task-editor")
+        action.tap()
+        XCTAssertFalse(element(app, "task-rich-content-error").exists)
+        app.buttons["editor-cancel"].tap()
+        XCTAssertTrue(element(app, "task-editor").waitForNonExistence(timeout: 5))
+        let card = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH 'task-card-' AND label CONTAINS 'Rich action acceptance'")).firstMatch
+        // The matrix hides completed tasks unless its existing Show Completed preference is on.
+        if card.waitForExistence(timeout: 2) {
+            XCTAssertTrue(card.label.contains(isHebrew ? "הושלמה" : "completed"))
+        }
+        reopen(app, title: "Rich action acceptance")
+        XCTAssertTrue(element(app, "task-editor").exists,
+                      "The action completes the task; the same canonical task remains searchable")
+    }
+
+    private var isHebrew: Bool { ProcessInfo.processInfo.environment["RICH_CONTENT_LANGUAGE"] == "he" }
+
+    private func launch() throws -> XCUIApplication {
+        #if !targetEnvironment(simulator)
+        throw XCTSkip("Rich-content acceptance runs only in isolated simulator storage")
+        #else
+        guard ProcessInfo.processInfo.environment["RICH_CONTENT"] == "1" else {
+            throw XCTSkip("Set TEST_RUNNER_RICH_CONTENT=1")
+        }
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        let language = isHebrew ? "he" : "en"
+        app.launchArguments = ["--demo-clock", "1789146000", "--demo-appearance", "light",
+                               "-AppleLanguages", "(\(language))", "-AppleLocale", isHebrew ? "he_IL" : "en_US"]
+        app.launch()
+        return app
+        #endif
+    }
+
+    private func createTask(_ app: XCUIApplication, title: String) {
+        for _ in 0..<4 {
+            app.typeKey("n", modifierFlags: .command)
+            if element(app, "task-editor").waitForExistence(timeout: 3) { break }
+        }
+        let field = app.textFields["editor-title"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5)); field.tap(); field.typeText(title)
+    }
+
+    private func openContent(_ app: XCUIApplication) {
+        let edit = app.buttons["task-rich-content-edit"]
+        reveal(edit, app: app, container: "task-editor")
+        edit.tap()
+        XCTAssertTrue(element(app, "task-rich-editor").waitForExistence(timeout: 5))
+    }
+
+    private func openTemplate(_ app: XCUIApplication, _ template: String) {
+        let add = app.buttons["hanlin-rich-document-add"]
+        for _ in 0..<16 where !add.isHittable { element(app, "task-rich-editor").swipeDown() }
+        XCTAssertTrue(add.isHittable); add.tap()
+        let choice = app.buttons["hanlin-rich-template-\(template)"]
+        XCTAssertTrue(choice.waitForExistence(timeout: 5)); choice.tap()
+    }
+
+    private func insert(_ app: XCUIApplication, template: String, title: String? = nil,
+                        content: String? = nil, firstColumn: String? = nil, secondColumn: String? = nil,
+                        row: String? = nil, value: String? = nil) {
+        openTemplate(app, template)
+        for (id, value) in [("title", title), ("first-column", firstColumn), ("second-column", secondColumn),
+                            ("row-label-0", row), ("row-value-0", value), ("content", content)] {
+            guard let value else { continue }
+            let field = element(app, "hanlin-rich-insert-\(id)")
+            XCTAssertTrue(field.waitForExistence(timeout: 5)); field.tap(); field.typeText(value)
+        }
+        app.buttons["hanlin-rich-insert-confirm"].tap()
+        XCTAssertTrue(app.buttons["hanlin-rich-insert-confirm"].waitForNonExistence(timeout: 5))
+        XCTAssertFalse(element(app, "hanlin-rich-insert-error").exists)
+    }
+
+    private func reopen(_ app: XCUIApplication, title: String) {
+        app.typeKey("k", modifierFlags: .command)
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5)); search.tap(); search.typeText(title)
+        let row = element(app, "palette-row-\(title)")
+        XCTAssertTrue(row.waitForExistence(timeout: 5)); row.tap()
+        XCTAssertTrue(element(app, "task-editor").waitForExistence(timeout: 5))
+    }
+
+    private func reveal(_ target: XCUIElement, app: XCUIApplication, container: String) {
+        let expand = app.buttons["editor-show-all-details"]
+        if expand.exists && !target.isHittable { expand.tap() }
+        let root = element(app, container)
+        for _ in 0..<28 where !target.isHittable {
+            root.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.36))
+                .press(forDuration: 0.05, thenDragTo: root.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)))
+        }
+        XCTAssertTrue(target.isHittable, "Could not reach the real content control")
+    }
+
+    private func element(_ app: XCUIApplication, _ id: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: id).firstMatch
+    }
+}

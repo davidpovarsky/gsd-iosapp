@@ -151,7 +151,7 @@ private struct TaskRichContentEditor: View {
                     }
                     .accessibilityIdentifier("task-rich-editor-cancel")
                 }
-                ToolbarItemGroup(placement: .secondaryAction) {
+                ToolbarItemGroup(placement: .bottomBar) {
                     Button { history.undo() } label: { Label(String(localized: "Undo"), systemImage: "arrow.uturn.backward") }
                         .disabled(!history.canUndo).accessibilityIdentifier("task-rich-editor-undo")
                     Button { history.redo() } label: { Label(String(localized: "Redo"), systemImage: "arrow.uturn.forward") }
@@ -175,6 +175,7 @@ private struct TaskRichContentEditor: View {
         }
         .presentationDetents([.large])
         .presentationSizing(.page)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("task-rich-editor")
     }
 }
