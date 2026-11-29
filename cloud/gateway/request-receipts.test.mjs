@@ -77,7 +77,7 @@ const value=result=>{assert.equal(result.isError,false,JSON.stringify(result));r
 
 test('Cloud write descriptors accept bounded retry IDs without changing read descriptors',async t=>{
   const f=await fixture(t),token=await f.grant(),tools=(await f.rpc(token,'tools/list')).tools;
-  assert.equal(tools.length,22);
+  assert.equal(tools.length,24);
   for(const tool of tools)assert.equal(Boolean(tool.inputSchema.properties.request_id),!tool.annotations.readOnlyHint);
 });
 test('Concurrent identical writes and restart replay return the original result without another mutation',async t=>{
@@ -131,4 +131,39 @@ test('Scope checks precede receipt replay and malformed keys never reach PocketB
   assert.match(denied._meta['mcp/www_authenticate'][0],/insufficient_scope/);
   for(const key of ['',true,'x'.repeat(129)])assert.equal((await f.call(token,'create_task',{title:'No',request_id:key})).isError,true);
   assert.equal(f.writes(),1);
+});
+test('Rich content MCP round trip preserves live state, bounded lists and exactly-once writes',async t=>{
+  const f=await fixture(t),token=await f.grant();
+  const catalog=value(await f.call(token,'get_rich_content_catalog',{}));
+  assert.ok(catalog.catalogs[0].componentNames.includes('Table'));
+  const created=value(await f.call(token,'create_task',{title:'Rich task',
+    rich_source:'שלום',rich_plain_text:'First summary',request_id:'rich-create-001'}));
+  const read=()=>f.call(token,'get_task',{id:created.taskId}).then(value);
+  const first=(await read()).task;
+  const doc=JSON.parse(first.rich_content);doc.snapshot.values.packing={checked:true};
+  // Simulate the native renderer syncing its saved snapshot before a cloud edit.
+  [...f.rows.values()][0].rich_content=JSON.stringify(doc);
+  const args={id:created.taskId,source:'Updated original SDK content',plain_text:'Updated summary',request_id:'rich-set-001'};
+  const updated=value(await f.call(token,'set_rich_content',args));
+  assert.equal(JSON.parse(updated.changes.rich_content).snapshot.values.packing.checked,true);
+  await f.restart();
+  assert.deepEqual(value(await f.call(token,'set_rich_content',args)),updated);
+  assert.equal(f.writes(),2);
+  assert.equal((await read()).task.rich_content,updated.changes.rich_content);
+  const listed=value(await f.call(token,'list_tasks',{})).tasks[0];
+  assert.equal(listed.has_rich_content,true);assert.equal(listed.rich_content,undefined);
+  const nativeDoc=JSON.parse([...f.rows.values()][0].rich_content);
+  nativeDoc.plainText='a'.repeat(700)+' Rich search phrase';
+  [...f.rows.values()][0].rich_content=JSON.stringify(nativeDoc);
+  assert.equal(value(await f.call(token,'list_tasks',{query:'Rich search phrase'})).tasks[0].task_id,created.taskId);
+  assert.equal(value(await f.call(token,'list_tasks',{query:'Updated original SDK content'})).tasks.length,0);
+  [...f.rows.values()][0].rich_content=updated.changes.rich_content;
+  value(await f.call(token,'update_task',{id:created.taskId,title:'Renamed'}));
+  assert.equal((await read()).task.rich_content,updated.changes.rich_content);
+  const other=await f.grant('second@example.invalid');
+  assert.equal((await f.call(other,'set_rich_content',{id:created.taskId,clear:true})).isError,true);
+  assert.equal(f.writes(),3);
+  value(await f.call(token,'set_rich_content',{id:created.taskId,clear:true,request_id:'rich-clear-001'}));
+  const cleared=(await read()).task;
+  assert.equal(cleared.rich_content,'');assert.equal(cleared.description,updated.changes.description);
 });

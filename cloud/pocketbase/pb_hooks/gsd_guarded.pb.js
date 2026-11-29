@@ -4,7 +4,7 @@ routerAdd("PATCH","/api/gsd/tasks/{id}",(e)=>{
   if(!auth||auth.collection().name!=="users")throw new UnauthorizedError();
   if(typeof body.expected_version!=="string"||body.expected_version.length>100||
     !patch||typeof patch!=="object"||Array.isArray(patch))throw new BadRequestError("Invalid guarded payload");
-  const fields=new Set(["owner","task_id","title","description","urgent","important","quadrant",
+  const fields=new Set(["owner","task_id","title","description","rich_content","urgent","important","quadrant",
     "due_date","completed","completed_at","recurrence","tags","subtasks","dependencies",
     "notification_enabled","notification_sent","notify_before","last_notification_at",
     "estimated_minutes","time_spent","time_entries","snoozed_until","client_updated_at",

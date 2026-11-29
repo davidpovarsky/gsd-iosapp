@@ -173,6 +173,20 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 10080
+        },
+        "rich_source": {
+          "type": "string",
+          "maxLength": 65536,
+          "description": "Mixed prose and original openui-lang fences. Read get_rich_content_catalog for exact component syntax; UTF8 source limit 64KiB."
+        },
+        "rich_plain_text": {
+          "type": "string",
+          "maxLength": 65536,
+          "description": "Plain-text accessibility and notification fallback; the full text stays in the document, and the task description uses at most 600 UTF-16 units without splitting a character."
+        },
+        "rich_reset_state": {
+          "type": "boolean",
+          "description": "Explicitly reset saved interactive answers when replacing rich content. Default false preserves them."
         }
       },
       "required": [
@@ -231,6 +245,23 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 10080
+        },
+        "rich_source": {
+          "type": "string",
+          "maxLength": 65536,
+          "description": "Mixed prose and original openui-lang fences. Read get_rich_content_catalog for exact component syntax; UTF8 source limit 64KiB."
+        },
+        "rich_plain_text": {
+          "type": "string",
+          "maxLength": 65536,
+          "description": "Plain-text accessibility and notification fallback; the full text stays in the document, and the task description uses at most 600 UTF-16 units without splitting a character."
+        },
+        "clear_rich_content": {
+          "type": "boolean"
+        },
+        "rich_reset_state": {
+          "type": "boolean",
+          "description": "Explicitly reset saved interactive answers when replacing rich content. Default false preserves them."
         }
       },
       "required": [
@@ -549,6 +580,55 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 200
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "get_rich_content_catalog",
+    "title": "Rich content components",
+    "description": "Read the original Hanlin SDK component catalog, exact OpenUI signatures and document limits before authoring rich task or reminder content.",
+    "writes": false,
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "set_rich_content",
+    "title": "Set rich task content",
+    "description": "Set interactive content inside a task and its reminder using the original Hanlin SDK. Supply source and plain_text together, or clear=true. Existing interactive state is retained; malformed or future documents are preserved unless explicitly cleared. Set reset_state=true only when an intentional reset of saved interactive answers is wanted.",
+    "writes": true,
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 65536,
+          "description": "Mixed prose and original openui-lang fences. Read get_rich_content_catalog for exact component syntax; UTF8 source limit 64KiB."
+        },
+        "plain_text": {
+          "type": "string",
+          "maxLength": 65536,
+          "description": "Plain-text accessibility and notification fallback; the full text stays in the document, and the task description uses at most 600 UTF-16 units without splitting a character."
+        },
+        "clear": {
+          "type": "boolean"
+        },
+        "reset_state": {
+          "type": "boolean",
+          "description": "Explicitly reset saved interactive answers. Default false preserves them; changing a source default otherwise needs a fresh variable key."
         }
       },
       "required": [
