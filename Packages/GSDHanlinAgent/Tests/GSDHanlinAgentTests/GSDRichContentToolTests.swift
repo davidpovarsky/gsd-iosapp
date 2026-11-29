@@ -24,7 +24,7 @@ struct GSDRichContentToolTests {
         let input: [String: Any] = ["title": "Rich task", "rich_source": "# Plan\nA useful note",
                                     "rich_plain_text": "Plan. A useful note"]
         let result = await host.invokeRemoteTool(name: "create_task",
-            argumentsJSON: JSONSerialization.data(withJSONObject: input), remoteRequestID: "rich-create-test")
+            argumentsJSON: try JSONSerialization.data(withJSONObject: input), remoteRequestID: "rich-create-test")
         #expect(!result.isError)
         let task = try #require(try await store.fetchAllTasks().first)
         #expect(task.richContent != nil)
@@ -40,7 +40,7 @@ struct GSDRichContentToolTests {
         let input: [String: Any] = ["id": task.id, "source": "# Reminder\nBring the documents",
                                     "plain_text": "Bring the documents"]
         let result = await host.invokeRemoteTool(name: "set_rich_content",
-            argumentsJSON: JSONSerialization.data(withJSONObject: input), remoteRequestID: "rich-edit-test")
+            argumentsJSON: try JSONSerialization.data(withJSONObject: input), remoteRequestID: "rich-edit-test")
         #expect(!result.isError)
         let saved = try #require(try await store.fetchTask(id: task.id))
         #expect(saved.richContent != nil)
