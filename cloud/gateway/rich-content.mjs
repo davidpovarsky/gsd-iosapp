@@ -42,12 +42,13 @@ export function richContentPatch(row, {source, plain_text, clear = false, reset_
   const identity = taskDocumentIdentity(row.task_id);
   const previousDocument = row.rich_content ? reidentifyRichDocument(row.rich_content, identity) : null;
   const document = createRichDocument({...identity, source, plainText:plain_text, previousDocument:reset_state?null:previousDocument});
-  return {rich_content:encodeRichDocument(document), description:plainTextFallback(plain_text)};
+  return {rich_content:encodeRichDocument(document), description:plainTextFallback(document.plainText)};
 }
 
 export function optionalRichContentPatch(row, args) {
   if (!('rich_source' in args) && !('rich_plain_text' in args) && args.clear_rich_content !== true && args.rich_reset_state !== true) return {};
-  if (args.description !== undefined && args.rich_plain_text !== undefined && args.description !== plainTextFallback(args.rich_plain_text))
+  const patch=richContentPatch(row, {source:args.rich_source,plain_text:args.rich_plain_text,clear:args.clear_rich_content === true,reset_state:args.rich_reset_state === true});
+  if (args.description !== undefined && patch.description !== undefined && args.description !== patch.description)
     throw Error('description must agree with the rich plain-text fallback');
-  return richContentPatch(row, {source:args.rich_source,plain_text:args.rich_plain_text,clear:args.clear_rich_content === true,reset_state:args.rich_reset_state === true});
+  return patch;
 }

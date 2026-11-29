@@ -165,5 +165,5 @@ test('Rich content MCP round trip preserves live state, bounded lists and exactl
   assert.equal(f.writes(),3);
   value(await f.call(token,'set_rich_content',{id:created.taskId,clear:true,request_id:'rich-clear-001'}));
   const cleared=(await read()).task;
-  assert.equal(cleared.rich_content,'');assert.equal(cleared.description,'Updated summary');
+  assert.equal(cleared.rich_content,'');assert.equal(cleared.description,updated.changes.description);
 });
