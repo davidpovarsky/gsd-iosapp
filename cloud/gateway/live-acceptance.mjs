@@ -143,6 +143,25 @@ try {
   assert.deepEqual(value(await call(a.access_token,'create_task',args)),task,'Create receipt survived restart');
   assert.equal(value(await call(a.access_token,'list_tasks')).total,1,'Restart did not recreate deleted task');
   proof.checks.trash_encrypted_receipts_and_restart_replay=true;
+  // The real PocketBase hook must keep a user's explicit clear distinct from an unread field.
+  for(const disposition of ['archive','trash']){
+    const clearedTask=value(await call(a.access_token,'create_task',{title:'Clear preservation '+disposition,request_id:'acceptance-clear-create-'+disposition}));
+    value(await call(a.access_token,'set_rich_content',{id:clearedTask.taskId,source:'Plain notes remain',plain_text:'Plain notes remain',request_id:'acceptance-clear-set-'+disposition}));
+    const cleared=value(await call(a.access_token,'set_rich_content',{id:clearedTask.taskId,clear:true,request_id:'acceptance-clear-'+disposition}));
+    assert.equal(cleared.changes.rich_content,'','Explicit rich clear');
+    const before=value(await call(a.access_token,'get_task',{id:clearedTask.taskId})).task;
+    assert.equal(before.rich_content,'','Clear stored on active task');
+    assert.equal((await request('/api/gsd/tasks/'+before.id,{expected_version:before.client_updated_at,
+      disposition,deleted_at:new Date(Date.now()+2000).toISOString()},accounts[0].pbToken,{method:'DELETE'})).status,204,'Native '+disposition+' of cleared task');
+    const after=await request('/api/collections/gsd_library/records',undefined,accounts[0].pbToken);
+    assert.equal(after.status,200,'Library readback');
+    const row=after.value.items.find(item=>item.kind===disposition&&JSON.parse(item.payload).id===clearedTask.taskId);
+    assert.ok(row,'Library retains '+disposition+' task');
+    const payload=JSON.parse(row.payload);
+    assert.equal(payload.richContent,'','Explicit clear survives '+disposition);
+    assert.equal(payload.description,'Plain notes remain','Clear keeps plain notes through '+disposition);
+  }
+  proof.checks.explicit_rich_clear_survives_archive_and_trash=true;
   assert.equal((await request('/oauth/revoke',{token:a.refresh_token,client_id:a.client_id},null,{form:true})).status,200,'Revoke');
   assert.match((await call(a.access_token,'get_task',{id:dependency.taskId}))._meta['mcp/www_authenticate'][0],/invalid_token/,'Revoked access rejected');
   proof.checks.revocation=true;

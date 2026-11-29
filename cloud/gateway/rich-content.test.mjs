@@ -10,6 +10,15 @@ test('archive and trash carry the exact rich content document', () => {
   assert.equal(archived.richContent,rich);
   assert.equal(JSON.parse(JSON.stringify(archived)).richContent,rich);
 });
+test('explicit clear survives archive and trash serialization distinctly from unread legacy content', () => {
+  const fields = {task_id:'cleared-row',title:'Task',description:'Keep these plain notes',notification_enabled:true};
+  const archived = JSON.parse(JSON.stringify(domainTask({...fields,rich_content:''})));
+  assert.equal(archived.richContent,'');
+  assert.equal(archived.description,fields.description);
+  assert.equal(archived.notificationEnabled,true);
+  const unread = JSON.parse(JSON.stringify(domainTask(fields)));
+  assert.equal(Object.hasOwn(unread,'richContent'),false);
+});
 test('unknown rich document versions remain recoverable through the library', () => {
   const rich = '{"schemaVersion":99,"future":true}';
   assert.equal(domainTask({task_id:'rich-wire',title:'Task',rich_content:rich}).richContent,rich);

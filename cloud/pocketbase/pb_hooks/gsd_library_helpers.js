@@ -19,7 +19,8 @@ function domainTask(row) {
     ['saved_at','savedAt'],['last_notification_at','lastNotificationAt'],['snoozed_until','snoozedUntil']]){
     const value=stamp(row[from]);if(value!==null)out[to]=value;
   }
-  if(typeof row.rich_content==='string' && row.rich_content!=='')out.richContent=row.rich_content;
+  // Empty is an explicit clear; an absent field remains unread for older clients.
+  if(typeof row.rich_content==='string')out.richContent=row.rich_content;
   if(row.focus_date&&row.focus_rank){out.focusDate=row.focus_date;out.focusRank=row.focus_rank;}
   return out;
 }
