@@ -43,7 +43,8 @@ package enum TaskWireMapper {
             deviceId: deviceId,
             savedAt: WireDate.format(task.savedAt),
             focusDate: pick.focusDate,
-            focusRank: Double(pick.focusRank)
+            focusRank: Double(pick.focusRank),
+            richContent: task.richContent ?? ""
         )
     }
 
@@ -55,6 +56,8 @@ package enum TaskWireMapper {
         var wire = toWire(payload, owner: owner, deviceId: deviceId, recordId: recordId,
                           defaultReminder: defaultReminder)
         wire.savedAt = current.map { WireDate.format($0.savedAt) }
+        wire.richContent = current.map { $0.richContent ?? "" }
+        if let current { wire.description = current.description }
         let focus = TopThree.pushFocus(payload: (payload.focusDate, payload.focusRank),
                                        current: current.map { ($0.focusDate, $0.focusRank) })
         wire.focusDate = focus?.focusDate
@@ -104,7 +107,8 @@ package enum TaskWireMapper {
             timeSpent: r.timeSpent,
             timeEntries: r.timeEntries.map(reconstruct),
             savedAt: WireDate.parse(r.savedAt ?? ""),
-            focusDate: pick.focusDate, focusRank: pick.focusRank
+            focusDate: pick.focusDate, focusRank: pick.focusRank,
+            richContent: nonemptyDocument(r.richContent)
         )
     }
 
@@ -140,8 +144,14 @@ package enum TaskWireMapper {
                 ? TimeTracking.timeSpentMinutes(entries) : local.timeSpent,
             timeEntries: entries,
             savedAt: savedAt,
-            focusDate: pick.focusDate, focusRank: pick.focusRank
+            focusDate: pick.focusDate, focusRank: pick.focusRank,
+            richContent: r.richContent == nil ? local.richContent : nonemptyDocument(r.richContent)
         )
+    }
+
+    private static func nonemptyDocument(_ value: String?) -> String? {
+        guard let value, !value.isEmpty else { return nil }
+        return value
     }
 
     /// Equal to the millisecond, the precision web and Android compare at. Both nil counts as equal.

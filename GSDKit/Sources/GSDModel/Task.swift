@@ -6,6 +6,8 @@ public struct Task: Codable, Sendable, Identifiable, Equatable {
     public var id: String
     public var title: String
     public var description: String
+    /// Original Hanlin document JSON. The domain preserves it without depending on a renderer.
+    public var richContent: String?
     public var urgent: Bool
     public var important: Bool
     public var completed: Bool
@@ -64,11 +66,13 @@ public struct Task: Codable, Sendable, Identifiable, Equatable {
         timeEntries: [TimeEntry] = [],
         savedAt: Date? = nil,
         focusDate: String? = nil,
-        focusRank: Int? = nil
+        focusRank: Int? = nil,
+        richContent: String? = nil
     ) {
         self.id = id
         self.title = title
         self.description = description
+        self.richContent = richContent
         self.urgent = urgent
         self.important = important
         self.completed = completed
@@ -97,7 +101,7 @@ public struct Task: Codable, Sendable, Identifiable, Equatable {
     /// Stored properties only. `quadrant` is computed (never persisted/encoded) and is
     /// deliberately absent so synthesized `encode(to:)` skips it.
     private enum CodingKeys: String, CodingKey {
-        case id, title, description, urgent, important, completed, completedAt
+        case id, title, description, richContent, urgent, important, completed, completedAt
         case createdAt, updatedAt, dueDate, recurrence, tags, subtasks, dependencies
         case parentTaskId, notifyBefore, notificationEnabled, notificationSent
         case lastNotificationAt, snoozedUntil, estimatedMinutes, timeSpent, timeEntries
@@ -117,6 +121,7 @@ public struct Task: Codable, Sendable, Identifiable, Equatable {
         createdAt = try c.decode(Date.self, forKey: .createdAt)
         updatedAt = try c.decode(Date.self, forKey: .updatedAt)
         description = try c.decodeIfPresent(String.self, forKey: .description) ?? ""
+        richContent = try c.decodeIfPresent(String.self, forKey: .richContent)
         completed = try c.decodeIfPresent(Bool.self, forKey: .completed) ?? false
         completedAt = try c.decodeIfPresent(Date.self, forKey: .completedAt)
         dueDate = try c.decodeIfPresent(Date.self, forKey: .dueDate)

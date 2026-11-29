@@ -17,7 +17,14 @@ public enum EditorMerge {
         }
         var merged = current
         merged.title = pick(\.title)
-        merged.description = pick(\.description)
+        // Rich content and its readable fallback describe the same content version.
+        if edited.description != original.description || edited.richContent != original.richContent {
+            merged.description = edited.description
+            merged.richContent = edited.richContent
+            if edited.description != original.description && edited.richContent == original.richContent {
+                merged.richContent = nil
+            }
+        }
         merged.urgent = pick(\.urgent)
         merged.important = pick(\.important)
         merged.tags = pick(\.tags)

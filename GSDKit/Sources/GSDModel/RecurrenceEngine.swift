@@ -61,7 +61,8 @@ extension RecurrenceEngine {
             snoozedUntil: nil,
             estimatedMinutes: task.estimatedMinutes,
             timeSpent: nil,
-            timeEntries: []
+            timeEntries: [],
+            richContent: task.richContent
         )
     }
 }

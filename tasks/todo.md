@@ -761,3 +761,9 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - [ ] Execute focused baseline red, implement persistence/host/editor/AI actions, and execute focused green.
 - [ ] Coordinator native iPhone/iPad English/Hebrew + existing regression/release gates and TestFlight.
 - Resuming from here: original SDK owner implements shared document renderer/editor; root owns cloud paths and native budgets. GSD reminders use Task content and existing scoped task-open path. No SDK install, simulator, archive or release performed by this checkpoint.
+
+### Rich-content persistence checkpoint
+
+- Baseline03a60db4 compiled under Xcode27.0/27A266a and both behavior tests failed because backup/wire dropped richContent; exact red evidence /Users/m1/builds/gsd-rich-content-20261129/red-behavior. An earlier fixture delimiter compile failure remains retained separately.
+- Implemented optional opaque richContent, v11 SQLite migration for all3 task tables, archive/trash/recurrence/backup preservation, draft dirty tracking, content-pair merge and absent/empty/live-row wire rules. Added focused migration/reopen/outbox/reminder/merge/backup tests; green execution pending.
+- Resuming: run focused core green on the leased reused core cache, then finish original SDK host/AI/manual content editor and native acceptance. No app native/signing job authorized in this lane yet.

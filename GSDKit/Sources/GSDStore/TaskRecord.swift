@@ -36,6 +36,7 @@ struct TaskRecord: Codable, FetchableRecord, PersistableRecord {
     var savedAt: Date? = nil
     var focusDate: String? = nil
     var focusRank: Int? = nil
+    var richContent: String? = nil
 }
 
 extension TaskRecord {
@@ -43,6 +44,7 @@ extension TaskRecord {
         id = task.id
         title = task.title
         description = task.description
+        richContent = task.richContent
         urgent = task.urgent
         important = task.important
         quadrant = task.quadrant.rawValue
@@ -93,7 +95,8 @@ extension TaskRecord {
             timeEntries: try GSDJSON.value([TimeEntry].self, timeEntries),
             savedAt: savedAt,
             focusDate: focusDate,
-            focusRank: focusRank
+            focusRank: focusRank,
+            richContent: richContent
         )
     }
 }

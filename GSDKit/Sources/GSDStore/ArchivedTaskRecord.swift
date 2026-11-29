@@ -37,6 +37,7 @@ struct ArchivedTaskRecord: Codable, FetchableRecord, PersistableRecord {
     var savedAt: Date? = nil
     var focusDate: String? = nil
     var focusRank: Int? = nil
+    var richContent: String? = nil
 }
 
 extension ArchivedTaskRecord {
@@ -57,6 +58,7 @@ extension ArchivedTaskRecord {
         self.archivedAt = archivedAt
         savedAt = r.savedAt
         focusDate = r.focusDate; focusRank = r.focusRank
+        richContent = r.richContent
     }
 
     /// Reconstruct the domain task (drops `archivedAt`, which is archive-only metadata).
@@ -70,7 +72,7 @@ extension ArchivedTaskRecord {
                            notificationSent: notificationSent, lastNotificationAt: lastNotificationAt,
                            snoozedUntil: snoozedUntil, estimatedMinutes: estimatedMinutes,
                            timeSpent: timeSpent, timeEntries: timeEntries, savedAt: savedAt,
-                           focusDate: focusDate, focusRank: focusRank)
+                           focusDate: focusDate, focusRank: focusRank, richContent: richContent)
         return try r.toDomain()
     }
 }

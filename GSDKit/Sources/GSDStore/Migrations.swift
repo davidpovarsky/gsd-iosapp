@@ -36,6 +36,13 @@ extension AppDatabase {
                 table.primaryKey(["baseURL", "owner"])
             }
         }
+        migrator.registerMigration("v11-rich-task-content") { db in
+            for table in ["tasks", "archivedTasks", "deletedTasks"] {
+                try db.alter(table: table) { definition in
+                    definition.add(column: "richContent", .text)
+                }
+            }
+        }
         return migrator
     }
 

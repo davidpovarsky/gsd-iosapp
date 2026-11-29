@@ -61,6 +61,8 @@ package struct PocketBaseTaskRecord: Codable, Equatable {
     /// `TopThree.fromWire` can treat a fractional one as unset.
     package var focusDate: String? = ""
     package var focusRank: Double? = 0
+    /// Absent preserves an unread document; empty explicitly clears it.
+    package var richContent: String? = nil
 
     enum CodingKeys: String, CodingKey {
         case id
@@ -84,6 +86,7 @@ package struct PocketBaseTaskRecord: Codable, Equatable {
         case savedAt = "saved_at"
         case focusDate = "focus_date"
         case focusRank = "focus_rank"
+        case richContent = "rich_content"
     }
 
     private enum SystemKeys: String, CodingKey { case updated }
@@ -97,6 +100,7 @@ package struct PocketBaseTaskRecord: Codable, Equatable {
         owner = try c.decodeIfPresent(String.self, forKey: .owner) ?? ""
         title = try c.decodeIfPresent(String.self, forKey: .title) ?? ""
         description = try c.decodeIfPresent(String.self, forKey: .description) ?? ""
+        richContent = try c.decodeIfPresent(String.self, forKey: .richContent)
         urgent = try c.decodeIfPresent(Bool.self, forKey: .urgent) ?? false
         important = try c.decodeIfPresent(Bool.self, forKey: .important) ?? false
         quadrant = try c.decodeIfPresent(String.self, forKey: .quadrant) ?? ""
@@ -135,7 +139,7 @@ package struct PocketBaseTaskRecord: Codable, Equatable {
          notifyBefore: Int, lastNotificationAt: String, estimatedMinutes: Int?, timeSpent: Int,
          timeEntries: [WireTimeEntry], snoozedUntil: String, clientUpdatedAt: String,
          clientCreatedAt: String, deviceId: String, updated: String = "", savedAt: String? = "",
-         focusDate: String? = "", focusRank: Double? = 0) {
+         focusDate: String? = "", focusRank: Double? = 0, richContent: String? = nil) {
         self.id = id; self.taskId = taskId; self.owner = owner; self.title = title
         self.description = description; self.urgent = urgent; self.important = important
         self.quadrant = quadrant; self.dueDate = dueDate; self.completed = completed
@@ -149,6 +153,7 @@ package struct PocketBaseTaskRecord: Codable, Equatable {
         self.deviceId = deviceId; self.updated = updated
         self.savedAt = savedAt
         self.focusDate = focusDate; self.focusRank = focusRank
+        self.richContent = richContent
     }
 }
 

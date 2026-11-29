@@ -7,6 +7,7 @@ import Foundation
 public struct EditorDraft: Equatable, Sendable {
     public var title: String
     public var description: String
+    public var richContent: String?
     public var quadrant: Quadrant
     public var tags: [String]
     public var dueDate: Date?
@@ -23,8 +24,10 @@ public struct EditorDraft: Equatable, Sendable {
     public init(title: String, description: String, quadrant: Quadrant, tags: [String],
                 dueDate: Date?, recurrence: RecurrenceType, snoozedUntil: Date?,
                 notificationEnabled: Bool, notifyBefore: Int?, estimateText: String,
-                subtasks: [Subtask], dependencies: [String], tagDraft: String, subtaskDraft: String) {
-        self.title = title; self.description = description; self.quadrant = quadrant; self.tags = tags
+                subtasks: [Subtask], dependencies: [String], tagDraft: String, subtaskDraft: String,
+                richContent: String? = nil) {
+        self.title = title; self.description = description; self.richContent = richContent
+        self.quadrant = quadrant; self.tags = tags
         self.dueDate = dueDate; self.recurrence = recurrence; self.snoozedUntil = snoozedUntil
         self.notificationEnabled = notificationEnabled; self.notifyBefore = notifyBefore
         self.estimateText = estimateText; self.subtasks = subtasks; self.dependencies = dependencies

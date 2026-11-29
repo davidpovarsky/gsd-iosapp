@@ -268,6 +268,7 @@ public final class TaskStore {
         guard var current = try await repository.fetch(id: id), current.isSaved else {
             throw TaskStoreError.savedItemUnavailable
         }
+        if current.description != notes { current.richContent = nil }
         current.description = notes
         current.updatedAt = clock()
         try TaskValidator.validate(current)
