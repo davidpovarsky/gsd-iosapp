@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Probe automatic scheduling through the actual app SyncCoordinator source.
 
-Only Network/GSDSync/GSDStore import boundaries are replaced. A controlled path
-monitor invokes the registered callback from its dispatch queue; the engine seam
-records calls, without implementing task storage or synchronization. Real engine,
-Oracle, physical connectivity and app UI acceptance remain separate evidence.
+Network/GSDSync/GSDStore imports and the WatchMutationGate dependency are replaced.
+A controlled path monitor invokes the registered callback from its dispatch queue;
+the engine seam records calls, without implementing task storage or synchronization.
+The gate seam admits immediately: durable Watch/Share leases and dataset reset
+semantics are outside this scheduling probe. Real engine, Oracle, physical
+connectivity and app UI acceptance remain separate evidence.
 """
 import argparse
 import hashlib
@@ -103,6 +105,7 @@ struct SyncHealth: Sendable {
     func resetCursor() async { resetCount += 1 }
     func pushNow() async -> SyncResult { SyncResult() }
     func eraseAllRemote() async -> SyncResult { SyncResult() }
+    func completeDatasetReset(_ result: SyncResult) async throws {}
     func flushDeletes() async -> SyncResult { SyncResult() }
     func applyRealtime(rawData: Data) async {}
 }
@@ -112,6 +115,18 @@ struct PocketBaseRealtime: Sendable {
     }
 }
 @MainActor final class TaskStore { func eraseAllData() async throws {} }
+// Controlled dependency boundary only; this probe exercises coordinator scheduling.
+@MainActor final class WatchMutationGate {
+    func withPaused<T>(_ operation: @MainActor () async throws -> T) async rethrows -> T {
+        try await operation()
+    }
+    func withExternalWritesPaused<T>(_ operation: @MainActor () async throws -> T) async throws -> T {
+        try await operation()
+    }
+    func replacingDataset<T>(_ operation: @MainActor () async throws -> T) async throws -> T {
+        try await operation()
+    }
+}
 enum AccountDeleter {
     struct ErasePass { init(_ result: SyncResult) {} }
 }
@@ -131,6 +146,7 @@ struct ProbeFailure: Error, CustomStringConvertible {
         let engine = SyncEngine(), session = SessionFlag()
         self.engine = engine; self.session = session
         coordinator = SyncCoordinator(engine: engine, realtime: PocketBaseRealtime(),
+                                      watchMutationGate: WatchMutationGate(),
                                       tokenProvider: { nil }, signedIn: { session.signedIn })
     }
     func start(trigger: SyncTrigger = .launch) async throws -> NWPathMonitor {

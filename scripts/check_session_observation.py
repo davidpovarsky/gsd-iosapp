@@ -57,6 +57,7 @@ struct AuthService: Sendable {
         let result = AuthResult(token: "owner-b|fixture", record: AuthRecord(id: "owner-b", email: "same@example.test"))
         tokenStore.save(result.token); return result
     }
+    func adoptSessionToken(_ token: String) { tokenStore.save(token) }
     func signOut() { tokenStore.clear() }
     func deleteAccountViaRoute() async throws { tokenStore.clear() }
     func deleteAccount() async throws { tokenStore.clear() }
@@ -94,6 +95,9 @@ struct AccountDeleter: Sendable {
     func releaseAfterFailedAccountDeletion() {}
     func eraseRemoteTasksPass() async -> EraseReport { .empty }
     func syncNow() async {}
+    func withExternalWritesPaused<T>(
+        _ operation: @MainActor () async throws -> T
+    ) async throws -> T { try await operation() }
 }
 #if !canImport(Darwin)
 extension String { init(localized value: String) { self = value } }
