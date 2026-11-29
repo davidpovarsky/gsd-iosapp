@@ -10,12 +10,13 @@ const receiptPath=process.argv[2];
 if(!receiptPath)throw Error('A new receipt path is required');
 const temporary=await fs.mkdtemp(path.join(os.tmpdir(),'gsd-cloud-acceptance-'));
 const stateDir=path.join(temporary,'state');
+const pbOrigin=process.env.GSD_ACCEPTANCE_PB_ORIGIN??'http://127.0.0.1:8095';
 const issuer='https://gsd-acceptance.invalid/gsd-cloud';
 const accounts=[],grants=[];
-const proof={passed:false,mode:'isolated-candidate-real-pocketbase',checks:{},cleanup:[],started:new Date().toISOString()};
+const proof={passed:false,mode:'isolated-candidate-real-pocketbase',pocketbaseOrigin:pbOrigin,checks:{},cleanup:[],started:new Date().toISOString()};
 let app,base;
 const start=async()=>{
-  app=createGateway({publicOrigin:issuer,pbOrigin:'http://127.0.0.1:8095',stateDir});
+  app=createGateway({publicOrigin:issuer,pbOrigin,stateDir});
   await new Promise(resolve=>app.server.listen(0,'127.0.0.1',resolve));
   base='http://127.0.0.1:'+app.server.address().port;
 };
