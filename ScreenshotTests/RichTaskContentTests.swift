@@ -155,7 +155,11 @@ final class RichTaskContentTests: XCTestCase {
         cell.tap(); cell.tap()
         let input = app.webViews.textFields.matching(NSPredicate(format: "value == '25'")).firstMatch
         XCTAssertTrue(input.waitForExistence(timeout: 5))
-        input.tap(); input.typeKey("a", modifierFlags: .command); input.typeText("75\n")
+        XCTAssertEqual(input.value as? String, "25")
+        // The original cell already focuses/selects its input. Another tap while
+        // the keyboard moves can hit a key and invalidate a value-based query.
+        app.typeKey("a", modifierFlags: .command)
+        app.typeText("75\n")
         let save = app.webViews.buttons["Save Changes"].firstMatch
         reveal(save, app: app, container: "task-rich-editor")
         save.tap()
