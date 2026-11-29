@@ -133,7 +133,10 @@ public actor GSDHanlinHost: HanlinHostIntegration {
             return failed(invocation, "Tool parameters could not be decoded", effect: .notDispatched)
         }
 
-        do { try Self.validateRichArguments(args, tool: spec.alias) }
+        do {
+            try Self.validateRichArguments(args, tool: spec.alias)
+            try await validateRichState(args, tool: spec.alias)
+        }
         catch { return failed(invocation, error.localizedDescription, effect: .notDispatched) }
 
         if spec.writes {
@@ -203,7 +206,10 @@ public actor GSDHanlinHost: HanlinHostIntegration {
       return .init(text: "Cannot decode arguments", isError: true)
     }
 
-    do { try Self.validateRichArguments(args, tool: name) }
+    do {
+      try Self.validateRichArguments(args, tool: name)
+      try await validateRichState(args, tool: name)
+    }
     catch { return .init(text: error.localizedDescription, isError: true) }
 
     if spec.writes {
@@ -300,7 +306,7 @@ public actor GSDHanlinHost: HanlinHostIntegration {
         case "list_archived_tasks":
             return try Self.encode(await store.archivedTasks.map(TaskSummary.init))
         case "list_trashed_tasks":
-            return try Self.encode(try await store.trashedTasks().map(TaskSummary.init))
+            return try Self.encode(try await store.trashedTasks().map(ArchivedTaskSummary.init))
         case "create_task":
             guard let title = a.title else { throw HanlinHostError.invalidArguments }
             let now = Date()
@@ -408,6 +414,23 @@ public actor GSDHanlinHost: HanlinHostIntegration {
         }
     }
 
+    private func validateRichState(_ args: GSDHanlinArguments, tool: String) async throws {
+        guard ["create_task", "update_task", "set_rich_content"].contains(tool) else { return }
+        let standalone = tool == "set_rich_content"
+        guard let source = standalone ? args.source : args.richSource,
+              let plainText = standalone ? args.plainText : args.richPlainText else { return }
+        let fallback: String
+        if tool == "create_task" {
+            let document = try GSDRichContent.make(taskID: "new-task", source: source, plainText: plainText)
+            fallback = GSDRichContent.fallback(document.plainText)
+        } else {
+            guard let id = args.id, let task = try await store.fetchTask(id: id) else { throw HanlinHostError.invalidArguments }
+            let reset = (standalone ? args.resetState : args.richResetState) == true
+            fallback = try GSDRichContent.replacing(task: task, source: source, plainText: plainText, resetState: reset).description
+        }
+        if let description = args.description, description != fallback { throw GSDRichContentError.invalidArguments }
+    }
+
     private static func richStateSummary(_ args: GSDHanlinArguments, tool: String) -> String {
         guard tool == "set_rich_content" || args.richSource != nil else { return "" }
         let reset = (tool == "set_rich_content" ? args.resetState : args.richResetState) == true
@@ -427,9 +450,6 @@ public actor GSDHanlinHost: HanlinHostIntegration {
         }
         if !standalone && source == nil && plainText == nil && !reset { return }
         guard let source, let plainText else { throw GSDRichContentError.invalidArguments }
-        if let description = args.description, description != GSDRichContent.fallback(plainText) {
-            throw GSDRichContentError.invalidArguments
-        }
         let document = try GSDRichContent.make(taskID: args.id ?? "new-task", source: source, plainText: plainText)
         _ = try document.encodedJSON()
     }
@@ -437,7 +457,9 @@ public actor GSDHanlinHost: HanlinHostIntegration {
     private static func applyingRichArguments(_ args: GSDHanlinArguments, to task: GSDModel.Task) throws -> GSDModel.Task {
         if args.clearRichContent == true { var cleared = task; cleared.richContent = nil; return cleared }
         guard let source = args.richSource, let plainText = args.richPlainText else { return task }
-        return try GSDRichContent.replacing(task: task, source: source, plainText: plainText, resetState: args.richResetState == true)
+        let result = try GSDRichContent.replacing(task: task, source: source, plainText: plainText, resetState: args.richResetState == true)
+        if let description = args.description, description != result.description { throw GSDRichContentError.invalidArguments }
+        return result
     }
 
     private static func quadrant(_ value: String) -> Quadrant? {
@@ -482,6 +504,18 @@ public actor GSDHanlinHost: HanlinHostIntegration {
             try summary.encode(to: encoder)
             var fields = encoder.container(keyedBy: Keys.self)
             try fields.encode(task.richContent?.isEmpty == false, forKey: .hasRichContent)
+        }
+    }
+
+    private struct ArchivedTaskSummary: Encodable {
+        let record: ArchivedTask
+        init(_ record: ArchivedTask) { self.record = record }
+        private enum Keys: String, CodingKey { case hasRichContent }
+        func encode(to encoder: Encoder) throws {
+            var summary = record; summary.task.richContent = nil
+            try summary.encode(to: encoder)
+            var fields = encoder.container(keyedBy: Keys.self)
+            try fields.encode(record.task.richContent?.isEmpty == false, forKey: .hasRichContent)
         }
     }
 

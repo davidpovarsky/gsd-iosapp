@@ -131,4 +131,26 @@ struct GSDRichContentToolTests {
         #expect(full["richContent"] is String)
     }
 
+    @Test func trashSummariesPreserveDeletionStampWithoutCopyingDocumentBodies() async throws {
+        let (store, host) = try fixture()
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        var task = GSDModel.Task(id: "rich-trash", title: "Recoverable", urgent: false, important: true,
+                                 createdAt: now, updatedAt: now)
+        task.richContent = "{\"schemaVersion\":99,\"preserved\":true}"
+        try await store.create(task)
+        let removed = await host.invokeRemoteTool(name: "delete_task",
+            argumentsJSON: Data(#"{"id":"rich-trash"}"#.utf8), remoteRequestID: "rich-delete-test")
+        #expect(!removed.isError)
+        let list = await host.invokeRemoteTool(name: "list_trashed_tasks",
+            argumentsJSON: Data("{}".utf8), remoteRequestID: "rich-trash-list")
+        #expect(!list.isError)
+        let rows = try #require(try JSONSerialization.jsonObject(with: Data(list.text.utf8)) as? [[String: Any]])
+        let row = try #require(rows.first)
+        #expect(row["id"] as? String == task.id)
+        #expect(row["deletedAt"] is String)
+        #expect(row["hasRichContent"] as? Bool == true)
+        #expect(row["richContent"] == nil)
+        #expect(try await store.trashedTasks().first?.task.richContent == task.richContent)
+    }
+
 }
