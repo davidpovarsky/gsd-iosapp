@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {createRichDocument, encodeRichDocument, richDocumentCatalog as sdkCatalog, reidentifyRichDocument} from './hanlin-sdk/rich_document.mjs';
+import {createRichDocument, decodeRichDocument, encodeRichDocument, richDocumentCatalog as sdkCatalog, reidentifyRichDocument} from './hanlin-sdk/rich_document.mjs';
 
 export function richDocumentCatalog() {
   return {...sdkCatalog(),hostActionIDs:['save_content','complete','reopen','mark_urgent','snooze_1h','start_timer','stop_timer'],
@@ -16,6 +16,13 @@ export function plainTextFallback(value) {
 export function taskRichSummary(row) {
   const {rich_content, richContent, ...summary} = row;
   return {...summary,has_rich_content:Boolean(rich_content || richContent)};
+}
+export function richContentPlainText(raw) {
+  if (!raw) return '';
+  try {
+    const document=decodeRichDocument(raw);
+    return document.snapshot.identity.appID==='gsd'?document.plainText:'';
+  } catch { return ''; }
 }
 export function taskDocumentIdentity(taskID) {
   const digest = createHash('sha256').update('gsd.rich-content.task:' + taskID, 'utf8').digest().subarray(0,16);

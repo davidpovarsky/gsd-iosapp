@@ -7,7 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { quadrant, validDate, nextRecurringTask, dependencyWouldCycle, builtInViews } from './task-domain.mjs';
 import {createRequestLedger,requestIDSchema} from './request-ledger.mjs';
-import {richContentPatch, optionalRichContentPatch, richDocumentCatalog, taskRichSummary} from './rich-content.mjs';
+import {richContentPatch, optionalRichContentPatch, richDocumentCatalog, taskRichSummary, richContentPlainText} from './rich-content.mjs';
 
 const sha = x => createHash('sha256').update(String(x)).digest('hex');
 const rand = (n=32) => randomBytes(n).toString('base64url');
@@ -376,7 +376,7 @@ export function createGateway({
       if(a.status==='open')rows=rows.filter(t=>!t.completed);
       if(a.status==='completed')rows=rows.filter(t=>t.completed);
       if(a.quadrant)rows=rows.filter(t=>groupFor(t)===a.quadrant);
-      if(a.query)rows=rows.filter(t=>[t.title,t.description,...(t.tags||[])].some(s=>String(s||'').toLowerCase().includes(a.query.toLowerCase())));
+      if(a.query)rows=rows.filter(t=>[t.title,t.description,richContentPlainText(t.rich_content),...(t.tags||[])].some(s=>String(s||'').toLowerCase().includes(a.query.toLowerCase())));
       return {tasks:rows.slice(0,a.limit||100).map(taskRichSummary),total:rows.length,truncated:rows.length>(a.limit||100)};
     }
     case 'get_task':return {task:await getRow(token,a.id)};

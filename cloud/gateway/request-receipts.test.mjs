@@ -152,6 +152,12 @@ test('Rich content MCP round trip preserves live state, bounded lists and exactl
   assert.equal((await read()).task.rich_content,updated.changes.rich_content);
   const listed=value(await f.call(token,'list_tasks',{})).tasks[0];
   assert.equal(listed.has_rich_content,true);assert.equal(listed.rich_content,undefined);
+  const nativeDoc=JSON.parse([...f.rows.values()][0].rich_content);
+  nativeDoc.plainText='a'.repeat(700)+' Rich search phrase';
+  [...f.rows.values()][0].rich_content=JSON.stringify(nativeDoc);
+  assert.equal(value(await f.call(token,'list_tasks',{query:'Rich search phrase'})).tasks[0].task_id,created.taskId);
+  assert.equal(value(await f.call(token,'list_tasks',{query:'Updated original SDK content'})).tasks.length,0);
+  [...f.rows.values()][0].rich_content=updated.changes.rich_content;
   value(await f.call(token,'update_task',{id:created.taskId,title:'Renamed'}));
   assert.equal((await read()).task.rich_content,updated.changes.rich_content);
   const other=await f.grant('second@example.invalid');
