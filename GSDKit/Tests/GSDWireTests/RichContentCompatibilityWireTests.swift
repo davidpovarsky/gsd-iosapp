@@ -5,7 +5,7 @@ import GSDModel
 
 struct RichContentCompatibilityWireTests {
     @Test func richDocumentSurvivesRemoteRecordAndNativeBackup() throws {
-        let document = #"{"schemaVersion":1,"source":"# Plan","future":{"keep":true}}"#
+        let document = ##"{"schemaVersion":1,"source":"# Plan","future":{"keep":true}}"##
         let wire: [String: Any] = ["task_id": "rich-wire", "title": "Plan",
                                     "description": "Readable fallback", "rich_content": document]
         let record = try JSONDecoder().decode(PocketBaseTaskRecord.self,
