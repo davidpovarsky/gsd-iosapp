@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { quadrant, validDate, nextRecurringTask, dependencyWouldCycle, builtInViews } from './task-domain.mjs';
 import {createRequestLedger,requestIDSchema} from './request-ledger.mjs';
+import {richContentPatch, optionalRichContentPatch, richDocumentCatalog, taskRichSummary} from './rich-content.mjs';
 
 const sha = x => createHash('sha256').update(String(x)).digest('hex');
 const rand = (n=32) => randomBytes(n).toString('base64url');
@@ -26,7 +27,7 @@ const catalog = JSON.parse(fs.readFileSync(new URL('./tool-catalog.json',import.
 for(const tool of catalog)if(tool.writes)tool.inputSchema={...tool.inputSchema,
   properties:{...tool.inputSchema.properties,request_id:requestIDSchema}};
 const byName = new Map(catalog.map(x=>[x.name,x]));
-if (byName.size !== 22) throw Error('Unexpected GSD Hanlin catalog shape');
+if (byName.size !== 24) throw Error('Unexpected GSD Hanlin catalog shape');
 
 function filterValidArgs(schema,args) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) return false;
@@ -337,6 +338,7 @@ export function createGateway({
       snoozed_until:'',client_updated_at:now,client_created_at:now,
       device_id:'chatgpt-cloud',saved_at:'',focus_date:'',focus_rank:0
     };
+    Object.assign(row,optionalRichContentPatch(row,args));
     const created=await pb('/api/collections/tasks/records',{method:'POST',token,body:row});
     return {taskId:created.task_id,recordId:created.id,title:created.title,created:true};
   }
@@ -375,9 +377,14 @@ export function createGateway({
       if(a.status==='completed')rows=rows.filter(t=>t.completed);
       if(a.quadrant)rows=rows.filter(t=>groupFor(t)===a.quadrant);
       if(a.query)rows=rows.filter(t=>[t.title,t.description,...(t.tags||[])].some(s=>String(s||'').toLowerCase().includes(a.query.toLowerCase())));
-      return {tasks:rows.slice(0,a.limit||100),total:rows.length,truncated:rows.length>(a.limit||100)};
+      return {tasks:rows.slice(0,a.limit||100).map(taskRichSummary),total:rows.length,truncated:rows.length>(a.limit||100)};
     }
     case 'get_task':return {task:await getRow(token,a.id)};
+    case 'get_rich_content_catalog':return richDocumentCatalog();
+    case 'set_rich_content':{
+      const row=await getRow(token,a.id);
+      return updateRow(token,row,richContentPatch(row,a));
+    }
     case 'get_dashboard':{
       const active=data.filter(t=>!t.completed&&!saved(t));
       const now=clock();
@@ -390,9 +397,9 @@ export function createGateway({
         byQuadrant,source:'GSD Cloud',serverTimestamp:iso()};
     }
     case 'list_tags':return {tags:[...new Set(data.flatMap(t=>t.tags||[]))].sort()};
-    case 'list_saved_tasks':return {tasks:data.filter(saved)};
-    case 'list_archived_tasks':return {tasks:(await libraryRows(token,'archive')).filter(t=>!data.some(r=>r.task_id===t.id))};
-    case 'list_trashed_tasks':return {tasks:(await libraryRows(token,'trash')).filter(t=>!data.some(r=>r.task_id===t.id))};
+    case 'list_saved_tasks':return {tasks:data.filter(saved).map(taskRichSummary)};
+    case 'list_archived_tasks':return {tasks:(await libraryRows(token,'archive')).filter(t=>!data.some(r=>r.task_id===t.id)).map(taskRichSummary)};
+    case 'list_trashed_tasks':return {tasks:(await libraryRows(token,'trash')).filter(t=>!data.some(r=>r.task_id===t.id)).map(taskRichSummary)};
     case 'list_smart_views':return {views:[...builtInViews,...await libraryRows(token,'view')]};
     case 'create_task':return createRow(token,session.userId,a);
     case 'delete_task':{
@@ -409,6 +416,7 @@ export function createGateway({
         ['estimate_minutes','estimated_minutes']])if(a[arg]!==undefined)patch[field]=a[arg];
       if(a.clear_due)patch.due_date='';
       else if(a.due_at!==undefined)patch.due_date=validDate(a.due_at);
+      Object.assign(patch,optionalRichContentPatch(row,a));
       if(patch.urgent!==undefined||patch.important!==undefined){
         const urgent=patch.urgent??row.urgent;
         const important=patch.important??row.important;
@@ -724,7 +732,7 @@ export function createGateway({
       }
       if(u==='/mcp'){
         if(method!=='POST')return json(res,405,{error:'use_streamable_http_post'});
-        const raw=JSON.parse(await readBody(req,50000));
+        const raw=JSON.parse(await readBody(req,256*1024));
         if(!raw||raw.jsonrpc!=='2.0')return json(res,400,rpcError(null,'Invalid JSON-RPC',-32600));
         if(raw.method==='initialize')
           return json(res,200,rpcOk(raw.id,{protocolVersion:protocolVersion(raw.params?.protocolVersion),

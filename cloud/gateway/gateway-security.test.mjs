@@ -69,7 +69,7 @@ test('OAuth consent shows exact scopes in Hebrew and English; durable grants rot
       headers:{authorization:'Bearer '+grant.access_token,'content-type':'application/json'},
       body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})});
     assert.equal(catalog.status,200);
-    assert.equal((await catalog.json()).result.tools.length,22);
+    assert.equal((await catalog.json()).result.tools.length,24);
     const rotate=()=>post('/oauth/token',{grant_type:'refresh_token',client_id:client,
       refresh_token:grant.refresh_token,resource:publicOrigin+'/mcp'},true);
     const rotations=await Promise.all([rotate(),rotate()]);

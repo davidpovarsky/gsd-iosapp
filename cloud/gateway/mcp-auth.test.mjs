@@ -54,7 +54,7 @@ async function fixture(t) {
 test('MCP descriptors declare required OAuth scopes at both supported metadata locations',async t=>{
   const f=await fixture(t),g=await f.grant();
   const listed=await f.rpc('tools/list',{},g.access_token);
-  assert.equal(listed.status,200);assert.equal(listed.value.result.tools.length,22);
+  assert.equal(listed.status,200);assert.equal(listed.value.result.tools.length,24);
   for(const tool of listed.value.result.tools) {
     const scopes=tool.annotations.readOnlyHint?['gsd.read']:['gsd.read','gsd.write'];
     assert.deepEqual(tool.securitySchemes,[{type:'oauth2',scopes}]);
