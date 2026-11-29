@@ -752,3 +752,12 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - [ ] Validate unchanged Core1333/SDK evidence against the final consumed source/dependency/toolchain closure, with truthful execution attribution.
 - [ ] Qualify the clean iPad workspace against the same original gesture and canonical assertions, then complete the four native configurations, real cloud/Hanlin paths and both Share cases with all eight original assertions.
 - [ ] Review all original phone/tablet English/Hebrew images, seal complete source/product/runtime evidence, and hand the final gate to the signing/TestFlight owner. No final acceptance or release is claimed by this pin commit.
+
+## Rich task/reminder content — 2026-11-29
+
+- Owner: GSD app agent; Asana1220994920621397; branch feat/gsd-rich-content-20261129 from released source plus delivery docs8362c8df.
+- [x] Inspect actual model/editor/store/wire/reminder flows and original SDK API; freeze optional richContent string/absent-empty wire contract.
+- [x] Write behavior-first compatibility tests using existing baseline APIs (backup and remote decode).
+- [ ] Execute focused baseline red, implement persistence/host/editor/AI actions, and execute focused green.
+- [ ] Coordinator native iPhone/iPad English/Hebrew + existing regression/release gates and TestFlight.
+- Resuming from here: original SDK owner implements shared document renderer/editor; root owns cloud paths and native budgets. GSD reminders use Task content and existing scoped task-open path. No SDK install, simulator, archive or release performed by this checkpoint.

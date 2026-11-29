@@ -77,3 +77,23 @@ Acceptance:
 - Root runner must compile, run the declared tests and native UI acceptance before release. No build/upload is claimed by this source implementation lane.
 
 Out of scope for this lane: shared TaskVisualizationKit implementation, production account changes, build-number allocation, SDK update and TestFlight publication (owned by coordinator).
+
+## Task and reminder rich content — 2026-11-29
+
+The owner approved full implementation and TestFlight delivery for both apps, including original Hanlin SDK reuse. This non-trivial extension follows that standing approval. The GSD app-code owner implements this host; the coordinator owns cloud deployment and release; the SDK owner supplies the original renderer/editor.
+
+Goal: a task's own content, including a task opened from its reminder, contains mixed text, cards, checklists, editable tables, charts and forms rendered by the original Hanlin SDK. The existing five collection views stay available. GSD reminders are notifications of canonical Task records, not a separate content model.
+
+Input/output: optional Task.richContent stores the SDK's versioned JSON as an opaque string, preserving GSDModel's zero-dependency boundary. description remains the readable legacy/search/notification fallback. SQLite migration adds the same nullable field to active, archived and deleted tasks. Backups and sync carry the document and interactive state. Wire rich_content absent preserves a known document, empty explicitly clears, and nonempty carries exact JSON. Queued pushes read the live row's content pair so old queued payloads cannot strip newer rich data.
+
+Manual composition uses the original SDK's friendly insertion/editor controls and live renderer. The main task editor owns a draft until Save; content participates in change/discard/undo behavior and stale-row merging. Original SDK action callbacks are bound to the current task identity and an explicit action allowlist, then use TaskStore for completion, snooze, priority and timer actions. Opening a reminder uses the existing account/dataset-validated route to that same content. AI tools author mixed SDK source through the host, with original SDK validation and existing user approval policy.
+
+Constraints: offline-first; no second task database or renderer; no raw JSON required in the UI; no copied upstream components; original SDK pinned; unsupported/malformed/future rich documents remain intact with legacy fallback; existing plain notes migrate lazily without changing text; no native job or cleanup outside coordinator resource ownership. Source/state/document bounds come from the original SDK constants.
+
+Edge cases: old backups and old databases; absent versus explicit empty wire fields; concurrent completion/notes edits; a deleted task while an editor is open; task duplication/recurrence with independent rich state; invalid document/version; legacy notes-only edits; wrong-document and unsupported actions; saved/archive/trash transitions; notification tap after account change.
+
+Acceptance and verification:
+- Model/store/wire tests prove migration, byte-preserving JSON round trips, whole content-pair merging, disk reopen, outbox, backup, archive/trash restore, and reminder metadata retention.
+- Agent tests prove valid original SDK document generation, AI author/edit, canonical actions, identity/action rejection and bounds without mutating a task on validation failure.
+- Native iPhone/iPad English/Hebrew scenarios insert/edit mixed content through friendly controls, interact, save/reopen, launch from the actual task/reminder route, and verify canonical completion. Existing collection/native/system gates remain mandatory.
+- Coordinator integrates the exact SDK revision and host commit, executes required native/release gates, signs and uploads the new TestFlight build. No release success is inferred from source edits.
