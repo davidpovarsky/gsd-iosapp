@@ -50,7 +50,7 @@ struct SavedEditorView: View {
                     .listRowBackground(Surface.surface)
                 if target.isNotes {
                     if richContent == nil { notesSection }
-                    TaskRichContentSection(taskID: target.task.id, isExistingTask: true, isSaved: true,
+                    TaskRichContentSection(taskID: target.task.id, isExistingTask: true, isSaved: true, openedAs: target.task,
                         richContent: $richContent, description: $notes, isEditorPresented: $showingRichEditor)
                 } else { returnSection }
             }

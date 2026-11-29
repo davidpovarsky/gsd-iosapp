@@ -178,7 +178,7 @@ struct TaskEditorView: View {
                             }
                         }
                         TaskRichContentSection(taskID: editingTaskID, isExistingTask: original != nil,
-                            isSaved: original?.isSaved ?? false, richContent: $richContent,
+                            isSaved: original?.isSaved ?? false, openedAs: original, richContent: $richContent,
                             description: $description, isEditorPresented: $showingRichEditor)
                         linksSection
                         dueDateSection

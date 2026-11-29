@@ -188,4 +188,21 @@ struct GSDRichContentTests {
                 "A renderer-local table save must not create a task or invoke canonical task actions")
     }
 
+    @Test func anUntouchedOldEditorCannotOverwriteNewerSyncedContentWhenCompleting() async throws {
+        let store = try store()
+        let document = try actionDocument(taskID: "stale-body")
+        let opened = try GSDRichContent.applying(document, to: task("stale-body"))
+        try await store.create(opened)
+        let current = try #require(try await store.fetchTask(id: opened.id))
+        let newer = try GSDRichContent.replacing(task: current, source: "Newer synced content",
+                                                 plainText: "Newer synced content")
+        try await store.save(newer)
+        let event = try action("complete", document: document)
+        _ = try await GSDTaskRichContentActions(store: store)
+            .perform(event, document: document, taskID: opened.id, openedAs: opened)
+        let result = try #require(try await store.fetchTask(id: opened.id))
+        #expect(result.completed)
+        #expect(result.richContent == newer.richContent && result.description == newer.description)
+    }
+
 }

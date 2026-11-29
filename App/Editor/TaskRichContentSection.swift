@@ -12,6 +12,7 @@ struct TaskRichContentSection: View {
     let taskID: String
     let isExistingTask: Bool
     var isSaved = false
+    var openedAs: GSDModel.Task? = nil
     @Binding var richContent: String?
     @Binding var description: String
     @Binding var isEditorPresented: Bool
@@ -104,12 +105,14 @@ struct TaskRichContentSection: View {
         }
         if GSDRichContent.isLocalStateCommit(action) {
             return try await GSDTaskRichContentActions(store: store)
-                .perform(action, document: document, taskID: taskID)
+                .perform(action, document: document, taskID: taskID, openedAs: openedAs)
         }
         guard isExistingTask else { throw GSDRichContentError.missingTask }
         let result = try await GSDTaskRichContentActions(store: store)
-            .perform(action, document: document, taskID: taskID)
-        try accept(document)
+            .perform(action, document: document, taskID: taskID, openedAs: openedAs)
+        if case .object(let metadata) = result, metadata["contentSaved"] == .bool(true) {
+            try accept(document)
+        }
         return result
     }
 }

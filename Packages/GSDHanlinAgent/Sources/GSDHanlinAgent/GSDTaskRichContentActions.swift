@@ -11,8 +11,9 @@ public struct GSDTaskRichContentActions {
     public init(store: TaskStore) { self.store = store }
 
     public func perform(_ action: PresentationAction, document: HanlinRichDocument,
-                        taskID: String) async throws -> PresentationValue {
+                        taskID: String, openedAs: GSDModel.Task? = nil) async throws -> PresentationValue {
         try GSDRichContent.validate(action: action, document: document, taskID: taskID)
+        if let openedAs, openedAs.id != taskID { throw GSDRichContentError.invalidAction }
         if GSDRichContent.isLocalStateCommit(action) {
             return .object(["accepted": .bool(true), "scope": .string("document")])
         }
@@ -22,9 +23,20 @@ public struct GSDTaskRichContentActions {
         }
         guard let original = try await store.fetchTask(id: taskID) else { throw GSDRichContentError.missingTask }
         guard actionID == "save_content" || !original.isSaved else { throw GSDRichContentError.savedTask }
-        let edited = try GSDRichContent.applying(document, to: original)
-        if edited != original {
-            guard try await store.saveEdits(edited, openedAs: original) else { throw GSDRichContentError.missingTask }
+        // Unchanged content in an old editor must not replace a newer cloud body
+        // merely because the user completed, snoozed or started this task's timer.
+        let baseline = openedAs ?? original
+        let baselineDocument = try GSDRichContent.document(for: baseline)
+        let normalizedBaseline = try baselineDocument.updatingSnapshot(baselineDocument.snapshot)
+        let normalized = try document.updatingSnapshot(document.snapshot)
+        let contentChanged = normalized != normalizedBaseline
+        if contentChanged {
+            if original.richContent != baseline.richContent {
+                // Preserve an unsupported newer body until an explicit clear.
+                _ = try GSDRichContent.document(for: original)
+            }
+            let edited = try GSDRichContent.applying(normalized, to: baseline)
+            guard try await store.saveEdits(edited, openedAs: baseline) else { throw GSDRichContentError.missingTask }
         }
         guard let current = try await store.fetchTask(id: taskID) else { throw GSDRichContentError.missingTask }
         switch actionID {
@@ -38,6 +50,7 @@ public struct GSDTaskRichContentActions {
         case "stop_timer": try await store.stopTimer(current)
         default: throw GSDRichContentError.invalidAction
         }
-        return .object(["taskID": .string(taskID), "action": .string(actionID), "saved": .bool(true)])
+        return .object(["taskID": .string(taskID), "action": .string(actionID), "saved": .bool(true),
+                        "contentSaved": .bool(contentChanged)])
     }
 }
