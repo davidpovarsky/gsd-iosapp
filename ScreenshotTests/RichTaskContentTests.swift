@@ -140,7 +140,10 @@ final class RichTaskContentTests: XCTestCase {
         let add = app.buttons["hanlin-rich-document-add"]
         waitForFrame(add)
         let scroll = app.scrollViews["task-rich-editor-scroll"]
-        for _ in 0..<16 where !isHittable(add) { scroll.swipeDown() }
+        for _ in 0..<16 {
+            if isHittable(add) { break }
+            scroll.swipeDown()
+        }
         XCTAssertTrue(isHittable(add)); add.tap()
         let choice = app.buttons["hanlin-rich-template-\(template)"]
         XCTAssertTrue(choice.waitForExistence(timeout: 5)); choice.tap()
@@ -192,7 +195,8 @@ final class RichTaskContentTests: XCTestCase {
         if expand.exists && !isHittable(target) { expand.tap() }
         let root = container == "task-rich-editor" ? app.scrollViews["task-rich-editor-scroll"] : element(app, container)
         waitForFrame(root)
-        for _ in 0..<28 where !isHittable(target) {
+        for _ in 0..<28 {
+            if isHittable(target) { break }
             root.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.36))
                 .press(forDuration: 0.05, thenDragTo: root.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)))
         }
