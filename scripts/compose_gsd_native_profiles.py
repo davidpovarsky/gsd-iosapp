@@ -2,6 +2,7 @@
 """Compose four bounded original profiles; partial or unreviewed evidence never passes fully."""
 from __future__ import annotations
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -17,7 +18,7 @@ def sha(path):
 
 
 def compose(binding, receipts, visual=None):
-    profiles, devices, evidence = set(), set(), []
+    profiles, devices, evidence, runs = set(), set(), [], []
     visual_rows = visual.get("reviews", []) if visual else []
     if visual and ({(v["family"], v["language"]) for v in visual_rows} != EXPECTED or len(visual_rows) != 4):
         raise ValueError("Visual review must cover exactly all four profiles")
@@ -74,11 +75,15 @@ def compose(binding, receipts, visual=None):
         evidence.append({"family": profile[0], "language": profile[1], "controllerReceipt": str(path),
                          "controllerReceiptSHA256": sha(path), "actualDeviceId": receipt["actualDeviceId"],
                          "caseCount": len(expected), "screenshots": images, "visualReviewPassed": visual_passed})
+        runs.append({**run, "source_sha": binding["sourceSHA"],
+                     "controller_receipt_sha256": sha(path)})
         tests += len(expected)
     if profiles != EXPECTED or tests != 13:
         raise ValueError("Full original acceptance requires all four profiles and exactly thirteen cases")
     return {"sourceSHA": binding["sourceSHA"], "sdkRevision": binding["sdkRevision"],
-            "profile": "native-release-composed", "nativeTestsPassed": True,
+            "profile": "native-release", "nativeTestsPassed": True,
+            "composition": "four-bounded-original-native-profiles", "runs": runs,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
             "verifiedTestExecutions": tests, "skippedTests": 0, "profiles": evidence,
             "originalTimeAllowancesAndAssertionsUnchanged": True,
             "visualReviewPassed": bool(visual), "passed": bool(visual)}
