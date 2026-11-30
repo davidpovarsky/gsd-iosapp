@@ -73,6 +73,7 @@ final class RichTaskContentTests: XCTestCase {
         app.buttons["hanlin-rich-insert-confirm"].tap()
         XCTAssertTrue(app.buttons["hanlin-rich-insert-confirm"].waitForNonExistence(timeout: 5))
         app.buttons["task-rich-editor-done"].tap()
+        XCTAssertTrue(element(app, "task-rich-editor").waitForNonExistence(timeout: 5))
         app.buttons["editor-save"].tap()
         XCTAssertTrue(element(app, "task-editor").waitForNonExistence(timeout: 5))
         let activeCard = app.descendants(matching: .any).matching(NSPredicate(
