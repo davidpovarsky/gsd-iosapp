@@ -108,9 +108,13 @@ def main() -> None:
                         help="Run only localized Hanlin/ChatGPT UI; no live cloud fixtures")
     parser.add_argument("--family", choices=("iPhone", "iPad"),
                         help="Run one family as partial evidence; never emits full acceptance")
+    parser.add_argument("--language", choices=("en", "he"),
+                        help="Run one language as partial evidence; never emits full acceptance")
     parser.add_argument("--runtime-build", help="Require this exact installed iOS simulator build")
     args = parser.parse_args()
     families = (args.family,) if args.family else ("iPhone", "iPad")
+    languages = (args.language,) if args.language else ("en", "he")
+    partial = bool(args.family or args.language)
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     candidates = list((args.derived_data / "Build/Products").glob("*.xctestrun"))
@@ -131,7 +135,7 @@ def main() -> None:
     receipts = []
     receipt_path = output / "native-ui-receipt.json"
     for family in families:
-        for language in ("en", "he"):
+        for language in languages:
             name = family.lower() + "-" + language
             folder = output / name
             folder.mkdir(exist_ok=True)
@@ -209,17 +213,17 @@ def main() -> None:
                     receipt.update(passed=False, cleanupErrors=cleanup_errors)
                 receipt_path.write_text(json.dumps({"passed": all(r["passed"] for r in receipts) and len(receipts) == 4,
                     "timestamp": datetime.now(timezone.utc).isoformat(),
-                    "profile": "native-release-partial" if args.family else ("chatgpt-settings" if args.ai_settings_only else "native-release"),
+                    "profile": "native-release-partial" if partial else ("chatgpt-settings" if args.ai_settings_only else "native-release"),
                     "selectedFamilies": list(families), "runs": receipts}, indent=2) + "\n")
                 if cleanup_errors:
                     raise RuntimeError("Profile diagnostics or simulator cleanup failed: " + name)
-            marker = "GSD_NATIVE_UI_PARTIAL_PASS" if args.family else ("GSD_AI_SETTINGS_UI_PASS" if args.ai_settings_only else "GSD_NATIVE_UI_PASS")
+            marker = "GSD_NATIVE_UI_PARTIAL_PASS" if partial else ("GSD_AI_SETTINGS_UI_PASS" if args.ai_settings_only else "GSD_NATIVE_UI_PASS")
             if not receipt["passed"]:
                 marker = marker.removesuffix("PASS") + "FAIL"
             print(marker, name, flush=True)
     if not all(r["passed"] for r in receipts):
         raise RuntimeError("One or more required UI profiles failed; full acceptance is rejected")
-    marker = "GSD_NATIVE_UI_SELECTED_FAMILY_PASS" if args.family else ("GSD_AI_SETTINGS_UI_ALL_FOUR_PASS" if args.ai_settings_only else "GSD_NATIVE_UI_ALL_FOUR_PASS")
+    marker = "GSD_NATIVE_UI_SELECTED_PROFILES_PASS" if args.language else ("GSD_NATIVE_UI_SELECTED_FAMILY_PASS" if args.family else ("GSD_AI_SETTINGS_UI_ALL_FOUR_PASS" if args.ai_settings_only else "GSD_NATIVE_UI_ALL_FOUR_PASS"))
     print(marker, flush=True)
 
 if __name__ == "__main__":
