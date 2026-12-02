@@ -1,0 +1,69 @@
+{
+  "phase": "baseline",
+  "verification": "FAIL",
+  "interpretation": "Expected baseline defects reproduced",
+  "test_returncode": 1,
+  "elapsed_seconds": 9.935521125793457,
+  "command": [
+    "xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-3056324-source05-f798ad97/build-cache/baseline/package",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-3056324-source05-f798ad97/build-cache/baseline/swiftpm",
+    "--cache-path",
+    "/Users/m1/builds/gsd-3056324-source05-f798ad97/build-cache/swiftpm-cache",
+    "--config-path",
+    "/Users/m1/builds/gsd-3056324-source05-f798ad97/build-cache/swiftpm-config",
+    "--jobs",
+    "2",
+    "--xunit-output",
+    "/Users/m1/builds/gsd-3056324-source05-f798ad97/evidence/baseline/tests.xml",
+    "--filter",
+    "WatchOutboxFailureAtomicityTests"
+  ],
+  "input_manifest": [
+    {
+      "path": "GSDKit/Sources/GSDModel/Quadrant.swift",
+      "bytes": 1505,
+      "sha256": "fce5fa0f44998750480da2914031203357f95b233080f65fc8b528a8199e3575",
+      "git_blob": "d7fd3a338546a48a44987365cd8e39c39681d902"
+    },
+    {
+      "path": "GSDKit/Sources/GSDSnapshot/WatchAccountScope.swift",
+      "bytes": 2094,
+      "sha256": "d7f620c8cd6c3d1b2e0b80082acea8cbbbe8adb5d107fb6ea480ef9f6dc74feb",
+      "git_blob": "340ec331a9121a4773881dd037939da6b56e38a7"
+    },
+    {
+      "path": "GSDKit/Sources/GSDSnapshot/WatchCommand.swift",
+      "bytes": 4058,
+      "sha256": "234a085578ade9b0cedb094f8cee94c5567e53f71b7ab34d0318e03fb2c7e6d1",
+      "git_blob": "96e9432baf253c4aa82f76a1f7595b7f2d949065"
+    },
+    {
+      "path": "GSDKit/Sources/GSDSnapshot/WatchOutbox.swift",
+      "bytes": 2624,
+      "sha256": "3599a4d50a72e8718698885324644a5e71292bfc95bc131da48dabe993b2581a",
+      "git_blob": "d9d0256d1b725b01bdc74dd1f96e21b7509769f5"
+    },
+    {
+      "path": "GSDKit/Tests/GSDSnapshotTests/WatchOutboxFailureAtomicityTests.swift",
+      "bytes": 7189,
+      "sha256": "1fe7e71b95d27f44c484003ecfd372b31b382d289351d919f4c3574391e975fa",
+      "git_blob": "c5dcc8535ad7396e27389552f587e44c8d166940"
+    }
+  ],
+  "source_adaptations": [],
+  "tests": [],
+  "total": 0,
+  "failed": 0,
+  "passed": 0,
+  "skipped": 0,
+  "runner_sha256": "d2bdca23efe06a57e0c1638900f9121151f0c439acda18df509532cde9f38e82",
+  "fixture_manifest_sha256": "c7b2ea9681a6383cf7cda7f4fcdefdc4ddb3357b4f105a433f5a30ea279b8089",
+  "log_sha256": "57ad1b565ab799b2b849227ca385b1cd3fbb9a521e86b9024e5f220c93fb7c22",
+  "xml_sha256": null,
+  "limitations": "Focused native Foundation library tests; no app, Watch runtime, simulator, network or release acceptance"
+}

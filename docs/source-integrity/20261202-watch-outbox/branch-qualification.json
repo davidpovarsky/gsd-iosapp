@@ -1,0 +1,103 @@
+{
+  "repository": "davidpovarsky/gsd-iosapp",
+  "classification": "CURRENT_PRODUCT_LIBRARY_FAILURE_ATOMICITY_HARDENING",
+  "observed_at": "2026-12-02T15:34:00Z",
+  "active_product_branch": "codex/rich-content-20261129",
+  "active_product_commit": "3056324348c5c568692f3786482f8f56544a1c3b",
+  "active_product_tree": "eae53f82046b94001e056fe2130cb03fa347b333",
+  "tree_entries": 1415,
+  "tree_truncated": false,
+  "local_tree_equivalent_commit": "36208eb1303a23d5b5d9dbe6f3ba0369c7af6d38",
+  "older_main": "f49934cb7e0b3f7e9b6aea677608f963f61c8e3d",
+  "refs": [
+    {
+      "name": "codex/rich-content-20261129",
+      "commit": {
+        "sha": "3056324348c5c568692f3786482f8f56544a1c3b",
+        "url": "https://api.github.com/repos/davidpovarsky/gsd-iosapp/commits/3056324348c5c568692f3786482f8f56544a1c3b"
+      },
+      "protected": false
+    },
+    {
+      "name": "main",
+      "commit": {
+        "sha": "f49934cb7e0b3f7e9b6aea677608f963f61c8e3d",
+        "url": "https://api.github.com/repos/davidpovarsky/gsd-iosapp/commits/f49934cb7e0b3f7e9b6aea677608f963f61c8e3d"
+      },
+      "protected": false
+    }
+  ],
+  "asana": [
+    {
+      "gid": "1220994920621397",
+      "name": "RICH02 — GSD: תוכן עשיר במשימות ובתזכורות, Store וכלי AI",
+      "completed": true,
+      "modified_at": "2026-11-30T12:49:49.043Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1220770501963372/task/1220994920621397",
+      "notes_excerpt": "רים החתומים להפצה עדיין לא נארזו ולא הועלו ל־TestFlight.\n\n2026-11-30 10:35 UTC — Final source checkpoint (still in progress): GSD 36208eb1 / canonical30563243 / original Hanlin630c now has14/21 original native UI cases PASS. EN iPad baseline3 controller f2833817 passed;28 original PNGs exported (23 phases plus5 original iPad navigation checkpoints), independent visual review in progress. Actual Catalyst build remains PASS. Remaining GSD: EN iPad rich2 and HE iPhone baseline3+rich2. Lorvex host-only viewport correction40247fdd / canonicald2d29b5e / tree318913c7 is published; exactly MobileTaskWorkspaceView.swift changed, original SDK/components/tests/assertions unchanged. Cold native build PASS85d987de, runtime66 MachO/56 bundles PASS cbeb3d9e, exact shared bridge5899e128. Fresh original HE iPhone six-case profile now active on25838BE2 (job086a5c5d), after measured admission; no final28 acceptance yet. Historical58336 EN6 stays historical and is not counted for40247. Successful GSD99D and failed Lor228D devices were retired only after verified proof preservation, receipts80d804a1/2542cdad; off-host custody7d5fbafc. Existing protected historical devices remain unchanged. New Lor40247 release preparation is being bound to actual source/runtime. No new distribution archive/export/Apple validation/upload has occurred; both TestFlight delivery tasks remain open.\n\n2026-11-30 11:45 UTC — Root verified final GSD native acceptance: original strict21/21 PASS, 0 failures/0 skips, original four EN/HE iPhone/iPad profile/visual maps, exact shipping local36208eb1/canonical30563243/treeeae53f82/SDK630c. native21.json SHA102012370968d8a2229d0e1195455c45f9ed57a2821e7e945bb876a944077cca. Actual Catalyst compile/product proof PASS01d530cb/5351ecde. Native cloud fixture uniqueness remains explicitly unproven; separate production HTTP acceptance remains PASS. Successful4072 simulator retired only after exact offhost/visual/native evidence, receiptbc81c479; protected52 results/250 Products retained. Existing owner signing10 profiles PASScb7f1d08; exactASC checked11:36 both GSD4.1.0(51) and Lor1.0.0(173) absent4c9b4db3. GSD signed archive/export controller is being prepared/reviewed; NO distribution archive/export/Apple validation/upload has yet occurred. Lor final28 remains open: source402 original HE Workspace/Matrix/Interaction passed, rich task full-form Save failed original line106. Preserved failure and2169-entry installed pair/state45bc616c. Isolated host-only diagnostic84 had a DEBUG missing-import compiler failure retained; minimal corrected diagnostic3ce built successfully11:43. Cause remains unclassified, diagnostic is outside acceptance and will not ship. Original900s/assertions/SDK remain unchanged.\n\n2026-11-30 12:20 UTC — GSD4.1.0(51) actual signed archive+original5target audit PASS12:13:42 (receipt1447b351; archiveaudit4013ec46), actual export+original signedIPA audit PASS12:16:57 (227a754b; IPAaudit4013ec46). Exact IPA50,258,543B SHA1e0f5858bd6e7a21acc0ecdea8e94f6f940757b40a7e0af8de26c46f0d54063e. Additive original9 Hanlin resource archive/IPA byte audit PASS509de163, binding frozenSDK630c. Actual Apple validate-app is now running jobdc296bb6a84c; NO upload or Apple processing success yet. Native strict21 and actual Catalyst remain passed. Lor trace-free one-file stable-item presentation correction reviewed by root+Hanlin11c20519, committed local2a297f8d and canonical9348db3a, exacttree75b9c9f9; rootpublication56559235. Original SDK, tests, assertions and900s limits unchanged; actual corrected native behavior and all28 remain pending. Root retired ONLY inactive diagnostic Intermediates/ModuleCache (1,743,843,328 allocatedB), preserving4893 Products,242 original source lists and all evidence/pins; retirement7b1f6652/offhostcustodyb2faae6e. Completed GSDRelease compiler leaves are now being qualified for similarly bounded retirement to fund Lor’s next cold build; no Release cleanup yet. Both delivery tasks remain open.\n\n2026-11-30 12:49 UTC — GSD4.1.0(51) DELIVERED. Apple exact build1a04912b-a40f-4f52-a7c8-b71f9cc15cfc is VALID and IN_BETA_TESTING; assigned and re-read in the existing GSD Owner Testing group (receiptb90af860). Original21 native cases/all required visuals, actualCatalyst, signed archive/export5-target audits and9 originalHanlin assets passed. Same IPA SHA1e0f5858 (50,258,543B) passed Apple validationa62fff79 and one upload1f2a38d8. Rootfinal16-proof delivery index SHA8700f0a72d708bdffee1fb4531650ae68f7cdf58ac2ce0f865943cddc75aa255. No new testers invited or external/public submission. GSD implementation and delivery tasks completed; Lorvex and combined parent/native task remain OPEN pending corrected-source original Save regression, all28 native acceptance and TestFlight173. Lor2a/9348 original native build/runtime66/56/SDK630c/trace-absence audit passed; no Lor UI success or delivery yet. Prior network-failed Asana update was read back unapplied; these completion flags were then successfully updated."
+    },
+    {
+      "gid": "1220994920605767",
+      "name": "RICH06 — GSD: מסירת התוכן העשיר ל־TestFlight",
+      "completed": true,
+      "modified_at": "2026-11-30T12:49:49.034Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1220770501963372/task/1220994920605767",
+      "notes_excerpt": "Owner: /root. New build after current50. Exact integrated SHA, native acceptance, 5 signed targets, archive/export/codesign/validation/upload, Apple VALID + IN_BETA_TESTING and existing GSD Owner Testing group. Preserve release evidence and SHA256. Completion requires observed availability.\n\n30.11.2026 01:22 Jerusalem — Actual ASC preflight confirmed existing GSD 4.1.0(50) VALID and proposed build51 absent; the existing GSD Owner Testing internal group belongs to app6838520892. Existing authorized signing helper and distribution identity passed; all5 GSD App Store profiles are valid through7Sep2027. Shared receipt31a07c51a9771fa0591fa480f61374136f77b056904b5d0a03948826f8b00511. No signed archive/export/Apple validation/upload has run for51. Final SDK/native acceptance and Catalyst gates remain prerequisites.\n\n2026-11-30 11:45 UTC — Root verified final GSD native acceptance: original strict21/21 PASS, 0 failures/0 skips, original four EN/HE iPhone/iPad profile/visual maps, exact shipping local36208eb1/canonical30563243/treeeae53f82/SDK630c. native21.json SHA102012370968d8a2229d0e1195455c45f9ed57a2821e7e945bb876a944077cca. Actual Catalyst compile/product proof PASS01d530cb/5351ecde. Native cloud fixture uniqueness remains explicitly unproven; separate production HTTP acceptance remains PASS. Successful4072 simulator retired only after exact offhost/visual/native evidence, receiptbc81c479; protected52 results/250 Products retained. Existing owner signing10 profiles PASScb7f1d08; exactASC checked11:36 both GSD4.1.0(51) and Lor1.0.0(173) absent4c9b4db3. GSD signed archive/export controller is being prepared/reviewed; NO distribution archive/export/Apple validation/upload has yet occurred. Lor final28 remains open: source402 original HE Workspace/Matrix/Interaction passed, rich task full-form Save failed original line106. Preserved failure and2169-entry installed pair/state45bc616c. Isolated host-only diagnostic84 had a DEBUG missing-import compiler failure retained; minimal corrected diagnostic3ce built successfully11:43. Cause remains unclassified, diagnostic is outside acceptance and will not ship. Original900s/assertions/SDK remain unchanged.\n\n2026-11-30 12:20 UTC — GSD4.1.0(51) actual signed archive+original5target audit PASS12:13:42 (receipt1447b351; archiveaudit4013ec46), actual export+original signedIPA audit PASS12:16:57 (227a754b; IPAaudit4013ec46). Exact IPA50,258,543B SHA1e0f5858bd6e7a21acc0ecdea8e94f6f940757b40a7e0af8de26c46f0d54063e. Additive original9 Hanlin resource archive/IPA byte audit PASS509de163, binding frozenSDK630c. Actual Apple validate-app is now running jobdc296bb6a84c; NO upload or Apple processing success yet. Native strict21 and actual Catalyst remain passed. Lor trace-free one-file stable-item presentation correction reviewed by root+Hanlin11c20519, committed local2a297f8d and canonical9348db3a, exacttree75b9c9f9; rootpublication56559235. Original SDK, tests, assertions and900s limits unchanged; actual corrected native behavior and all28 remain pending. Root retired ONLY inactive diagnostic Intermediates/ModuleCache (1,743,843,328 allocatedB), preserving4893 Products,242 original source lists and all evidence/pins; retirement7b1f6652/offhostcustodyb2faae6e. Completed GSDRelease compiler leaves are now being qualified for similarly bounded retirement to fund Lor’s next cold build; no Release cleanup yet. Both delivery tasks remain open.\n\n2026-11-30 12:49 UTC — GSD4.1.0(51) DELIVERED. Apple exact build1a04912b-a40f-4f52-a7c8-b71f9cc15cfc is VALID and IN_BETA_TESTING; assigned and re-read in the existing GSD Owner Testing group (receiptb90af860). Original21 native cases/all required visuals, actualCatalyst, signed archive/export5-target audits and9 originalHanlin assets passed. Same IPA SHA1e0f5858 (50,258,543B) passed Apple validationa62fff79 and one upload1f2a38d8. Rootfinal16-proof delivery index SHA8700f0a72d708bdffee1fb4531650ae68f7cdf58ac2ce0f865943cddc75aa255. No new testers invited or external/public submission. GSD implementation and delivery tasks completed; Lorvex and combined parent/native task remain OPEN pending corrected-source original Save regression, all28 native acceptance and TestFlight173. Lor2a/9348 original native build/runtime66/56/SDK630c/trace-absence audit passed; no Lor UI success or delivery yet. Prior network-failed Asana update was read back unapplied; these completion flags were then successfully updated."
+    },
+    {
+      "gid": "1221095307801080",
+      "name": "QL-11 — GSD Tasks: performance, stress & stability",
+      "completed": false,
+      "modified_at": "2026-12-02T14:36:10.410Z",
+      "url": "https://app.asana.com/1/1219597879016953/project/1220770501963372/task/1221095307801080",
+      "notes_excerpt": "Status: NOT_RUN; this is campaign registration, not test execution.\nOrder: 11/27.\nSource project: https://app.asana.com/0/1220770501963372/list\nRepositories: davidpovarsky/gsd-iosapp, davidpovarsky/task-visualization-kit\nSource tasks: https://app.asana.com/0/0/1220994920554000 ; https://app.asana.com/0/0/1220994920621397 ; https://app.asana.com/0/0/1220994920605767\nProduct focus: Thousands of tasks/reminders, Eisenhower and saved views, timers, rich Hanlin content, sync conflicts/offline, cloud MCP and background scheduling.\nExisting evidence/ownership: Coordinate same GSD/Lorvex native owner conv-03e23d8559944820bacf709f81ab6cde. GSD delivered51 noted; exact evidence required before reuse.\n\nAuthorized campaign 2026-12-02. Synthetic/disposable data only. Exactly one Apple QA simulator 2709CA8C-D112-46DD-8AE4-F5B58867EA8D; no foreign process/simulator changes. No fixed disk/RAM/load cutoff. Apple on Mac, independent Linux analysis/preparation on Google. One owner per check; reuse equivalent accepted evidence. Preserve original failures. PASS requires terminal assertions, exact source/binary, operation counts and raw evidence; separate app failure, harness failure, simulator limitation and physical-device gate. Archive closed evidence under dev_archive_crypt with verified SHA256/readback; retain local source until authorized retirement.\n\nCompletion: complete source+runtime coverage matrix; all available applicable checks terminal, mandatory external gates explicit; acceptance report with SHA/OS/toolchain, pass/fail/not-run counts, raw traces/xcresults, screenshots/video, performance metrics and unresolved defect queue. On terminal available scope, continue next project and return to blocked retests when original owner supplies fix."
+    }
+  ],
+  "source_findings": {
+    "public_library": {
+      "path": "GSDKit/Sources/GSDSnapshot/WatchOutbox.swift",
+      "blob": "d9d0256d1b725b01bdc74dd1f96e21b7509769f5",
+      "status": "Mutation-before-save still present at current product base"
+    },
+    "current_consumer": {
+      "path": "Watch/WatchModel.swift",
+      "blob": "32a7a8900aeba298b30583770061b5ec7c105681",
+      "status": "Already mitigates add/remove/drop by copy, try, publish only after success; guards preserved",
+      "locations": {
+        "remove": [
+          163,
+          167
+        ],
+        "add": [
+          191,
+          195
+        ],
+        "drop": [
+          263,
+          267
+        ]
+      }
+    },
+    "exposure": "No claim of an exposed current WatchModel runtime defect; repair hardens public library contract for all callers"
+  },
+  "references": [
+    "https://github.com/davidpovarsky/gsd-iosapp/tree/3056324348c5c568692f3786482f8f56544a1c3b",
+    "https://app.asana.com/0/0/1220994920605767"
+  ],
+  "instruction_notes": {
+    "read": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "README.md",
+      "coding-standards.md",
+      "tasks/lessons.md",
+      "tasks/todo.md (current/relevant checkpoint sections)"
+    ],
+    "absent_at_pinned_tree": [
+      "openwiki/quickstart.md",
+      "CONTRIBUTING.md",
+      "tasks/implementation-notes.md"
+    ],
+    "tier": "Standard bounded library correction; standing user and PRO-01 approval; no public interface or wire-format change"
+  }
+}

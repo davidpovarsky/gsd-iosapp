@@ -1,0 +1,202 @@
+{
+  "schema": "source-integrity-remediation-v1",
+  "finding": "ARCH-GSD-001",
+  "classification": "CURRENT_PRODUCT_LIBRARY_FAILURE_ATOMICITY_HARDENING",
+  "owner": "SOURCE-05",
+  "conversation_id": "conv-f798ad9722874d4bb242a6a119c5eb8a",
+  "generated_at": "2026-12-02T15:48:10.870990+00:00",
+  "repository": "davidpovarsky/gsd-iosapp",
+  "github_base": "3056324348c5c568692f3786482f8f56544a1c3b",
+  "github_base_tree": "eae53f82046b94001e056fe2130cb03fa347b333",
+  "local_tree_equivalent_base": "36208eb1303a23d5b5d9dbe6f3ba0369c7af6d38",
+  "publication_base_branch": "codex/rich-content-20261129",
+  "repair_branch": "source-integrity/gsd-f798ad97",
+  "product_context": "Asana states delivered build51; current WatchModel already guards all mutators. No claim of exposed current app runtime defect or new release.",
+  "changes": [
+    "WatchOutbox persists candidate commands before publishing memory",
+    "WatchModel comment only, executable bytes unchanged",
+    "11 additive native failure/compatibility tests and isolated dependency-free runner",
+    "repair/rollback/source/evidence documentation"
+  ],
+  "preservation": {
+    "status": "PASS",
+    "scope": "exact HEAD ancestry and complete tracked tree; excludes other refs, dirty/untracked workspace state and artifacts",
+    "github_base": "3056324348c5c568692f3786482f8f56544a1c3b",
+    "local_base": "36208eb1303a23d5b5d9dbe6f3ba0369c7af6d38",
+    "tree": "eae53f82046b94001e056fe2130cb03fa347b333",
+    "bundle": "/mnt/development/sqc-runs/conv-f798ad9722874d4bb242a6a119c5eb8a/source-05/gsd/preservation/gsd-36208eb-head.bundle",
+    "bundle_bytes": 79549710,
+    "bundle_sha256": "cbaf7c04349ab48c17f66265cbfad52bcfd09da273d17b3c60146cf8a4adc6f3",
+    "restored_path": "/mnt/development/sqc-runs/conv-f798ad9722874d4bb242a6a119c5eb8a/source-05/gsd/preservation/restored",
+    "fsck": "PASS",
+    "tracked_paths": 1248,
+    "original_status_entries": 101,
+    "original_status_sha256": "34c63352999605724bc99bc4f526424bc18844883bbd355eb9669054922f7144",
+    "original_unchanged": true,
+    "source_path": "/mnt/development/sqc-runs/conv-f798ad9722874d4bb242a6a119c5eb8a/source-05/gsd/source",
+    "branch": "source-integrity/gsd-f798ad97",
+    "source_clean": true,
+    "created_at": "2026-12-02T15:36:54.822789+00:00",
+    "prior_attempt": "job_dfb35e6f7b4b stopped at output-directory permission before bundle creation; corrected only owned preservation directory ownership"
+  },
+  "native": {
+    "baseline_job": "job_57b5d62b7639",
+    "baseline": {
+      "executed": 11,
+      "expected_failures": 6,
+      "passes": 5,
+      "skips": 0,
+      "wrapper_initial_status": "FAIL: unsuffixed XML path not found; real execution preserved",
+      "reconciled": "PASS from exact terminal log and original suffixed XML"
+    },
+    "fixed_job": "job_3b66475061bb",
+    "fixed": {
+      "executed": 11,
+      "passes": 11,
+      "failures": 0,
+      "skips": 0
+    },
+    "apple_typecheck_job": "job_e52a78ea634e",
+    "apple_typecheck": "PASS both iOS27 arm64 and watchOS26 arm64_32; Swift6 strict concurrency; no diagnostics",
+    "toolchain": "Xcode27.0/27A266a, Swift6.4, macOS27.0/26A428",
+    "source_adaptations": [],
+    "input_manifest": [
+      {
+        "path": "GSDKit/Sources/GSDModel/Quadrant.swift",
+        "bytes": 1505,
+        "sha256": "fce5fa0f44998750480da2914031203357f95b233080f65fc8b528a8199e3575",
+        "git_blob": "d7fd3a338546a48a44987365cd8e39c39681d902"
+      },
+      {
+        "path": "GSDKit/Sources/GSDSnapshot/WatchAccountScope.swift",
+        "bytes": 2094,
+        "sha256": "d7f620c8cd6c3d1b2e0b80082acea8cbbbe8adb5d107fb6ea480ef9f6dc74feb",
+        "git_blob": "340ec331a9121a4773881dd037939da6b56e38a7"
+      },
+      {
+        "path": "GSDKit/Sources/GSDSnapshot/WatchCommand.swift",
+        "bytes": 4058,
+        "sha256": "234a085578ade9b0cedb094f8cee94c5567e53f71b7ab34d0318e03fb2c7e6d1",
+        "git_blob": "96e9432baf253c4aa82f76a1f7595b7f2d949065"
+      },
+      {
+        "path": "GSDKit/Sources/GSDSnapshot/WatchOutbox.swift",
+        "bytes": 2744,
+        "sha256": "d58a4555c28dc7337ef7a8de0fcde39fd8e2ced4183b341050e72a01c9bde479",
+        "git_blob": "231f43dfd967fd310b46bef7f7cb534cb902a022"
+      },
+      {
+        "path": "GSDKit/Tests/GSDSnapshotTests/WatchOutboxFailureAtomicityTests.swift",
+        "bytes": 7189,
+        "sha256": "1fe7e71b95d27f44c484003ecfd372b31b382d289351d919f4c3574391e975fa",
+        "git_blob": "c5dcc8535ad7396e27389552f587e44c8d166940"
+      }
+    ],
+    "runners": {
+      "baseline": "d2bdca23efe06a57e0c1638900f9121151f0c439acda18df509532cde9f38e82",
+      "fixed": "564b332c306b326002e77e8e1debebd05cce15ea85e2c404310baeb802aef45e",
+      "final_receipt_parser": "ffd59460cf2520434d8b5e8e16a9ded8ca54ef40dd39f75b728dc77d9954da17"
+    },
+    "final_parser_only_change": "Recognize SwiftPM tests-swift-testing.xml; validated against both original executions without native rerun"
+  },
+  "constraints": [
+    "original workspaces retained",
+    "no product/device data",
+    "no network/notifications/App Group/simulator/app launch",
+    "no full product suite or signing/release",
+    "no cross-process writer or storage fsync claim"
+  ],
+  "publication_status": "PENDING_PARENT_VERIFICATION",
+  "evidence": [
+    {
+      "path": "README.md",
+      "sha256": "fa2fc17993a5960027a10a17823dd53bb029b2cd1c0057a1b1de1ba1f5f37833",
+      "bytes": 7285
+    },
+    {
+      "path": "branch-qualification.json",
+      "sha256": "a2b6b439206aacddf5e5aa820b1e8f0ba4d0bdb0345180613b50616c3d1a656b",
+      "bytes": 14914
+    },
+    {
+      "path": "consumer-comment-receipt.json",
+      "sha256": "b77a1d1511994e3b3f3e97ed11344b273209e6ddb5f7c80d4c3b26c4a095b27c",
+      "bytes": 328
+    },
+    {
+      "path": "parser-verification.json",
+      "sha256": "b05af0b433b217b77b0fd17b8a97f8b7297df36c5092672d947b4bfd43c89e96",
+      "bytes": 5494
+    },
+    {
+      "path": "raw/apple-typecheck.json",
+      "sha256": "1506c7c9434fdbb12025b35910bcee466d2b8b6bf427e7075dd40a89949caa0c",
+      "bytes": 5599
+    },
+    {
+      "path": "raw/baseline/reconciliation.json",
+      "sha256": "2c00cf189c439d174007d3b8fd9d38c2c9e2869a0bf78fd4db35d02323bf2dde",
+      "bytes": 1863
+    },
+    {
+      "path": "raw/baseline/result.json",
+      "sha256": "735b7238199562e2b237e8db02a6f466a384a72cbdd5eb08c7f8bc600317b98e",
+      "bytes": 2602
+    },
+    {
+      "path": "raw/baseline/runner-v1.py",
+      "sha256": "d2bdca23efe06a57e0c1638900f9121151f0c439acda18df509532cde9f38e82",
+      "bytes": 5258
+    },
+    {
+      "path": "raw/baseline/swift-test.log",
+      "sha256": "57ad1b565ab799b2b849227ca385b1cd3fbb9a521e86b9024e5f220c93fb7c22",
+      "bytes": 8605
+    },
+    {
+      "path": "raw/baseline/tests-swift-testing.xml",
+      "sha256": "e11262e6690864d2d89c91f32080d4a219e439ccbc743c997f1fa7042698eba0",
+      "bytes": 2834
+    },
+    {
+      "path": "raw/completion-capacity.json",
+      "sha256": "8be1d4f54030a0e102cd915c6cee2e781b94699407c97925dd521f25a0f0e238",
+      "bytes": 249
+    },
+    {
+      "path": "raw/fixed/result.json",
+      "sha256": "5d39b68331c5365be084857051c912938bb590312043e528b31a138596d2217d",
+      "bytes": 4443
+    },
+    {
+      "path": "raw/fixed/runner-v2.py",
+      "sha256": "564b332c306b326002e77e8e1debebd05cce15ea85e2c404310baeb802aef45e",
+      "bytes": 6525
+    },
+    {
+      "path": "raw/fixed/swift-test.log",
+      "sha256": "7f17509b889075030608246cafeefd2ffdc4d2bf2d2f38cc9dfd157f93c08d3c",
+      "bytes": 2311
+    },
+    {
+      "path": "raw/fixed/tests-swift-testing.xml",
+      "sha256": "dad4f661eab8a6f91e7240f66ba8ef7952951d220804af5ccb49f816e10d0d7d",
+      "bytes": 1736
+    },
+    {
+      "path": "raw/preflight.json",
+      "sha256": "474b5c9734c58d24d8c1451cf934ec8f0731f6b471390bf865c33ef2c8a72d91",
+      "bytes": 2669
+    },
+    {
+      "path": "raw/transfer-layout.json",
+      "sha256": "58c68c780ca4b753d8c14fe789213664fa679853988cc855bddfe7a0af8c0eda",
+      "bytes": 1712
+    },
+    {
+      "path": "restore-receipt.json",
+      "sha256": "c6442e8e2fbd7147766331da0e3b7db411e6b2aa11b34d2d79e0c889218f00a0",
+      "bytes": 1278
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="TestResults" errors="0" tests="11" failures="10" skipped="0" time="0.0125925">
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="legacyAndScopedCommandsKeepTheirIdentity()" time="0.0054905" />
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="copyThenPublishConsumerGuardStillWorks()" time="0.005241458" />
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="successfulMutationsPreserveOrderAndRoundTrip()" time="0.005839583" />
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="missingRemovalStillReportsWriteFailure()" time="0.006658833" />
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="failedRemoveKeepsMemoryAndDisk()" time="0.011387792" >
+      <failure message="Expectation failed: outbox.commands == before (error)" />
+      <failure message="Expectation failed: outbox.unsent(excluding: [&quot;a&quot;]) == [command(&quot;b&quot;)] (error)" />
+    </testcase>
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="retryAfterFailedAddDoesNotDuplicate()" time="0.006922709" >
+      <failure message="Expectation failed: outbox.commands.map(\.id) == [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;] (error)" />
+    </testcase>
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="noMatchingAcknowledgementDoesNotWrite()" time="0.006002875" />
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="missingContainerDoesNotEnqueue()" time="0.011304167" >
+      <failure message="Expectation failed: outbox.commands.isEmpty (error)" />
+      <failure message="Expectation failed: outbox.unsent(excluding: []).isEmpty (error)" />
+    </testcase>
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="encodingFailureKeepsMemoryAndDisk()" time="0.012008875" >
+      <failure message="Expectation failed: outbox.commands == before (error)" />
+    </testcase>
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="failedAcknowledgementKeepsMemoryAndDisk()" time="0.011747125" >
+      <failure message="Expectation failed: outbox.commands == before (error)" />
+      <failure message="Expectation failed: outbox.unsent(excluding: [&quot;a&quot;]) == [command(&quot;b&quot;)] (error)" />
+    </testcase>
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="failedAddKeepsMemoryAndDisk()" time="0.012123833" >
+      <failure message="Expectation failed: outbox.commands == before (error)" />
+      <failure message="Expectation failed: outbox.unsent(excluding: [&quot;a&quot;]) == [command(&quot;b&quot;)] (error)" />
+    </testcase>
+  </testsuite>
+</testsuites>

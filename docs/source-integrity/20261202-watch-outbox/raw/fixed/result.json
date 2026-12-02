@@ -1,0 +1,137 @@
+{
+  "phase": "fixed",
+  "verification": "PASS",
+  "interpretation": "Fixed focused regression suite",
+  "test_returncode": 0,
+  "elapsed_seconds": 9.938731908798218,
+  "command": [
+    "xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-3056324-source05-f798ad97/build-cache/fixed/package",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-3056324-source05-f798ad97/build-cache/fixed/swiftpm",
+    "--cache-path",
+    "/Users/m1/builds/gsd-3056324-source05-f798ad97/build-cache/swiftpm-cache",
+    "--config-path",
+    "/Users/m1/builds/gsd-3056324-source05-f798ad97/build-cache/swiftpm-config",
+    "--jobs",
+    "2",
+    "--xunit-output",
+    "/Users/m1/builds/gsd-3056324-source05-f798ad97/evidence/fixed/tests.xml",
+    "--filter",
+    "WatchOutboxFailureAtomicityTests"
+  ],
+  "input_manifest": [
+    {
+      "path": "GSDKit/Sources/GSDModel/Quadrant.swift",
+      "bytes": 1505,
+      "sha256": "fce5fa0f44998750480da2914031203357f95b233080f65fc8b528a8199e3575",
+      "git_blob": "d7fd3a338546a48a44987365cd8e39c39681d902"
+    },
+    {
+      "path": "GSDKit/Sources/GSDSnapshot/WatchAccountScope.swift",
+      "bytes": 2094,
+      "sha256": "d7f620c8cd6c3d1b2e0b80082acea8cbbbe8adb5d107fb6ea480ef9f6dc74feb",
+      "git_blob": "340ec331a9121a4773881dd037939da6b56e38a7"
+    },
+    {
+      "path": "GSDKit/Sources/GSDSnapshot/WatchCommand.swift",
+      "bytes": 4058,
+      "sha256": "234a085578ade9b0cedb094f8cee94c5567e53f71b7ab34d0318e03fb2c7e6d1",
+      "git_blob": "96e9432baf253c4aa82f76a1f7595b7f2d949065"
+    },
+    {
+      "path": "GSDKit/Sources/GSDSnapshot/WatchOutbox.swift",
+      "bytes": 2744,
+      "sha256": "d58a4555c28dc7337ef7a8de0fcde39fd8e2ced4183b341050e72a01c9bde479",
+      "git_blob": "231f43dfd967fd310b46bef7f7cb534cb902a022"
+    },
+    {
+      "path": "GSDKit/Tests/GSDSnapshotTests/WatchOutboxFailureAtomicityTests.swift",
+      "bytes": 7189,
+      "sha256": "1fe7e71b95d27f44c484003ecfd372b31b382d289351d919f4c3574391e975fa",
+      "git_blob": "c5dcc8535ad7396e27389552f587e44c8d166940"
+    }
+  ],
+  "source_adaptations": [],
+  "tests": [
+    {
+      "name": "noMatchingAcknowledgementDoesNotWrite",
+      "class": "WatchOutboxFailureAtomicityTests",
+      "failed": false,
+      "skipped": false
+    },
+    {
+      "name": "missingContainerDoesNotEnqueue",
+      "class": "WatchOutboxFailureAtomicityTests",
+      "failed": false,
+      "skipped": false
+    },
+    {
+      "name": "failedRemoveKeepsMemoryAndDisk",
+      "class": "WatchOutboxFailureAtomicityTests",
+      "failed": false,
+      "skipped": false
+    },
+    {
+      "name": "missingRemovalStillReportsWriteFailure",
+      "class": "WatchOutboxFailureAtomicityTests",
+      "failed": false,
+      "skipped": false
+    },
+    {
+      "name": "failedAcknowledgementKeepsMemoryAndDisk",
+      "class": "WatchOutboxFailureAtomicityTests",
+      "failed": false,
+      "skipped": false
+    },
+    {
+      "name": "failedAddKeepsMemoryAndDisk",
+      "class": "WatchOutboxFailureAtomicityTests",
+      "failed": false,
+      "skipped": false
+    },
+    {
+      "name": "legacyAndScopedCommandsKeepTheirIdentity",
+      "class": "WatchOutboxFailureAtomicityTests",
+      "failed": false,
+      "skipped": false
+    },
+    {
+      "name": "copyThenPublishConsumerGuardStillWorks",
+      "class": "WatchOutboxFailureAtomicityTests",
+      "failed": false,
+      "skipped": false
+    },
+    {
+      "name": "retryAfterFailedAddDoesNotDuplicate",
+      "class": "WatchOutboxFailureAtomicityTests",
+      "failed": false,
+      "skipped": false
+    },
+    {
+      "name": "encodingFailureKeepsMemoryAndDisk",
+      "class": "WatchOutboxFailureAtomicityTests",
+      "failed": false,
+      "skipped": false
+    },
+    {
+      "name": "successfulMutationsPreserveOrderAndRoundTrip",
+      "class": "WatchOutboxFailureAtomicityTests",
+      "failed": false,
+      "skipped": false
+    }
+  ],
+  "total": 11,
+  "failed": 0,
+  "passed": 11,
+  "skipped": 0,
+  "runner_sha256": "564b332c306b326002e77e8e1debebd05cce15ea85e2c404310baeb802aef45e",
+  "test_evidence_format": "swift-testing-terminal-log",
+  "fixture_manifest_sha256": "c7b2ea9681a6383cf7cda7f4fcdefdc4ddb3357b4f105a433f5a30ea279b8089",
+  "log_sha256": "7f17509b889075030608246cafeefd2ffdc4d2bf2d2f38cc9dfd157f93c08d3c",
+  "xml_sha256": null,
+  "limitations": "Focused native Foundation library tests; no app, Watch runtime, simulator, network or release acceptance"
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="TestResults" errors="0" tests="11" failures="0" skipped="0" time="0.009593125">
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="failedRemoveKeepsMemoryAndDisk()" time="0.007043291" />
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="missingContainerDoesNotEnqueue()" time="0.006734625" />
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="missingRemovalStillReportsWriteFailure()" time="0.007317167" />
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="copyThenPublishConsumerGuardStillWorks()" time="0.007870042" />
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="encodingFailureKeepsMemoryAndDisk()" time="0.00816725" />
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="failedAddKeepsMemoryAndDisk()" time="0.007483708" />
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="legacyAndScopedCommandsKeepTheirIdentity()" time="0.007719459" />
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="noMatchingAcknowledgementDoesNotWrite()" time="0.006675166" />
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="failedAcknowledgementKeepsMemoryAndDisk()" time="0.007597584" />
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="retryAfterFailedAddDoesNotDuplicate()" time="0.008060833" />
+    <testcase classname="AtomicityTests.WatchOutboxFailureAtomicityTests" name="successfulMutationsPreserveOrderAndRoundTrip()" time="0.009189333" />
+  </testsuite>
+</testsuites>

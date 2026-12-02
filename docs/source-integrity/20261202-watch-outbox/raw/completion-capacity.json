@@ -1,0 +1,4 @@
+{
+  "at": "2026-12-02T15:46:03.102213+00:00",
+  "df": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk3s5   482797652 339506108  97307716    78% 4561427 973077160    0%   /System/Volumes/Data\n"
+}

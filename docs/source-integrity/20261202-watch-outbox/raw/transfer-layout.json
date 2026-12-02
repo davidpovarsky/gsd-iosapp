@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "owner_uid": 501,
+  "at": "2026-12-02T15:40:04.339003+00:00",
+  "root": "/Users/m1/builds/gsd-3056324-source05-f798ad97",
+  "paths": [
+    {
+      "path": "/Users/m1/builds/gsd-3056324-source05-f798ad97/source",
+      "owner_uid": 501,
+      "mtime": 1796226004.3386104
+    },
+    {
+      "path": "/Users/m1/builds/gsd-3056324-source05-f798ad97/build-cache",
+      "owner_uid": 501,
+      "mtime": 1796226000.6707745
+    },
+    {
+      "path": "/Users/m1/builds/gsd-3056324-source05-f798ad97/evidence",
+      "owner_uid": 501,
+      "mtime": 1796226000.670822
+    }
+  ],
+  "files": [
+    {
+      "path": "GSDKit/Sources/GSDModel/Quadrant.swift",
+      "sha256": "fce5fa0f44998750480da2914031203357f95b233080f65fc8b528a8199e3575",
+      "bytes": 1505
+    },
+    {
+      "path": "GSDKit/Sources/GSDSnapshot/WatchAccountScope.swift",
+      "sha256": "d7f620c8cd6c3d1b2e0b80082acea8cbbbe8adb5d107fb6ea480ef9f6dc74feb",
+      "bytes": 2094
+    },
+    {
+      "path": "GSDKit/Sources/GSDSnapshot/WatchCommand.swift",
+      "sha256": "234a085578ade9b0cedb094f8cee94c5567e53f71b7ab34d0318e03fb2c7e6d1",
+      "bytes": 4058
+    },
+    {
+      "path": "GSDKit/Sources/GSDSnapshot/WatchOutbox.swift",
+      "sha256": "3599a4d50a72e8718698885324644a5e71292bfc95bc131da48dabe993b2581a",
+      "bytes": 2624
+    },
+    {
+      "path": "GSDKit/Tests/GSDSnapshotTests/WatchOutboxFailureAtomicityTests.swift",
+      "sha256": "1fe7e71b95d27f44c484003ecfd372b31b382d289351d919f4c3574391e975fa",
+      "bytes": 7189
+    },
+    {
+      "path": "scripts/source_integrity/watch_outbox/run.py",
+      "sha256": "d2bdca23efe06a57e0c1638900f9121151f0c439acda18df509532cde9f38e82",
+      "bytes": 5258
+    }
+  ]
+}

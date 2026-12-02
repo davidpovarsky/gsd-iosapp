@@ -1,0 +1,142 @@
+{
+  "at": "2026-12-02T15:43:29.803073+00:00",
+  "status": "PASS",
+  "swift_language_mode": "6",
+  "scope": "unchanged actual four-file Foundation source closure, no adapters or linking",
+  "platforms": [
+    {
+      "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.0.sdk",
+      "target": "arm64-apple-ios27.0",
+      "commands": [
+        {
+          "command": [
+            "xcrun",
+            "swiftc",
+            "-swift-version",
+            "6",
+            "-strict-concurrency=complete",
+            "-sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.0.sdk",
+            "-target",
+            "arm64-apple-ios27.0",
+            "-module-cache-path",
+            "/Users/m1/builds/gsd-3056324-source05-f798ad97/build-cache/apple-typecheck/iphoneos/module-cache",
+            "-parse-as-library",
+            "-module-name",
+            "GSDModel",
+            "-emit-module",
+            "-emit-module-path",
+            "/Users/m1/builds/gsd-3056324-source05-f798ad97/build-cache/apple-typecheck/iphoneos/GSDModel.swiftmodule",
+            "/Users/m1/builds/gsd-3056324-source05-f798ad97/source/GSDKit/Sources/GSDModel/Quadrant.swift"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "xcrun",
+            "swiftc",
+            "-swift-version",
+            "6",
+            "-strict-concurrency=complete",
+            "-sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.0.sdk",
+            "-target",
+            "arm64-apple-ios27.0",
+            "-module-cache-path",
+            "/Users/m1/builds/gsd-3056324-source05-f798ad97/build-cache/apple-typecheck/iphoneos/module-cache",
+            "-parse-as-library",
+            "-module-name",
+            "GSDSnapshot",
+            "-typecheck",
+            "-I",
+            "/Users/m1/builds/gsd-3056324-source05-f798ad97/build-cache/apple-typecheck/iphoneos",
+            "/Users/m1/builds/gsd-3056324-source05-f798ad97/source/GSDKit/Sources/GSDSnapshot/WatchAccountScope.swift",
+            "/Users/m1/builds/gsd-3056324-source05-f798ad97/source/GSDKit/Sources/GSDSnapshot/WatchCommand.swift",
+            "/Users/m1/builds/gsd-3056324-source05-f798ad97/source/GSDKit/Sources/GSDSnapshot/WatchOutbox.swift"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/WatchOS.platform/Developer/SDKs/WatchOS27.0.sdk",
+      "target": "arm64_32-apple-watchos26.0",
+      "commands": [
+        {
+          "command": [
+            "xcrun",
+            "swiftc",
+            "-swift-version",
+            "6",
+            "-strict-concurrency=complete",
+            "-sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/WatchOS.platform/Developer/SDKs/WatchOS27.0.sdk",
+            "-target",
+            "arm64_32-apple-watchos26.0",
+            "-module-cache-path",
+            "/Users/m1/builds/gsd-3056324-source05-f798ad97/build-cache/apple-typecheck/watchos/module-cache",
+            "-parse-as-library",
+            "-module-name",
+            "GSDModel",
+            "-emit-module",
+            "-emit-module-path",
+            "/Users/m1/builds/gsd-3056324-source05-f798ad97/build-cache/apple-typecheck/watchos/GSDModel.swiftmodule",
+            "/Users/m1/builds/gsd-3056324-source05-f798ad97/source/GSDKit/Sources/GSDModel/Quadrant.swift"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "xcrun",
+            "swiftc",
+            "-swift-version",
+            "6",
+            "-strict-concurrency=complete",
+            "-sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/WatchOS.platform/Developer/SDKs/WatchOS27.0.sdk",
+            "-target",
+            "arm64_32-apple-watchos26.0",
+            "-module-cache-path",
+            "/Users/m1/builds/gsd-3056324-source05-f798ad97/build-cache/apple-typecheck/watchos/module-cache",
+            "-parse-as-library",
+            "-module-name",
+            "GSDSnapshot",
+            "-typecheck",
+            "-I",
+            "/Users/m1/builds/gsd-3056324-source05-f798ad97/build-cache/apple-typecheck/watchos",
+            "/Users/m1/builds/gsd-3056324-source05-f798ad97/source/GSDKit/Sources/GSDSnapshot/WatchAccountScope.swift",
+            "/Users/m1/builds/gsd-3056324-source05-f798ad97/source/GSDKit/Sources/GSDSnapshot/WatchCommand.swift",
+            "/Users/m1/builds/gsd-3056324-source05-f798ad97/source/GSDKit/Sources/GSDSnapshot/WatchOutbox.swift"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "path": "GSDKit/Sources/GSDModel/Quadrant.swift",
+      "sha256": "fce5fa0f44998750480da2914031203357f95b233080f65fc8b528a8199e3575"
+    },
+    {
+      "path": "GSDKit/Sources/GSDSnapshot/WatchAccountScope.swift",
+      "sha256": "d7f620c8cd6c3d1b2e0b80082acea8cbbbe8adb5d107fb6ea480ef9f6dc74feb"
+    },
+    {
+      "path": "GSDKit/Sources/GSDSnapshot/WatchCommand.swift",
+      "sha256": "234a085578ade9b0cedb094f8cee94c5567e53f71b7ab34d0318e03fb2c7e6d1"
+    },
+    {
+      "path": "GSDKit/Sources/GSDSnapshot/WatchOutbox.swift",
+      "sha256": "d58a4555c28dc7337ef7a8de0fcde39fd8e2ced4183b341050e72a01c9bde479"
+    }
+  ]
+}

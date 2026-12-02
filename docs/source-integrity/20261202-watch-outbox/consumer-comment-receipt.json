@@ -1,0 +1,7 @@
+{
+  "scope": "WatchModel comment only",
+  "before_git_blob": "32a7a8900aeba298b30583770061b5ec7c105681",
+  "before_sha256": "9e0d24d1a94ee05d53485955e39865e074fca623371b31898f37367b808844c9",
+  "after_sha256": "b1dbf4f8d286ecb22a9f27988d363ae281f9bc3fbee462ca8138f25c58e1084a",
+  "reverse_comment_normalization_matches": true
+}

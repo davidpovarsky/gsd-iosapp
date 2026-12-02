@@ -798,3 +798,19 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - Mandatory native auth/account/sync/deletion gate: 119/119 PASS, zero skips, at f5277f4. Its GuardedServer test double now allows exactly the new rich_content field, matching the real guarded backend; all existing version, conflict and session assertions remain intact. The opted-in cloud test used disposable accounts on the existing production baseline and does not prove rich production deployment.
 - Real iPhone evidence identified a nested-sheet lifetime defect. Rich presentation now belongs to the stable TaskEditor/SavedEditor roots, and the reserved new-task identity is State. The original SDK renderer was unchanged. The actual canonical action UI case passes after this fix; mixed-component and all four device/language lanes remain coordinator gates.
 - The simulator build and both existing compiled bundle/runtime entitlement audits pass for all five bundles at f5277f4, build 51, version 4.1.0. Receipts are retained under compiled-audit-f5277f4. Distribution archive, production rich cloud activation/readback, complete UI acceptance and TestFlight are still separate coordinator gates at this checkpoint.
+
+
+## SOURCE-05 WatchOutbox failure atomicity — 2026-12-02
+
+Standard scoped library repair; public signatures/wire format stay unchanged. Current product30563243 WatchModel already copy/try/publishes all three mutators, so current app exposure is mitigated. Keep those caller guards.
+
+- [x] Qualify current product branch from Asana release51 and exact GitHub/tree hashes.
+- [x] Preserve exact local-equivalent36208eb1 HEAD ancestry and full tracked tree; independently restore bundle and fsck before changes. Original dirty asset deletions remain untouched.
+- [x] Add11 focused behavior tests using synthetic filesystem fixtures; source remains baseline pending native RED.
+- [x] Native RED: six expected failure-atomicity failures and five compatibility passes, zero skips; exact source/tests and raw logs/XML retained.
+- [x] Persist candidate array before assigning commands; native GREEN11/11 zero skips and Swift6 iOS27/watchOS26 typechecks passed without diagnostics.
+- [x] Seal narrow change, hashes, raw evidence and rollback instructions for this commit; PRO-01 owns pending GitHub publication.
+
+Resuming from here: SOURCE-05 owns only WatchOutbox.swift, additive failure-atomicity tests, focused runner, this checkpoint and repair evidence. PRO-01 owns GitHub publication. No current product acceptance, release, device or full-suite claim.
+
+Result: all current WatchModel copy/try/publish guards remain; only its explanatory comment changes. The public library now commits memory after successful persistence. One baseline and one fixed execution; automatic Swift Testing XML suffix caused an initial parser failure, reconciled from exact named terminal results and later independently matched to original XML. Final parser validated read-only on both retained runs, no tests repeated. See docs/source-integrity/20261202-watch-outbox/README.md and report.json. Resuming from here: PRO-01 verifies current target branch and publishes exact tested source to a focused draft PR; no release or app/runtime acceptance claimed.

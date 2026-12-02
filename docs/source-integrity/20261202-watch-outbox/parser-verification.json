@@ -1,0 +1,162 @@
+{
+  "status": "PASS",
+  "scope": "actual final parser applied read-only to two existing executions; no Swift invocation",
+  "runner_sha256": "ffd59460cf2520434d8b5e8e16a9ded8ca54ef40dd39f75b728dc77d9954da17",
+  "parser_block_sha256": "eab306c4c8730f64ba88b20a3f9f5c43d3513f53684512eca80121bbb090f3b2",
+  "runs": [
+    {
+      "phase": "baseline",
+      "verified": true,
+      "tests": [
+        {
+          "name": "legacyAndScopedCommandsKeepTheirIdentity()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "copyThenPublishConsumerGuardStillWorks()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "successfulMutationsPreserveOrderAndRoundTrip()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "missingRemovalStillReportsWriteFailure()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "failedRemoveKeepsMemoryAndDisk()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": true,
+          "skipped": false
+        },
+        {
+          "name": "retryAfterFailedAddDoesNotDuplicate()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": true,
+          "skipped": false
+        },
+        {
+          "name": "noMatchingAcknowledgementDoesNotWrite()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "missingContainerDoesNotEnqueue()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": true,
+          "skipped": false
+        },
+        {
+          "name": "encodingFailureKeepsMemoryAndDisk()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": true,
+          "skipped": false
+        },
+        {
+          "name": "failedAcknowledgementKeepsMemoryAndDisk()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": true,
+          "skipped": false
+        },
+        {
+          "name": "failedAddKeepsMemoryAndDisk()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": true,
+          "skipped": false
+        }
+      ],
+      "total": 11,
+      "failed": 6,
+      "xml_sha256": "e11262e6690864d2d89c91f32080d4a219e439ccbc743c997f1fa7042698eba0",
+      "log_sha256": "57ad1b565ab799b2b849227ca385b1cd3fbb9a521e86b9024e5f220c93fb7c22",
+      "xml_matches_terminal_log": true
+    },
+    {
+      "phase": "fixed",
+      "verified": true,
+      "tests": [
+        {
+          "name": "failedRemoveKeepsMemoryAndDisk()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "missingContainerDoesNotEnqueue()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "missingRemovalStillReportsWriteFailure()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "copyThenPublishConsumerGuardStillWorks()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "encodingFailureKeepsMemoryAndDisk()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "failedAddKeepsMemoryAndDisk()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "legacyAndScopedCommandsKeepTheirIdentity()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "noMatchingAcknowledgementDoesNotWrite()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "failedAcknowledgementKeepsMemoryAndDisk()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "retryAfterFailedAddDoesNotDuplicate()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": false,
+          "skipped": false
+        },
+        {
+          "name": "successfulMutationsPreserveOrderAndRoundTrip()",
+          "class": "AtomicityTests.WatchOutboxFailureAtomicityTests",
+          "failed": false,
+          "skipped": false
+        }
+      ],
+      "total": 11,
+      "failed": 0,
+      "xml_sha256": "dad4f661eab8a6f91e7240f66ba8ef7952951d220804af5ccb49f816e10d0d7d",
+      "log_sha256": "7f17509b889075030608246cafeefd2ffdc4d2bf2d2f38cc9dfd157f93c08d3c",
+      "xml_matches_terminal_log": true
+    }
+  ]
+}
