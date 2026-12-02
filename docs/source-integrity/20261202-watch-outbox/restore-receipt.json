@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scope": "exact HEAD ancestry and complete tracked tree; excludes other refs, dirty/untracked workspace state and artifacts",
+  "github_base": "3056324348c5c568692f3786482f8f56544a1c3b",
+  "local_base": "36208eb1303a23d5b5d9dbe6f3ba0369c7af6d38",
+  "tree": "eae53f82046b94001e056fe2130cb03fa347b333",
+  "bundle": "/mnt/development/sqc-runs/conv-f798ad9722874d4bb242a6a119c5eb8a/source-05/gsd/preservation/gsd-36208eb-head.bundle",
+  "bundle_bytes": 79549710,
+  "bundle_sha256": "cbaf7c04349ab48c17f66265cbfad52bcfd09da273d17b3c60146cf8a4adc6f3",
+  "restored_path": "/mnt/development/sqc-runs/conv-f798ad9722874d4bb242a6a119c5eb8a/source-05/gsd/preservation/restored",
+  "fsck": "PASS",
+  "tracked_paths": 1248,
+  "original_status_entries": 101,
+  "original_status_sha256": "34c63352999605724bc99bc4f526424bc18844883bbd355eb9669054922f7144",
+  "original_unchanged": true,
+  "source_path": "/mnt/development/sqc-runs/conv-f798ad9722874d4bb242a6a119c5eb8a/source-05/gsd/source",
+  "branch": "source-integrity/gsd-f798ad97",
+  "source_clean": true,
+  "created_at": "2026-12-02T15:36:54.822789+00:00",
+  "prior_attempt": "job_dfb35e6f7b4b stopped at output-directory permission before bundle creation; corrected only owned preservation directory ownership"
+}

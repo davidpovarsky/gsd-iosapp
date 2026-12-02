@@ -1,0 +1,66 @@
+{
+  "observed_at": "2026-12-02T15:40:19.285840+00:00",
+  "uid": 501,
+  "commands": [
+    {
+      "command": [
+        "xcodebuild",
+        "-version"
+      ],
+      "rc": 0,
+      "stdout": "Xcode 27.0\nBuild version 27A266a\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcrun",
+        "swift",
+        "--version"
+      ],
+      "rc": 0,
+      "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "stderr": "swift-driver version: 1.168.6 "
+    },
+    {
+      "command": [
+        "sw_vers"
+      ],
+      "rc": 0,
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "df",
+        "-k",
+        "/Users/m1/builds/gsd-3056324-source05-f798ad97"
+      ],
+      "rc": 0,
+      "stdout": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   482797652 336385788 100428036    78% 4535503 1004280360    0%   /System/Volumes/Data\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "memory_pressure"
+      ],
+      "rc": 0,
+      "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 94467 \nPages purgeable: 2175 \nPages purged: 107933094 \n\nSwap I/O:\nSwapins: 23859254 \nSwapouts: 27661807 \n\nPage Q counts:\nPages active: 246929 \nPages inactive: 244292 \nPages speculative: 1629 \nPages throttled: 0 \nPages wired down: 206281 \n\nCompressor Stats:\nPages used by compressor: 221450 \nPages decompressed: 1732038062 \nPages compressed: 2587920760 \n\nFile I/O:\nPageins: 1777208852 \nPageouts: 7881479 \n\nSystem-wide memory free percentage: 57%\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/mac-storage",
+        "plan",
+        "--workspace",
+        "/Users/m1/builds/gsd-3056324-source05-f798ad97",
+        "--project",
+        "gsd-source05",
+        "--profile",
+        "watch-outbox-native"
+      ],
+      "rc": 0,
+      "stdout": "{\n  \"workspace\": \"/Users/m1/builds/gsd-3056324-source05-f798ad97\",\n  \"workspace_lock_key\": \"28eb04ff9dc0d58969b17ed9.workspace.lock\",\n  \"project\": \"gsd-source05\",\n  \"profile\": \"watch-outbox-native\",\n  \"job_key\": \"212ae6e03becd9fe71b280a4\",\n  \"package_key\": \"b0ce2a562aa6e1cfa648518d\",\n  \"derived\": \"/Users/m1/caches/managed/derived/212ae6e03becd9fe71b280a4\",\n  \"sources\": \"/Users/m1/caches/managed/sources/212ae6e03becd9fe71b280a4\",\n  \"packages\": \"/Users/m1/caches/managed/packages/b0ce2a562aa6e1cfa648518d\"\n}\n",
+      "stderr": ""
+    }
+  ]
+}

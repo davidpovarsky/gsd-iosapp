@@ -1,0 +1,94 @@
+Building for debugging...
+[Planning deferred tasks]
+[33 / 64]
+[34 / 65] GSDModel
+[38 / 101]
+[44 / 101]
+[49 / 101]
+[52 / 101]
+[53 / 101]
+[57 / 101]
+[59 / 101]
+[62 / 101]
+[65 / 101]
+[67 / 101]
+[68 / 101]
+[76 / 102] GSDSnapshot
+[77 / 102]
+[79 / 106] GSDModel
+[87 / 106] GSDSnapshot
+[96 / 107] AtomicityTests-product
+[97 / 112]
+[101 / 112] AtomicityTests-product
+[106 / 112] AtomicityTests-product
+[108 / 112] AtomicityTests-product
+Build complete! (7,69 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite WatchOutboxFailureAtomicityTests started.
+◇ Test failedAddKeepsMemoryAndDisk() started.
+◇ Test failedRemoveKeepsMemoryAndDisk() started.
+◇ Test missingContainerDoesNotEnqueue() started.
+◇ Test failedAcknowledgementKeepsMemoryAndDisk() started.
+◇ Test successfulMutationsPreserveOrderAndRoundTrip() started.
+◇ Test noMatchingAcknowledgementDoesNotWrite() started.
+◇ Test retryAfterFailedAddDoesNotDuplicate() started.
+◇ Test legacyAndScopedCommandsKeepTheirIdentity() started.
+◇ Test missingRemovalStillReportsWriteFailure() started.
+◇ Test encodingFailureKeepsMemoryAndDisk() started.
+◇ Test copyThenPublishConsumerGuardStillWorks() started.
+✔ Test copyThenPublishConsumerGuardStillWorks() passed after 0.005 seconds.
+✔ Test legacyAndScopedCommandsKeepTheirIdentity() passed after 0.005 seconds.
+✔ Test successfulMutationsPreserveOrderAndRoundTrip() passed after 0.005 seconds.
+✔ Test noMatchingAcknowledgementDoesNotWrite() passed after 0.006 seconds.
+✘ Test retryAfterFailedAddDoesNotDuplicate() recorded an issue at WatchOutboxFailureAtomicityTests.swift:105:9: Expectation failed: outbox.commands.map(\.id) == ["a", "b", "c"]
+↳ outbox.commands.map(\.id) == ["a", "b", "c"] → false
+↳   outbox.commands.map(\.id) → ["a", "b", "c", "c"]
+✔ Test missingRemovalStillReportsWriteFailure() passed after 0.006 seconds.
+✘ Test retryAfterFailedAddDoesNotDuplicate() failed after 0.006 seconds with 1 issue.
+✘ Test missingContainerDoesNotEnqueue() recorded an issue at WatchOutboxFailureAtomicityTests.swift:63:9: Expectation failed: outbox.commands.isEmpty
+↳ outbox.commands.isEmpty → false
+↳   outbox.commands → [GSDSnapshot.WatchCommand(id: "a", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-a"), accountScope: nil)]
+↳   isEmpty → false
+✘ Test failedAcknowledgementKeepsMemoryAndDisk() recorded an issue at WatchOutboxFailureAtomicityTests.swift:54:9: Expectation failed: outbox.commands == before
+↳ outbox.commands == before → false
+↳   outbox.commands → []
+↳   before → [GSDSnapshot.WatchCommand(id: "a", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-a"), accountScope: nil), GSDSnapshot.WatchCommand(id: "b", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-b"), accountScope: nil)]
+✘ Test failedRemoveKeepsMemoryAndDisk() recorded an issue at WatchOutboxFailureAtomicityTests.swift:54:9: Expectation failed: outbox.commands == before
+↳ outbox.commands == before → false
+↳   outbox.commands → [GSDSnapshot.WatchCommand(id: "a", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-a"), accountScope: nil)]
+↳   before → [GSDSnapshot.WatchCommand(id: "a", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-a"), accountScope: nil), GSDSnapshot.WatchCommand(id: "b", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-b"), accountScope: nil)]
+✘ Test failedRemoveKeepsMemoryAndDisk() recorded an issue at WatchOutboxFailureAtomicityTests.swift:55:9: Expectation failed: outbox.unsent(excluding: ["a"]) == [command("b")]
+↳ outbox.unsent(excluding: ["a"]) == [command("b")] → false
+↳   outbox.unsent(excluding: ["a"]) → []
+↳   [command("b")] → [GSDSnapshot.WatchCommand(id: "b", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-b"), accountScope: nil)]
+✘ Test missingContainerDoesNotEnqueue() recorded an issue at WatchOutboxFailureAtomicityTests.swift:64:9: Expectation failed: outbox.unsent(excluding: []).isEmpty
+↳ outbox.unsent(excluding: []).isEmpty → false
+↳   outbox.unsent(excluding: []) → [GSDSnapshot.WatchCommand(id: "a", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-a"), accountScope: nil)]
+↳   isEmpty → false
+✘ Test failedAddKeepsMemoryAndDisk() recorded an issue at WatchOutboxFailureAtomicityTests.swift:54:9: Expectation failed: outbox.commands == before
+↳ outbox.commands == before → false
+↳   outbox.commands → [GSDSnapshot.WatchCommand(id: "a", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-a"), accountScope: nil), GSDSnapshot.WatchCommand(id: "b", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-b"), accountScope: nil), GSDSnapshot.WatchCommand(id: "c", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-c"), accountScope: nil)]
+↳   before → [GSDSnapshot.WatchCommand(id: "a", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-a"), accountScope: nil), GSDSnapshot.WatchCommand(id: "b", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-b"), accountScope: nil)]
+✘ Test failedAcknowledgementKeepsMemoryAndDisk() recorded an issue at WatchOutboxFailureAtomicityTests.swift:55:9: Expectation failed: outbox.unsent(excluding: ["a"]) == [command("b")]
+↳ outbox.unsent(excluding: ["a"]) == [command("b")] → false
+↳   outbox.unsent(excluding: ["a"]) → []
+↳   [command("b")] → [GSDSnapshot.WatchCommand(id: "b", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-b"), accountScope: nil)]
+✘ Test missingContainerDoesNotEnqueue() failed after 0.011 seconds with 2 issues.
+✘ Test failedRemoveKeepsMemoryAndDisk() failed after 0.011 seconds with 2 issues.
+✘ Test encodingFailureKeepsMemoryAndDisk() recorded an issue at WatchOutboxFailureAtomicityTests.swift:78:9: Expectation failed: outbox.commands == before
+↳ outbox.commands == before → false
+↳   outbox.commands → [GSDSnapshot.WatchCommand(id: "a", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-a"), accountScope: nil), GSDSnapshot.WatchCommand(id: "b", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-b"), accountScope: nil), GSDSnapshot.WatchCommand(id: "invalid-date", issuedAt: , kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-invalid"), accountScope: nil)]
+↳   before → [GSDSnapshot.WatchCommand(id: "a", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-a"), accountScope: nil), GSDSnapshot.WatchCommand(id: "b", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-b"), accountScope: nil)]
+✘ Test failedAddKeepsMemoryAndDisk() recorded an issue at WatchOutboxFailureAtomicityTests.swift:55:9: Expectation failed: outbox.unsent(excluding: ["a"]) == [command("b")]
+↳ outbox.unsent(excluding: ["a"]) == [command("b")] → false
+↳   outbox.unsent(excluding: ["a"]) → [GSDSnapshot.WatchCommand(id: "b", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-b"), accountScope: nil), GSDSnapshot.WatchCommand(id: "c", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-c"), accountScope: nil)]
+↳   [command("b")] → [GSDSnapshot.WatchCommand(id: "b", issuedAt: 1970-01-01 00:01:40 +0000, kind: GSDSnapshot.WatchCommand.Kind.complete(taskID: "task-b"), accountScope: nil)]
+✘ Test failedAcknowledgementKeepsMemoryAndDisk() failed after 0.011 seconds with 2 issues.
+✘ Test failedAddKeepsMemoryAndDisk() failed after 0.012 seconds with 2 issues.
+✘ Test encodingFailureKeepsMemoryAndDisk() failed after 0.012 seconds with 1 issue.
+✘ Suite WatchOutboxFailureAtomicityTests failed after 0.012 seconds with 10 issues.
+✘ Test run with 11 tests in 1 suite failed after 0.012 seconds with 10 issues.
+Note: Some test targets reported failures:
+  - AtomicityTests (Swift Testing)

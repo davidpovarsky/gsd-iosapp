@@ -1,0 +1,54 @@
+Building for debugging...
+[Planning deferred tasks]
+[33 / 64]
+[34 / 65] GSDModel
+[39 / 101]
+[44 / 101]
+[49 / 101]
+[51 / 101]
+[53 / 101]
+[57 / 101]
+[59 / 101]
+[62 / 101]
+[65 / 101]
+[67 / 101]
+[68 / 101]
+[70 / 101] GSDModel
+[77 / 102]
+[79 / 106] GSDSnapshot
+[79 / 106] GSDModel
+[87 / 106] GSDSnapshot
+[96 / 107] AtomicityTests-product
+[97 / 112]
+[101 / 112] AtomicityTests-product
+[106 / 112] AtomicityTests-product
+[108 / 112] AtomicityTests-product
+Build complete! (8,40 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite WatchOutboxFailureAtomicityTests started.
+◇ Test failedAcknowledgementKeepsMemoryAndDisk() started.
+◇ Test successfulMutationsPreserveOrderAndRoundTrip() started.
+◇ Test missingRemovalStillReportsWriteFailure() started.
+◇ Test copyThenPublishConsumerGuardStillWorks() started.
+◇ Test failedRemoveKeepsMemoryAndDisk() started.
+◇ Test encodingFailureKeepsMemoryAndDisk() started.
+◇ Test noMatchingAcknowledgementDoesNotWrite() started.
+◇ Test legacyAndScopedCommandsKeepTheirIdentity() started.
+◇ Test retryAfterFailedAddDoesNotDuplicate() started.
+◇ Test failedAddKeepsMemoryAndDisk() started.
+◇ Test missingContainerDoesNotEnqueue() started.
+✔ Test noMatchingAcknowledgementDoesNotWrite() passed after 0.006 seconds.
+✔ Test missingContainerDoesNotEnqueue() passed after 0.006 seconds.
+✔ Test failedRemoveKeepsMemoryAndDisk() passed after 0.007 seconds.
+✔ Test missingRemovalStillReportsWriteFailure() passed after 0.007 seconds.
+✔ Test failedAcknowledgementKeepsMemoryAndDisk() passed after 0.007 seconds.
+✔ Test failedAddKeepsMemoryAndDisk() passed after 0.007 seconds.
+✔ Test legacyAndScopedCommandsKeepTheirIdentity() passed after 0.007 seconds.
+✔ Test copyThenPublishConsumerGuardStillWorks() passed after 0.007 seconds.
+✔ Test retryAfterFailedAddDoesNotDuplicate() passed after 0.008 seconds.
+✔ Test encodingFailureKeepsMemoryAndDisk() passed after 0.008 seconds.
+✔ Test successfulMutationsPreserveOrderAndRoundTrip() passed after 0.009 seconds.
+✔ Suite WatchOutboxFailureAtomicityTests passed after 0.009 seconds.
+✔ Test run with 11 tests in 1 suite passed after 0.009 seconds.

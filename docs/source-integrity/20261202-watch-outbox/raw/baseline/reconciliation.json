@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "scope": "Reconcile existing real baseline execution, no test rerun",
+  "tests_executed": 11,
+  "expected_failures": 6,
+  "compatibility_passes": 5,
+  "skips": 0,
+  "source_and_test_copies_verified": true,
+  "tests": [
+    {
+      "name": "copyThenPublishConsumerGuardStillWorks",
+      "failed": false,
+      "skipped": false
+    },
+    {
+      "name": "legacyAndScopedCommandsKeepTheirIdentity",
+      "failed": false,
+      "skipped": false
+    },
+    {
+      "name": "successfulMutationsPreserveOrderAndRoundTrip",
+      "failed": false,
+      "skipped": false
+    },
+    {
+      "name": "noMatchingAcknowledgementDoesNotWrite",
+      "failed": false,
+      "skipped": false
+    },
+    {
+      "name": "missingRemovalStillReportsWriteFailure",
+      "failed": false,
+      "skipped": false
+    },
+    {
+      "name": "retryAfterFailedAddDoesNotDuplicate",
+      "failed": true,
+      "skipped": false
+    },
+    {
+      "name": "missingContainerDoesNotEnqueue",
+      "failed": true,
+      "skipped": false
+    },
+    {
+      "name": "failedRemoveKeepsMemoryAndDisk",
+      "failed": true,
+      "skipped": false
+    },
+    {
+      "name": "failedAcknowledgementKeepsMemoryAndDisk",
+      "failed": true,
+      "skipped": false
+    },
+    {
+      "name": "failedAddKeepsMemoryAndDisk",
+      "failed": true,
+      "skipped": false
+    },
+    {
+      "name": "encodingFailureKeepsMemoryAndDisk",
+      "failed": true,
+      "skipped": false
+    }
+  ],
+  "raw_result_sha256": "735b7238199562e2b237e8db02a6f466a384a72cbdd5eb08c7f8bc600317b98e",
+  "log_sha256": "57ad1b565ab799b2b849227ca385b1cd3fbb9a521e86b9024e5f220c93fb7c22",
+  "original_wrapper_status": "FAIL: requested xUnit not emitted; actual Swift Testing terminal log preserved",
+  "corrected_runner_sha256": "564b332c306b326002e77e8e1debebd05cce15ea85e2c404310baeb802aef45e"
+}
