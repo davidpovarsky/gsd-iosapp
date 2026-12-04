@@ -559,13 +559,19 @@ public final class TaskStore {
 
     /// Set `snoozedUntil = now + preset`, clamped to the 1-year max (product spec §6.7).
     public func snooze(_ task: Task, by preset: SnoozePreset) async throws {
-        var t = try await repository.fetch(id: task.id) ?? task
-        let now = clock()
+        let mutationClock = clock
         let interval = min(preset.interval, FieldLimits.maxSnoozeInterval)
-        t.snoozedUntil = now.addingTimeInterval(interval)
-        t.updatedAt = now
-        try await upsertEnqueued(t, op: .update)
-        await refreshReminder(t)   // live impl schedules at snoozedUntil
+        let updated = try await mutateCurrentTask(
+            id: task.id, includingTaskGraph: false, stampUpdatedAt: false
+        ) { current, _ in
+            var updated = current
+            let now = mutationClock()
+            updated.snoozedUntil = now.addingTimeInterval(interval)
+            updated.updatedAt = now
+            return updated
+        }
+        guard let updated else { return }
+        await refreshReminder(updated)   // live impl schedules at snoozedUntil
     }
 
     /// Start a time-tracking entry; rejects a second concurrent timer (product spec §6.9).

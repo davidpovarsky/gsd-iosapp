@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-04T09:18:49.775924+00:00",
+  "base": "6950deb8dda1570eeb7f17f10b38da5e7b8c8e95",
+  "product_files": [
+    "GSDKit/Sources/GSDStore/TaskStore.swift"
+  ],
+  "beforeStoreSHA256": "048ace15069e720e6edd0b34368a38ea080dfa12e30427dd622cd7589bdd2710",
+  "afterStoreSHA256": "105db40dbf9a305e79319f66d3056f1512f25d7aff4b5312d25d7633d704bdd3",
+  "unchangedRepositorySHA256": "a8aec50374e6a7dfd904495a7d7b8aa6e318b039fb154a3cc56a005dcb4c1264",
+  "diff": "diff --git a/GSDKit/Sources/GSDStore/TaskStore.swift b/GSDKit/Sources/GSDStore/TaskStore.swift\nindex a50a390..5a54503 100644\n--- a/GSDKit/Sources/GSDStore/TaskStore.swift\n+++ b/GSDKit/Sources/GSDStore/TaskStore.swift\n@@ -559,13 +559,19 @@ public final class TaskStore {\n \n     /// Set `snoozedUntil = now + preset`, clamped to the 1-year max (product spec \u00a76.7).\n     public func snooze(_ task: Task, by preset: SnoozePreset) async throws {\n-        var t = try await repository.fetch(id: task.id) ?? task\n-        let now = clock()\n+        let mutationClock = clock\n         let interval = min(preset.interval, FieldLimits.maxSnoozeInterval)\n-        t.snoozedUntil = now.addingTimeInterval(interval)\n-        t.updatedAt = now\n-        try await upsertEnqueued(t, op: .update)\n-        await refreshReminder(t)   // live impl schedules at snoozedUntil\n+        let updated = try await mutateCurrentTask(\n+            id: task.id, includingTaskGraph: false, stampUpdatedAt: false\n+        ) { current, _ in\n+            var updated = current\n+            let now = mutationClock()\n+            updated.snoozedUntil = now.addingTimeInterval(interval)\n+            updated.updatedAt = now\n+            return updated\n+        }\n+        guard let updated else { return }\n+        await refreshReminder(updated)   // live impl schedules at snoozedUntil\n     }\n \n     /// Start a time-tracking entry; rejects a second concurrent timer (product spec \u00a76.9).\n"
+}

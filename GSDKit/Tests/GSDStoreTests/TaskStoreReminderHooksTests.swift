@@ -78,8 +78,11 @@ struct TaskStoreReminderHooksTests {
     }
     @Test func snoozeReschedules() async throws {
         let rec = RecordingReminderScheduler()
-        let store = try makeStore(rec)
-        try await store.snooze(task("a", due: now.addingTimeInterval(3600)), by: .oneHour)
+        let db = try AppDatabase.inMemory()
+        let store = try makeStore(rec, db: db)
+        let current = task("a", due: now.addingTimeInterval(3600))
+        try await GRDBTaskRepository(db).upsert(current)
+        try await store.snooze(current, by: .oneHour)
         #expect(rec.scheduleCancelCalls == [.schedule("a")])
     }
     @Test func completingRecurringSchedulesBothCancelAndSpawn() async throws {

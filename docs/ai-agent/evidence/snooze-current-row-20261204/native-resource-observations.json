@@ -1,0 +1,46 @@
+{
+  "red": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_e91e8a8af1d644e2b1f4c33d0ecbd0fe/script.py"
+    ],
+    "output": "{\n  \"at\": \"2026-12-04T09:13:45.928862+00:00\",\n  \"nativeProcessCount\": 0,\n  \"processes\": [],\n  \"swift\": \"Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\\nTarget: arm64-apple-macosx27.0.0\\n\",\n  \"disk\": \"Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\\n/dev/disk2s5   482797652 350990628  80582472    82% 5292309 805824720    1%   /System/Volumes/Data\\n\"\n}\nswift-driver version: 1.168.6",
+    "duration": 0.67,
+    "returncode": 0,
+    "_notice": "You have 39 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+  },
+  "beforeGreenBusy": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_2cd17c476c0d4fc09cf530798e60933e/script.py"
+    ],
+    "output": "{\"at\": \"2026-12-04T09:19:20.935907+00:00\", \"processes\": [\"10291 10288    00:14   1.0 137392 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /Users/m1/builds/cherri-action-palette-67096aab/source/ios/Cherri.xcodeproj -scheme CherriActionPaletteAcceptance -configuration Debug -destination platform=iOS Simulator,id=CC29AA54-64FB-4838-BCBD-AFDD95237D8D -parallel-testing-enabled NO -jobs 1 CODE_SIGNING_ALLOWED=NO -testLanguage en -testRegion US -resultBundlePath /Users/m1/builds/cherri-action-palette-67096aab/evidence/escape-dispatch-diagnostic03/diagnostic.xcresult -only-testing:CherriActionPaletteAcceptanceTests/NativeActionPaletteSearchUITests/testPreparedPaletteEscapePreservesSource -derivedDataPath /Users/m1/caches/managed/derived/77a915ffd7a94392aefffa37 -clonedSourcePackagesDirPath /Users/m1/caches/managed/sources/77a915ffd7a94392aefffa37 -packageCachePath /Users/m1/caches/managed/packages/8efceeea3f2f95a96be68be9\"], \"disk\": \"Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\\n/dev/disk2s5   482797652 351761300  79811800    82% 5330900 798118000    1%   /System/Volumes/Data\\n\"}",
+    "duration": 0.25,
+    "returncode": 0
+  },
+  "green": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_02f407cb0a7648409152195215016605/script.py"
+    ],
+    "output": "{\"at\": \"2026-12-04T09:20:03.043867+00:00\", \"processes\": [], \"disk\": \"Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\\n/dev/disk2s5   482797652 351822668  79750432    82% 5332097 797504320    1%   /System/Volumes/Data\\n\"}",
+    "duration": 0.2,
+    "returncode": 0,
+    "_notice": "You have 42 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+  }
+}

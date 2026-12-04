@@ -21,8 +21,8 @@ struct ReminderActionHandlerTests {
 
     private let now = Date(timeIntervalSince1970: 1_700_000_000)
 
-    private func makeStore(_ queue: RecordingQueue) throws -> TaskStore {
-        let db = try AppDatabase.inMemory()
+    private func makeStore(_ queue: any SyncQueueRepository, database: AppDatabase? = nil) throws -> TaskStore {
+        let db = try database ?? AppDatabase.inMemory()
         let now = self.now
         return TaskStore(repository: GRDBTaskRepository(db),
                          smartViewRepository: GRDBSmartViewRepository(db),
@@ -70,7 +70,9 @@ struct ReminderActionHandlerTests {
     }
 
     @Test func snoozeOneHourSetsSnoozedUntilAndEnqueuesAnUpdate() async throws {
-        let q = RecordingQueue(); let store = try makeStore(q)
+        let db = try AppDatabase.inMemory()
+        let q = GRDBSyncQueueRepository(db)
+        let store = try makeStore(q, database: db)
         try await seed(store)
 
         let outcome = try await ReminderActionHandler(store: store)
@@ -78,7 +80,7 @@ struct ReminderActionHandlerTests {
 
         #expect(outcome == .snoozed)
         #expect(try await store.fetchTask(id: "t1")?.snoozedUntil == now.addingTimeInterval(3600))
-        #expect(q.ops.map(\.op) == [.update])
+        #expect(try await q.all().map(\.operation) == [.update])
     }
 
     @Test(arguments: [ReminderAction.completeID, ReminderAction.snoozeID])
@@ -132,17 +134,27 @@ struct ReminderActionHandlerTests {
         func all() async throws -> [SyncQueueItem] { [] }
     }
 
-    private func windowedHandler(_ log: WindowLog) async throws -> ReminderActionHandler {
+    private func windowedHandler(_ log: WindowLog, originalQueue: Bool = false) async throws -> ReminderActionHandler {
         let db = try AppDatabase.inMemory()
         let now = self.now
+        let queue: any SyncQueueRepository
+        if originalQueue { queue = GRDBSyncQueueRepository(db) }
+        else { queue = LoggingQueue(log: log) }
         let store = TaskStore(repository: GRDBTaskRepository(db),
                               smartViewRepository: GRDBSmartViewRepository(db),
                               archiveRepository: GRDBArchiveRepository(db),
                               trashRepository: GRDBTrashRepository(db),
                               defaults: UserDefaults(suiteName: "t.\(UUID().uuidString)")!,
                               clock: { now },
-                              syncQueue: LoggingQueue(log: log))
+                              syncQueue: queue)
         try await seed(store)
+        if originalQueue {
+            // Observe committed enqueue through the existing main-actor callback.
+            store.onMutation = {
+                log.events.append("write")
+                if log.foregroundOnWrite { log.backgrounded = false }
+            }
+        }
         return ReminderActionHandler(store: store,
                                      isBackgrounded: { log.backgrounded },
                                      resumeDatabase: { log.events.append("resume") },
@@ -152,7 +164,7 @@ struct ReminderActionHandlerTests {
     @Test(arguments: [ReminderAction.completeID, ReminderAction.snoozeID])
     func aBackgroundActionOpensTheDatabaseForItsWorkThenClosesIt(action: String) async throws {
         let log = WindowLog()
-        let handler = try await windowedHandler(log)
+        let handler = try await windowedHandler(log, originalQueue: action == ReminderAction.snoozeID)
         _ = try await handler.handle(actionIdentifier: action, taskID: "t1")
         #expect(log.events == ["resume", "write", "suspend"])
     }
