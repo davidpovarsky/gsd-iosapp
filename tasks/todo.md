@@ -823,3 +823,12 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - Scope TaskRepository.swift, existing Store dependency methods and one read-only writer-identity helper in SyncQueueRepository.swift. No schema, app UI, general upsert, global timeout or engine rewrite.
 
 - Completed atomic gate: original six race cases all failed (18 assertions, zero busy retries); corrected native21 tests/25cases PASS, including transaction rollback, queue binding/failure/noop/identity and prior affected9. Raw logs/manifest/commands at docs/ai-agent/evidence/atomic-dependency-20261204. Separate pools observed one SQLITE_BUSY retry in each scenario via explicit testclient; application automatic retry remains unclaimed. No schema/globaltimeout/generalupsert change.
+
+## Dependency-only SQLite contention retry — 2026-12-04
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-dependency-busy-retry-20261204 from928e341.
+- Four total atomic transaction attempts with cancellable10/20/40ms backoff; BUSY/LOCKED only, re-read graph/row/generation each time, no postcommit cancellation check.
+- Native actual-held-writer tests use GRDB BEGIN trace, originalimmediateError and no testclientretry: eventualsuccess, exhaustion, cancellation/no delayedwrites, graph/generation revalidation, no duplicatequeue/callback.
+- Existing network retry policy is unrelated and not reused. Scope only atomic dependency repository path and focusedtests/evidence; no globaltimeouts/schema/generalupsert/UI.
+
+
+- Completed: original held-writer RED returned SQLite5; product retry GREEN passed 26 tests / 30 cases in five native suites. All calls use no test-client retry. Success and fresh graph/generation validation took three attempts, cancellation two, exhaustion four with no partial writes. Exact commands, hashes and raw logs in docs/ai-agent/evidence/dependency-busy-retry-20261204. Independent read-only review found no blocking defect.

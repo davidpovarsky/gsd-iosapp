@@ -28,8 +28,6 @@ struct TaskStoreAtomicDependencyTests {
 
     private struct Attempt: Sendable {
         let outcome: String
-        let busyRetries: Int
-        let rawBusyResults: [Int32]
     }
 
     private func task(_ id: String) -> GSDModel.Task {
@@ -76,32 +74,16 @@ struct TaskStoreAtomicDependencyTests {
                        queue: queue, barrier: barrier, directory: directory)
     }
 
-    /// Test-client retry is explicit and records every SQLite contention response.
-    /// It is not an assertion that the application UI has automatic retry.
+    /// Calls the product once; the repository owns any bounded contention retry.
     private func attempt(_ store: TaskStore, dependent: GSDModel.Task, prerequisite: String,
                          barrier: DependencyReadBarrier) async -> Attempt {
-        var busyResults: [Int32] = []
-        while true {
-            do {
-                try await store.addDependency(prerequisite, to: dependent)
-                await barrier.operationFinished()
-                return Attempt(outcome: "success", busyRetries: busyResults.count,
-                               rawBusyResults: busyResults)
-            } catch let error as DatabaseError
-                where (error.resultCode == .SQLITE_BUSY || error.resultCode == .SQLITE_LOCKED)
-                    && busyResults.count < 8 {
-                busyResults.append(error.extendedResultCode.rawValue)
-                do { try await _Concurrency.Task.sleep(for: .milliseconds(5)) }
-                catch {
-                    await barrier.operationFinished()
-                    return Attempt(outcome: "cancelled", busyRetries: busyResults.count,
-                                   rawBusyResults: busyResults)
-                }
-            } catch {
-                await barrier.operationFinished()
-                return Attempt(outcome: (error as? DependencyError) == .cycle ? "cycle" : String(describing: error),
-                               busyRetries: busyResults.count, rawBusyResults: busyResults)
-            }
+        do {
+            try await store.addDependency(prerequisite, to: dependent)
+            await barrier.operationFinished()
+            return Attempt(outcome: "success")
+        } catch {
+            await barrier.operationFinished()
+            return Attempt(outcome: (error as? DependencyError) == .cycle ? "cycle" : String(describing: error))
         }
     }
 
@@ -118,7 +100,7 @@ struct TaskStoreAtomicDependencyTests {
         let results = [pair.0, pair.1]
         let current = try #require(try await fixture.repository.fetch(id: "A"))
         let pending = try await fixture.queue.pending()
-        print("DEPENDENCY disjoint \(mode.rawValue): \(results.map(\.outcome)); busy=\(results.map(\.rawBusyResults)); edges=\(current.dependencies)")
+        print("DEPENDENCY disjoint \(mode.rawValue): \(results.map(\.outcome)); clientRetry=false; edges=\(current.dependencies)")
         #expect(results.allSatisfy { $0.outcome == "success" })
         #expect(Set(current.dependencies) == Set(["B", "C"]))
         #expect(pending.count == 2)
@@ -139,7 +121,7 @@ struct TaskStoreAtomicDependencyTests {
         let a = try #require(try await fixture.repository.fetch(id: "A"))
         let b = try #require(try await fixture.repository.fetch(id: "B"))
         let pending = try await fixture.queue.pending()
-        print("DEPENDENCY reciprocal \(mode.rawValue): \(results.map(\.outcome)); busy=\(results.map(\.rawBusyResults)); A=\(a.dependencies), B=\(b.dependencies)")
+        print("DEPENDENCY reciprocal \(mode.rawValue): \(results.map(\.outcome)); clientRetry=false; A=\(a.dependencies), B=\(b.dependencies)")
         #expect(results.filter { $0.outcome == "success" }.count == 1)
         #expect(results.filter { $0.outcome == "cycle" }.count == 1)
         #expect(!(a.dependencies.contains("B") && b.dependencies.contains("A")))
