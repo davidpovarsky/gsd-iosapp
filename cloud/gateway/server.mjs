@@ -29,6 +29,16 @@ for(const tool of catalog)if(tool.writes)tool.inputSchema={...tool.inputSchema,
 const byName = new Map(catalog.map(x=>[x.name,x]));
 if (byName.size !== 24) throw Error('Unexpected GSD Hanlin catalog shape');
 
+// The original Hanlin JSON Schema validator counts ordinary text in Unicode code points.
+const scalarTextArguments = new Set(['title','description','query','notes','tags']);
+function validArgumentStringLength(key,value,schema) {
+  const minimum=schema?.minLength||0, maximum=schema?.maxLength||10000;
+  if(!scalarTextArguments.has(key))return value.length>=minimum&&value.length<=maximum;
+  let length=0;
+  for(const _ of value)if(++length>maximum)return false;
+  return length>=minimum;
+}
+
 function filterValidArgs(schema,args) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) return false;
   if (Object.keys(args).some(k=>!(k in schema.properties))) return false;
@@ -37,7 +47,7 @@ function filterValidArgs(schema,args) {
     const def=schema.properties[k];
     if (!def) return false;
     if (def.type==='string') {
-      if(typeof v!=='string'||v.length<(def.minLength||0)||v.length>(def.maxLength||10000) ||
+      if(typeof v!=='string'||!validArgumentStringLength(k,v,def) ||
         (def.enum&&!def.enum.includes(v)))return false;
     } else if (def.type==='boolean') {
       if(typeof v!=='boolean')return false;
@@ -45,7 +55,7 @@ function filterValidArgs(schema,args) {
       if(!Number.isInteger(v)||v<(def.minimum??Number.MIN_SAFE_INTEGER)||v>(def.maximum??Number.MAX_SAFE_INTEGER))return false;
     } else if (def.type==='array') {
       if(!Array.isArray(v)||v.length>(def.maxItems||100)||!v.every(y=>
-        typeof y==='string'&&y.length>=(def.items?.minLength||0)&&y.length<=(def.items?.maxLength||10000)))return false;
+        typeof y==='string'&&validArgumentStringLength(k,y,def.items)))return false;
     } else return false;
   }
   return true;
