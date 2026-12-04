@@ -14,21 +14,12 @@ struct TaskStoreSavedAtomicTests {
         try await fixture.repository.upsert(original)
         var callbacks = 0
         for store in fixture.stores { store.onMutation = { callbacks += 1 } }
-        let trace = SavedWriterTrace()
-        for (index, database) in fixture.databases.enumerated() {
-            try await database.writer.writeWithoutTransaction { db in
-                db.trace(options: [.statement, .profile]) { event in
-                    trace.record(event, writer: index)
-                }
-            }
-        }
 
         async let first = SavedAtomicFixture.perform(.save, store: fixture.stores[0],
                                                      task: original, barrier: barrier)
         async let second = SavedAtomicFixture.perform(.save, store: fixture.stores[1],
                                                       task: original, barrier: barrier)
         let results = await [first, second]
-        try trace.report(mode: mode)
         let persisted = try #require(try await fixture.repository.fetch(id: original.id))
         let rows = try await fixture.queue.all()
         print("SAVED competing \(mode): \(results.map(\.outcome)), queue=\(rows.count), callbacks=\(callbacks); clientRetry=false")
