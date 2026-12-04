@@ -1,0 +1,20 @@
+{
+  "startedAt": "2026-12-04T05:47:01.142546+00:00",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/GSDKit",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build",
+    "--cache-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.swiftpm-cache",
+    "--disable-automatic-resolution",
+    "--filter",
+    "TaskStoreDependencyMutationTests"
+  ],
+  "phase": "RED before product fix",
+  "baseGitSHA": "4072c79545e10243db04954ae898a594b33b300c",
+  "storeSHA256": "3b42174c92acacb497346541127480f563befc9d1807cfdb7e19b1cf151a8e29",
+  "newTestsSHA256": "1419fb10804ede3da4623836a35ef0b7860f182cec1ce69e6ffff8a9a009b808"
+}

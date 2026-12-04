@@ -807,3 +807,11 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - Resuming: baseline measurement first, then one queue correction and final comparison. Native/rich/release scope remains with conv-03e23d. No shared SDK, cloud, package/lock or app UI edits.
 
 - Completed: queue cursor + visited-on-enqueue in the original graph. Exact-source Linux 5k query 23109.08 ->44.59 ms, 10k90.34 ms. Original GSDKit native DependencyGraphTests18/18 PASS on isolated Mac2; hashes/commands/logs under docs/ai-agent/evidence/dependency-queue-20261204. No UI/release completion claimed.
+
+## Dependency mutation snapshots — 2026-12-04
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c. Isolated branch fix/gsd-dependency-current-row-20261204 from4072c795.
+- Reproduce stale caller overwrites, duplicate no-op queues and deleted-row resurrection using the actual GRDB repository/queue.
+- Limit product change to TaskStore.addDependency/removeDependency; original graph/queue APIs remain. Separate-store simultaneous transactions and native UI are outside this patch.
+- Native RED then GREEN using the original GSDKit package on owned Mac2 path with exact delta hashes; do not rerun accepted app/soak suites.
+
+- Completed focused patch: six real GRDB/outbox cases RED (18 assertions), then nine native cases GREEN (six new plus three existing). Only add/remove dependency use current stored rows; no-op duplicates/deletions do not enqueue. Original raw receipts under docs/ai-agent/evidence/dependency-current-row-20261204. Simultaneous post-read writes remain a separately scoped transaction boundary.
