@@ -57,15 +57,12 @@ struct GSDHanlinAssistantView: View {
     }
 
     private var conversationScope: GSDHanlinConversationScope {
-        if isNativeProviderFixture {
-            return .init(gsdAccountID: "native-fixture", provider: "OpenAI",
-                         providerAccountID: "gsd-native-fixture")
-        }
-        return .init(
-            gsdAccountID: cloudSession.currentUserID, provider: provider,
+        GSDHanlinConversationAdmission.scope(
+            session: cloudSession, provider: provider,
             providerAccountID: provider == "ChatGPT"
                 ? (chatGPT.canUsePlan ? chatGPT.activeID : nil)
-                : providerCredential?.conversationAccountID(endpoint: endpoint))
+                : providerCredential?.conversationAccountID(endpoint: endpoint),
+            isNativeProviderFixture: isNativeProviderFixture)
     }
 
     var body: some View {
