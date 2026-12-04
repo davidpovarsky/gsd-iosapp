@@ -33,12 +33,18 @@ public struct DependencyGraph {
     public func wouldCreateCycle(adding dependency: String, to taskID: String) -> Bool {
         if dependency == taskID { return true }
         var queue = [dependency]
-        var visited: Set<String> = []
-        while !queue.isEmpty {
-            let current = queue.removeFirst()
+        var visited: Set<String> = [dependency]
+        var nextIndex = 0
+        while nextIndex < queue.count {
+            let current = queue[nextIndex]
+            nextIndex += 1
             if current == taskID { return true }
-            if !visited.insert(current).inserted { continue }
-            if let task = byID[current] { queue.append(contentsOf: task.dependencies) }
+            guard let task = byID[current] else { continue }
+            // Mark on enqueue so shared prerequisites enter the queue only once.
+            // A cursor avoids shifting the remaining array on every dequeue.
+            for prerequisite in task.dependencies where visited.insert(prerequisite).inserted {
+                queue.append(prerequisite)
+            }
         }
         return false
     }

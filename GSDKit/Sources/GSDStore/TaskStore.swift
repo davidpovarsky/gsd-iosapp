@@ -617,18 +617,21 @@ public final class TaskStore {
 
     /// Add a dependency edge after validating it against the live graph (no
     /// self-reference, the id must exist, no cycle). Throws `DependencyError` on rejection.
+    /// Change the stored row rather than the caller's snapshot; a removed target is a no-op.
     public func addDependency(_ dependencyID: String, to task: Task) async throws {
         let allTasks = try await repository.fetchAll()
+        guard var t = allTasks.first(where: { $0.id == task.id }) else { return }
         let graph = DependencyGraph(tasks: allTasks)
         try graph.validateAdd(dependency: dependencyID, to: task.id)
-        var t = task
         guard !t.dependencies.contains(dependencyID) else { return }
         t.dependencies.append(dependencyID)
         try await persist(t)
     }
 
+    /// Remove only this edge from the stored row, preserving edits made after the caller read it.
+    /// An already removed edge or task is a no-op and does not enqueue another write.
     public func removeDependency(_ dependencyID: String, from task: Task) async throws {
-        var t = task
+        guard var t = try await repository.fetch(id: task.id) else { return }
         guard t.dependencies.contains(dependencyID) else { return }
         t.dependencies.removeAll { $0 == dependencyID }
         try await persist(t)

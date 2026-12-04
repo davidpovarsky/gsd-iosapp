@@ -700,7 +700,7 @@ export function createGateway({
         const type=form.get('grant_type'),clientId=form.get('client_id');
         const resource=form.get('resource');
         if(resource && resource!==base+'/mcp')return json(res,400,{error:'invalid_target'});
-        let record;
+        let record,refreshedScopes;
         if(type==='authorization_code'){
           const key=sha(form.get('code')||''),stored=store.codes[key];
           const verifier=form.get('code_verifier')||'';
@@ -713,19 +713,27 @@ export function createGateway({
         }else if(type==='refresh_token'){
           const key=sha(form.get('refresh_token')||'');
           const stored=store.refresh[key];
-          if(!stored||stored.expires<=clock()||stored.clientId!==clientId)
+          if(!stored||stored.expires<=clock()||stored.clientId!==clientId||stored.rotating)
             return json(res,400,{error:'invalid_grant'});
+          const granted=stored.scopes||['gsd.read','gsd.write','offline_access'];
+          refreshedScopes=form.has('scope')?[...new Set(form.get('scope').trim().split(/\s+/).filter(Boolean))]:granted;
+          if(!refreshedScopes.length||refreshedScopes.some(scope=>!granted.includes(scope)))
+            return json(res,400,{error:'invalid_scope'});
           record=stored;
-          // Claim the refresh credential before network I/O. Concurrent replays cannot both rotate it.
-          delete store.refresh[key];save();
+          // Keep the spent credential addressable for revocation while account renewal is pending.
+          record.rotating=true;save();
           try{
             const renewed=await pb('/api/collections/users/auth-refresh',{method:'POST',token:open(record.pbToken)});
-            if(renewed.record.id!==record.userId)throw Error('Identity changed');
+            if(renewed.record.id!==record.userId||store.refresh[key]!==record||record.expires<=clock())
+              throw Error('Grant no longer valid');
             record.pbToken=seal(renewed.token);
-          }catch{return json(res,400,{error:'invalid_grant'});}
+          }catch{
+            if(store.refresh[key]===record)delete store.refresh[key];
+            save();return json(res,400,{error:'invalid_grant'});
+          }
           delete store.refresh[key];
         }else return json(res,400,{error:'unsupported_grant_type'});
-        const access=rand(32),refresh=rand(32),scope=record.scopes||['gsd.read','gsd.write','offline_access'];
+        const access=rand(32),refresh=rand(32),scope=refreshedScopes||record.scopes||['gsd.read','gsd.write','offline_access'];
         const session={userId:record.userId,pbToken:record.pbToken,
           family:record.family||rand(20),clientId,scopes:scope,expires:clock()+tokenTTL};
         store.access[sha(access)]=session;

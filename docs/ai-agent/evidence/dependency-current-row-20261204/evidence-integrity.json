@@ -1,0 +1,12 @@
+{
+  "stale-red.log": {
+    "originalSHA256": "7eeec45b38141e6751e50221a7da115f5f1875f90dd490311ed55955b0fc9e30",
+    "originalBytes": 7064,
+    "gzipSHA256": "afbc754e53f34674ec9de67151e86c6bc503eda5fe23704dcec1d87ca68d76fb"
+  },
+  "stale-green.log": {
+    "originalSHA256": "9fd5208b767175deb5477f5e36abfc0f5cbce8d651c8d811875ed369d7ca4663",
+    "originalBytes": 1992,
+    "gzipSHA256": "894c67d936bbe2630ad9532b6bca02915de5460943761d3022a257a0af127af9"
+  }
+}

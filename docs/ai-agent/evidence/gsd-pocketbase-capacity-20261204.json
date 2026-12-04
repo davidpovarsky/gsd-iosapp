@@ -1,0 +1,348 @@
+{
+  "status": "PASS",
+  "source_commit": "0f9797b6261fef88090855c0f4a2d8126f80bea4",
+  "harness_sha256": "9535472d16f36f967b88feb0e1ef723a072925257d3ac7ddaeed9911af89c2eb",
+  "pocketbase_sha256": "8e9805c9d92c50a4ff2bce97579d13e2ddfa138cab10cf6f9e8f6db8016ffa30",
+  "node_sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+  "cloud_input_sha256": {
+    "cloud/gateway/gateway-security.test.mjs": "99abf28b078050e30ccebc8a640bda7ce2904d547a6e1808a3f3f09efaa5bac6",
+    "cloud/gateway/hanlin-sdk/rich_document.mjs": "1555c98ec07be074b8abb0402bc3dd6e2414d4e0b80f5e585310cfb3fa511eca",
+    "cloud/gateway/live-acceptance.mjs": "4cd8719d83839ad5258d0cf3e2d84cce25dd8d3e0b4a2b77ab12f2cc5ac495ad",
+    "cloud/gateway/mcp-auth.test.mjs": "87be929d54b74a82b780d4a94ecd6a77ec17d2c3dd49e548faaedab227e00d87",
+    "cloud/gateway/native-proxy-body.test.mjs": "a4d779b60e585d30db64c8fa9268c5ef3d76da46930ce3564b6bcb39577120cd",
+    "cloud/gateway/oauth-localization.test.mjs": "77c5e3080d72c02b83703900b0d712dc023474f815a9542e72b44af648b87dc8",
+    "cloud/gateway/rate-limit.test.mjs": "cdb3a8c98daa2cc27e84003488d609262970cea0c1783fd8770d8f63d5a6cd86",
+    "cloud/gateway/request-ledger.mjs": "fb73f599af0ed14af58bb6cba9cc25ea96ef04a6c0e6b5250113471e8ac093f5",
+    "cloud/gateway/request-receipts.test.mjs": "ffb5a31e8d2ad9576f27df4da82891df6e6250a24b7ce6c88e464f7d79c11c5c",
+    "cloud/gateway/rich-content.mjs": "84a51b0599fc06fffbce217a3e003e243ad16141ff247e9e98c90c12dc294ac4",
+    "cloud/gateway/rich-content.test.mjs": "fa2ca9c20c583cc07d81798c2720af81ed9cbfcc4d6a799189ef653e746428c6",
+    "cloud/gateway/server.mjs": "45d165ccdaaa3d0be039c7ae9231573a26570c0c442a2d0ff19cad8d913f18f9",
+    "cloud/gateway/task-domain.mjs": "41fd02d6f6ef61a2c819b50a264c76f023f525d074336d23399219703472ce92",
+    "cloud/pocketbase/pb_hooks/gsd_dataset.pb.js": "c1bc9e733936c26718e1ce55db9082b289cc751e8bb8a5fe8c494027936c4fd9",
+    "cloud/pocketbase/pb_hooks/gsd_dataset_helpers.js": "38bd9558aaf002aaa65e926398040a4c90ad0eb234bcf0b06f76cd5ae7d23204",
+    "cloud/pocketbase/pb_hooks/gsd_guarded.pb.js": "df61b238bb3ebffdfe4107817396e5b0e95c085879d8dc792a2ff713ec6b637e",
+    "cloud/pocketbase/pb_hooks/gsd_library_helpers.js": "4b09c73abba0f64d5b1d092cf208ca35d3c91e8c431c7daae4e8c1f1b63295c9",
+    "cloud/pocketbase/pb_migrations/1795456800_initial_gsd.js": "34623df64de2f826c6bd03574300a8ae682d94363b249e7b62f34cc99f57bb03",
+    "cloud/pocketbase/pb_migrations/1795467600_cloud_library.js": "8fa85d8c3929d71823640e0ec1bd4b512ba45e8e5f416b13f9777859c90888db",
+    "cloud/pocketbase/pb_migrations/1795764000_dataset_generation.js": "6fc380d837a527702f99d99ee4ca3597cc48e00857904120b7f49da55364d6b3",
+    "cloud/pocketbase/pb_migrations/1795971600_rich_task_content.js": "b9b4d93c32a6d019c2f9bd7da0023e5dec4cc9c83dc1bddccc9a6fb1baa6b9c2"
+  },
+  "source_unchanged": true,
+  "elapsed_s": 35.672957862960175,
+  "sizes": [
+    100,
+    1000,
+    5000,
+    10000
+  ],
+  "assertion_groups": [
+    "100: complete pagination, Unicode fields and owner isolation",
+    "100: four competing writes commit once; stale versions rejected",
+    "1000: complete pagination, Unicode fields and owner isolation",
+    "1000: four competing writes commit once; stale versions rejected",
+    "5000: complete pagination, Unicode fields and owner isolation",
+    "5000: four competing writes commit once; stale versions rejected",
+    "10000: complete pagination, Unicode fields and owner isolation",
+    "10000: four competing writes commit once; stale versions rejected",
+    "cold_reopen: all persisted task values and SQLite integrity survive service restart",
+    "cleanup: both synthetic accounts and all tasks removed; old sessions refused"
+  ],
+  "service_restarts": 1,
+  "owned_processes_reaped": true,
+  "metrics": {
+    "setup/health": {
+      "requests": 2,
+      "response_bytes": 121,
+      "p50_ms": 1.79,
+      "p95_ms": 10.119,
+      "p99_ms": 10.119,
+      "max_ms": 10.119
+    },
+    "setup/account_create": {
+      "requests": 2,
+      "response_bytes": 438,
+      "p50_ms": 195.288,
+      "p95_ms": 198.423,
+      "p99_ms": 198.423,
+      "max_ms": 198.423
+    },
+    "setup/account_auth": {
+      "requests": 2,
+      "response_bytes": 1004,
+      "p50_ms": 94.781,
+      "p95_ms": 103.627,
+      "p99_ms": 103.627,
+      "max_ms": 103.627
+    },
+    "setup/create": {
+      "requests": 1,
+      "response_bytes": 847,
+      "p50_ms": 16.728,
+      "p95_ms": 16.728,
+      "p99_ms": 16.728,
+      "max_ms": 16.728
+    },
+    "100/create": {
+      "requests": 100,
+      "response_bytes": 84306,
+      "p50_ms": 11.314,
+      "p95_ms": 25.504,
+      "p99_ms": 30.75,
+      "max_ms": 32.07
+    },
+    "100/list_page": {
+      "requests": 2,
+      "response_bytes": 85384,
+      "p50_ms": 3.16,
+      "p95_ms": 17.263,
+      "p99_ms": 17.263,
+      "max_ms": 17.263
+    },
+    "100/readback": {
+      "requests": 3,
+      "response_bytes": 2527,
+      "p50_ms": 4.045,
+      "p95_ms": 5.454,
+      "p99_ms": 5.454,
+      "max_ms": 5.454
+    },
+    "100/cross_account_refusal": {
+      "requests": 3,
+      "response_bytes": 219,
+      "p50_ms": 4.064,
+      "p95_ms": 4.229,
+      "p99_ms": 4.229,
+      "max_ms": 4.229
+    },
+    "100/parallel_guarded_patch": {
+      "requests": 4,
+      "response_bytes": 177,
+      "p50_ms": 6.982,
+      "p95_ms": 9.587,
+      "p99_ms": 9.587,
+      "max_ms": 9.587
+    },
+    "100/conflict_readback": {
+      "requests": 1,
+      "response_bytes": 841,
+      "p50_ms": 3.133,
+      "p95_ms": 3.133,
+      "p99_ms": 3.133,
+      "max_ms": 3.133
+    },
+    "100/cross_account_write_refusal": {
+      "requests": 1,
+      "response_bytes": 52,
+      "p50_ms": 3.686,
+      "p95_ms": 3.686,
+      "p99_ms": 3.686,
+      "max_ms": 3.686
+    },
+    "1000/create": {
+      "requests": 900,
+      "response_bytes": 759750,
+      "p50_ms": 7.929,
+      "p95_ms": 16.112,
+      "p99_ms": 25.149,
+      "max_ms": 44.327
+    },
+    "1000/list_page": {
+      "requests": 11,
+      "response_bytes": 846647,
+      "p50_ms": 14.244,
+      "p95_ms": 19.294,
+      "p99_ms": 19.294,
+      "max_ms": 19.294
+    },
+    "1000/readback": {
+      "requests": 3,
+      "response_bytes": 2529,
+      "p50_ms": 3.093,
+      "p95_ms": 3.705,
+      "p99_ms": 3.705,
+      "max_ms": 3.705
+    },
+    "1000/cross_account_refusal": {
+      "requests": 3,
+      "response_bytes": 219,
+      "p50_ms": 2.747,
+      "p95_ms": 2.818,
+      "p99_ms": 2.818,
+      "max_ms": 2.818
+    },
+    "1000/parallel_guarded_patch": {
+      "requests": 4,
+      "response_bytes": 177,
+      "p50_ms": 5.821,
+      "p95_ms": 7.173,
+      "p99_ms": 7.173,
+      "max_ms": 7.173
+    },
+    "1000/conflict_readback": {
+      "requests": 1,
+      "response_bytes": 842,
+      "p50_ms": 3.63,
+      "p95_ms": 3.63,
+      "p99_ms": 3.63,
+      "max_ms": 3.63
+    },
+    "1000/cross_account_write_refusal": {
+      "requests": 1,
+      "response_bytes": 52,
+      "p50_ms": 3.119,
+      "p95_ms": 3.119,
+      "p99_ms": 3.119,
+      "max_ms": 3.119
+    },
+    "5000/create": {
+      "requests": 4000,
+      "response_bytes": 3380667,
+      "p50_ms": 7.179,
+      "p95_ms": 15.269,
+      "p99_ms": 28.32,
+      "max_ms": 58.478
+    },
+    "5000/list_page": {
+      "requests": 51,
+      "response_bytes": 4234072,
+      "p50_ms": 13.525,
+      "p95_ms": 18.364,
+      "p99_ms": 23.547,
+      "max_ms": 23.547
+    },
+    "5000/readback": {
+      "requests": 3,
+      "response_bytes": 2532,
+      "p50_ms": 2.835,
+      "p95_ms": 3.118,
+      "p99_ms": 3.118,
+      "max_ms": 3.118
+    },
+    "5000/cross_account_refusal": {
+      "requests": 3,
+      "response_bytes": 219,
+      "p50_ms": 2.712,
+      "p95_ms": 2.893,
+      "p99_ms": 2.893,
+      "max_ms": 2.893
+    },
+    "5000/parallel_guarded_patch": {
+      "requests": 4,
+      "response_bytes": 177,
+      "p50_ms": 6.432,
+      "p95_ms": 7.022,
+      "p99_ms": 7.022,
+      "max_ms": 7.022
+    },
+    "5000/conflict_readback": {
+      "requests": 1,
+      "response_bytes": 842,
+      "p50_ms": 3.361,
+      "p95_ms": 3.361,
+      "p99_ms": 3.361,
+      "max_ms": 3.361
+    },
+    "5000/cross_account_write_refusal": {
+      "requests": 1,
+      "response_bytes": 52,
+      "p50_ms": 3.08,
+      "p95_ms": 3.08,
+      "p99_ms": 3.08,
+      "max_ms": 3.08
+    },
+    "10000/create": {
+      "requests": 5000,
+      "response_bytes": 4225833,
+      "p50_ms": 7.024,
+      "p95_ms": 14.581,
+      "p99_ms": 25.325,
+      "max_ms": 41.47
+    },
+    "10000/list_page": {
+      "requests": 101,
+      "response_bytes": 8468553,
+      "p50_ms": 19.778,
+      "p95_ms": 46.747,
+      "p99_ms": 59.046,
+      "max_ms": 93.676
+    },
+    "10000/readback": {
+      "requests": 3,
+      "response_bytes": 2531,
+      "p50_ms": 2.543,
+      "p95_ms": 5.099,
+      "p99_ms": 5.099,
+      "max_ms": 5.099
+    },
+    "10000/cross_account_refusal": {
+      "requests": 3,
+      "response_bytes": 219,
+      "p50_ms": 2.141,
+      "p95_ms": 2.329,
+      "p99_ms": 2.329,
+      "max_ms": 2.329
+    },
+    "10000/parallel_guarded_patch": {
+      "requests": 4,
+      "response_bytes": 177,
+      "p50_ms": 5.348,
+      "p95_ms": 7.537,
+      "p99_ms": 7.537,
+      "max_ms": 7.537
+    },
+    "10000/conflict_readback": {
+      "requests": 1,
+      "response_bytes": 843,
+      "p50_ms": 3.497,
+      "p95_ms": 3.497,
+      "p99_ms": 3.497,
+      "max_ms": 3.497
+    },
+    "10000/cross_account_write_refusal": {
+      "requests": 1,
+      "response_bytes": 52,
+      "p50_ms": 2.64,
+      "p95_ms": 2.64,
+      "p99_ms": 2.64,
+      "max_ms": 2.64
+    },
+    "cold_reopen/health": {
+      "requests": 2,
+      "response_bytes": 121,
+      "p50_ms": 1.548,
+      "p95_ms": 8.738,
+      "p99_ms": 8.738,
+      "max_ms": 8.738
+    },
+    "cold_reopen/list_page": {
+      "requests": 101,
+      "response_bytes": 8468551,
+      "p50_ms": 17.389,
+      "p95_ms": 22.775,
+      "p99_ms": 26.032,
+      "max_ms": 31.453
+    },
+    "cleanup/account_delete": {
+      "requests": 2,
+      "response_bytes": 0,
+      "p50_ms": 7.828,
+      "p95_ms": 3308.304,
+      "p99_ms": 3308.304,
+      "max_ms": 3308.304
+    },
+    "cleanup/deleted_session_refusal": {
+      "requests": 2,
+      "response_bytes": 182,
+      "p50_ms": 2.154,
+      "p95_ms": 3.252,
+      "p99_ms": 3.252,
+      "max_ms": 3.252
+    }
+  },
+  "requests": 10327,
+  "error": null,
+  "limitations": [
+    "Synthetic loopback account on a shared Linux host",
+    "No Apple UI, device or production load claim"
+  ]
+}
