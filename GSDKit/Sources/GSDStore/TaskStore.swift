@@ -555,23 +555,32 @@ public final class TaskStore {
 
     /// Start a time-tracking entry; rejects a second concurrent timer (product spec §6.9).
     public func startTimer(_ task: Task) async throws {
-        var t = try await repository.fetch(id: task.id) ?? task
-        guard !t.isSaved else { throw TaskStoreError.savedItemRequiresReturn }
-        let now = clock()
-        t.timeEntries = try TimeTracking.start(t.timeEntries, now: now,
-                                               newID: newID(size: IDGenerator.Size.timeEntry))
-        t.updatedAt = now
-        try await upsertEnqueued(t, op: .update)
+        let entryID = newID(size: IDGenerator.Size.timeEntry)
+        let mutationClock = clock
+        try await mutateCurrentTask(id: task.id, includingTaskGraph: false, stampUpdatedAt: false) { current, _ in
+            guard !current.isSaved else { throw TaskStoreError.savedItemRequiresReturn }
+            var updated = current
+            let now = mutationClock()
+            updated.timeEntries = try TimeTracking.start(current.timeEntries, now: now, newID: entryID)
+            guard updated.timeEntries.count <= FieldLimits.maxTimeEntries else {
+                throw ValidationError.tooManyTimeEntries
+            }
+            updated.updatedAt = now
+            return updated
+        }
     }
 
     /// Stop the running entry and recalculate `timeSpent` (product spec §6.9).
     public func stopTimer(_ task: Task, notes: String? = nil) async throws {
-        var t = try await repository.fetch(id: task.id) ?? task
-        let now = clock()
-        t.timeEntries = try TimeTracking.stop(t.timeEntries, now: now, notes: notes)
-        t.timeSpent = TimeTracking.timeSpentMinutes(t.timeEntries)
-        t.updatedAt = now
-        try await upsertEnqueued(t, op: .update)
+        let mutationClock = clock
+        try await mutateCurrentTask(id: task.id, includingTaskGraph: false, stampUpdatedAt: false) { current, _ in
+            var updated = current
+            let now = mutationClock()
+            updated.timeEntries = try TimeTracking.stop(current.timeEntries, now: now, notes: notes)
+            updated.timeSpent = TimeTracking.timeSpentMinutes(updated.timeEntries)
+            updated.updatedAt = now
+            return updated
+        }
     }
 
     private func newID(size: Int) -> String {
@@ -656,7 +665,7 @@ public final class TaskStore {
     }
 
     private func mutateCurrentTask(
-        id: String, includingTaskGraph: Bool,
+        id: String, includingTaskGraph: Bool, stampUpdatedAt: Bool = true,
         transform: @Sendable (Task, [Task]) throws -> Task?
     ) async throws {
         // Coordinate with this store's queued writes/imports; the repository transaction
@@ -669,7 +678,8 @@ public final class TaskStore {
             id: id, includingTaskGraph: includingTaskGraph, queue: syncQueue,
             transform: { current, snapshot in
                 guard var updated = try transform(current, snapshot) else { return nil }
-                updated.updatedAt = mutationClock()
+                // Timer transforms share one clock reading with their interval boundary.
+                if stampUpdatedAt { updated.updatedAt = mutationClock() }
                 return updated
             },
             makeQueueItem: { updated, queued in

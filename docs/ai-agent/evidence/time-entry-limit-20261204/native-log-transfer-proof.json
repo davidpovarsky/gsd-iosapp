@@ -1,0 +1,29 @@
+{
+  "time-entry-limit-red": {
+    "destinationPrefix": "fixture-error",
+    "productTestsExecuted": false,
+    "exitCode": 1,
+    "rawLogSHA256": "6a4f36733069576d34b757430d596a3b5b365fc6dad10431e94cce8c88a88b81",
+    "gzipSHA256": "546e3b0ad02f375bca1971aa2265bcecf2ec544d00f50f6b1e5c4a2f8b1c4ab0",
+    "byteCount": 16264,
+    "resultSHA256": "c1d3e8a8b08d121eb05d7c97b291850b153de1853dd50b71fcf4767d225b1144"
+  },
+  "time-entry-limit-red-v2": {
+    "destinationPrefix": "time-entry-limit-red-v2",
+    "productTestsExecuted": true,
+    "exitCode": 1,
+    "rawLogSHA256": "b02ff6c3c49519246ddaad670914d2d4723d1f9caa47a66ee00df3c8157a8f57",
+    "gzipSHA256": "c5f43121274bb0c4eb9dcb47eb71521b13802a538a6680031836bcc1b5c4f747",
+    "byteCount": 618261,
+    "resultSHA256": "fb23a48a1b5cff81ee74e0e509c10bc263ba79abac3f5c5f2d5b6309c8a6bdfa"
+  },
+  "time-entry-limit-green": {
+    "destinationPrefix": "time-entry-limit-green",
+    "productTestsExecuted": true,
+    "exitCode": 0,
+    "rawLogSHA256": "33c3f5766b423320d71a2efe220f82e2af9cbbe66c5707fce2cfa434401a38ad",
+    "gzipSHA256": "b9c18f1c2716adb950d160ab0ab4a32e7d228800e8bd3c32c5bdeddda72ddf7c",
+    "byteCount": 1952,
+    "resultSHA256": "1d0eb8cfdd87fc484fddee219464c95d1434d8fb83b23124b3af610027c1587e"
+  }
+}

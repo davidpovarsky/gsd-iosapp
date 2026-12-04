@@ -1,0 +1,63 @@
+{
+  "atUTC": "2026-12-04T07:52:10.489609+00:00",
+  "base": "83dbeb6555b0de505d40e7614fd3810d79e53abd",
+  "ownershipRefreshUTC": "2026-12-04T07:48:30Z",
+  "authority": {
+    "GSDKit/Sources/GSDModel/Validation.swift": {
+      "sha256": "6cea8df1881976c5d7068094fc087cfafb2b7cc668e6a806f8fa41c01a807623",
+      "relevantLines": [
+        {
+          "line": 15,
+          "text": "public static let maxTimeEntries = 1000"
+        },
+        {
+          "line": 36,
+          "text": "case tooManyTimeEntries"
+        },
+        {
+          "line": 57,
+          "text": "case .tooManyTimeEntries:  String(localized: \"Too many time entries on this task.\")"
+        },
+        {
+          "line": 71,
+          "text": "guard task.timeEntries.count <= FieldLimits.maxTimeEntries else { throw ValidationError.tooManyTimeEntries }"
+        }
+      ]
+    },
+    "GSDKit/Sources/GSDModel/TimeTracking.swift": {
+      "sha256": "0acf040800d7780559b76777a68a41f4ba3848353487c40b2b085f02c0681a38",
+      "relevantLines": [
+        {
+          "line": 4,
+          "text": "case alreadyRunning"
+        },
+        {
+          "line": 19,
+          "text": "guard runningEntry(entries) == nil else { throw TimeTrackingError.alreadyRunning }"
+        },
+        {
+          "line": 21,
+          "text": "result.append(TimeEntry(id: newID, startedAt: now))"
+        }
+      ]
+    },
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": {
+      "sha256": "359c0c0513990a9d138dc9d43b6efd753f8cf120eeca4d79314390256e49073a",
+      "relevantLines": [
+        {
+          "line": 100,
+          "text": "guard let record = try TaskRecord.fetchOne(db, key: id) else { return nil }"
+        },
+        {
+          "line": 128,
+          "text": "guard let record = try TaskRecord.fetchOne(db, key: id),"
+        },
+        {
+          "line": 203,
+          "text": "guard let record = try TaskRecord.fetchOne(db, key: id) else { return nil }"
+        }
+      ]
+    }
+  },
+  "scope": "Existing limit only; current-row transform checks its post-start count after original Saved/running guards. Missing rows remain no-op. No other validation or stop semantics change."
+}
