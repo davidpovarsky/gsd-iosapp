@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-04T10:52:28.978741+00:00",
+  "red1": "Compile-only fixture failure; zero runtime tests",
+  "raw_log_sha256": "e998d85f1391945c536474e3c25f16a485b9fe7da67abf7cd3ec3c5665e3d998",
+  "beforeSHA256": "3a3fcacbc73e6c5bca43f5f0b317b9a5edfbf10ef63fee1e005c1c9c95d79fcc",
+  "afterSHA256": "19e3c9ffacce6a3506c7ce3685fc6afbc249122ca05b1ea422755004d526ddf5",
+  "removed": "        async let first = EditorSaveAtomicSupport.perform(\n            f.stores[0], edited: titleEdit, original: original, barrier: barrier)\n        async let second = EditorSaveAtomicSupport.perform(\n            f.stores[1], edited: contentEdit, original: original, barrier: barrier)",
+  "added": "        let titleSubmission = titleEdit\n        let contentSubmission = contentEdit\n        async let first = EditorSaveAtomicSupport.perform(\n            f.stores[0], edited: titleSubmission, original: original, barrier: barrier)\n        async let second = EditorSaveAtomicSupport.perform(\n            f.stores[1], edited: contentSubmission, original: original, barrier: barrier)",
+  "assertions_parallelism_and_product_unchanged": true
+}
