@@ -41,9 +41,10 @@ The method then checks these connected behaviors:
    its Calendar mode, week range and selected day without reselecting those settings.
    The canonical editor/table and SQLite state retain the date and completion writes.
 
-Control targeting uses the original labeled Toggle and independently verifies the
-underlying native switch value before Save or Cancel. Enabled state, visible
-rectangles, and pre/post interaction PNGs and accessibility trees are retained.
+Control targeting uses one tap() on the original native switch after the same
+bounded enabled, hittable and stable visible-frame check used by the separate
+input diagnostic. The opposite initial value and changed native value remain
+required before Save or Cancel. Pre/post PNGs and accessibility trees are retained.
 The outer failure handler captures evidence before recording an XCTest failure.
 
 The date coverage is explicit: nil-to-current-date Save during creation,
@@ -136,7 +137,7 @@ It uses one native switch tap() after a stable visible-frame check. Only if the
 fresh outer/native switch values remain off and no picker appears does it perform
 one actual thumb drag. Both interactions retain original PNGs, accessibility
 trees, live values and their timestamps; the controller also retains original
-XCTest event artifacts.
+XCTest log and any event artifacts retained by the original generated result.
 
 The diagnostic always uses Cancel and requires complete original task, outbox,
 archive, trash and schema digests to match the baseline. It performs no date Save.

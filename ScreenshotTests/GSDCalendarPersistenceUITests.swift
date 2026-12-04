@@ -435,25 +435,32 @@ final class GSDCalendarPersistenceUITests: XCTestCase {
         let row = app.switches["task-workspace.date.toggle"].firstMatch
         try require(row.waitForExistence(timeout: 10), "The original shared date editor must open.")
         let native = row.switches.firstMatch
-        try require(native.waitForExistence(timeout: 5) && native.isHittable,
-                    "The actual nested UISwitch must be touchable.")
+        try require(native.waitForExistence(timeout: 5),
+                    "The original native switch must exist.")
         let before = wanted ? "0" : "1"
         let after = wanted ? "1" : "0"
         try require(native.value as? String == before, "The date must begin in the opposite state.")
-        try require(row.isHittable && row.isEnabled && native.isEnabled && !native.frame.isEmpty &&
-                    row.frame.contains(native.frame) && app.frame.contains(native.frame),
-                    "The labeled Toggle and its native switch must be enabled and fully visible.")
+        let rowFrame = row.frame
+        let nativeFrame = native.frame
+        let settled = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == true AND hittable == true AND enabled == true AND value == %@", before),
+            object: native)
+        try require(XCTWaiter.wait(for: [settled], timeout: 10) == .completed &&
+                    row.frame == rowFrame && native.frame == nativeFrame &&
+                    row.isEnabled && row.isHittable && !nativeFrame.isEmpty &&
+                    rowFrame.contains(nativeFrame) && app.frame.contains(nativeFrame),
+                    "The enabled switch must remain in the same visible frame across the settling check.")
         var interactions = receipt["dateInteractions"] as? [[String: Any]] ?? []
         let interaction = interactions.count + 1
         interactions.append([
             "index": interaction, "actionID": action.identifier, "wantedDate": wanted, "save": save,
-            "touchTarget": "labeled_toggle", "rowFrame": NSCoder.string(for: row.frame),
-            "nativeFrame": NSCoder.string(for: native.frame), "nativeBefore": before
+            "touchTarget": "native_switch_tap", "rowFrame": NSCoder.string(for: rowFrame),
+            "nativeFrame": NSCoder.string(for: nativeFrame), "nativeBefore": before
         ])
         receipt["dateInteractions"] = interactions
         try persist()
         try capture(app, "date-\(interaction)-before-toggle")
-        row.tap()
+        native.tap()
         let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", after), object: native)
         try require(XCTWaiter.wait(for: [changed], timeout: 5) == .completed,
                     "The actual native date switch must change before Save or Cancel.")
