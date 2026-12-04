@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-04T10:15:08.174966+00:00",
+  "original_red2_log_sha256": "66b4a9b0efe260ee5c046678b82a337cea3751fe31cda2900bfcf5088e4a0f2c",
+  "files": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": {
+      "before": "105db40dbf9a305e79319f66d3056f1512f25d7aff4b5312d25d7633d704bdd3",
+      "after": "3319697b8e022574b5c3b5e3a8b71fc00e21a0fc96548d1f2ae499239615f7a7"
+    },
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": {
+      "before": "a8aec50374e6a7dfd904495a7d7b8aa6e318b039fb154a3cc56a005dcb4c1264",
+      "after": "5086c092e15008c67b3fbbe0d06113cba207c97d44d552231923402235e74f56"
+    },
+    "GSDKit/Tests/GSDStoreTests/SavedAtomicTestSupport.swift": {
+      "before": "f5d1fd5837c65ff144d4c3d66268ba985f0a259665404fea92d1323a52ba9e6c",
+      "after": "de7ca810b04b2ff5e0cafa570dedc0bb1b35ff85e8a2342d3b58add4b448b756"
+    }
+  },
+  "assertion_files_unchanged": true,
+  "recurrence_engine_unchanged": "c4423847346f81c97c6f8379bf43d7e7ee726aa9c47c389c371d4b49f34bd8bd"
+}

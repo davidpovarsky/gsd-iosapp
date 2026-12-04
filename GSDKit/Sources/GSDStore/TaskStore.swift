@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import Synchronization
 import os
 import GSDModel
 
@@ -84,6 +85,33 @@ public enum TaskStoreError: Error, LocalizedError, Equatable {
 /// Carries a transaction-current successful no-op without changing the repository contract.
 private enum SavedTransitionNoop: Error, Sendable {
     case alreadySaved(Task)
+}
+
+/// One action keeps the original successor/checklist identities across transaction retries.
+private final class CompletionMutationIDs: Sendable {
+    private struct State: Sendable {
+        var successor: String?
+        var subtasks: [String] = []
+    }
+    private let state = Mutex(State())
+
+    func successor(using makeID: @Sendable () -> String) -> String {
+        state.withLock { state in
+            if let id = state.successor { return id }
+            let id = makeID()
+            state.successor = id
+            return id
+        }
+    }
+
+    func subtask(at index: Int) -> String {
+        state.withLock { state in
+            while state.subtasks.count <= index {
+                state.subtasks.append(IDGenerator.generate(size: IDGenerator.Size.task))
+            }
+            return state.subtasks[index]
+        }
+    }
 }
 
 /// The single mutation path and observable task snapshot for the UI. Bridges
@@ -432,30 +460,61 @@ public final class TaskStore {
     }
 
     public func toggleComplete(_ task: Task) async throws {
-        let now = clock()
-        // Decide the completion transition from the PERSISTED row, not the
-        // (async-lagging) snapshot the caller holds — otherwise a double-fired
-        // complete spawns duplicate recurrence instances (mirrors addDependency's
-        // ground-truth read).
-        let persisted = try await repository.fetch(id: task.id)
-        guard !(persisted ?? task).isSaved else { throw TaskStoreError.savedItemRequiresReturn }
-        let willComplete = !(persisted?.completed ?? task.completed)
+        let id = task.id
+        let mutationClock = clock
+        let makeID = newID
+        let recurrenceCalendar = calendar
+        let ids = CompletionMutationIDs()
+        let result: (task: Task, enqueued: Bool, successor: Task?, successorEnqueued: Bool)?
+        await beginQueuedMutation()
+        do {
+            defer { finishQueuedMutation() }
+            try _Concurrency.Task<Never, Never>.checkCancellation()
+            result = try await repository.mutateTaskAndInsertSuccessor(
+                id: id, queue: syncQueue,
+                transform: { current in
+                    // Preserve the original task clock read, including a Saved refusal.
+                    let now = mutationClock()
+                    guard !current.isSaved else { throw TaskStoreError.savedItemRequiresReturn }
+                    var updated = current
+                    updated.completed.toggle()
+                    updated.completedAt = updated.completed ? now : nil
+                    updated.updatedAt = now
 
-        var t = persisted ?? task
-        t.completed = willComplete
-        t.completedAt = willComplete ? now : nil
-        t.updatedAt = now
-        try await upsertEnqueued(t, op: .update)
+                    var successor: Task?
+                    if updated.completed {
+                        // The original factory is evaluated even for nonrecurring completion.
+                        let successorID = ids.successor(using: makeID)
+                        var subtaskIndex = 0
+                        successor = RecurrenceEngine.spawnNext(
+                            from: updated, now: now, newID: successorID, calendar: recurrenceCalendar,
+                            subtaskID: {
+                                defer { subtaskIndex += 1 }
+                                return ids.subtask(at: subtaskIndex)
+                            })
+                    }
+                    return (task: updated, successor: successor)
+                },
+                makeQueueItem: { updated, operation, queued in
+                    let generation = try SyncQueueItem.resolvedServerDatasetGeneration(
+                        for: updated.id, in: queued)
+                    // Keep the original separate queue clock for each admitted row.
+                    return Self.makeQueueItem(
+                        updated.id, operation, payload: updated, at: mutationClock(),
+                        serverDatasetGeneration: generation)
+                })
+        }
+        guard let result else { return }
 
-        if willComplete { await reminders.cancel(taskID: t.id) }
-        else { await refreshReminder(t) }
-
-        // Completing a recurring task spawns the next instance (product spec §6.5).
-        guard willComplete,
-              let next = RecurrenceEngine.spawnNext(from: t, now: now, newID: newID(), calendar: calendar)
-        else { return }
-        try await upsertEnqueued(next, op: .create)   // spawned recurrence instance is a NEW local task
-        await refreshReminder(next)
+        // Both rows/outboxes are committed before any callback or asynchronous reminder.
+        // Do not suppress these effects if cancellation arrives after the commit.
+        if result.enqueued { onMutation?() }
+        if result.task.completed { await reminders.cancel(taskID: result.task.id) }
+        else { await refreshReminder(result.task) }
+        if let successor = result.successor {
+            if result.successorEnqueued { onMutation?() }
+            await refreshReminder(successor)
+        }
     }
 
     public func move(_ task: Task, to quadrant: Quadrant) async throws {

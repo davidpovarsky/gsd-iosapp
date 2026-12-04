@@ -43,7 +43,8 @@ struct ReminderActionHandlerTests {
     }
 
     @Test func completeMarksTheTaskDoneAndEnqueuesAnUpdate() async throws {
-        let q = RecordingQueue(); let store = try makeStore(q)
+        let db = try AppDatabase.inMemory()
+        let q = GRDBSyncQueueRepository(db); let store = try makeStore(q, database: db)
         try await seed(store)
         var mutations = 0
         store.onMutation = { mutations += 1 }
@@ -53,7 +54,7 @@ struct ReminderActionHandlerTests {
 
         #expect(outcome == .completed)
         #expect(try await store.fetchTask(id: "t1")?.completed == true)
-        #expect(q.ops.map(\.op) == [.update])     // sync gets the change
+        #expect(try await q.all().map(\.operation) == [.update]) // sync gets the change
         #expect(mutations >= 1)                    // widgets and the debounced push hang off this
     }
 
@@ -164,14 +165,14 @@ struct ReminderActionHandlerTests {
     @Test(arguments: [ReminderAction.completeID, ReminderAction.snoozeID])
     func aBackgroundActionOpensTheDatabaseForItsWorkThenClosesIt(action: String) async throws {
         let log = WindowLog()
-        let handler = try await windowedHandler(log, originalQueue: action == ReminderAction.snoozeID)
+        let handler = try await windowedHandler(log, originalQueue: true)
         _ = try await handler.handle(actionIdentifier: action, taskID: "t1")
         #expect(log.events == ["resume", "write", "suspend"])
     }
 
     @Test func aForegroundActionLeavesTheLiveDatabaseAlone() async throws {
         let log = WindowLog(); log.backgrounded = false
-        let handler = try await windowedHandler(log)
+        let handler = try await windowedHandler(log, originalQueue: true)
         _ = try await handler.handle(actionIdentifier: ReminderAction.completeID, taskID: "t1")
         #expect(log.events == ["write"])
     }
@@ -185,7 +186,7 @@ struct ReminderActionHandlerTests {
 
     @Test func anAppThatCameForwardDuringTheActionIsNotSuspended() async throws {
         let log = WindowLog()
-        let handler = try await windowedHandler(log)
+        let handler = try await windowedHandler(log, originalQueue: true)
         log.foregroundOnWrite = true
         _ = try await handler.handle(actionIdentifier: ReminderAction.completeID, taskID: "t1")
         #expect(log.events == ["resume", "write"])

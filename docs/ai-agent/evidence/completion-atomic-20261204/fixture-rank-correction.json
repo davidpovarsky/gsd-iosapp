@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-04T10:10:35.111635+00:00",
+  "reason": "Original Task.init(from:) uses TopThree.validated; invalid fixture rank7 decodes as no focus pair. Correct synthetic fixture to supported rank2, assertions unchanged.",
+  "old_sha256": "820a814cc2d1cc1289141d6ce7988a5b9457ecaf48bc5487dd3274cccf7a7458",
+  "new_sha256": "be0969e24516e45d71ca5917cd302b5b40c84aa15aa623b9949b00111bbb2081",
+  "original_red1_log_sha256": "a4de02f018958ebeddd34687abd6379d14ad23dfad077c921f0fce6e1528b421",
+  "original_product_unchanged": true,
+  "functions": 21,
+  "cases": 40
+}

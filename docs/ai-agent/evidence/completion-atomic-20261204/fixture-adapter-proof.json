@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-04T10:15:47.131685+00:00",
+  "reason": "Only affected successful completion fixtures now use original same-writer GRDB queue. Existing assertions/event ordering and unrelated Recording/LoggingQueue fixtures retained.",
+  "files": {
+    "GSDKit/Tests/GSDStoreTests/TaskStoreEnqueueTests.swift": {
+      "before": "5d3abd378833e3e5be3e27dba9942337184cd8ca27926b9c1454c61fe3bd2801",
+      "after": "d76900007ac3a46563503cbee8692ecdf16c3ae2c7225f6bb28321f05224ce12"
+    },
+    "GSDKit/Tests/GSDStoreTests/ReminderActionHandlerTests.swift": {
+      "before": "026738cffad3af71942789c1ff8d7b0ad4fb08e8d34bc83a9895956948749fdb",
+      "after": "c2d01442f1914e9a432b2674dba2f7252a53b66fd06a71c5115b9469a13076bd"
+    }
+  }
+}

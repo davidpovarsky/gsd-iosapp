@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-04T10:25:39.096664+00:00",
+  "beforeSHA256": "a89529eec69f254667d51b9db5bd50572dfad726d5c6532e1ac238cba81e660a",
+  "afterSHA256": "1f0ce14402cc02d9a5bc04c1de669786cf384843814e9932b96b3875ad2160e9",
+  "removed": "        #expect(observations.first == observations.last)\n",
+  "added": "        #expect(observations.map { $0[0] } == [\"completion-child-1\", \"completion-child-1\"])\n        let observedSubtasks = try observations.map {\n            try GSDJSON.value([Subtask].self, $0[1])\n        }\n        #expect(observedSubtasks.first == observedSubtasks.last)\n",
+  "productionUnchanged": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "3319697b8e022574b5c3b5e3a8b71fc00e21a0fc96548d1f2ae499239615f7a7",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "5086c092e15008c67b3fbbe0d06113cba207c97d44d552231923402235e74f56"
+  },
+  "sourceReason": "Independent root/auth raw-log check confirmed only object key order changed; original GSDJSON decoder compares all Subtask fields and array order. All attempt/factory/row/outbox/effect assertions unchanged.",
+  "preservedPriorResult": "GREEN1 is 53/54 FAIL; targeted follow-up only, no relabeling.",
+  "originalRedStillFails": "RED2 failed unchanged observations.count == 2 and final row/outbox/effect assertions before/after this oracle; original product did not retry the combined transaction."
+}

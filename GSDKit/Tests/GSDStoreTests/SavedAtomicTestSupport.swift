@@ -105,6 +105,16 @@ final class SavedMutationRepository: TaskRepository {
         if result != nil { await gate?.pause(at: .committed) }
         return result
     }
+    func mutateTaskAndInsertSuccessor(
+        id: String, queue: any SyncQueueRepository,
+        transform: @Sendable (GSDModel.Task) throws -> (task: GSDModel.Task, successor: GSDModel.Task?),
+        makeQueueItem: @Sendable (GSDModel.Task, SyncQueueItem.Operation, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> (task: GSDModel.Task, enqueued: Bool, successor: GSDModel.Task?, successorEnqueued: Bool)? {
+        let result = try await base.mutateTaskAndInsertSuccessor(
+            id: id, queue: queue, transform: transform, makeQueueItem: makeQueueItem)
+        if result != nil { await gate?.pause(at: .committed) }
+        return result
+    }
     func observeAll() -> AsyncThrowingStream<[GSDModel.Task], Error> { base.observeAll() }
 }
 
