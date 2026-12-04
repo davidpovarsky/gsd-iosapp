@@ -1,0 +1,17 @@
+{
+  "returncode": 0,
+  "sourceSHA256": "e389d23bd9cc2bcd9e664f7f4f5d1f7a5171a4d5df1d2ee6ab43a0cabf1e92fc",
+  "fixtureSHA256": "25023ff8ba360ab13ad33b4624e094105322917ad786687a86df8a951d925941",
+  "command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-O",
+    "-swift-version",
+    "6",
+    "-parse-as-library",
+    "/mnt/development/projects/worktrees/gsd-dependency-queue-ffe07-20261204/GSDKit/Sources/GSDModel/DependencyGraph.swift",
+    "/mnt/development/projects/worktrees/gsd-dependency-queue-ffe07-20261204/docs/ai-agent/evidence/dependency-queue-20261204/probe.swift",
+    "-o",
+    "/mnt/development/projects/worktrees/gsd-dependency-queue-ffe07-20261204/docs/ai-agent/evidence/dependency-queue-20261204/baseline-probe"
+  ],
+  "binarySHA256": "b2dcbf35f7afcf18f5cf07fb9258d5d5b13ae9782d1f6f45dc2cc4247f0c61b3"
+}

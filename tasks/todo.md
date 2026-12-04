@@ -798,3 +798,12 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - Mandatory native auth/account/sync/deletion gate: 119/119 PASS, zero skips, at f5277f4. Its GuardedServer test double now allows exactly the new rich_content field, matching the real guarded backend; all existing version, conflict and session assertions remain intact. The opted-in cloud test used disposable accounts on the existing production baseline and does not prove rich production deployment.
 - Real iPhone evidence identified a nested-sheet lifetime defect. Rich presentation now belongs to the stable TaskEditor/SavedEditor roots, and the reserved new-task identity is State. The original SDK renderer was unchanged. The actual canonical action UI case passes after this fix; mixed-component and all four device/language lanes remain coordinator gates.
 - The simulator build and both existing compiled bundle/runtime entitlement audits pass for all five bundles at f5277f4, build 51, version 4.1.0. Receipts are retained under compiled-audit-f5277f4. Distribution archive, production rich cloud activation/readback, complete UI acceptance and TestFlight are still separate coordinator gates at this checkpoint.
+
+## Dependency traversal performance — 2026-12-04
+
+- Owner: gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c, isolated branch perf/gsd-dependency-queue-20261204 from 0f9797b6.
+- Reproduce wide shared-prerequisite queue amplification before changing the original graph. Keep API and cycle/missing/duplicate behavior unchanged.
+- Add focused semantics regressions; retain existing package/native evidence without replay. Linux probe compiles the exact graph source with a task-value fixture; it cannot claim native GSDModel or UI acceptance.
+- Resuming: baseline measurement first, then one queue correction and final comparison. Native/rich/release scope remains with conv-03e23d. No shared SDK, cloud, package/lock or app UI edits.
+
+- Completed: queue cursor + visited-on-enqueue in the original graph. Exact-source Linux 5k query 23109.08 ->44.59 ms, 10k90.34 ms. Original GSDKit native DependencyGraphTests18/18 PASS on isolated Mac2; hashes/commands/logs under docs/ai-agent/evidence/dependency-queue-20261204. No UI/release completion claimed.

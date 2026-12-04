@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-04T05:37:24.614662+00:00",
+  "results": [
+    {
+      "tasks": 1000,
+      "exit": 0,
+      "stdout": "{\"acyclicTraversalMilliseconds\":6.029991,\"cycleAndMissingAndDuplicateSemanticsPassed\":true,\"edges\":47299,\"maxDependencies\":50,\"nativeGSDModelAcceptance\":false,\"tasks\":1000,\"taskValueFixture\":true}\n",
+      "stderr": "",
+      "elapsedSeconds": 0.03595232963562012
+    },
+    {
+      "tasks": 5000,
+      "exit": 0,
+      "stdout": "{\"acyclicTraversalMilliseconds\":44.593994,\"cycleAndMissingAndDuplicateSemanticsPassed\":true,\"edges\":247099,\"maxDependencies\":50,\"nativeGSDModelAcceptance\":false,\"tasks\":5000,\"taskValueFixture\":true}\n",
+      "stderr": "",
+      "elapsedSeconds": 0.11929845809936523
+    },
+    {
+      "tasks": 10000,
+      "exit": 0,
+      "stdout": "{\"acyclicTraversalMilliseconds\":90.339787,\"cycleAndMissingAndDuplicateSemanticsPassed\":true,\"edges\":496899,\"maxDependencies\":50,\"nativeGSDModelAcceptance\":false,\"tasks\":10000,\"taskValueFixture\":true}\n",
+      "stderr": "",
+      "elapsedSeconds": 0.21678996086120605
+    }
+  ]
+}

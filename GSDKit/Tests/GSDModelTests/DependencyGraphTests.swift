@@ -86,4 +86,40 @@ struct DependencyGraphTests {
         let g = DependencyGraph(tasks: [task("A", completed: true), task("B")])
         #expect(g.readyTasks().map(\.id) == ["B"])
     }
+
+    @Test func sharedPrerequisitesRejectCycleAtDeepLeaf() {
+        let leafIDs = (0..<50).map { "leaf-\($0)" }
+        let middleIDs = (0..<50).map { "middle-\($0)" }
+        let graph = DependencyGraph(tasks:
+            [task("root", deps: middleIDs)]
+            + middleIDs.map { task($0, deps: leafIDs) }
+            + leafIDs.map { task($0) })
+        #expect(graph.wouldCreateCycle(adding: "root", to: "leaf-49"))
+        #expect(!graph.wouldCreateCycle(adding: "root", to: "unrelated"))
+    }
+
+    @Test func existingCyclesAndRepeatedDependenciesTerminate() {
+        let graph = DependencyGraph(tasks: [
+            task("A", deps: ["B", "B", "missing"]),
+            task("B", deps: ["C"]),
+            task("C", deps: ["B"]),
+            task("unrelated")
+        ])
+        #expect(graph.wouldCreateCycle(adding: "A", to: "C"))
+        #expect(!graph.wouldCreateCycle(adding: "A", to: "unrelated"))
+        #expect(graph.wouldCreateCycle(adding: "A", to: "missing"))
+    }
+
+    @Test func missingRootCannotReachAnotherTask() {
+        #expect(!chain().wouldCreateCycle(adding: "missing", to: "A"))
+        #expect(chain().wouldCreateCycle(adding: "missing", to: "missing"))
+    }
+
+    @Test func repeatedTaskIDsRetainFirstOccurrence() {
+        let graph = DependencyGraph(tasks: [
+            task("A", deps: ["B"]), task("B"), task("A", deps: ["C"]), task("C")
+        ])
+        #expect(graph.wouldCreateCycle(adding: "A", to: "B"))
+        #expect(!graph.wouldCreateCycle(adding: "A", to: "C"))
+    }
 }

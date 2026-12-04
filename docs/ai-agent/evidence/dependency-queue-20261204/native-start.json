@@ -1,0 +1,20 @@
+{
+  "startedAt": "2026-12-04T05:36:42.227310+00:00",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/GSDKit",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build",
+    "--cache-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.swiftpm-cache",
+    "--disable-automatic-resolution",
+    "--filter",
+    "DependencyGraphTests"
+  ],
+  "beforeDisk": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 374210304  59459948    87% 5911172 594599480    1%   /System/Volumes/Data\n",
+  "scope": "Original GSDKit package, actual GSDModel, DependencyGraphTests only",
+  "baseGitSHA": "0f9797b6261fef88090855c0f4a2d8126f80bea4",
+  "sourceGraphSHA256": "12d6c2bf449eeed1671f4970f8e07943dcb9e847d4a28efe578ebb1ee26c7769"
+}

@@ -1,0 +1,7 @@
+{
+  "tasks": 5000,
+  "exit": 0,
+  "stdout": "{\"acyclicTraversalMilliseconds\":44.593994,\"cycleAndMissingAndDuplicateSemanticsPassed\":true,\"edges\":247099,\"maxDependencies\":50,\"nativeGSDModelAcceptance\":false,\"tasks\":5000,\"taskValueFixture\":true}\n",
+  "stderr": "",
+  "elapsedSeconds": 0.11929845809936523
+}
