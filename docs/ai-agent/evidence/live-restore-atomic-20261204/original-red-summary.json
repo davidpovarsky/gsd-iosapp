@@ -1,0 +1,111 @@
+{
+  "at": "2026-12-04T12:20:57.079060+00:00",
+  "job": "job_be602b4c2f1a",
+  "base": "671606d0e43cdfc407f8961ddba464c3560f70a6",
+  "sourceBindings": 161,
+  "functions": 14,
+  "cases": 30,
+  "failedCases": 18,
+  "passedCases": 12,
+  "assertionIssues": 39,
+  "classification": {
+    "reproducedDataPreservationFailures": 12,
+    "postcommitEffectFailures": 5,
+    "newNeverArchivedNoopPolicyCase": 1
+  },
+  "classificationMethod": "Primary case-level groups are disjoint; data cases may also fail effect assertions and are not counted twice.",
+  "failedCaseGroups": [
+    {
+      "function": "staleCardRestoresTheCurrentArchivedTask",
+      "cases": [
+        "oneStore",
+        "twoStoresOneWriter",
+        "twoStoresSeparatePools"
+      ],
+      "classification": "data-preservation"
+    },
+    {
+      "function": "repeatedStaleRestorePreservesTheAcknowledgedLiveEdit",
+      "cases": [
+        "oneStore",
+        "twoStoresOneWriter",
+        "twoStoresSeparatePools"
+      ],
+      "classification": "data-preservation"
+    },
+    {
+      "function": "staleRestoreDoesNotRecreateAMissingArchive",
+      "cases": [
+        "permanentlyDeleted",
+        "restoredThenTrashed"
+      ],
+      "classification": "data-preservation"
+    },
+    {
+      "function": "staleRestoreDoesNotRecreateAMissingArchive",
+      "cases": [
+        "neverArchived"
+      ],
+      "classification": "explicit-new-noop-policy"
+    },
+    {
+      "function": "acknowledgedEditCannotBeOverwrittenByTheOriginalSecondWrite",
+      "cases": [
+        "twoStoresOneWriter",
+        "twoStoresSeparatePools"
+      ],
+      "classification": "data-preservation"
+    },
+    {
+      "function": "failedRestorationKeepsTheCurrentArchiveAndOutbox",
+      "cases": [
+        "freshenedTask/bound=false",
+        "freshenedTask/bound=true"
+      ],
+      "classification": "data-preservation"
+    },
+    {
+      "function": "failedRestorationKeepsTheCurrentArchiveAndOutbox",
+      "cases": [
+        "archiveDelete/bound=false",
+        "archiveDelete/bound=true"
+      ],
+      "classification": "postcommit-effects"
+    },
+    {
+      "function": "callbackObservesOnlyTheCommittedRestoration",
+      "cases": [
+        "noop=false",
+        "noop=true"
+      ],
+      "classification": "postcommit-effects"
+    },
+    {
+      "function": "callbackCancellationCannotUndoAnAlreadyCommittedRestoration",
+      "cases": [
+        "single"
+      ],
+      "classification": "postcommit-effects"
+    }
+  ],
+  "productChanges": false,
+  "fixtureCorrections": false,
+  "rawLogSHA256": "6b17b601c3b698f51cb3a7dff4782601583c3a05b577594aba30c8df241666e0",
+  "artifacts": {
+    "restore-red1-start.json": {
+      "sha256": "92eccec44647924da7b7276d39403a615dc16e1666f1f3fc5f4926c880a707cd",
+      "bytes": 20652,
+      "rawSHA256": "92eccec44647924da7b7276d39403a615dc16e1666f1f3fc5f4926c880a707cd"
+    },
+    "restore-red1-result.json": {
+      "sha256": "7bc7bb7ca8de539fced060f0934790846931793cf62a16fff7637b352a9c86dc",
+      "bytes": 20837,
+      "rawSHA256": "7bc7bb7ca8de539fced060f0934790846931793cf62a16fff7637b352a9c86dc"
+    },
+    "restore-red1.log.gz": {
+      "sha256": "0d76f640d3e059e7c73d5f2703cfd41a800aa77146f9804b05acef09e173c19f",
+      "bytes": 2761,
+      "rawSHA256": "6b17b601c3b698f51cb3a7dff4782601583c3a05b577594aba30c8df241666e0"
+    }
+  }
+}

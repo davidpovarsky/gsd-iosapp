@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-04T12:35:56.859090+00:00",
+  "scope": "Preserved exact compiled test executables after terminal gate; no execution, no standalone test-package claim",
+  "artifacts": [
+    {
+      "originalPath": "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build/out/Products/Debug/GSDStoreTests.xctest/Contents/MacOS/GSDStoreTests",
+      "retainedPath": "/Users/m1/builds/gsd-dependency-ffe07f-20261204/restore-green1-artifacts/GSDStoreTests",
+      "sha256": "17e5c97df7d6ac5da6dff025098366240f57b06faef51c93f57b80dcc471aa9c",
+      "bytes": 27871712
+    },
+    {
+      "originalPath": "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build/out/Products/Debug/GSDSyncTests.xctest/Contents/MacOS/GSDSyncTests",
+      "retainedPath": "/Users/m1/builds/gsd-dependency-ffe07f-20261204/restore-green1-artifacts/GSDSyncTests",
+      "sha256": "efeb1bd3467158d8dbb8486940c6261272e9bab63caedc6c808de449df406521",
+      "bytes": 27938288
+    }
+  ]
+}

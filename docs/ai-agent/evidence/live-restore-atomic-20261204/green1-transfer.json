@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-04T12:26:17.040376+00:00",
+  "base": "671606d0e43cdfc407f8961ddba464c3560f70a6",
+  "verifiedSourceCount": 166,
+  "preflight": {
+    "at": "2026-12-04T12:25:42.577425+00:00",
+    "freeGB": 165.890224128,
+    "activeProcesses": [],
+    "sourceCount": 166,
+    "mismatches": [
+      {
+        "path": "GSDKit/Sources/GSDStore/TaskStore.swift",
+        "actual": "659257df4a9474385aab7fdfa67b7602ef7eaba15c3346c13d6242fb9267e309",
+        "expected": "50511cfa2425422ae4654e9d8bc32cc86bd475a361a3de6e23fbc36107b11927"
+      },
+      {
+        "path": "GSDKit/Sources/GSDStore/ArchiveRepository.swift",
+        "actual": "39571b38eaafa30e195a70357b1ca5eb280ebbc13d478ffd3301c7d856f5e631",
+        "expected": "cdb447e49814c081ac695f1beeb91f51a387c27d05ab3e226b95db70faf54433"
+      },
+      {
+        "path": "GSDKit/Tests/GSDStoreTests/ArchiveRepositoryRestoreContractTests.swift",
+        "actual": null,
+        "expected": "93f5dde6faf8327c1a6d8bd633662350c2b18323c2c733f44993d93ed8304bbb"
+      },
+      {
+        "path": "GSDKit/Tests/GSDStoreTests/ShareGenerationQueueTests.swift",
+        "actual": "7656ee88259cb5b602d4468a06ab0281c4ab8aff8eb316d7298878dd0903d708",
+        "expected": "bb4f7b20d67ded700b135b2c0a715b95b8e884b2077121f52076144a682c8b1e"
+      }
+    ],
+    "redTerminal": {
+      "exitCode": 1,
+      "finishedAt": "2026-12-04T12:18:55.623362+00:00",
+      "logSHA256": "6b17b601c3b698f51cb3a7dff4782601583c3a05b577594aba30c8df241666e0"
+    }
+  },
+  "transfers": [
+    {
+      "path": "GSDKit/Sources/GSDStore/TaskStore.swift",
+      "sourceSHA256": "50511cfa2425422ae4654e9d8bc32cc86bd475a361a3de6e23fbc36107b11927",
+      "previousMacSHA256": "659257df4a9474385aab7fdfa67b7602ef7eaba15c3346c13d6242fb9267e309",
+      "exitCode": 0
+    },
+    {
+      "path": "GSDKit/Sources/GSDStore/ArchiveRepository.swift",
+      "sourceSHA256": "cdb447e49814c081ac695f1beeb91f51a387c27d05ab3e226b95db70faf54433",
+      "previousMacSHA256": "39571b38eaafa30e195a70357b1ca5eb280ebbc13d478ffd3301c7d856f5e631",
+      "exitCode": 0
+    },
+    {
+      "path": "GSDKit/Tests/GSDStoreTests/ArchiveRepositoryRestoreContractTests.swift",
+      "sourceSHA256": "93f5dde6faf8327c1a6d8bd633662350c2b18323c2c733f44993d93ed8304bbb",
+      "previousMacSHA256": null,
+      "exitCode": 0
+    },
+    {
+      "path": "GSDKit/Tests/GSDStoreTests/ShareGenerationQueueTests.swift",
+      "sourceSHA256": "bb4f7b20d67ded700b135b2c0a715b95b8e884b2077121f52076144a682c8b1e",
+      "previousMacSHA256": "7656ee88259cb5b602d4468a06ab0281c4ab8aff8eb316d7298878dd0903d708",
+      "exitCode": 0
+    }
+  ]
+}

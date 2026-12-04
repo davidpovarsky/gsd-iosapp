@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-04T12:29:45.448563+00:00",
+  "artifacts": [
+    {
+      "path": "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build/out/Products/Debug/GSDStoreTests.xctest/Contents/MacOS/GSDStoreTests",
+      "bytes": 27871712,
+      "mtime": "2026-12-04T12:26:46.851378+00:00",
+      "sha256": "17e5c97df7d6ac5da6dff025098366240f57b06faef51c93f57b80dcc471aa9c"
+    },
+    {
+      "path": "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build/out/Products/Debug/GSDSyncTests.xctest/Contents/MacOS/GSDSyncTests",
+      "bytes": 27938288,
+      "mtime": "2026-12-04T12:26:53.158875+00:00",
+      "sha256": "efeb1bd3467158d8dbb8486940c6261272e9bab63caedc6c808de449df406521"
+    }
+  ]
+}

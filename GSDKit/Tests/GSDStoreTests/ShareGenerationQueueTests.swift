@@ -312,13 +312,14 @@ struct ShareGenerationQueueTests {
 
     @Test func archiveAndRestoreCarryTheOriginalGeneration() async throws {
         let rig = try rig()
+        let store = makeStore(rig.database, repository: rig.repository, queue: rig.queue)
         let original = try await seed(rig)
-        try await rig.store.archive(original)
+        try await store.archive(original)
         let archived = try await rig.queue.all()
         #expect(archived.count == 1)
         #expect(archived.first?.operation == .delete)
         #expect(archived.first?.serverDatasetGeneration == "generation-A")
-        try await rig.store.restore(original)
+        try await store.restore(original)
         let restored = try await rig.queue.all()
         #expect(restored.contains { $0.operation == .update })
         #expect(restored.allSatisfy { $0.serverDatasetGeneration == "generation-A" })

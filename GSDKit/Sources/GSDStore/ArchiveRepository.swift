@@ -18,6 +18,15 @@ public protocol ArchiveRepository: Sendable {
         makeArchive: @Sendable (Task, [SyncQueueItem]) throws
             -> (archivedAt: Date, item: SyncQueueItem)
     ) async throws -> Task?
+    /// Restore only the current archived row, changing updatedAt and queueing its update
+    /// in one write. Missing archive is a no-op; a simultaneous live row is a conflict.
+    /// The transform must preserve every other value/byte; the queue factory must return
+    /// that transformed task and a fresh persisted queue ID. Legacy restore(id:) is separate.
+    func restoreArchivedTaskAndEnqueue(
+        id: String, queue: any SyncQueueRepository,
+        transform: @Sendable (Task) throws -> Task,
+        makeQueueItem: @Sendable (Task, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> (task: Task, enqueued: Bool)?
     func restore(id: String) async throws
     func deletePermanently(id: String) async throws
     func fetchAll() async throws -> [Task]
@@ -44,6 +53,15 @@ public extension ArchiveRepository {
         makeArchive: @Sendable (Task, [SyncQueueItem]) throws
             -> (archivedAt: Date, item: SyncQueueItem)
     ) async throws -> Task? {
+        throw AtomicArchiveMutationError.unsupportedRepository
+    }
+
+    /// A custom repository must provide the entire restoration transaction.
+    func restoreArchivedTaskAndEnqueue(
+        id: String, queue: any SyncQueueRepository,
+        transform: @Sendable (Task) throws -> Task,
+        makeQueueItem: @Sendable (Task, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> (task: Task, enqueued: Bool)? {
         throw AtomicArchiveMutationError.unsupportedRepository
     }
 }
@@ -137,6 +155,83 @@ public final class GRDBArchiveRepository: ArchiveRepository {
                 throw AtomicArchiveMutationError.invalidMutation
             }
             return try archived.toDomain()
+        }
+    }
+
+    public func restoreArchivedTaskAndEnqueue(
+        id: String, queue: any SyncQueueRepository,
+        transform: @Sendable (Task) throws -> Task,
+        makeQueueItem: @Sendable (Task, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> (task: Task, enqueued: Bool)? {
+        let usesNoopQueue = queue is NoopSyncQueueRepository
+        if !usesNoopQueue {
+            guard let persistedQueue = queue as? GRDBSyncQueueRepository else {
+                throw AtomicArchiveMutationError.unsupportedQueue
+            }
+            guard persistedQueue.usesSameWriter(as: dbWriter) else {
+                throw AtomicArchiveMutationError.mismatchedQueue
+            }
+        }
+
+        // Preserve the original writer/busy policy. A command never retries by
+        // reconstructing a missing archive or overwriting a concurrent live row.
+        return try await dbWriter.write { db in
+            guard let archived = try ArchivedTaskRecord.fetchOne(db, key: id) else { return nil }
+            guard try !TaskRecord.exists(db, key: id) else {
+                throw AtomicArchiveMutationError.invalidMutation
+            }
+            let current = try archived.toDomain()
+            let updated = try transform(current)
+            var expected = current
+            expected.updatedAt = updated.updatedAt
+            guard updated.id.utf8.elementsEqual(id.utf8), updated == expected else {
+                throw AtomicArchiveMutationError.invalidMutation
+            }
+            let comparisonEncoder = JSONEncoder()
+            comparisonEncoder.outputFormatting = [.sortedKeys]
+            guard try comparisonEncoder.encode(updated) == comparisonEncoder.encode(expected) else {
+                throw AtomicArchiveMutationError.invalidMutation
+            }
+
+            // Unlike live archive, restoration retains the original global all()
+            // decoding boundary, including errors in unrelated queued payloads.
+            let queued = usesNoopQueue ? [] : try SyncQueueRecord
+                .order(Column("timestamp")).fetchAll(db).map { try $0.toDomain() }
+            let item = try makeQueueItem(updated, queued)
+            guard item.taskId.utf8.elementsEqual(id.utf8), item.operation == .update,
+                  let payload = item.payload, payload == updated else {
+                throw AtomicArchiveMutationError.invalidMutation
+            }
+            guard try comparisonEncoder.encode(payload) == comparisonEncoder.encode(updated) else {
+                throw AtomicArchiveMutationError.invalidMutation
+            }
+            if !usesNoopQueue {
+                guard try !SyncQueueRecord.exists(db, key: item.id) else {
+                    throw AtomicArchiveMutationError.invalidMutation
+                }
+            }
+
+            // Noop still counts as an enqueue. Ordinary unbound statement failures
+            // keep local restoration available; bound failures roll everything back.
+            var enqueued = usesNoopQueue
+            if !usesNoopQueue {
+                do {
+                    try SyncQueueRecord(item).save(db)
+                    enqueued = true
+                } catch {
+                    if item.serverDatasetGeneration != nil { throw error }
+                    // GRDB's aborted-transaction guard prevents a swallowed SQLite
+                    // ROLLBACK from letting later statements commit outside this write.
+                }
+            }
+            try TaskRecord(updated).insert(db)
+            guard try ArchivedTaskRecord.deleteOne(db, key: id) else {
+                throw AtomicArchiveMutationError.invalidMutation
+            }
+            guard let restored = try TaskRecord.fetchOne(db, key: id) else {
+                throw AtomicArchiveMutationError.invalidMutation
+            }
+            return (task: try restored.toDomain(), enqueued: enqueued)
         }
     }
 

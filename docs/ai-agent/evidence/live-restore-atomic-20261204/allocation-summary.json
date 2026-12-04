@@ -1,0 +1,40 @@
+{
+  "base": "671606d0e43cdfc407f8961ddba464c3560f70a6",
+  "branch": "fix/gsd-live-restore-atomic-20261204",
+  "worktree": "/mnt/development/projects/worktrees/gsd-live-restore-atomic-ffe07-20261204",
+  "designSHA256": "3ba593e8dd907ab8debbcd4d44dbb094f0767add33cb0ff25184f3ad6036e4ed",
+  "ownershipRefreshed": "2026-12-04T12:11Z",
+  "nativeSlots": {
+    "originalRED": "Observed free12:17:42 plus in-run process guard",
+    "candidateGREEN": "Observed free12:25:42 plus in-run process guard",
+    "released": "Observed no own or other compiler jobs12:28:36; exacttoolchain/no jobs12:30:21; slot released to root/cloud coordination"
+  },
+  "scope": [
+    "TaskStore.restore",
+    "ArchiveRepository additive restore transaction",
+    "focused tests/evidence",
+    "one original generation fixture body"
+  ],
+  "externalReferences": {
+    "original-authority.json": {
+      "path": "/mnt/development/projects/evidence/gsd-live-restore-atomic-ffe07-20261204/original-authority.json",
+      "sha256": "a24ac2ea2068c0b6d2db9a57992985bbf7fed5b32c24e43171eeeb48f4c92941"
+    },
+    "ownership-preflight-original.json": {
+      "path": "/mnt/development/projects/evidence/gsd-live-restore-atomic-ffe07-20261204/ownership-preflight-original.json",
+      "sha256": "b507580f97a55b9f9751755ef51940b499d5909ad75aeb32549a7d935b503539"
+    },
+    "allocation-receipt.json": {
+      "path": "/mnt/development/projects/evidence/gsd-live-restore-atomic-ffe07-20261204/allocation-receipt.json",
+      "sha256": "e5333d1286652cbb77544303f46eac2c1ec6042f9c01792ef339d4b35ab63395"
+    },
+    "native-terminal-inventory-original.json": {
+      "path": "/mnt/development/projects/evidence/gsd-live-restore-atomic-ffe07-20261204/native-terminal-inventory-original.json",
+      "sha256": "ab575881770a5957ec252fbebf9d157052f287000c46387db5a7ea35c04f1735"
+    },
+    "mac2-release-inventory-original.json": {
+      "path": "/mnt/development/projects/evidence/gsd-live-restore-atomic-ffe07-20261204/mac2-release-inventory-original.json",
+      "sha256": "d80ece3b8c9df4641859d260eb07c1b28aece0be0b73d6e7440b484e530bb77f"
+    }
+  }
+}
