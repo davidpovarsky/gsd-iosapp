@@ -1,0 +1,27 @@
+{
+  "startedAt": "2026-12-04T06:54:54.691492+00:00",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/GSDKit",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build",
+    "--cache-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.swiftpm-cache",
+    "--disable-automatic-resolution",
+    "--filter",
+    "TaskStoreCollectionLimitTests"
+  ],
+  "phase": "collection limits GREEN guarded transaction-current count",
+  "baseGitSHA": "5c68955c07a8fb0812ca8132a1dc9ee4d58a4999",
+  "verifiedSHA256": {
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSubtaskMutationTests.swift": "e6870430db1497a46bd75e61c1acc16a855fc671ffdb0e61f5efabfb3176eb42",
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "f336be2bc146511efcdb628a58b61754457b8d015e544ae121d3ea23778e6a93",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "359c0c0513990a9d138dc9d43b6efd753f8cf120eeca4d79314390256e49073a",
+    "GSDKit/Package.swift": "2885cdd7290c19d11cf124521c3d8cb7a329fa3b5f341dff1e87ca3549af17ad",
+    "GSDKit/Package.resolved": "eefdfbcd29981fbb8288a4268c7804d6e2cfefe17aa874a1fb968c8de336254b",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreCollectionLimitTests.swift": "1e337d2256fc3a89caefb601f5ab63de0928fdd5e8ca9002feb934abfe3ef42a"
+  },
+  "beforeDisk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk2s5   482797652 331009916 101611760    77% 4851728 1016117600    0%   /System/Volumes/Data\n"
+}

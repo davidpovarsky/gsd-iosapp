@@ -582,6 +582,10 @@ public final class TaskStore {
         // Allocate once per action: a contention retry must append the same child.
         let child = Subtask(id: newID(), title: title, completed: false)
         try await mutateCurrentTask(id: task.id, includingTaskGraph: false) { current, _ in
+            guard current.subtasks.count < FieldLimits.maxSubtasks else { throw ValidationError.tooManySubtasks }
+            guard FieldLimits.subtaskTitleRange.contains(child.title.count) else {
+                throw ValidationError.subtaskTitleLength
+            }
             var updated = current
             updated.subtasks.append(child)
             return updated
@@ -630,6 +634,9 @@ public final class TaskStore {
         try await mutateCurrentTask(id: task.id, includingTaskGraph: true) { current, snapshot in
             try DependencyGraph(tasks: snapshot).validateAdd(dependency: dependencyID, to: current.id)
             guard !current.dependencies.contains(dependencyID) else { return nil }
+            guard current.dependencies.count < FieldLimits.maxDependencies else {
+                throw ValidationError.tooManyDependencies
+            }
             var updated = current
             updated.dependencies.append(dependencyID)
             return updated

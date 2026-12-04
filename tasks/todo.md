@@ -841,3 +841,12 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - Original native RED then focused GREEN on reserved Mac2 only after its resource check. Preserve raw failures and exact source proofs.
 
 - Native RED reproduced all 17 new cases (44 issues); GREEN passed 10 test functions / 23 cases, including six original affected methods. Only TaskStore product source changed, repository remains byte-identical. Full source hashes, raw logs and commands are under docs/ai-agent/evidence/subtask-current-row-20261204.
+
+## Existing collection limits at the atomic write boundary — 2026-12-04
+
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-collection-limits-20261204 from 5c68955. Fresh ownership checked 06:50 UTC.
+- Scope only Store addSubtask/addDependency guards using existing FieldLimits and ValidationError. Hanlin already validates title schema; current collection counts are the shipped gap. Editor applies its own trim/truncation; Store retains its existing exact input and Swift grapheme semantics.
+- Validate inside current transaction; preserve missing-row no-op, duplicate-before-cap, and original graph-error ordering. Actual GRDB/outbox RED then GREEN includes competing 49-to-50 additions, no mutation on rejected inputs and Unicode boundaries.
+- No Validation, Repository, Hanlin, SDK, UI, general validation, schema or global timeout changes.
+
+- Completed: original RED 10 failing / 11 passing parameter cases (52 issues); seven-line current-state guard GREEN 8 test functions / 21 cases PASS. All six 49-to-50 writer races retain exactly one successful addition and one outbox/callback. Original no-op/graph-error ordering and Unicode preserved. Independent review found no blocking defect. Full raw receipts: docs/ai-agent/evidence/collection-limits-20261204.
