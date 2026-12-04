@@ -1,0 +1,11 @@
+{
+  "freeDisk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk2s5   482797652 323626036 110044216    75% 4761169 1100442160    0%   /System/Volumes/Data\n",
+  "compilerProcesses": [
+    "25533 25383    01:42 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test",
+    "25817 25639    01:06 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+    "26073 25817    00:44 /Applications/Xcode.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/MacOS/SWBBuildService",
+    "26426 25533    00:01 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+    "26433 26073    00:01 (swift-frontend)"
+  ],
+  "storeSHA256": "5e5a86e6fb62338df79ae4968fc1c30156cbdf9c79c0a1c270e2ea16b53a560e"
+}

@@ -615,26 +615,54 @@ public final class TaskStore {
 
     // MARK: Dependencies (product spec §6.8)
 
-    /// Add a dependency edge after validating it against the live graph (no
-    /// self-reference, the id must exist, no cycle). Throws `DependencyError` on rejection.
-    /// Change the stored row rather than the caller's snapshot; a removed target is a no-op.
+    /// Validate and add an edge in the same transaction as its task row and outbox write.
+    /// The original graph rejects self-reference, missing prerequisites and cycles.
+    /// A removed target or already applied edge is a no-op.
     public func addDependency(_ dependencyID: String, to task: Task) async throws {
-        let allTasks = try await repository.fetchAll()
-        guard var t = allTasks.first(where: { $0.id == task.id }) else { return }
-        let graph = DependencyGraph(tasks: allTasks)
-        try graph.validateAdd(dependency: dependencyID, to: task.id)
-        guard !t.dependencies.contains(dependencyID) else { return }
-        t.dependencies.append(dependencyID)
-        try await persist(t)
+        try await mutateDependencies(id: task.id, includingTaskGraph: true) { current, snapshot in
+            try DependencyGraph(tasks: snapshot).validateAdd(dependency: dependencyID, to: current.id)
+            guard !current.dependencies.contains(dependencyID) else { return nil }
+            var updated = current
+            updated.dependencies.append(dependencyID)
+            return updated
+        }
     }
 
-    /// Remove only this edge from the stored row, preserving edits made after the caller read it.
-    /// An already removed edge or task is a no-op and does not enqueue another write.
+    /// Remove only this edge from the transaction-current row. A removed edge or task is a no-op.
     public func removeDependency(_ dependencyID: String, from task: Task) async throws {
-        guard var t = try await repository.fetch(id: task.id) else { return }
-        guard t.dependencies.contains(dependencyID) else { return }
-        t.dependencies.removeAll { $0 == dependencyID }
-        try await persist(t)
+        try await mutateDependencies(id: task.id, includingTaskGraph: false) { current, _ in
+            guard current.dependencies.contains(dependencyID) else { return nil }
+            var updated = current
+            updated.dependencies.removeAll { $0 == dependencyID }
+            return updated
+        }
+    }
+
+    private func mutateDependencies(
+        id: String, includingTaskGraph: Bool,
+        transform: @Sendable (Task, [Task]) throws -> Task?
+    ) async throws {
+        // Coordinate with this store's queued writes/imports; the repository transaction
+        // also protects independent stores/connections using the same SQLite database.
+        await beginQueuedMutation()
+        defer { finishQueuedMutation() }
+        try _Concurrency.Task<Never, Never>.checkCancellation()
+        let mutationClock = clock
+        let result = try await repository.mutateTaskAndEnqueue(
+            id: id, includingTaskGraph: includingTaskGraph, queue: syncQueue,
+            transform: { current, snapshot in
+                guard var updated = try transform(current, snapshot) else { return nil }
+                updated.updatedAt = mutationClock()
+                return updated
+            },
+            makeQueueItem: { updated, queued in
+                let generation = try SyncQueueItem.resolvedServerDatasetGeneration(for: id, in: queued)
+                return Self.makeQueueItem(
+                    id, .update, payload: updated, at: updated.updatedAt,
+                    serverDatasetGeneration: generation)
+            }
+        )
+        if result?.enqueued == true { onMutation?() }
     }
 
     /// Shared write path: stamp `updatedAt` and upsert. (Subtask/dependency edits do

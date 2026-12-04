@@ -1,0 +1,12 @@
+{
+  "atomic-red.log": {
+    "originalBytes": 8748,
+    "originalSHA256": "47418afd36d47ef58aef548504b9c67cbd012787527f3614bff3de0fa62cc353",
+    "gzipSHA256": "ae2cb0ea0e3273386961f8399116ece2210150eb042cdc6d8867bd09fe490879"
+  },
+  "atomic-green.log": {
+    "originalBytes": 12820,
+    "originalSHA256": "6e18302d266c2afc3b70024370af2780e8c4a7f56fddcf8cb99e8fbf83f63a25",
+    "gzipSHA256": "18cc93650dbd7fa95c4b69b0e507e3a054e7974cabce4705fdd648de1c527462"
+  }
+}
