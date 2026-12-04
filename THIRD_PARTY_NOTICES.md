@@ -1170,9 +1170,9 @@ for the full license text and attribution terms.
 ```
 
 
-## TaskVisualizationKit 402f7c1187fb9c9c3db26050c6a7272628e91a96
+## TaskVisualizationKit 1872b87ca5fb433617f281e39e929a29ddec650d
 
-Source: https://github.com/davidpovarsky/task-visualization-kit/tree/402f7c1187fb9c9c3db26050c6a7272628e91a96
+Source: https://github.com/davidpovarsky/task-visualization-kit/tree/1872b87ca5fb433617f281e39e929a29ddec650d
 
 License: MIT
 
@@ -1202,7 +1202,7 @@ SOFTWARE.
 
 ### Original visualization libraries
 
-Source: https://github.com/davidpovarsky/task-visualization-kit/blob/402f7c1187fb9c9c3db26050c6a7272628e91a96/Sources/TaskVisualizationKit/Resources/ThirdPartyNotices.txt
+Source: https://github.com/davidpovarsky/task-visualization-kit/blob/1872b87ca5fb433617f281e39e929a29ddec650d/Sources/TaskVisualizationKit/Resources/ThirdPartyNotices.txt
 
 The following notice is reproduced from TaskVisualizationKit at the revision above. The original packages are consumed without upstream source modifications:
 

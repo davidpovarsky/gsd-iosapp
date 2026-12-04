@@ -108,6 +108,7 @@
 		863728DE9F16D23835B6548A /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 454069942C9F75AFFB235E5C /* SessionStore.swift */; };
 		87D9288306805C6D4616B926 /* GSDCloudConnectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF0018EDBD9D26E7EB65D72F /* GSDCloudConnectionView.swift */; };
 		880C09F78EB983B24BFA99F0 /* GSDChatGPTSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A97A19FC00027244C8A9BBF /* GSDChatGPTSettingsView.swift */; };
+		88332CEF75CB24F70E8D500D /* GSDHanlinConversationAdmission.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB06C09A320403E1D2710944 /* GSDHanlinConversationAdmission.swift */; };
 		88A8C4B6149243B4E448B079 /* TaskListRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 721AA423A1BF176E1CB41486 /* TaskListRow.swift */; };
 		896ED8204A1392D20971DB5E /* GSDWire in Frameworks */ = {isa = PBXBuildFile; productRef = C826AA15ABBD521C905CBBAC /* GSDWire */; };
 		897BB67F86F05D4495DD802C /* DataStorageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A92D91657DBB6423E6BBE725 /* DataStorageView.swift */; };
@@ -407,6 +408,7 @@
 		B64E529DD477AC5E05C0EB91 /* TaskEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskEditorView.swift; sourceTree = "<group>"; };
 		B6988BDFABF5E325C967D8EA /* TaskCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskCardView.swift; sourceTree = "<group>"; };
 		B93691C9CC9D87C7E8FEB5B8 /* SavedEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedEditorView.swift; sourceTree = "<group>"; };
+		BB06C09A320403E1D2710944 /* GSDHanlinConversationAdmission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSDHanlinConversationAdmission.swift; sourceTree = "<group>"; };
 		BBA78CA912A99CB33C5276C0 /* EditorRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorRequest.swift; sourceTree = "<group>"; };
 		BD40180D8547F48338624F7D /* TaskShareText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskShareText.swift; sourceTree = "<group>"; };
 		BE4AB4A7D546F89E5F67F5AA /* QuickActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickActions.swift; sourceTree = "<group>"; };
@@ -525,6 +527,7 @@
 				1E44544249232FE202E59EB0 /* GSD.entitlements */,
 				834FF1E8BA076E31BA383962 /* GSDApp.swift */,
 				EFA29560EBE937EB26FC7145 /* GSDHanlinAssistantView.swift */,
+				BB06C09A320403E1D2710944 /* GSDHanlinConversationAdmission.swift */,
 				ABCFD2CB1A7F53B54E6E1725 /* Info.plist */,
 				2F90A281F6CBFA4C37A0A537 /* Localizable.xcstrings */,
 				AE084189B67CD4EE1370674E /* PrivacyInfo.xcprivacy */,
@@ -1368,6 +1371,7 @@
 				880C09F78EB983B24BFA99F0 /* GSDChatGPTSettingsView.swift in Sources */,
 				87D9288306805C6D4616B926 /* GSDCloudConnectionView.swift in Sources */,
 				2FD1DA92F96666BCBC06B275 /* GSDHanlinAssistantView.swift in Sources */,
+				88332CEF75CB24F70E8D500D /* GSDHanlinConversationAdmission.swift in Sources */,
 				F034FDB05A96561F4713EE61 /* GSDHanlinProviderCredential.swift in Sources */,
 				1F6721700983447468D664C1 /* GSDMenuCommands.swift in Sources */,
 				E9BEAA69285FAD69C96316FC /* GSDTaskWorkspacePresentationStore.swift in Sources */,
@@ -1984,7 +1988,7 @@
 			repositoryURL = "https://github.com/davidpovarsky/task-visualization-kit.git";
 			requirement = {
 				kind = revision;
-				revision = 402f7c1187fb9c9c3db26050c6a7272628e91a96;
+				revision = 1872b87ca5fb433617f281e39e929a29ddec650d;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

@@ -6,7 +6,7 @@ Keep the existing Hanlin task dashboard current after edits in any app surface, 
 
 ## Source and ownership
 
-The public branch starts at 8c6a64423cdc04e18aa196c2798d3773d55f1806, whose source tree equals the tested local de7692b2d62f76f5c5df89080893c06e85307906 base. Store, schema, cloud, original SDK, acceptance fixtures and release lanes stay with their current owners. This patch owns only the dashboard projection, consumer display, workspace-request restoration and new focused adapter tests.
+The public branch starts at 8c6a64423cdc04e18aa196c2798d3773d55f1806, whose source tree equals the tested local de7692b2d62f76f5c5df89080893c06e85307906 base. Store, schema, cloud, original SDK, acceptance fixtures and release lanes stay with their current owners. This patch owns the dashboard projection, consumer display, workspace-request restoration, app account-phase admission and focused consumer tests.
 
 ## Behavior
 
@@ -57,7 +57,92 @@ It does not claim process-cold UI acceptance or actual account-service execution
 
 ## Dependency adoption
 
-The consumer uses Kit 402f7c, with all other resolved remote dependencies
+The initial calendar consumer uses Kit 402f7c, with all other resolved remote dependencies
 unchanged. The original XcodeGen generator also synchronized the already-declared
 GSDWatch AppIntents framework dependency into the generated project. No Watch
 source, signing identity, build number, Info.plist or original SDK was changed.
+
+## Hanlin account-phase admission
+
+The app derives conversation availability from the original
+GSDTaskWorkspacePresentationAccount validator and the live SessionStore. Sign-in,
+pending account choice, fresh-account application and an unresolved signed-in
+owner cannot fall through to a guest conversation. The native provider fixture
+uses the same admission check.
+
+The UI observes the original account fields. Its willSet callback revokes the
+current admission immediately and calls the original assistant cancellation path.
+A new generation is issued only after reading the settled account. Returning to
+the same account does not revive an earlier send, restore, approval, dashboard
+button or workspace callback. Repeated cancellation drains remain ordered before
+the original private history is reopened.
+
+An expanded workspace carries its immutable admission with its request, including
+the original task IDs. It continues observing the account while the full-screen
+cover hides the assistant. Inline and expanded workspace actions check the same
+admission before dispatch; opening an editor checks again after fetching its
+canonical task. Other app entry points retain their existing default behavior.
+This UI gate does not roll back a write already dispatched into TaskStore.
+
+### Focused account-phase evidence
+
+The original scope formula was extracted without changing behavior in bec21d0.
+Three cases compiled against the real original SessionStore and failed on nine
+unavailable-scope assertions. The fix in c421f75 passed all four focused cases:
+
+- Held same-account sign-in, unavailable scope, irreversible old-lease revocation,
+  and restoration of the original saved workspace selection.
+- Pending different-account choice and suspended fresh-account resolution,
+  including both successful application and failed local erase.
+- Stable guest availability and rejection of a signed-in state without an owner.
+- A live original Hanlin SDK turn with pending write approval. After
+  account A -> unresolved -> account A, the old authorizer and approval remain
+  revoked, the new conversation restores normally, and no task is written.
+
+The run took 11.96 seconds including incremental compilation. The new fixture
+uses an intercepted URLSession, synthetic credentials, an in-memory token store,
+the real AuthService and SessionStore, the original private conversation store,
+and the original Hanlin engine/session/host. It never contacts a real auth
+endpoint, writes Keychain or starts sync.
+
+For reproduction, create an owned macOS 26 package with tools version 6.2. Its
+consumer target compiles exact copies of:
+
+- App/GSDHanlinConversationAdmission.swift
+- App/Auth/SessionStore.swift
+- App/Auth/KeychainTokenStore.swift
+- App/Workspace/GSDTaskWorkspacePresentationStore.swift
+- Acceptance/GSDHanlinConversationAdmissionSyncFixture.swift
+
+Define GSD_HANLIN_ADMISSION_FIXTURE for that target. The compile-only SyncCoordinator
+shape traps every method; the real SessionStore is instantiated with coordinator
+nil. Depend on GSDSync/GSDWire from GSDKit, GSDHanlinAgent and the accepted shared
+TaskVisualizationKit source. The test target adds GSDStore and
+HanlinAgentCore/HanlinChatCore/HanlinHostContracts from the original generated
+Vendor/HanlinSDK package root, and compiles
+Acceptance/GSDHanlinConversationAdmissionTests.swift.
+
+```sh
+swift test --package-path "$FIXTURE_PACKAGE" --scratch-path "$FIXTURE_BUILD" \
+  --jobs 1 --filter GSDHanlinConversationAdmissionTests
+```
+
+A first fixture setup pointed at the nested SDK package instead of its original
+generated root and failed dependency resolution before compiling tests. That
+setup failure is retained separately. The successful run uses the unchanged
+original d65 SDK installation and the correct generated package root.
+
+## Native consumer evidence
+
+The generic unsigned iOS Simulator Debug build of 25d9a15 with Kit 402f7c passed
+for both simulator architectures in 378.61 seconds. All 1,585 tracked input hashes
+were verified before the build and unchanged afterward; the original SDK
+installer check passed. This was a compile-only build, with no simulator launch,
+native UI suite, distribution or signing action.
+
+The final coordinated adoption advances only the shared Kit to
+1872b87ca5fb433617f281e39e929a29ddec650d. The original generator adds the new
+admission helper to the app target; the resolver leaves every other remote
+dependency unchanged. Source-bound final consumer build receipts are retained
+with the project acceptance evidence. Native product tests, release acceptance
+and already-owned long-running checks remain with their existing owners.
