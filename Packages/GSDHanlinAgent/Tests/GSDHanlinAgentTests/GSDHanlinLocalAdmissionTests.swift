@@ -123,6 +123,21 @@ final class GSDHanlinLocalAdmissionTests: XCTestCase {
             XCTAssertEqual(fixture.gate.readCount, reads, "An old-context request is refused before another lookup")
             XCTAssertEqual(fixture.gate.writeCount, 0)
             XCTAssertEqual(fixture.approvals.count, 0)
+
+            // An initial context check alone cannot hide a stale cache insertion from this probe.
+            let currentCatalog = try await host.catalog(for: fixture.contextB)
+            let currentSession = HanlinHostSession(conversationID: UUID(), context: fixture.contextB)
+            let currentRequest = try fixture.invocation(catalog: currentCatalog, alias: "get_task",
+                arguments: #"{"id":"editable"}"#, id: invocation.request.id, session: currentSession)
+            let currentResult = try await host.execute(currentRequest, progress: { _ in })
+            XCTAssertEqual(currentResult.context, fixture.contextB,
+                           "An old epoch's receipt must not occupy a current-context invocation ID")
+            XCTAssertEqual(currentResult.effectState, .confirmedNoEffect)
+            if case .completed = currentResult.result.outcome {} else {
+                XCTFail("The current context must perform its valid original read")
+            }
+            XCTAssertEqual(fixture.gate.readCount, reads + 1,
+                           "A current-context request must read, rather than replay the old epoch's receipt")
         }
     }
 
@@ -251,7 +266,8 @@ private final class LocalHostDatabaseFixture {
 
     func invocation(catalog: HanlinHostCatalog, alias: String, arguments: String,
                     id: HanlinToolInvocationID? = nil, run: UUID = UUID(),
-                    providerCallID: String = UUID().uuidString) throws -> HanlinHostInvocation {
+                    providerCallID: String = UUID().uuidString,
+                    session overrideSession: HanlinHostSession? = nil) throws -> HanlinHostInvocation {
         let tool = try XCTUnwrap(catalog.tools.first { $0.route.alias == alias })
         let invocationID = try id ?? HanlinToolInvocationID(validating: UUID().uuidString.lowercased())
         let bytes = Data(arguments.utf8)
@@ -260,7 +276,7 @@ private final class LocalHostDatabaseFixture {
             descriptorRevision: tool.route.descriptorRevision, routingTableRevision: catalog.revision,
             arguments: try HanlinJSONValue.decodeCanonicalJSON(bytes), origin: .assistantModel,
             idempotencyKey: invocationID.rawValue, deadline: Date().addingTimeInterval(30), limits: .init())
-        return .init(request: request, session: session, runID: run, step: 0,
+        return .init(request: request, session: overrideSession ?? session, runID: run, step: 0,
                      providerCallID: providerCallID, writeGuarantee: tool.writeGuarantee,
                      originalArgumentsJSON: bytes)
     }
