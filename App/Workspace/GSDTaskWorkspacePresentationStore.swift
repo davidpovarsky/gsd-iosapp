@@ -88,8 +88,12 @@ final class GSDTaskWorkspacePresentationStore {
         let zoom = viewport.zoom.isFinite ? min(16, max(1, viewport.zoom)) : 1
         let center = viewport.centerDate.flatMap { $0.timeIntervalSinceReferenceDate.isFinite ? $0 : nil }
         // Do not filter collapsed IDs against visible lanes or currently loaded tasks.
+        let calendar = state.calendarPresentation
         return .init(collapsedLaneIDs: state.collapsedLaneIDs,
-                     timelineViewport: .init(zoom: zoom, centerDate: center))
+                     timelineViewport: .init(zoom: zoom, centerDate: center),
+                     calendarPresentation: .init(
+                        displayMode: calendar.displayMode, span: calendar.span,
+                        visibleDate: calendar.visibleDate, selectedDate: calendar.selectedDate))
     }
 }
 
