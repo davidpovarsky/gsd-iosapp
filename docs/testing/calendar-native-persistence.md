@@ -125,3 +125,21 @@ product feature.
 This case also does not establish dependency/cycle/Undo behavior, physical-device
 or VoiceOver acceptance, multiple windows, release readiness, or the original
 RICH and full native matrices. Those retain their own evidence and ownership.
+
+
+## Separate date-control diagnostic
+
+testDateSwitchInputDiagnosticCancelsWithoutWriting is a separately selected
+English phone diagnostic. It creates one ordinary task through the original
+editor, then captures a read-only database baseline before opening the date sheet.
+It uses one native switch tap() after a stable visible-frame check. Only if the
+fresh outer/native switch values remain off and no picker appears does it perform
+one actual thumb drag. Both interactions retain original PNGs, accessibility
+trees, live values and their timestamps; the controller also retains original
+XCTest event artifacts.
+
+The diagnostic always uses Cancel and requires complete original task, outbox,
+archive, trash and schema digests to match the baseline. It performs no date Save.
+Its classification can report that either or both inputs failed. A passing
+diagnostic means the observation and Cancel/no-write checks completed; it does not
+establish Calendar acceptance or replace any assertion in the full workflow.

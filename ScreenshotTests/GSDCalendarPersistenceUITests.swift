@@ -41,6 +41,181 @@ final class GSDCalendarPersistenceUITests: XCTestCase {
         }
     }
 
+
+    /// Input delivery diagnostic only; a passing diagnostic is not Calendar acceptance.
+    func testDateSwitchInputDiagnosticCancelsWithoutWriting() throws {
+        continueAfterFailure = false
+        try configure()
+        try require(family == "phone" && !hebrew, "This bounded diagnostic uses a fresh English phone.")
+        receipt["scope"] = "date_switch_input_diagnostic_cancel_without_write"
+        receipt["calendarAcceptanceEstablished"] = false
+        receipt["diagnosticComplete"] = false
+        receipt["diagnosticActions"] = []
+        try persist()
+        let app = XCUIApplication(bundleIdentifier: "com.itorah.gsd")
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        defer { app.terminate() }
+        do {
+            app.launch()
+            try openWorkspace(app)
+            try tapMode("table", in: app)
+            let title = "Date control diagnostic \(String(UUID().uuidString.prefix(8)))"
+            tasks = [try createTask(title, in: app)]
+            receipt["tasks"] = tasks.map(\.json)
+            try persist()
+            let baseline = try diagnosticCheckpoint("control-baseline")
+            try checked("ordinaryTaskBaselineCapturedBeforeDateInteraction")
+
+            let action = app.buttons["task-workspace.date.\(tasks[0].id)"]
+            try reveal(action, in: app)
+            action.tap()
+            let row = app.switches["task-workspace.date.toggle"].firstMatch
+            try require(row.waitForExistence(timeout: 10), "The original shared date sheet must appear.")
+            let native = row.switches.firstMatch
+            try require(native.waitForExistence(timeout: 5), "The original native switch must exist.")
+            let rowFrame = row.frame
+            let nativeFrame = native.frame
+            let settled = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "exists == true AND hittable == true AND enabled == true AND value == '0'"),
+                object: native)
+            try require(XCTWaiter.wait(for: [settled], timeout: 10) == .completed &&
+                        row.frame == rowFrame && native.frame == nativeFrame &&
+                        row.isEnabled && row.isHittable && !nativeFrame.isEmpty &&
+                        rowFrame.contains(nativeFrame) && app.frame.contains(nativeFrame),
+                        "The enabled switch must remain in the same visible frame across the settling check.")
+            let initial = try captureDateControl("control-before-native-tap", in: app)
+            try require(initial["rowValue"] as? String == "0" &&
+                        initial["nativeValue"] as? String == "0" &&
+                        initial["pickerExists"] as? Bool == false,
+                        "The UI-created task must start without a date or picker.")
+
+            try recordDiagnosticAction("native_switch_tap")
+            native.tap()
+            let tapExpectation = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "value == '1'"),
+                object: app.switches["task-workspace.date.toggle"].firstMatch.switches.firstMatch)
+            receipt["nativeTapWaitCompleted"] = XCTWaiter.wait(for: [tapExpectation], timeout: 5) == .completed
+            let afterTap = try captureDateControl("control-after-native-tap", in: app)
+            let tapChanged = dateControlIsOn(afterTap)
+            receipt["nativeTapChanged"] = tapChanged
+            if tapChanged {
+                receipt["diagnosticClassification"] = "native_tap_changed"
+            } else if dateControlIsOff(afterTap) {
+                // One real user gesture classifies input delivery; it never substitutes for acceptance.
+                let current = app.switches["task-workspace.date.toggle"].firstMatch.switches.firstMatch
+                try require(current.exists && current.isEnabled && current.isHittable &&
+                            !current.frame.isEmpty && app.frame.contains(current.frame),
+                            "The same actual native switch must be available for the single thumb drag.")
+                try capture(app, "control-before-thumb-drag")
+                try recordDiagnosticAction("single_native_thumb_drag")
+                current.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
+                    .press(forDuration: 0.1,
+                           thenDragTo: current.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)))
+                let dragExpectation = XCTNSPredicateExpectation(
+                    predicate: NSPredicate(format: "value == '1'"),
+                    object: app.switches["task-workspace.date.toggle"].firstMatch.switches.firstMatch)
+                receipt["thumbDragWaitCompleted"] = XCTWaiter.wait(for: [dragExpectation], timeout: 5) == .completed
+                let afterDrag = try captureDateControl("control-after-thumb-drag", in: app)
+                receipt["thumbDragChanged"] = dateControlIsOn(afterDrag)
+                receipt["diagnosticClassification"] = dateControlIsOn(afterDrag)
+                    ? "native_tap_unchanged_drag_changed"
+                    : (dateControlIsOff(afterDrag) ? "native_tap_and_drag_unchanged" : "inconsistent_control_state")
+            } else {
+                receipt["diagnosticClassification"] = "inconsistent_control_state"
+                receipt["thumbDragSkippedReason"] = "The fresh outer/native values and picker disagree."
+            }
+            try persist()
+            try checked("singleNativeTapAndConditionalThumbDragClassified")
+
+            try tapButton("task-workspace.date.cancel", in: app)
+            try require(row.waitForNonExistence(timeout: 10), "Cancel must close the real date sheet.")
+            try require(app.buttons["task-workspace.open.\(tasks[0].id)"].exists,
+                        "Cancel must return to the same canonical task.")
+            let cancelled = try diagnosticCheckpoint("control-cancelled")
+            try sameDatabase(baseline, cancelled)
+            try checked("cancelPreservesCompleteCanonicalDatabaseAndOutbox")
+            try capture(app, "control-after-cancel")
+            receipt["diagnosticComplete"] = true
+            receipt["finishedAt"] = Date().timeIntervalSince1970
+            receipt["passed"] = true
+            try persist()
+        } catch {
+            try? capture(app, "failure-date-control-diagnostic")
+            receipt["failure"] = String(describing: error)
+            try persist()
+            XCTFail("Date control diagnostic failed: \(error)")
+        }
+    }
+
+    private func dateControlIsOn(_ state: [String: Any]) -> Bool {
+        state["rowValue"] as? String == "1" && state["nativeValue"] as? String == "1" &&
+        state["pickerExists"] as? Bool == true
+    }
+
+    private func dateControlIsOff(_ state: [String: Any]) -> Bool {
+        state["rowValue"] as? String == "0" && state["nativeValue"] as? String == "0" &&
+        state["pickerExists"] as? Bool == false
+    }
+
+    private func recordDiagnosticAction(_ action: String) throws {
+        var actions = receipt["diagnosticActions"] as? [[String: Any]] ?? []
+        actions.append(["kind": action, "at": Date().timeIntervalSince1970])
+        receipt["diagnosticActions"] = actions
+        try persist()
+    }
+
+    private func captureDateControl(_ name: String, in app: XCUIApplication) throws -> [String: Any] {
+        // Re-query the full live hierarchy after each action instead of retaining a value snapshot.
+        let row = app.switches["task-workspace.date.toggle"].firstMatch
+        let native = row.switches.firstMatch
+        let state: [String: Any] = [
+            "at": Date().timeIntervalSince1970,
+            "rowExists": row.exists, "rowValue": row.exists ? (row.value as? String ?? "<non-string>") : "<missing>",
+            "nativeExists": native.exists,
+            "nativeValue": native.exists ? (native.value as? String ?? "<non-string>") : "<missing>",
+            "rowEnabled": row.exists && row.isEnabled, "rowHittable": row.exists && row.isHittable,
+            "nativeEnabled": native.exists && native.isEnabled, "nativeHittable": native.exists && native.isHittable,
+            "rowFrame": NSCoder.string(for: row.exists ? row.frame : .zero),
+            "nativeFrame": NSCoder.string(for: native.exists ? native.frame : .zero),
+            "pickerExists": element("task-workspace.date.picker", in: app).exists,
+            "tableSelected": app.buttons["task-workspace.tab.table"].isSelected
+        ]
+        receipt[name] = state
+        try persist()
+        try capture(app, name)
+        return state
+    }
+
+    private func diagnosticCheckpoint(_ phase: String) throws -> [String: Any] {
+        try require(tasks.count == 1, "The diagnostic requires exactly one UI-created canonical task.")
+        let nonce = UUID().uuidString
+        let request = artifacts.appendingPathComponent("database-\(phase).request.json")
+        let acknowledgment = artifacts.appendingPathComponent("database-\(phase).ack.json")
+        try require(!FileManager.default.fileExists(atPath: request.path) &&
+                    !FileManager.default.fileExists(atPath: acknowledgment.path), "Diagnostic checkpoints must be fresh.")
+        let payload: [String: Any] = [
+            "schemaVersion": 1, "phase": phase, "nonce": nonce, "diagnosticOnly": true,
+            "sourceSHA": receipt["sourceSHA"]!, "simulator": receipt["simulator"]!,
+            "taskIDs": tasks.map(\.id), "tasks": tasks.map(\.json),
+            "tables": ["tasks", "syncQueue", "deletedTasks", "archivedTasks"], "readOnlyRequired": true
+        ]
+        try JSONSerialization.data(withJSONObject: payload, options: [.prettyPrinted, .sortedKeys])
+            .write(to: request, options: .atomic)
+        let deadline = Date().addingTimeInterval(60)
+        while Date() < deadline && !FileManager.default.fileExists(atPath: acknowledgment.path) {
+            Thread.sleep(forTimeInterval: 0.2)
+        }
+        try require(FileManager.default.fileExists(atPath: acknowledgment.path),
+                    "The original read-only SQLite observer must acknowledge the diagnostic checkpoint.")
+        guard let ack = try JSONSerialization.jsonObject(with: Data(contentsOf: acknowledgment)) as? [String: Any] else {
+            throw Failure.condition("Invalid diagnostic checkpoint acknowledgment.")
+        }
+        try validateAcknowledgment(ack, phase: phase, nonce: nonce)
+        receipt["checkpoint-\(phase)"] = ack
+        try persist()
+        return ack
+    }
+
     private func configure() throws {
         let environment = ProcessInfo.processInfo.environment
         guard environment["GSD_SYSTEM_SURFACE_FRESH_SIMULATOR"] == "1",
