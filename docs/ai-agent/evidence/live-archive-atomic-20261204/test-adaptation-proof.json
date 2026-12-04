@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-04T11:44:46.885844+00:00",
+  "originalAdaptations": {
+    "TaskStoreEnqueueTests.swift": {
+      "before": "d76900007ac3a46563503cbee8692ecdf16c3ae2c7225f6bb28321f05224ce12",
+      "after": "61728109da293576e5867c2228fbcb5612f9dd3e980cc26091e1b12864c725d2"
+    },
+    "TaskStoreQueueClearingTests.swift": {
+      "before": "acaa7b56625a2a3420c4e5e3fb191d9eb0116a311a455c1764f7e1738b56305b",
+      "after": "8c89c7429b73aba1ac054ca755e45bec25754f9f4fa1869f17fd0b91143403b5"
+    },
+    "TaskStoreWriteOrderTests.swift": {
+      "before": "84e59f17d41c704f7337266887d7b63ae78b43ee62c727a38fad6789ed9e88dd",
+      "after": "c3826902f8cdde1b4282b68fdea6ecd5319deec2bad3546a0198210cf6c0c203"
+    }
+  },
+  "newContractTestSHA256": "9a4b6451d4595567c95858add898f4559ab3c480b78f75d650643ccd0370f67d",
+  "scope": "Five archive-specific bodies in three files; only GRDB import additionally added for real database errors. All unrelated helper and test bodies preserved."
+}

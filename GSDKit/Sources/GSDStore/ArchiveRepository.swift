@@ -10,6 +10,14 @@ public protocol ArchiveRepository: Sendable {
     /// Archive with an EXPLICIT stamp, for restoring a backup: re-stamping those rows with
     /// `now()` would reset every archived task's age and defeat the retention window.
     func archive(_ task: Task, at archivedAt: Date) async throws
+    /// Atomically archive the current live row and record its delete. A missing live
+    /// row is a no-op; explicit backup/import archives use archive(_:at:) instead.
+    /// The factory must return this exact current task and a fresh persisted queue ID.
+    func archiveLiveTaskAndEnqueue(
+        id: String, queue: any SyncQueueRepository,
+        makeArchive: @Sendable (Task, [SyncQueueItem]) throws
+            -> (archivedAt: Date, item: SyncQueueItem)
+    ) async throws -> Task?
     func restore(id: String) async throws
     func deletePermanently(id: String) async throws
     func fetchAll() async throws -> [Task]
@@ -17,6 +25,27 @@ public protocol ArchiveRepository: Sendable {
     /// for it); a backup does — dropping it there would restore the archive as live tasks.
     func fetchAllStamped() async throws -> [ArchivedTask]
     func observeAll() -> AsyncThrowingStream<[Task], Error>
+}
+
+/// Configuration or contract failures at the atomic live-archive boundary.
+public enum AtomicArchiveMutationError: Error, Equatable, Sendable {
+    case unsupportedRepository
+    case unsupportedQueue
+    case mismatchedQueue
+    case invalidMutation
+    case queueNotRecorded
+}
+
+public extension ArchiveRepository {
+    /// Custom repositories must opt into the complete transaction contract.
+    /// Separate move/enqueue calls are not a safe fallback.
+    func archiveLiveTaskAndEnqueue(
+        id: String, queue: any SyncQueueRepository,
+        makeArchive: @Sendable (Task, [SyncQueueItem]) throws
+            -> (archivedAt: Date, item: SyncQueueItem)
+    ) async throws -> Task? {
+        throw AtomicArchiveMutationError.unsupportedRepository
+    }
 }
 
 public final class GRDBArchiveRepository: ArchiveRepository {
@@ -38,6 +67,76 @@ public final class GRDBArchiveRepository: ArchiveRepository {
         try await dbWriter.write { db in
             try record.save(db)
             _ = try TaskRecord.deleteOne(db, key: task.id)
+        }
+    }
+
+    public func archiveLiveTaskAndEnqueue(
+        id: String, queue: any SyncQueueRepository,
+        makeArchive: @Sendable (Task, [SyncQueueItem]) throws
+            -> (archivedAt: Date, item: SyncQueueItem)
+    ) async throws -> Task? {
+        let usesNoopQueue = queue is NoopSyncQueueRepository
+        if !usesNoopQueue {
+            guard let persistedQueue = queue as? GRDBSyncQueueRepository else {
+                throw AtomicArchiveMutationError.unsupportedQueue
+            }
+            guard persistedQueue.usesSameWriter(as: dbWriter) else {
+                throw AtomicArchiveMutationError.mismatchedQueue
+            }
+        }
+
+        // The original write transaction and busy policy are unchanged; no retry
+        // can turn one live command into another archive or renew its retention age.
+        return try await dbWriter.write { db in
+            guard let record = try TaskRecord.fetchOne(db, key: id) else { return nil }
+            let current = try record.toDomain()
+            // Keep the original generation resolver's Swift-equivalent ID grouping.
+            // Only unrelated payload JSON decoding is skipped, not matching-row errors.
+            let queued = usesNoopQueue ? [] : try SyncQueueRecord
+                .order(Column("timestamp"))
+                .fetchAll(db)
+                .filter { $0.taskId == id }
+                .map { try $0.toDomain() }
+            let mutation = try makeArchive(current, queued)
+            let item = mutation.item
+            guard item.taskId.utf8.elementsEqual(id.utf8), item.operation == .delete,
+                  let payload = item.payload, payload == current else {
+                throw AtomicArchiveMutationError.invalidMutation
+            }
+            // Task equality admits canonically equivalent Strings. This local encoder
+            // additionally preserves all scalar bytes and Date precision for validation;
+            // persisted/wire bytes still come from the original record constructors.
+            let comparisonEncoder = JSONEncoder()
+            comparisonEncoder.outputFormatting = [.sortedKeys]
+            guard try comparisonEncoder.encode(payload) == comparisonEncoder.encode(current) else {
+                throw AtomicArchiveMutationError.invalidMutation
+            }
+            if !usesNoopQueue {
+                guard try !SyncQueueRecord.exists(db, key: item.id) else {
+                    throw AtomicArchiveMutationError.invalidMutation
+                }
+            }
+
+            try ArchivedTaskRecord(current, archivedAt: mutation.archivedAt).save(db)
+            guard try TaskRecord.deleteOne(db, key: id) else {
+                throw AtomicArchiveMutationError.invalidMutation
+            }
+            if !usesNoopQueue {
+                do {
+                    try SyncQueueRecord(item).save(db)
+                    // Reuse the original exact-ID/non-delete selector, including legacy
+                    // unknown operations. Existing deletes and other IDs stay untouched.
+                    _ = try SyncQueueRecord.writes(of: [id]).deleteAll(db)
+                } catch {
+                    // Archive already refuses BOTH bound and unbound enqueue failures.
+                    // Throwing leaves row movement and every queue step in one rollback.
+                    throw AtomicArchiveMutationError.queueNotRecorded
+                }
+            }
+            guard let archived = try ArchivedTaskRecord.fetchOne(db, key: id) else {
+                throw AtomicArchiveMutationError.invalidMutation
+            }
+            return try archived.toDomain()
         }
     }
 

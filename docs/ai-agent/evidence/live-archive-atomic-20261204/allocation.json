@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-04T11:20:54.270164+00:00",
+  "baseSHA": "af0d0078fca4ce5c8c6098ced47710458406a03b",
+  "branch": "fix/gsd-live-archive-atomic-20261204",
+  "worktree": "/mnt/development/projects/worktrees/gsd-live-archive-atomic-ffe07-20261204",
+  "status": "Design only; no Archive/Store product edits, tests or native job started.",
+  "designSHA256": "309842071ea702f7cf9392ced403f0cc40fd3f2e24b91a849f7aaa4f1267c876",
+  "productionHashes": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "aa8fc870fa803ceeb275c45287a1eb03674d7371bfe25c337498a202b253ab44",
+    "GSDKit/Sources/GSDStore/ArchiveRepository.swift": "33849491528db7551aba8fb3383a3e6aa01c55cfa51e08fb0cff04378f0da109",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "5086c092e15008c67b3fbbe0d06113cba207c97d44d552231923402235e74f56",
+    "GSDKit/Sources/GSDStore/SyncQueueRepository.swift": "ca599a124b62c2a674290c3dba4b775bc1c9c174a663e1e02def0d805e0cdd2c"
+  },
+  "rawEvidence": {
+    "ownership-preflight.json": {
+      "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/ownership-preflight.json",
+      "sha256": "221a2fc6b2364961617c923cbcb3e228222fa644abf0f23dd9bae1b0be952247"
+    },
+    "allocation-current-heartbeats.json": {
+      "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/allocation-current-heartbeats.json",
+      "sha256": "5b781b06e1fbf53f1b0efddbafaa3457325e5804540e185ea40a7a3a44fc1d5b"
+    },
+    "asana-original.json": {
+      "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/asana-original.json",
+      "sha256": "edd3bfa389d87bc04e646f145758c75ffd4ebaf792e25176176a60d02d614236"
+    },
+    "original-source-authority.json": {
+      "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/original-source-authority.json",
+      "sha256": "cecad82d09e45d77875c5a4aa40cc09a94738d476cb54741aae1424e82fce1a1"
+    },
+    "mac-preflight.json": {
+      "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/mac-preflight.json",
+      "sha256": "9ee6e731a6211bb6f2ab54b41a5e80d160c560ee7d3ec8538c473864e713bae7"
+    }
+  },
+  "ownershipSummary": "Root assigned read-only live-archive design after saveEdits delivery. Native UI/Watch/release owner active and separate; peers own Lorvex; no other Archive edit claim observed."
+}
