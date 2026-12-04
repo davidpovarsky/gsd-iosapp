@@ -1,0 +1,126 @@
+{
+  "atUTC": "2026-12-04T07:20:33.342599+00:00",
+  "baseGitSHA": "f7038b4d43bf58fbe29534589d2690166e8591b6",
+  "repositorySHA256": "359c0c0513990a9d138dc9d43b6efd753f8cf120eeca4d79314390256e49073a",
+  "repositoryDelta": "",
+  "note": "Constructor and known call paths are read-only inspection; no host/UI/Watch files changed. Complete same-writer constructor audit retained by prior reviewed atomic dependency evidence.",
+  "sourceMatches": [
+    {
+      "path": "Acceptance/NotificationScope/NotificationScopeAcceptance.swift",
+      "line": 120,
+      "text": "store = TaskStore(repository: repository,"
+    },
+    {
+      "path": "App/GSDApp.swift",
+      "line": 90,
+      "text": "let store = TaskStore("
+    },
+    {
+      "path": "App/Matrix/QuadrantCell.swift",
+      "line": 77,
+      "text": "actions.move(task, to: quadrant)"
+    },
+    {
+      "path": "App/Matrix/TaskActions.swift",
+      "line": 48,
+      "text": "try await store.move(t, to: q)"
+    },
+    {
+      "path": "App/Matrix/TaskActions.swift",
+      "line": 56,
+      "text": "try await store.move(t, to: target.quadrant)"
+    },
+    {
+      "path": "App/Matrix/TaskRowMenu.swift",
+      "line": 50,
+      "text": "Button(q.title) { actions.move(task, to: q) }"
+    },
+    {
+      "path": "App/Sweep/SweepView.swift",
+      "line": 185,
+      "text": "Button(q.title) { actions.move(t, to: q, then: next) }"
+    },
+    {
+      "path": "App/Watch/WatchSessionCoordinator.swift",
+      "line": 260,
+      "text": "if let task { try await store.move(task, to: quadrant) }"
+    },
+    {
+      "path": "GSDKit/Sources/GSDStore/SyncQueueRepository.swift",
+      "line": 26,
+      "text": "public final class GRDBSyncQueueRepository: SyncQueueRepository {"
+    },
+    {
+      "path": "GSDKit/Sources/GSDStore/SyncQueueRepository.swift",
+      "line": 95,
+      "text": "public struct NoopSyncQueueRepository: SyncQueueRepository {"
+    },
+    {
+      "path": "Packages/GSDHanlinAgent/Sources/GSDHanlinAgent/GSDTaskWorkspaceMutations.swift",
+      "line": 21,
+      "text": "try await store.move(task, to: quadrant)"
+    },
+    {
+      "path": "scripts/app_intent_scope_probe.swift",
+      "line": 95,
+      "text": "store = TaskStore(repository: IntentRepository(base: rows, suspension: suspension),"
+    },
+    {
+      "path": "scripts/reminder_scope_probe.swift",
+      "line": 146,
+      "text": "store = TaskStore(repository: ReminderRepository(base: rows, control: control),"
+    },
+    {
+      "path": "scripts/share_scope_probe.swift",
+      "line": 134,
+      "text": "store = TaskStore(repository: ShareRepository(base: rows, suspension: suspension),"
+    },
+    {
+      "path": "scripts/watch_gate_probe.swift",
+      "line": 111,
+      "text": "store = TaskStore(repository: repository,"
+    },
+    {
+      "path": "scripts/watch_scope_probe.swift",
+      "line": 35,
+      "text": "store = TaskStore()"
+    },
+    {
+      "path": "scripts/watch_systems_probe.swift",
+      "line": 303,
+      "text": "let coordinator = WatchSessionCoordinator(store: TaskStore(), enabled: true,"
+    },
+    {
+      "path": "scripts/watch_systems_probe.swift",
+      "line": 370,
+      "text": "let store = TaskStore()"
+    },
+    {
+      "path": "scripts/watch_systems_probe.swift",
+      "line": 422,
+      "text": "let store = TaskStore()"
+    },
+    {
+      "path": "scripts/watch_systems_probe.swift",
+      "line": 468,
+      "text": "let store = TaskStore()"
+    },
+    {
+      "path": "scripts/watch_systems_probe.swift",
+      "line": 521,
+      "text": "let store = TaskStore()"
+    }
+  ],
+  "allStoreMoveMatches": [
+    "App/Matrix/TaskActions.swift:48:            try await store.move(t, to: q)",
+    "App/Matrix/TaskActions.swift:56:            try await store.move(t, to: target.quadrant)",
+    "App/Support/UndoTaskToast.swift:75:                case .markedUrgent(let before): try await store.move(before, to: before.quadrant)",
+    "App/Watch/WatchSessionCoordinator.swift:260:            if let task { try await store.move(task, to: quadrant) }",
+    "GSDKit/Tests/GSDStoreTests/SavedTransitionTests.swift:108:        try await store.move(stale, to: .urgentNotImportant)",
+    "GSDKit/Tests/GSDStoreTests/ShareGenerationQueueTests.swift:217:        try await store.move(original, to: .urgentImportant)",
+    "Packages/GSDHanlinAgent/Sources/GSDHanlinAgent/GSDTaskRichContentActions.swift:47:            try await store.move(current, to: Quadrant(urgent: true, important: current.important))",
+    "Packages/GSDHanlinAgent/Sources/GSDHanlinAgent/GSDTaskWorkspaceMutations.swift:21:        try await store.move(task, to: quadrant)"
+  ],
+  "appConstructor": "66:            databaseUnavailable = true\n67:        }\n68:        _databaseUnavailable = State(initialValue: databaseUnavailable)\n69:        // The live scheduler reads NotificationSettings straight from App-Group defaults\n70:        // (the same suite the store persists to) — avoids a store-construction cycle.\n71:        let scheduler: any ReminderScheduling\n72:        let liveScheduler: LiveReminderScheduler?\n73:        if isolated {\n74:            scheduler = NoopReminderScheduler()\n75:            liveScheduler = nil\n76:        } else {\n77:            let live = LiveReminderScheduler(settingsProvider: { TaskStore.readNotificationSettings(from: .shared) })\n78:            scheduler = live\n79:            liveScheduler = live\n80:        }\n81:        // The test/demo harness owns a scratch identity, never the real app-group dataset.\n82:        let sharedDirectory = isolated ? HarnessLaunch.scratchDirectory\n83:            : FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: AppGroup.id)\n84:        let watchMutationGate = WatchMutationGate(directory: sharedDirectory)\n85:        // Repos shared by the store and the sync engine (Phase 5c): pulled writes reach the store's\n86:        // observer, and the store's enqueues reach the engine's drain — same GRDB instances.\n87:        let taskRepo = GRDBTaskRepository(database, now: now)\n88:        let queueRepo = GRDBSyncQueueRepository(database)\n89:        let historyRepo = GRDBSyncHistoryRepository(database)\n90:        let store = TaskStore(\n91:            repository: taskRepo,\n92:            smartViewRepository: GRDBSmartViewRepository(database),\n93:            archiveRepository: GRDBArchiveRepository(database, now: now),\n94:            trashRepository: GRDBTrashRepository(database, now: now),\n95:            clock: now,\n96:            reminders: scheduler,\n97:            syncQueue: queueRepo\n98:        )\n99:        _store = State(initialValue: store)\n100:        // Auth + transport (Phase 5b). Live seams; the pure AuthService logic is unit-tested.\n101:        let tokenStore: any TokenStore = isolated ? SignedOutTokenStore() : KeychainTokenStore()\n102:        let authService = AuthService(\n103:            client: PocketBaseClient(baseURL: AuthConfig.live.baseURL),\n104:            presenter: LiveWebAuthPresenter(),\n105:            tokenStore: tokenStore,",
+  "classification": "App and Packages matches are shipped; Acceptance and scripts matches are test/probe fixtures. Original queue production implementations are GRDB and Noop. No custom production wrapper was found."
+}

@@ -1,0 +1,16 @@
+{
+  "quadrant-red": {
+    "exitCode": 1,
+    "rawLogSHA256": "ed669c3b2ae865c98e7b5e9827f16f1437536b30e1694a9b76f8c11f13b94ac3",
+    "gzipSHA256": "88f593da51204e4dccdbabba1e7d6adb509b95d0e02dd09785126549ac4bebf4",
+    "byteCount": 14704,
+    "resultSHA256": "030be95bd111416676e7861b950d734ceaf8aed87bcfff082f53b140c90f8c59"
+  },
+  "quadrant-green": {
+    "exitCode": 0,
+    "rawLogSHA256": "5d0f78e7463961043b3cb2ac0e3d11f4170e73b2fc720dda13df9374f9170f56",
+    "gzipSHA256": "80ea27a133c02607ce9c08c71d06fd96870caf4db77e8126be970049cd9180b2",
+    "byteCount": 3752,
+    "resultSHA256": "31140b44f96d68791053af3a09d8896d9f3da044e126886b5afe6387415be292"
+  }
+}

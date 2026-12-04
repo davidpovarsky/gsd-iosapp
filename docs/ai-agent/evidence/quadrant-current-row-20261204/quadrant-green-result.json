@@ -1,0 +1,31 @@
+{
+  "startedAt": "2026-12-04T07:19:20.413537+00:00",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/GSDKit",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build",
+    "--cache-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.swiftpm-cache",
+    "--disable-automatic-resolution",
+    "--filter",
+    "TaskStoreQuadrantMutationTests|ordinaryMoveInheritsThePendingGeneration|ordinaryStaleEditsDoNotMoveAnItemOutOfSaved"
+  ],
+  "phase": "quadrant GREEN original atomic current-row move and affected existing regressions",
+  "baseGitSHA": "f7038b4d43bf58fbe29534589d2690166e8591b6",
+  "verifiedSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "9fef5186961b925f0411df7fc90988172131d315f8d222d3884aa5347b0aa943",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "359c0c0513990a9d138dc9d43b6efd753f8cf120eeca4d79314390256e49073a",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreQuadrantMutationTests.swift": "45bea9e3d3c57d4fec35b09958d209994f7526ba15098c51e082980cb1e5656a",
+    "GSDKit/Tests/GSDStoreTests/ShareGenerationQueueTests.swift": "7656ee88259cb5b602d4468a06ab0281c4ab8aff8eb316d7298878dd0903d708",
+    "GSDKit/Package.swift": "2885cdd7290c19d11cf124521c3d8cb7a329fa3b5f341dff1e87ca3549af17ad",
+    "GSDKit/Package.resolved": "eefdfbcd29981fbb8288a4268c7804d6e2cfefe17aa874a1fb968c8de336254b"
+  },
+  "beforeDisk": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 334093668  98528008    78% 4873861 985280080    0%   /System/Volumes/Data\n",
+  "exitCode": 0,
+  "elapsedSeconds": 9.133562207999999,
+  "finishedAt": "2026-12-04T07:19:29.552682+00:00",
+  "logSHA256": "5d0f78e7463961043b3cb2ac0e3d11f4170e73b2fc720dda13df9374f9170f56"
+}

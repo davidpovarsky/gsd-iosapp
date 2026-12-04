@@ -213,7 +213,8 @@ struct ShareGenerationQueueTests {
     @Test func ordinaryMoveInheritsThePendingGeneration() async throws {
         let rig = try rig()
         let original = try await seed(rig)
-        try await rig.store.move(original, to: .urgentImportant)
+        let store = makeStore(rig.database, repository: rig.repository, queue: rig.queue)
+        try await store.move(original, to: .urgentImportant)
         let rows = try await rig.queue.all()
         #expect(rows.count == 2)
         #expect(rows.allSatisfy { $0.serverDatasetGeneration == "generation-A" })

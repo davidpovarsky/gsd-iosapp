@@ -444,10 +444,12 @@ public final class TaskStore {
     }
 
     public func move(_ task: Task, to quadrant: Quadrant) async throws {
-        var t = try await repository.fetch(id: task.id) ?? task
-        t.urgent = quadrant.isUrgent; t.important = quadrant.isImportant
-        t.updatedAt = clock()
-        try await upsertEnqueued(t, op: .update)
+        try await mutateCurrentTask(id: task.id, includingTaskGraph: false) { current, _ in
+            var updated = current
+            updated.urgent = quadrant.isUrgent
+            updated.important = quadrant.isImportant
+            return updated
+        }
     }
 
     /// Soft delete: the row moves to the trash, recoverable for `TrashRetention.days`.
