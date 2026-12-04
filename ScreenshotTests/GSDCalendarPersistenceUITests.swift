@@ -267,7 +267,8 @@ final class GSDCalendarPersistenceUITests: XCTestCase {
             let scoped = settled["scopedControls"] as? [[String: Any]] ?? []
             let measured = controls.first ?? [:]
             let scopedControl = scoped.first ?? [:]
-            try require(settled["globalQueryCount"] as? Int == 1 &&
+            try require(receipt["completionReadinessWaitCompleted"] as? Bool == true &&
+                        settled["globalQueryCount"] as? Int == 1 &&
                         settled["inspectorQueryCount"] as? Int == 1 &&
                         settled["scopedQueryCount"] as? Int == 1 &&
                         measured["exists"] as? Bool == true && measured["enabled"] as? Bool == true &&
