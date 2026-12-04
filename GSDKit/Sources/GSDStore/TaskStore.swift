@@ -98,6 +98,11 @@ private enum AutoArchiveEligibilitySkip: Error, Sendable {
     case noLongerEligible
 }
 
+/// Stops a matching desired completion before any clock, identity or queue evaluation.
+private enum CompletionMutationNoop: Error, Sendable {
+    case alreadyDesiredState
+}
+
 /// One action keeps the original successor/checklist identities across transaction retries.
 private final class CompletionMutationIDs: Sendable {
     private struct State: Sendable {
@@ -528,7 +533,16 @@ public final class TaskStore {
     }
 
     public func toggleComplete(_ task: Task) async throws {
-        let id = task.id
+        try await mutateCompletion(id: task.id, desired: nil)
+    }
+
+    /// Set the transaction-current completion state. An already matching state
+    /// is a successful no-op, with no timestamp, queue entry, successor or effects.
+    public func setCompleted(id: String, completed: Bool) async throws {
+        try await mutateCompletion(id: id, desired: completed)
+    }
+
+    private func mutateCompletion(id: String, desired: Bool?) async throws {
         let mutationClock = clock
         let makeID = newID
         let recurrenceCalendar = calendar
@@ -541,6 +555,9 @@ public final class TaskStore {
             result = try await repository.mutateTaskAndInsertSuccessor(
                 id: id, queue: syncQueue,
                 transform: { current in
+                    if let desired, current.completed == desired {
+                        throw CompletionMutationNoop.alreadyDesiredState
+                    }
                     // Preserve the original task clock read, including a Saved refusal.
                     let now = mutationClock()
                     guard !current.isSaved else { throw TaskStoreError.savedItemRequiresReturn }
@@ -571,6 +588,8 @@ public final class TaskStore {
                         updated.id, operation, payload: updated, at: mutationClock(),
                         serverDatasetGeneration: generation)
                 })
+        } catch CompletionMutationNoop.alreadyDesiredState {
+            return
         }
         guard let result else { return }
 
@@ -1253,9 +1272,7 @@ public final class TaskStore {
     @discardableResult
     public func bulkComplete(ids: Set<String>) async throws -> BulkActionResult {
         await bulkApply(ids: ids) { task in
-            if !task.completed {
-                try await toggleComplete(task)   // stamps completedAt/updatedAt + spawns recurrence
-            }
+            try await setCompleted(id: task.id, completed: true)
         }
     }
     @discardableResult
