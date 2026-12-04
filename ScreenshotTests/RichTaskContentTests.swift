@@ -52,6 +52,7 @@ final class RichTaskContentTests: XCTestCase {
         openContent(app)
         XCTAssertTrue(app.buttons["hanlin-rich-document-arrange"].waitForExistence(timeout: 5),
                       "The saved mixed document remains editable")
+        waitForReopenedRichContentReadiness(app)
         let screenshot = XCTAttachment(screenshot: app.screenshot())
         screenshot.name = "rich-content-reopened"; screenshot.lifetime = .keepAlways
         add(screenshot)
@@ -182,6 +183,51 @@ final class RichTaskContentTests: XCTestCase {
         XCTAssertTrue(element(app, "task-rich-editor").waitForExistence(timeout: 10))
         waitForFrame(app.buttons["task-rich-editor-done"])
         waitForFrame(app.scrollViews["task-rich-editor-scroll"])
+    }
+
+    private func waitForReopenedRichContentReadiness(_ app: XCUIApplication) {
+        let readinessTimeout: TimeInterval = 10
+        let readinessDeadline = ProcessInfo.processInfo.systemUptime + readinessTimeout
+        var lastObservation = "No reopened-editor readiness sample completed."
+        let ready = XCTNSPredicateExpectation(
+            predicate: NSPredicate { [app] _, _ in
+                guard ProcessInfo.processInfo.systemUptime < readinessDeadline else { return false }
+                let scroll = app.scrollViews["task-rich-editor-scroll"]
+                let nativeHeading = scroll.staticTexts.matching(NSPredicate(
+                    format: "identifier BEGINSWITH 'openui-native-TextContent-' AND label == %@",
+                    "Preparation")).firstMatch
+                let tableValue = scroll.webViews.staticTexts["75"].firstMatch
+                let savedField = scroll.textFields.matching(NSPredicate(
+                    format: "identifier BEGINSWITH 'openui-native-Input-' AND identifier ENDSWITH '_field0'")).firstMatch
+                let elements = [scroll, nativeHeading, tableValue, savedField]
+                let exists = elements.map { $0.exists }
+                let frames = zip(elements, exists).map { pair in
+                    pair.1 ? pair.0.frame : CGRect.null
+                }
+                let savedValue = exists[3] ? savedField.value as? String : nil
+                let withinDeadline = ProcessInfo.processInfo.systemUptime < readinessDeadline
+                lastObservation = """
+                    Scope: the newly reopened task-rich-editor-scroll.
+                    Element order: scroll, native Preparation heading, React table 75, native saved field.
+                    Exists: \(exists)
+                    Frames: \(frames)
+                    Saved field value: \(savedValue ?? "<unavailable>")
+                    Sample completed within the ten-second diagnostic readiness bound: \(withinDeadline)
+                    """
+                return withinDeadline && exists.allSatisfy { $0 }
+                    && frames.allSatisfy { frame in
+                        [frame.origin.x, frame.origin.y, frame.width, frame.height].allSatisfy { $0.isFinite }
+                            && !frame.isNull && !frame.isEmpty
+                    }
+                    && frames[1].intersects(frames[0])
+                    && savedValue == "Saved from the task editor"
+            }, object: nil)
+        let result = XCTWaiter.wait(for: [ready], timeout: readinessTimeout)
+        let observation = XCTAttachment(string: lastObservation)
+        observation.name = "rich-content-reopened-readiness"; observation.lifetime = .keepAlways
+        add(observation)
+        XCTAssertEqual(result, .completed,
+                       "The reopened editor must expose its native heading, React table value, and saved native field before its screenshot")
     }
 
     private func openTemplate(_ app: XCUIApplication, _ template: String) {
