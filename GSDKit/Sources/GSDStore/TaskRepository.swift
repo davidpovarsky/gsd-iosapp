@@ -95,11 +95,13 @@ public extension TaskRepository {
 public final class GRDBTaskRepository: TaskRepository {
     private let dbWriter: any DatabaseWriter
     private let now: @Sendable () -> Date
+    private let taskWriteAdmissionKey: TaskWriteAdmission.Key
     private let observerQueue = DispatchQueue(label: "com.itorah.gsd.task-observer")
 
     public init(_ database: AppDatabase, now: @escaping @Sendable () -> Date = { Date() }) {
         self.dbWriter = database.writer
         self.now = now
+        self.taskWriteAdmissionKey = TaskWriteAdmission.Key(database.writer)
     }
 
     public func upsert(_ task: Task) async throws {
@@ -216,7 +218,7 @@ public final class GRDBTaskRepository: TaskRepository {
 
         // GRDB's write uses an IMMEDIATE transaction. Another connection cannot change
         // a prerequisite after validation but before this row and its outbox commit.
-        return try await Self.retryDependencyTransaction {
+        return try await withAtomicTaskTransaction {
             try await self.dbWriter.write { db in
                 guard let record = try TaskRecord.fetchOne(db, key: id) else { return nil }
                 let current = try record.toDomain()
@@ -276,7 +278,7 @@ public final class GRDBTaskRepository: TaskRepository {
             }
         }
 
-        return try await Self.retryDependencyTransaction {
+        return try await withAtomicTaskTransaction {
             try await self.dbWriter.write { db in
                 guard let record = try TaskRecord.fetchOne(db, key: id) else { return nil }
                 let mutation = try transform(record.toDomain())
@@ -330,6 +332,14 @@ public final class GRDBTaskRepository: TaskRepository {
                 return (task: try parent.toDomain(), enqueued: enqueued,
                         successor: successor, successorEnqueued: successorEnqueued)
             }
+        }
+    }
+
+    private func withAtomicTaskTransaction<Value: Sendable>(
+        _ operation: @Sendable () async throws -> Value
+    ) async throws -> Value {
+        try await TaskWriteAdmission.shared.withPermit(for: taskWriteAdmissionKey) {
+            try await Self.retryDependencyTransaction(operation)
         }
     }
 
