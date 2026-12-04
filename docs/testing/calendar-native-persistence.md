@@ -46,6 +46,10 @@ bounded enabled, hittable and stable visible-frame check used by the separate
 input diagnostic. The opposite initial value and changed native value remain
 required before Save or Cancel. Pre/post PNGs and accessibility trees are retained.
 The outer failure handler captures evidence before recording an XCTest failure.
+After a Calendar write, the test closes the same-ID task inspector using its
+existing native Close action and waits for that pane to disappear before checking
+the agenda. Every agenda visibility, identity and persisted-state assertion remains
+required.
 
 The date coverage is explicit: nil-to-current-date Save during creation,
 existing-date-to-nil Cancel and Save from Calendar, and cold reload of the saved

@@ -389,6 +389,7 @@ final class GSDCalendarPersistenceUITests: XCTestCase {
                     "The actual SQLite row must have no due date after Calendar Save.")
         try require(app.buttons["task-workspace.calendar.task.\(task.id)"].waitForNonExistence(timeout: 10),
                     "The cleared task must leave today's scheduled agenda.")
+        try closeTaskActions(task, in: app)
         for remaining in tasks.dropFirst() {
             try reveal(app.buttons["task-workspace.calendar.task.\(remaining.id)"], in: app)
         }
@@ -411,6 +412,7 @@ final class GSDCalendarPersistenceUITests: XCTestCase {
             format: "label == %@", hebrew ? "פתיחת המשימה מחדש" : "Reopen task"), object: completion)
         try require(XCTWaiter.wait(for: [settled], timeout: 10) == .completed,
                     "The original completion action must publish the canonical completed state.")
+        try closeTaskActions(task, in: app)
         let agenda = app.buttons["task-workspace.calendar.task.\(task.id)"]
         try reveal(agenda, in: app)
         try require(agenda.label.contains(hebrew ? "הושלמה" : "Completed"),
@@ -426,6 +428,15 @@ final class GSDCalendarPersistenceUITests: XCTestCase {
             .waitForExistence(timeout: 10), "Calendar selection must open the same-ID task inspector.")
         try require(app.buttons["task-workspace.open.\(task.id)"].exists,
                     "The Calendar inspector must retain the canonical task-editor action.")
+    }
+
+    private func closeTaskActions(_ task: TaskIdentity, in app: XCUIApplication) throws {
+        let detail = element("task-workspace.timeline.detail.\(task.id)", in: app)
+        try require(detail.waitForExistence(timeout: 10),
+                    "The same-ID Calendar task inspector must exist before closing it.")
+        try tapButton("task-workspace.timeline.close-actions", in: app)
+        try require(detail.waitForNonExistence(timeout: 10),
+                    "The Calendar task inspector must close before checking the agenda.")
     }
 
     private func changeDatePresence(_ wanted: Bool, action: XCUIElement,
