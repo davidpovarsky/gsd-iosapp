@@ -25,4 +25,8 @@ The isolated source starts at de7692b2d62f76f5c5df89080893c06e85307906. Store, s
 
 ## Progress
 
-The first two regression cases are staged against unchanged production source. Actual RED/GREEN and app compilation remain pending the coordinated Mac lane.
+The first two regression cases compiled against unchanged de769 production: two tests failed on ten expected behavioral assertions. With 2344314, all thirteen focused cases passed on Mac2 with the original d65 Hanlin SDK: four new dashboard tests, eight original workspace cases and the original all-missing restoration case. The original native UI and release lane was not rerun. App consumer compilation remains a separate gate.
+
+## Calendar consumer follow-up
+
+The shared Kit 402f7c adds calendarPresentation to TaskWorkspacePresentationState. The current GSD preference validator reconstructs that state without forwarding the new value. The new acceptance fixture compiles the exact production preference file with the original shared package, and checks calendar reopen, live bindings with account isolation, legacy defaults and date normalization. Only this additive forwarding and the coordinated dependency adoption are in scope. No task date, database or account service is changed.
