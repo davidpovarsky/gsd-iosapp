@@ -88,6 +88,7 @@ final class GSDHanlinDashboardProjectionTests: XCTestCase {
         let existing = GSDModel.Task(id: "remaining-task", title: "Remaining", urgent: false, important: true,
                                      createdAt: now, updatedAt: now)
         try await store.create(existing)
+        let beforeRestore = try await store.fetchAllTasks()
         let scope = GSDHanlinConversationScope(
             gsdAccountID: "visual-test", provider: "OpenAI", providerAccountID: "fixture")
         let history = try GSDHanlinConversationHistoryRegistry.history(scope: scope, directory: directory)
@@ -104,7 +105,7 @@ final class GSDHanlinDashboardProjectionTests: XCTestCase {
         XCTAssertEqual(reopened.workspace, request, "One deletion must not hide the entire remaining plan")
         let rows = try await store.fetchAllTasks()
         XCTAssertEqual(reopened.workspace?.visibleTasks(in: rows).map(\.id), [existing.id])
-        XCTAssertEqual(rows, [existing], "Restoring a visual request must never recreate a deleted task")
+        XCTAssertEqual(rows, beforeRestore, "Restoring a visual request must never change stored tasks")
         XCTAssertEqual(reopened.messages, messages)
         XCTAssertNil(reopened.pendingApproval)
     }
