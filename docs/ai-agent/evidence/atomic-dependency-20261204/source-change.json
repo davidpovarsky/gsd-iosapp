@@ -1,0 +1,15 @@
+{
+  "baseGitSHA": "4066dc80485f1cd35df42d7a8b3d145505ab9a3d",
+  "beforeSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "5e5a86e6fb62338df79ae4968fc1c30156cbdf9c79c0a1c270e2ea16b53a560e",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "9e8e31f34ff7eb22a473c9f0a6beb84a99efd9de6c98a7a565226c460552bfd1",
+    "GSDKit/Sources/GSDStore/SyncQueueRepository.swift": "22948a64cddddc2ec372338092c11b14d742da3c79310ae391093a3e681f52a0"
+  },
+  "afterSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "042f7f66f661b8371d3036b810e7726a32a0ee3a0c453808aa78667821c8c2ba",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "0a61c089cbbc72ef6cc933d3f4cb330cf7fe276f53abf3333f370f9e81b3d976",
+    "GSDKit/Sources/GSDStore/SyncQueueRepository.swift": "ca599a124b62c2a674290c3dba4b775bc1c9c174a663e1e02def0d805e0cdd2c"
+  },
+  "unchangedRaceCasesSHA256": "1830652fb713d71d7a340dc512fc7340bf7fc5582cddd45086837b3fc680a659",
+  "adapterChange": "Only forwards the new atomic protocol method to original GRDB repository; no fixture/assertion changes."
+}

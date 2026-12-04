@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-12-04T06:12:12.929358+00:00",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/GSDKit",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build",
+    "--cache-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.swiftpm-cache",
+    "--disable-automatic-resolution",
+    "--filter",
+    "TaskStoreAtomicDependency|TaskStoreDependencyMutationTests|addDependencyValidatesAndPersists|addDependencyRejectsCycle|removeDependencyDropsIt"
+  ],
+  "phase": "atomic GREEN transaction implementation",
+  "baseGitSHA": "4066dc80485f1cd35df42d7a8b3d145505ab9a3d",
+  "verifiedSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "042f7f66f661b8371d3036b810e7726a32a0ee3a0c453808aa78667821c8c2ba",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "0a61c089cbbc72ef6cc933d3f4cb330cf7fe276f53abf3333f370f9e81b3d976",
+    "GSDKit/Sources/GSDStore/SyncQueueRepository.swift": "ca599a124b62c2a674290c3dba4b775bc1c9c174a663e1e02def0d805e0cdd2c",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreAtomicDependencyTests.swift": "1830652fb713d71d7a340dc512fc7340bf7fc5582cddd45086837b3fc680a659",
+    "GSDKit/Tests/GSDStoreTests/DependencyReadBarrierRepository.swift": "a26cbe25d60899d9d47ba05d9dfd312d68eb98779de3d395bf3bb0c6d5a93961",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreAtomicDependencyTransactionTests.swift": "1f127e346a934265b8a7883ddab3ad5e94fee3a455017a8aae36563e80f3122e",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreDependencyMutationTests.swift": "1419fb10804ede3da4623836a35ef0b7860f182cec1ce69e6ffff8a9a009b808"
+  },
+  "changedPriorManifestFiles": [
+    "GSDKit/Sources/GSDStore/SyncQueueRepository.swift",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift",
+    "GSDKit/Sources/GSDStore/TaskStore.swift"
+  ],
+  "beforeDisk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk2s5   482797652 324469248 109201004    75% 4770611 1092010040    0%   /System/Volumes/Data\n"
+}

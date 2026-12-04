@@ -815,3 +815,11 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - Native RED then GREEN using the original GSDKit package on owned Mac2 path with exact delta hashes; do not rerun accepted app/soak suites.
 
 - Completed focused patch: six real GRDB/outbox cases RED (18 assertions), then nine native cases GREEN (six new plus three existing). Only add/remove dependency use current stored rows; no-op duplicates/deletions do not enqueue. Original raw receipts under docs/ai-agent/evidence/dependency-current-row-20261204. Simultaneous post-read writes remain a separately scoped transaction boundary.
+
+## Atomic dependency transactions — 2026-12-04
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-atomic-dependency-20261204 from4066dc80.
+- Deterministic RED: capture two original GRDB snapshots and release the second only after the first whole action, for one store, two stores/one writer, and separate pools/one SQLite file.
+- Reuse existing GRDB IMMEDIATE write transaction for current-row/graph validation and outbox update. Preserve generation binding, unbound best effort, Noop queue and original busy policy. Unknown/mismatched queue must fail clearly.
+- Scope TaskRepository.swift, existing Store dependency methods and one read-only writer-identity helper in SyncQueueRepository.swift. No schema, app UI, general upsert, global timeout or engine rewrite.
+
+- Completed atomic gate: original six race cases all failed (18 assertions, zero busy retries); corrected native21 tests/25cases PASS, including transaction rollback, queue binding/failure/noop/identity and prior affected9. Raw logs/manifest/commands at docs/ai-agent/evidence/atomic-dependency-20261204. Separate pools observed one SQLITE_BUSY retry in each scenario via explicit testclient; application automatic retry remains unclaimed. No schema/globaltimeout/generalupsert change.
