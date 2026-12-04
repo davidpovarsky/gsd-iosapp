@@ -154,6 +154,13 @@ final class GSDHanlinLocalAdmissionTests: XCTestCase {
         try await fixture.gate.waitUntilHeld()
         XCTAssertEqual(commits.count, 1, "The held lookup is after the original Store's commit callback")
         XCTAssertGreaterThan(fixture.gate.writeCount, 0)
+        // Another original read connection proves the row/outbox before the context reset.
+        let committedBeforeReset = try await fixture.store.fetchTask(id: "editable")
+        let queuedBeforeReset = try await fixture.queue.all()
+        XCTAssertEqual(committedBeforeReset?.title, "Committed before reset")
+        let updatesBeforeReset = queuedBeforeReset.filter { $0.taskId == "editable" && $0.operation == .update }
+        XCTAssertEqual(updatesBeforeReset.count, 1)
+        XCTAssertEqual(updatesBeforeReset.first?.payload, committedBeforeReset)
         await host.setContext(fixture.contextB)
         XCTAssertFalse(operation.isCancelled)
         fixture.gate.release()
@@ -201,12 +208,16 @@ private final class LocalHostDatabaseFixture {
     let session: HanlinHostSession
     private let defaults: UserDefaults
     private let suite = "GSDLocalHostAdmission-\(UUID().uuidString)"
+    private let directory = FileManager.default.temporaryDirectory
+        .appending(path: "GSDLocalHostAdmission-\(UUID().uuidString)")
 
     init() async throws {
         let traceGate = gate
         var configuration = Configuration()
         configuration.prepareDatabase { db in db.trace(options: .statement) { traceGate.visit($0) } }
-        database = try AppDatabase(try DatabaseQueue(path: ":memory:", configuration: configuration))
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        database = try AppDatabase(try DatabasePool(
+            path: directory.appending(path: "tasks.sqlite").path, configuration: configuration))
         defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         queue = GRDBSyncQueueRepository(database)
         store = TaskStore(repository: GRDBTaskRepository(database),
@@ -258,6 +269,7 @@ private final class LocalHostDatabaseFixture {
         gate.release()
         store.onMutation = nil
         try? database.writer.close()
+        try? FileManager.default.removeItem(at: directory)
         defaults.removePersistentDomain(forName: suite)
     }
 }
