@@ -486,7 +486,10 @@ export function createGateway({
           const row=await getRow(token,id);
           let changes={};
           if(spec.name==='bulk_complete'){await completeRow(token,row,true);completed.push(id);continue;}
-          if(spec.name==='bulk_add_tags')changes={tags:[...new Set([...(row.tags||[]),...a.tags])]};
+          if(spec.name==='bulk_add_tags'){
+            changes={tags:[...new Set([...(row.tags||[]),...a.tags])]};
+            if(changes.tags.length>20)throw Error('A task can have at most 20 tags.');
+          }
           if(spec.name==='bulk_move'){
             changes={
               urgent:['do_first','delegate'].includes(a.quadrant),
