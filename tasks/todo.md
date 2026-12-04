@@ -894,3 +894,11 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - Focused actual GRDB RED/GREEN including original delete tombstone, advancing clock, queue/row abort and minimal original fixture substitutions. Prior Saved contention limitation remains open.
 
 - Completed Snooze: original RED13/14 failed with24 issues; candidate original-package GREEN15 functions/23 cases PASS. Real-deletion tombstone, child/Saved preservation, one-clock identity and bound queue/row abort with zero effects are proven. Repository unchanged; exact phases and minimal fixture substitutions are documented in docs/ai-agent/evidence/snooze-current-row-20261204. Prior Saved contention and cross-store reminder ordering limits remain open.
+
+## Preserve recovery data on repeated delete — 2026-12-04
+
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-trash-repeat-preserve-20261204 from7192. Root scope approved; ownership and processes refreshed09:31:28 UTC.
+- Only queued GRDBTrashRepository.trash: live row wins, existing recovery row and deletedAt remain byte-identical if no live row, original both-absent caller fallback remains. Queue/generation/Store callbacks/reminders and public protocol unchanged.
+- Original-product RED before edit; focused real Store/delete/restore and retention/rollback controls. No recurrence/completion, retry expansion, UI or duplicate-tombstone claim.
+
+- Completed repeated Trash: original RED4/8 cases failed with24 issues; candidate original-package GREEN10 functions/14 cases PASS. Three real Store/writer histories preserve exact recovery bytes and restore latest content; original deletion stamp survives repeat and day31 purge, while live/fallback and queue rollback controls pass. Store/TaskRepository/SyncQueue and all original tests remain unchanged. Exact evidence: docs/ai-agent/evidence/trash-repeat-preserve-20261204.
