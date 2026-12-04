@@ -366,7 +366,7 @@ public final class TaskStore {
     /// Enforced here on the single mutation path so editor edits of legacy/mixed-case tags and
     /// bulk adds all converge. Sync-pulled rows go through `repository.upsert` directly and are
     /// intentionally left as the remote sent them, to avoid last-write-wins churn.
-    static func canonicalTags(_ tags: [String]) -> [String] {
+    nonisolated static func canonicalTags(_ tags: [String]) -> [String] {
         var seen = Set<String>()
         return tags.compactMap { tag in
             let lower = tag.lowercased()
@@ -454,8 +454,41 @@ public final class TaskStore {
     /// nothing when the task is no longer live (deleted, trashed, or archived meanwhile).
     @discardableResult
     public func saveEdits(_ edited: Task, openedAs original: Task) async throws -> Bool {
-        guard let current = try await repository.fetch(id: original.id) else { return false }
-        try await save(EditorMerge.merge(current: current, original: original, edited: edited))
+        let id = original.id
+        let result: (task: Task, enqueued: Bool)?
+        do {
+            await beginQueuedMutation()
+            defer { finishQueuedMutation() }
+            try _Concurrency.Task<Never, Never>.checkCancellation()
+            let mutationClock = clock
+            // Capture settings when this queued command begins. Each retry rereads
+            // the current task and its queued generation inside the transaction.
+            let defaultReminder = notificationSettings.defaultReminder
+            result = try await repository.mutateTaskAndEnqueue(
+                id: id, includingTaskGraph: false, queue: syncQueue,
+                transform: { current, _ in
+                    var merged = EditorMerge.merge(current: current, original: original, edited: edited)
+                    guard !(merged.isSaved && merged.completed) else {
+                        throw TaskStoreError.savedItemRequiresReturn
+                    }
+                    merged.tags = Self.canonicalTags(merged.tags)
+                    merged.notifyBefore = merged.notifyBefore ?? defaultReminder
+                    merged.updatedAt = mutationClock()
+                    try TaskValidator.validate(merged)
+                    return merged
+                },
+                makeQueueItem: { updated, queued in
+                    let generation = try SyncQueueItem.resolvedServerDatasetGeneration(for: id, in: queued)
+                    // Preserve save's independent queue-clock reading after validation/binding.
+                    return Self.makeQueueItem(
+                        id, .update, payload: updated, at: mutationClock(),
+                        serverDatasetGeneration: generation)
+                }
+            )
+        }
+        guard let result else { return false }
+        if result.enqueued { onMutation?() }
+        await refreshReminder(result.task)
         return true
     }
 

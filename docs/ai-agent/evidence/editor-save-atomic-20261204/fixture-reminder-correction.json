@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-04T10:57:53.548725+00:00",
+  "phase": "editor-save-red2",
+  "originalProductUnchanged": "3319697b8e022574b5c3b5e3a8b71fc00e21a0fc96548d1f2ae499239615f7a7",
+  "reason": "Original allowedReminders excludes 45; constructor/readNotificationSettings clamps invalid choice to 15. Use supported 60 in this fixture and its same-value assertion only. All 28 other cases unchanged.",
+  "beforeTestSHA256": "19e3c9ffacce6a3506c7ce3685fc6afbc249122ca05b1ea422755004d526ddf5",
+  "afterTestSHA256": "f632b36360b2bbac415a98eb1308cb5d3417c6180df5492890074d01db1dab9c",
+  "settingsSHA256": "d198a3f7264bc4600af8ae790c4f402eee8f6633af984a3c56016d9a87a891be",
+  "logSHA256": "d4416632a17cd56f23dcab64b2691f619c63872d15654f14a443fe4b0674789e",
+  "exitCode": 1
+}
