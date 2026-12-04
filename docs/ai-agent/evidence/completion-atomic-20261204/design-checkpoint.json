@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-04T09:56:36.697409+00:00",
+  "worktree": "/mnt/development/projects/worktrees/gsd-completion-atomic-ffe07-20261204",
+  "branch": "fix/gsd-completion-atomic-20261204",
+  "base": "26c7b17da623aedb0bec356f8357c45991b99216",
+  "design_sha256": "bc788b1490bb7a0639d1cdd5722ab7cff74cdd2280418fdb2f4bf8ebd1fac8a9",
+  "product_edit_started": false
+}

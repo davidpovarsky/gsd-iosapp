@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-04T10:05:41.725393+00:00",
+  "new_tests": {
+    "GSDKit/Tests/GSDStoreTests/CompletionAtomicTestSupport.swift": "820a814cc2d1cc1289141d6ce7988a5b9457ecaf48bc5487dd3274cccf7a7458",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreCompletionAtomicTests.swift": "ee9a43a4fc81279631ccbbdaec3d8c42a1da970c02aba78b41ecf0fb6e9f5d7f",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreCompletionAtomicFailureTests.swift": "a89529eec69f254667d51b9db5bd50572dfad726d5c6532e1ac238cba81e660a"
+  },
+  "production_unchanged": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "105db40dbf9a305e79319f66d3056f1512f25d7aff4b5312d25d7633d704bdd3",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "a8aec50374e6a7dfd904495a7d7b8aa6e318b039fb154a3cc56a005dcb4c1264",
+    "GSDKit/Sources/GSDModel/RecurrenceEngine.swift": "c4423847346f81c97c6f8379bf43d7e7ee726aa9c47c389c371d4b49f34bd8bd",
+    "GSDKit/Tests/GSDStoreTests/SavedAtomicTestSupport.swift": "f5d1fd5837c65ff144d4c3d66268ba985f0a259665404fea92d1323a52ba9e6c"
+  }
+}

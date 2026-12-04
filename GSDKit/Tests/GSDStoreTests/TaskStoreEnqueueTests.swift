@@ -16,7 +16,7 @@ struct TaskStoreEnqueueTests {
         func allTaskIds() async throws -> Set<String> { [] }
         func all() async throws -> [SyncQueueItem] { [] }
     }
-    private func makeStore(_ queue: RecordingQueue, db: AppDatabase? = nil) throws -> TaskStore {
+    private func makeStore(_ queue: any SyncQueueRepository, db: AppDatabase? = nil) throws -> TaskStore {
         let db = try db ?? AppDatabase.inMemory()
         return TaskStore(repository: GRDBTaskRepository(db),
                          smartViewRepository: GRDBSmartViewRepository(db),
@@ -127,12 +127,15 @@ struct TaskStoreEnqueueTests {
     }
 
     @Test func toggleCompleteEnqueuesSpawnAsCreate() async throws {
-        let q = RecordingQueue(); let store = try makeStore(q)
+        let db = try AppDatabase.inMemory()
+        let q = GRDBSyncQueueRepository(db); let store = try makeStore(q, db: db)
         let recurring = sample("r", recurrence: .daily, due: Date(timeIntervalSince1970: 500))
-        try await store.create(recurring); q.ops.removeAll()
+        try await store.create(recurring)
+        for item in try await q.all() { try await q.remove(id: item.id) }
         try await store.toggleComplete(recurring)
-        #expect(q.ops.contains { $0.taskId == "r" && $0.op == .update })          // the completed task
-        #expect(q.ops.contains { $0.op == .create && $0.taskId != "r" })          // the spawned next instance
+        let rows = try await q.all()
+        #expect(rows.contains { $0.taskId == "r" && $0.operation == .update })   // the completed task
+        #expect(rows.contains { $0.operation == .create && $0.taskId != "r" })   // the spawned next instance
     }
 
     @Test func archiveEnqueuesDeleteAndRestoreEnqueuesUpdate() async throws {

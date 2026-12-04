@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-04T10:20:29.122780+00:00",
+  "phase": "first candidate remains 53/54 FAIL, solely test raw object-key-order comparison",
+  "raw_log_sha256": "8c391cc36ce3044ea1ce90a74c202ca1c3e40131c26a95c42883a051620d09e9",
+  "first_attempt": [
+    "completion-child-1",
+    "[{\"completed\":false,\"id\":\"98c2pqUjY3cJLqeZqGXfr\",\"title\":\"ראשון\"},{\"completed\":false,\"id\":\"E5h0wCPhlPX2VFvXKqT8x\",\"title\":\"Second\"}]"
+  ],
+  "last_attempt": [
+    "completion-child-1",
+    "[{\"title\":\"ראשון\",\"completed\":false,\"id\":\"98c2pqUjY3cJLqeZqGXfr\"},{\"title\":\"Second\",\"completed\":false,\"id\":\"E5h0wCPhlPX2VFvXKqT8x\"}]"
+  ],
+  "equal_successor_id": true,
+  "equal_ordered_all_field_subtasks": true,
+  "original_encoder_unchanged": {
+    "file": "GSDKit/Sources/GSDStore/GSDJSON.swift",
+    "sha256": "4766a86079c40342b61f99575a71c25339277647071876ccfeef5f07db115f66",
+    "sorted_keys": false
+  },
+  "product_sha256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "3319697b8e022574b5c3b5e3a8b71fc00e21a0fc96548d1f2ae499239615f7a7",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "5086c092e15008c67b3fbbe0d06113cba207c97d44d552231923402235e74f56"
+  },
+  "test_changed_yet": false
+}
