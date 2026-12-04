@@ -87,6 +87,11 @@ private enum SavedTransitionNoop: Error, Sendable {
     case alreadySaved(Task)
 }
 
+/// Ends only an auto-archive candidate that became ineligible before its write.
+private enum AutoArchiveEligibilitySkip: Error, Sendable {
+    case noLongerEligible
+}
+
 /// One action keeps the original successor/checklist identities across transaction retries.
 private final class CompletionMutationIDs: Sendable {
     private struct State: Sendable {
@@ -987,6 +992,12 @@ public final class TaskStore {
     /// preserve that task together; a failed write leaves live/recovery/queue rows intact.
     /// Missing live rows are no-ops. Explicit backup imports use archive(_:at:) separately.
     public func archive(_ task: Task) async throws {
+        try await archive(task, isEligible: { _ in true })
+    }
+
+    private func archive(
+        _ task: Task, isEligible: @escaping @Sendable (Task) -> Bool
+    ) async throws {
         let archived: Task?
         do {
             await beginQueuedMutation()
@@ -997,6 +1008,9 @@ public final class TaskStore {
                 archived = try await archiveRepository.archiveLiveTaskAndEnqueue(
                     id: task.id, queue: syncQueue,
                     makeArchive: { current, queued in
+                        guard isEligible(current) else {
+                            throw AutoArchiveEligibilitySkip.noLongerEligible
+                        }
                         let generation = try SyncQueueItem.resolvedServerDatasetGeneration(
                             for: current.id, in: queued)
                         let stamp = mutationClock()
@@ -1007,6 +1021,8 @@ public final class TaskStore {
             } catch AtomicArchiveMutationError.queueNotRecorded {
                 throw TaskStoreError.archiveNotRecorded
             }
+        } catch AutoArchiveEligibilitySkip.noLongerEligible {
+            return
         }
         guard let archived else { return }
         onMutation?()
@@ -1056,12 +1072,18 @@ public final class TaskStore {
         try _Concurrency.Task<Never, Never>.checkCancellation()
         let allTasks = try await repository.fetchAll()
         try _Concurrency.Task<Never, Never>.checkCancellation()
+        let selectionTime = clock()
+        let selectionCalendar = calendar
         let toArchive = AutoArchive.tasksToArchive(allTasks, afterDays: settings.afterDays,
-                                                   now: clock(), calendar: calendar)
+                                                   now: selectionTime, calendar: selectionCalendar)
         for task in toArchive {
             // Finish one domain archive consistently; cancellation prevents starting the next.
             try _Concurrency.Task<Never, Never>.checkCancellation()
-            try await archive(task)
+            try await archive(task, isEligible: { current in
+                !AutoArchive.tasksToArchive(
+                    [current], afterDays: settings.afterDays,
+                    now: selectionTime, calendar: selectionCalendar).isEmpty
+            })
         }
     }
 
