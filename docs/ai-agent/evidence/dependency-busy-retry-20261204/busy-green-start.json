@@ -1,0 +1,31 @@
+{
+  "startedAt": "2026-12-04T06:33:50.342736+00:00",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/GSDKit",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build",
+    "--cache-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.swiftpm-cache",
+    "--disable-automatic-resolution",
+    "--filter",
+    "TaskStoreAtomicDependency|TaskStoreDependencyBusyRetryTests|TaskStoreDependencyMutationTests|addDependencyValidatesAndPersists|addDependencyRejectsCycle|removeDependencyDropsIt"
+  ],
+  "phase": "busy retry GREEN without test-client retries",
+  "baseGitSHA": "928e34138851d285e359a2b6f15e36ede2e142bc",
+  "verifiedSHA256": {
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "359c0c0513990a9d138dc9d43b6efd753f8cf120eeca4d79314390256e49073a",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreAtomicDependencyTests.swift": "caaaa5245e2d36e8b62bc55d9d4f9542df63301ef1f23f9754dc3abfedae432c",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreDependencyBusyRetryTests.swift": "9f6be882784b88328d074fdfc235f773d70b84fe30d7f367aec651f5c3ed588b"
+  },
+  "verifiedUnchangedFromAtomicGate": [
+    "GSDKit/Sources/GSDStore/TaskStore.swift",
+    "GSDKit/Sources/GSDStore/SyncQueueRepository.swift",
+    "GSDKit/Tests/GSDStoreTests/DependencyReadBarrierRepository.swift",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreAtomicDependencyTransactionTests.swift",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreDependencyMutationTests.swift"
+  ],
+  "beforeDisk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk2s5   482797652 329251528 103370148    77% 4835408 1033701480    0%   /System/Volumes/Data\n"
+}

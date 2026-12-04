@@ -198,42 +198,72 @@ public final class GRDBTaskRepository: TaskRepository {
 
         // GRDB's write uses an IMMEDIATE transaction. Another connection cannot change
         // a prerequisite after validation but before this row and its outbox commit.
-        return try await dbWriter.write { db in
-            guard let record = try TaskRecord.fetchOne(db, key: id) else { return nil }
-            let current = try record.toDomain()
-            let snapshot = includingTaskGraph
-                ? try TaskRecord.fetchAll(db).map { try $0.toDomain() }
-                : [current]
-            guard let updated = try transform(current, snapshot) else { return nil }
-            guard updated.id == id else { throw AtomicTaskMutationError.invalidMutation }
+        return try await Self.retryDependencyTransaction {
+            try await self.dbWriter.write { db in
+                guard let record = try TaskRecord.fetchOne(db, key: id) else { return nil }
+                let current = try record.toDomain()
+                let snapshot = includingTaskGraph
+                    ? try TaskRecord.fetchAll(db).map { try $0.toDomain() }
+                    : [current]
+                guard let updated = try transform(current, snapshot) else { return nil }
+                guard updated.id == id else { throw AtomicTaskMutationError.invalidMutation }
 
-            let queued = usesNoopQueue ? [] : try SyncQueueRecord
-                .filter(Column("taskId") == id)
-                .order(Column("timestamp"))
-                .fetchAll(db)
-                .map { try $0.toDomain() }
-            let item = try makeQueueItem(updated, queued)
-            guard item.taskId == id, item.operation == .update,
-                  let payload = item.payload, payload == updated,
-                  payload.richContent.map({ Array($0.utf8) }) == updated.richContent.map({ Array($0.utf8) }) else {
-                throw AtomicTaskMutationError.invalidMutation
-            }
-
-            // Noop enqueue succeeds and still emits the store's mutation callback, as before.
-            var enqueued = usesNoopQueue
-            if !usesNoopQueue {
-                do {
-                    try SyncQueueRecord(item).save(db)
-                    enqueued = true
-                } catch {
-                    // Keep the original unbound best-effort contract. Bound writes fail closed.
-                    if item.serverDatasetGeneration != nil { throw error }
+                let queued = usesNoopQueue ? [] : try SyncQueueRecord
+                    .filter(Column("taskId") == id)
+                    .order(Column("timestamp"))
+                    .fetchAll(db)
+                    .map { try $0.toDomain() }
+                let item = try makeQueueItem(updated, queued)
+                guard item.taskId == id, item.operation == .update,
+                      let payload = item.payload, payload == updated,
+                      payload.richContent.map({ Array($0.utf8) }) == updated.richContent.map({ Array($0.utf8) }) else {
+                    throw AtomicTaskMutationError.invalidMutation
                 }
+
+                // Noop enqueue succeeds and still emits the store's mutation callback, as before.
+                var enqueued = usesNoopQueue
+                if !usesNoopQueue {
+                    do {
+                        try SyncQueueRecord(item).save(db)
+                        enqueued = true
+                    } catch {
+                        // Keep the original unbound best-effort contract. Bound writes fail closed.
+                        if item.serverDatasetGeneration != nil { throw error }
+                    }
+                }
+                // update, rather than upsert: this transaction never recreates a removed target.
+                // A failed row write rolls back the newly inserted queue item automatically.
+                try TaskRecord(updated).update(db)
+                return (task: updated, enqueued: enqueued)
             }
-            // update, rather than upsert: this transaction never recreates a removed target.
-            // A failed row write rolls back the newly inserted queue item automatically.
-            try TaskRecord(updated).update(db)
-            return (task: updated, enqueued: enqueued)
+        }
+    }
+
+    /// Short, dependency-only contention recovery. Each attempt executes a new transaction.
+    /// The original connection busy policy and all other repository writes stay unchanged.
+    private static let dependencyRetryPauses: [Duration] = [
+        .milliseconds(10), .milliseconds(20), .milliseconds(40)
+    ]
+
+    private static func retryDependencyTransaction<T: Sendable>(
+        _ operation: @Sendable () async throws -> T
+    ) async throws -> T {
+        var failedAttempts = 0
+        while true {
+            try _Concurrency.Task<Never, Never>.checkCancellation()
+            do {
+                return try await operation()
+            } catch {
+                try _Concurrency.Task<Never, Never>.checkCancellation()
+                guard let databaseError = error as? DatabaseError,
+                      databaseError.resultCode == .SQLITE_BUSY || databaseError.resultCode == .SQLITE_LOCKED,
+                      failedAttempts < dependencyRetryPauses.count else {
+                    throw error
+                }
+                let pause = dependencyRetryPauses[failedAttempts]
+                failedAttempts += 1
+                try await _Concurrency.Task.sleep(for: pause)
+            }
         }
     }
 
