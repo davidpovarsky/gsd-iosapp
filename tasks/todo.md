@@ -850,3 +850,13 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - No Validation, Repository, Hanlin, SDK, UI, general validation, schema or global timeout changes.
 
 - Completed: original RED 10 failing / 11 passing parameter cases (52 issues); seven-line current-state guard GREEN 8 test functions / 21 cases PASS. All six 49-to-50 writer races retain exactly one successful addition and one outbox/callback. Original no-op/graph-error ordering and Unicode preserved. Independent review found no blocking defect. Full raw receipts: docs/ai-agent/evidence/collection-limits-20261204.
+
+## Atomic quadrant move — 2026-12-04
+
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-quadrant-current-row-20261204 from f7038b4. Fresh ownership/caller audit completed 07:02–07:08 UTC.
+- Only Store.move(quadrant) uses unchanged atomic current-row seam; preserve same-quadrant write, Saved state, generation, unrelated fields and no reminder effects. Missing parent becomes no-op.
+- Live callers: Matrix, Undo, Watch coordinator, native rich actions and workspace. Only product constructor uses same AppDatabase GRDB task+queue; no production custom wrapper found.
+- One ordinary-move generation test fixture may use its real GRDB queue directly; failure-injection tests stay untouched. New explicit unsupported custom queue test fails closed.
+- Deterministic native RED/GREEN uses real snapshot scheduling with child-add/delete actions across store/writer modes. No UI/host/Repository edits; timers and unused moveSubtask are deferred.
+
+- Completed: deterministic RED 8 failing / 3 passing cases, 16 issues; original package GREEN 8 functions / 13 cases / 3 suites PASS. Both generation and Saved regressions pass. All six split-read gaps removed without test-client retry; exact native logs and unchanged-repository proof retained in docs/ai-agent/evidence/quadrant-current-row-20261204.

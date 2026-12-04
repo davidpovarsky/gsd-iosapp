@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-04T07:17:40.414189+00:00",
+  "files": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "9fef5186961b925f0411df7fc90988172131d315f8d222d3884aa5347b0aa943",
+    "GSDKit/Tests/GSDStoreTests/ShareGenerationQueueTests.swift": "7656ee88259cb5b602d4468a06ab0281c4ab8aff8eb316d7298878dd0903d708"
+  },
+  "testUnchanged": "45bea9e3d3c57d4fec35b09958d209994f7526ba15098c51e082980cb1e5656a",
+  "baseGitSHA": "f7038b4d43bf58fbe29534589d2690166e8591b6"
+}
