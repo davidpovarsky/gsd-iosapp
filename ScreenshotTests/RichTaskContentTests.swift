@@ -113,7 +113,7 @@ final class RichTaskContentTests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         let language = isHebrew ? "he" : "en"
-        app.launchArguments = ["--demo-clock", "1789146000", "--demo-appearance", "light",
+        app.launchArguments = ["--demo-rich-input-observation", "--demo-clock", "1789146000", "--demo-appearance", "light",
                                "-AppleLanguages", "(\(language))", "-AppleLocale", isHebrew ? "he_IL" : "en_US"]
         app.launch()
         return app
@@ -243,13 +243,31 @@ final class RichTaskContentTests: XCTestCase {
         XCTAssertTrue(choice.waitForExistence(timeout: 5)); choice.tap()
     }
 
+    private var richInputObservationScreenshots = 0
+
+    private func attachRichInputObservationScreen(_ app: XCUIApplication, name: String) {
+        guard app.launchArguments.contains("--demo-rich-input-observation"),
+              richInputObservationScreenshots < 2 else { return }
+        richInputObservationScreenshots += 1
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
     private func insert(_ app: XCUIApplication, template: String, title: String? = nil,
                         content: String? = nil, firstColumn: String? = nil, secondColumn: String? = nil,
                         row: String? = nil, value: String? = nil) {
         openTemplate(app, template)
+        if template == "chart" {
+            attachRichInputObservationScreen(app, name: "rich-input-observation-chart-open")
+        }
         for (id, value) in [("title", title), ("first-column", firstColumn), ("second-column", secondColumn),
                             ("row-label-0", row), ("row-value-0", value), ("content", content)] {
             guard let value else { continue }
+            if template == "chart", id == "row-value-0" {
+                attachRichInputObservationScreen(app, name: "rich-input-observation-before-chart-row-value")
+            }
             let field = element(app, "hanlin-rich-insert-\(id)")
             XCTAssertTrue(field.waitForExistence(timeout: 5)); field.tap(); field.typeText(value)
         }

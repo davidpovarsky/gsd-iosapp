@@ -236,7 +236,13 @@ private struct TaskRichContentEditor: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     HanlinRichDocumentEditor(document: document, controller: controller, actions: actions) { action in
-                        try await perform(action, history.document)
+                        let result = try await perform(action, history.document)
+                        #if DEBUG && canImport(UIKit)
+                        if GSDRichContent.isLocalStateCommit(action) {
+                            RichInputObservation.armAfterSuccessfulLocalStateCommit()
+                        }
+                        #endif
+                        return result
                     }
                     if let failure { Text(failure).foregroundStyle(Surface.alert) }
                 }
@@ -286,5 +292,6 @@ private struct TaskRichContentEditor: View {
         .presentationSizing(.page)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("task-rich-editor")
+        .richInputObservationHost()
     }
 }
