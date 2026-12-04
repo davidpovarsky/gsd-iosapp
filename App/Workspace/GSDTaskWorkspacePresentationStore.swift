@@ -97,7 +97,7 @@ final class GSDTaskWorkspacePresentationStore {
     }
 }
 
-/// One live view's binding lease. The repository is shared so inline/expanded/root views agree.
+/// One live view's presentation and action lease. Shared preferences keep inline/expanded/root views in agreement.
 @MainActor
 @Observable
 final class GSDTaskWorkspacePresentationSession {
@@ -129,6 +129,19 @@ final class GSDTaskWorkspacePresentationSession {
         identityOwner = nil
         activeScope = nil
         generation = UUID()
+    }
+
+    /// Reset only transient Kit UI when this existing scope generation is revoked.
+    var presentationIdentity: UUID { generation }
+
+    /// A rendered action owns this generation even if the same account/root returns later.
+    var actionAdmission: @MainActor () -> Bool {
+        let expectedGeneration = generation
+        let expectedScope = activeScope
+        return { [weak self] in
+            guard let self, let scope = expectedScope else { return false }
+            return self.isCurrent(scope, generation: expectedGeneration)
+        }
     }
 
     var binding: Binding<TaskWorkspacePresentationState> {

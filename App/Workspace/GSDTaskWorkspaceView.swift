@@ -17,12 +17,21 @@ struct GSDTaskWorkspaceView: View {
         store: GSDTaskWorkspacePresentationDefaults.store)
 
     var body: some View {
-        TaskWorkspaceView(
-            snapshot: snapshot,
-            initialPresentation: TaskWorkspacePresentation(rawValue: request.presentation.rawValue) ?? .graph,
-            presentationState: presentationSession.binding,
-            onAction: perform
-        )
+        let presentationAdmission = presentationSession.actionAdmission
+        let hostAdmission = isActive
+        let actionAdmission: @MainActor () -> Bool = {
+            hostAdmission() && presentationAdmission()
+        }
+        // The host keeps its connection lifetime; only the Kit's transient state is scoped.
+        ZStack {
+            TaskWorkspaceView(
+                snapshot: snapshot,
+                initialPresentation: TaskWorkspacePresentation(rawValue: request.presentation.rawValue) ?? .graph,
+                presentationState: presentationSession.binding,
+                onAction: { action in try await perform(action, isActive: actionAdmission) }
+            )
+            .id(presentationSession.presentationIdentity)
+        }
         .overlay {
             if !store.hasLoadedTasks {
                 ProgressView(String(localized: "Loading tasks…"))
@@ -103,9 +112,10 @@ struct GSDTaskWorkspaceView: View {
     }
 
     @MainActor
-    private func perform(_ action: TaskWorkspaceAction) async throws {
+    private func perform(_ action: TaskWorkspaceAction,
+                         isActive: @escaping @MainActor () -> Bool) async throws {
         guard isActive() else { throw HanlinHostError.staleContext }
-        let commands = GSDTaskWorkspaceMutations(store: store)
+        let commands = GSDTaskWorkspaceMutations(store: store, isActive: isActive)
         switch action {
         case .openTask(let id):
             guard let task = try await store.fetchTask(id: id) else {
