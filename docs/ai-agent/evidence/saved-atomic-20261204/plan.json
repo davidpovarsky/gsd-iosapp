@@ -1,0 +1,34 @@
+{
+  "at": "2026-12-04T08:12:49.207412+00:00",
+  "base": "52cd5494c86d2d4a830cf3e5191f708411122fb7",
+  "branch": "fix/gsd-saved-atomic-20261204",
+  "worktree": "/mnt/development/projects/worktrees/gsd-saved-atomic-ffe07-20261204",
+  "conversation_id": "conv-ffe07ff435bd42b8822960d4fe2aed3c",
+  "agent_id": "agent-e1f176b10cc642a8a92c90a69a5cdda8",
+  "ownership_refreshed": "2026-12-04T08:12:23.496842+00:00",
+  "scope": [
+    "TaskStore.moveToSaved/returnToMatrix/undoMoveToSaved and private helper return",
+    "TaskRepository same-transaction committed-row re-fetch without API change",
+    "focused actual GRDB,queue,reminder and Undo tests"
+  ],
+  "excluded": [
+    "UI,Hanlin,SDK,native acceptance/release owner",
+    "save/saveEdits/updateSavedNotes/toggleComplete",
+    "general notification ordering, schema, global busy policy, general upsert"
+  ],
+  "semantics": [
+    "Current transaction row supplies all domain state. Original Saved/refusal/error order and synthesized Task equality retained.",
+    "AlreadySaved returns exact current row through private typed read-only sentinel before clock/queue/callback; missing row returns original savedItemUnavailable.",
+    "Move shares one clock read between savedAt and updatedAt. Return and Undo stamp updatedAt only.",
+    "Re-fetch just-written row inside the same transaction for normalized fractional timestamps. Impossible missing row throws and rolls back, never invents a snapshot.",
+    "Queue payload/generation/bounded retry remain unchanged. Effects occur once after successful commit.",
+    "Cross-store asynchronous notification cancellation/order is not made atomic with persistence."
+  ],
+  "original_hashes": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "babbcb0ea44cec580e790d0672215a5e157a6daa6d417603b1ceaf54a23e155b",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "359c0c0513990a9d138dc9d43b6efd753f8cf120eeca4d79314390256e49073a",
+    "GSDKit/Sources/GSDModel/SavedPlacement.swift": "5fce74fab99fa68e0997b7d9b1db062bb12bad00957e32709afeeb4a543a972d",
+    "GSDKit/Sources/GSDStore/ReminderScheduling.swift": "021aaa26aa9fddd68bc41ec5e60a2134460185f917f83f9ba99aefbd5c780d38",
+    "App/Notifications/LiveReminderScheduler.swift": "12eea2058b328801b08b0fa7bfb8b4da12d0555625ea9e2519d4dc832cdab165"
+  }
+}

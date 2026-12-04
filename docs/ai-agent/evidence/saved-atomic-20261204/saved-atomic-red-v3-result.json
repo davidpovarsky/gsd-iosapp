@@ -1,0 +1,32 @@
+{
+  "startedAt": "2026-12-04T08:29:13.928690+00:00",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/GSDKit",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build",
+    "--cache-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.swiftpm-cache",
+    "--disable-automatic-resolution",
+    "--jobs",
+    "2",
+    "--filter",
+    "TaskStoreSavedAtomic"
+  ],
+  "phase": "Original Saved clean RED; queue uses original ISO8601 oracle",
+  "baseGitSHA": "52cd5494c86d2d4a830cf3e5191f708411122fb7",
+  "verifiedSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "babbcb0ea44cec580e790d0672215a5e157a6daa6d417603b1ceaf54a23e155b",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "359c0c0513990a9d138dc9d43b6efd753f8cf120eeca4d79314390256e49073a",
+    "GSDKit/Tests/GSDStoreTests/SavedAtomicTestSupport.swift": "da79e7aa1a00e0af0791781f8aed6ddc16a9137b79b6871398b12abbd54c32b1",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSavedAtomicTests.swift": "e544e6c2ddef2d71fc0a1d6fc61b47e374ab4629841c4faadb2f00ab471bda3a",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSavedAtomicFailureTests.swift": "6059b2655f79edc9e82b3e7d09705a0a3b03243523a5049cc1722b5da87ade8f"
+  },
+  "beforeDisk": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 342905824  88667276    80% 5086047 886672760    1%   /System/Volumes/Data\n",
+  "exitCode": 1,
+  "elapsedSeconds": 5.4286555420000004,
+  "finishedAt": "2026-12-04T08:29:19.361294+00:00",
+  "logSHA256": "115806f9f9fbd8af02808638583e4f575901ea9cec9f548e5658a0e8111326bd"
+}

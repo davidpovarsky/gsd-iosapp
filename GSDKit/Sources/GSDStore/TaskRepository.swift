@@ -234,7 +234,11 @@ public final class GRDBTaskRepository: TaskRepository {
                 // update, rather than upsert: this transaction never recreates a removed target.
                 // A failed row write rolls back the newly inserted queue item automatically.
                 try TaskRecord(updated).update(db)
-                return (task: updated, enqueued: enqueued)
+                // Capture storage-normalized dates before another writer can change the Undo snapshot.
+                guard let persisted = try TaskRecord.fetchOne(db, key: id) else {
+                    throw AtomicTaskMutationError.invalidMutation
+                }
+                return (task: try persisted.toDomain(), enqueued: enqueued)
             }
         }
     }
