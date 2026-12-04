@@ -116,9 +116,17 @@ public actor GSDHanlinHost: HanlinHostIntegration {
         // Capture before validation/consent can suspend. A -> B -> identical A cannot revive it.
         let admission = LocalInvocationAdmission(epoch: localContextEpoch,
             context: invocation.session.context, invocationID: request.id.rawValue)
-        if let prior = results[request.id.rawValue] { return prior }
+        guard invocation.session.context == activeContext else {
+            return failed(invocation, "The tool or context is no longer valid", effect: .notDispatched)
+        }
+        if let prior = results[request.id.rawValue] {
+            guard prior.context == invocation.session.context else {
+                return failed(invocation, "The tool or context is no longer valid", effect: .notDispatched)
+            }
+            // A later cancellation cannot erase an already-committed receipt in this context.
+            return prior
+        }
         guard !cancelled.contains(request.id.rawValue),
-              invocation.session.context == activeContext,
               request.routingTableRevision == .init(1),
               invocation.expectedRevision == nil,
               let spec = GSDHanlinToolCatalog.specs.first(where: { $0.alias == request.aliasUsed }),

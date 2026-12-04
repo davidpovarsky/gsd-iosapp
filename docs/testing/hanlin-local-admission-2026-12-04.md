@@ -22,7 +22,9 @@ admission check is allowed to relabel a real committed mutation as a rollback.
 Both success and failure insertion into the local results cache require the captured
 epoch still to be current. A late old invocation can return an honest result in its
 original context for SDK reconciliation without refilling a cache cleared by a reset.
-Ordinary same-context Host.execute replay remains idempotent.
+A cached replay requires the invocation and receipt to match the active context.
+Ordinary same-context Host.execute replay remains idempotent even after host.cancel
+so a true committed receipt is not relabelled as a predispatch refusal.
 
 The private perform parameter is optional and absent at invokeRemoteTool. Its guard
 returns immediately for that absent local admission. The remote entry body is
@@ -50,7 +52,9 @@ The four new methods cover:
    persisted rows and outbox must remain unchanged with zero SQL writes.
 2. Exact A/B/A context reset during lookup. The old continuation is refused, a new
    current invocation persists, and a direct same-invocation Host.execute replay
-   neither asks for consent nor writes again.
+   neither asks for consent nor writes again. A wrong-context request reusing that
+   ID is refused; cancelling the original ID afterward preserves its truthful
+   same-context committed replay.
 3. Late successful and failed reads cannot refill a reset host cache. After the old
    A probe is refused under B, a valid B invocation reuses the fixture ID and must
    perform its own original read. This distinguishes cache insertion fencing from
