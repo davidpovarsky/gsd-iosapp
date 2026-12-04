@@ -51,3 +51,60 @@ The full original failure and first-candidate failure remain immutable. An earli
 - [Original 0.40.6 DateField preparation and validation](https://github.com/pocketbase/pocketbase/blob/v0.40.6/core/field_date.go)
 
 These are design references; actual acceptance is bound to the original installed binary and the retained HTTP evidence. Server deployment, full native sync acceptance, AI authoring of new planning arguments, App UI, multi-window behavior and TestFlight remain separate open gates.
+
+## Civil date rejection found during independent source review
+
+The candidate `d20efbcea847298c29812931a25fdffc73624a83` is retained as a distinct,
+clean source checkpoint. The independent source chain
+`root-planned-server-civil-source-review.json` SHA-256
+`e787b7e9753a0f428d3dc66838109f798a893e193ecb4810e84e91bff84a7f31`
+binds eleven original PocketBase, Goja, cast and Go source files. PocketBase
+0.40.6 pins Goja `64adc8bb4d51` and cast 1.10.0. Its JavaScript date parser
+normalizes impossible civil days and permits exact 24:00, while the original
+optional DateField preparation discards a failed Go date conversion and can
+return the empty field value.
+
+This was then reproduced through the actual original binary, rather than
+inferred only from JavaScript behavior. Eight added cases preserve the entire
+earlier 21-case fixture exactly (inverse receipt `37d8fcec`, extended fixture
+`731e5954120d5f25f9870c06be993f0e5dfcff236fbed2b0a31140d6a212baed`).
+They cover 2026-02-30 and 2026-12-04 24:00 separately in domain conversion,
+record creation and guarded update, plus valid leap-day and offset controls.
+
+On unchanged `d20ef` product source, the eight selected cases produced two
+control passes and six failures. Each invalid create returned 200 and stored
+an empty date; each invalid guarded update returned 204, cleared the previous
+date and committed the accompanying title change. Original raw log:
+`78b5e050758d60336c2549e3d892728bd7351da701b4ce3bef43093cb776ac29`;
+result `fa1d48288e1093c151aea5e1dcc19c15ea1532da22cbe4957bca88b5d69b8fa4`.
+Node session 333672 closed and source bytes remained unchanged.
+
+The only product correction is inside `plannedMillisFromWire`: validate
+Gregorian month/day/leap-year and civil hour/minute/second ranges before the
+same existing date parse and representability checks. The accepted timezone
+grammar, optional missing/null/empty semantics, all other helper functions,
+the existing due-date parser and the original recurrence arithmetic are
+unchanged. The complete helper inversely reconstructs the prior candidate
+exactly; candidate freeze `680bd7fc` binds final helper
+`7d80f56cbb150c7c4476cbd002f6e1fb3003dd006c60c7ceb3955de074b5c46a`.
+
+The same eight cases passed on that correction at 2026-12-04 23:47:04 UTC:
+8 tests, 8 pass, zero failures, skips or cancellations; raw log
+`075c51979a4a32caddfd7d051aa74d44562cda40452d488210b95d6a68e6fac5`.
+Node session 334595 and its owned PocketBase process closed without controller
+cleanup signals, and all source inputs remained unchanged. Valid leap dates
+(including the domain year-zero control), offsets and millisecond precision
+remain accepted. No earlier successful 21-case gate was replayed.
+
+The first attempt to launch these new cases stopped at the controller's old
+fixture-hash assertion, before Node or PocketBase started. That zero-test
+failure is retained as `47e28cc2`. A separate controller changes only the
+fixture SHA pin, with a byte-exact inverse to the accepted controller
+(`c34cdde4`; final controller `44f03d01`). No time budget, lifecycle guard,
+source comparison or test assertion was weakened.
+
+The evidence is therefore nine earlier passes, twelve targeted passes after
+the raw-body fix, and eight new civil-boundary passes. It is not a fresh
+29-case full run. Native GSD local/Wire qualifications, UI interaction,
+production deployment, full app acceptance and TestFlight remain separate
+requirements.

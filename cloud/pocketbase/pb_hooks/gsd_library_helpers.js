@@ -53,8 +53,15 @@ function representableMillis(value) {
 }
 function plannedMillisFromWire(value) {
   if(value===null||value==='')return null;
-  if(typeof value!=='string'||
-    !/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})$/.test(value))
+  if(typeof value!=='string')throw Error('Invalid planned date');
+  const parts=/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})$/.exec(value);
+  if(!parts)throw Error('Invalid planned date');
+  // Date.parse normalizes impossible days and 24:00; DateField's Go parser clears them.
+  // Check civil components before parsing so invalid input never becomes a known clear.
+  const year=Number(parts[1]),month=Number(parts[2]),day=Number(parts[3]);
+  const leap=year%4===0&&(year%100!==0||year%400===0);
+  const last=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31][month-1];
+  if(!last||day<1||day>last||Number(parts[4])>23||Number(parts[5])>59||Number(parts[6])>59)
     throw Error('Invalid planned date');
   return representableMillis(Date.parse(value.replace(' ','T')));
 }

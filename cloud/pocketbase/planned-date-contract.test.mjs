@@ -186,6 +186,20 @@ const newerVersion='2026-12-04T12:30:00.000Z';
 const withoutPlan=value=>{const copy=structuredClone(value);delete copy.plannedDate;return copy;};
 
 if(mode!=='pocketbase'){
+  // Added after independent review: keep the original 21 cases unchanged.
+  for(const [label,invalid] of [
+    ['impossible day','2026-02-30T12:00:00.000Z'],
+    ['end-of-day hour','2026-12-04T24:00:00.000Z']
+  ]){
+    test('civil boundary module refuses '+label,()=>{
+      assert.throws(()=>domainTask({...wire([]),planned_date:invalid}),undefined,invalid);
+    });
+  }
+  test('civil boundary module retains valid leap days and offsets',()=>{
+    for(const value of ['2024-02-29T23:59:59.999Z','2000-02-29 01:02:03.125+0230',
+      '2026-04-30T23:59:59.125-03:30','0000-02-29T12:00:00.000Z'])
+      assert.equal(domainTask({...wire([]),planned_date:value}).plannedDate,Date.parse(value));
+  });
   test('domain conversion distinguishes unread, explicit clear and represented planning',()=>{
     const base=wire([entry('legacy',7,{endedAt:null})]);
     const original=domainTask(base);
@@ -245,6 +259,38 @@ if(mode!=='module'){
   const seed=(extra={})=>f.seed([entry('kept',7,{endedAt:null})],{planned_date:plan,...extra});
   const create=(id,extra={},account=f.owner,headers={})=>f.request('POST','/api/collections/tasks/records',[200,201],
     {...wire([]),owner:account.id,task_id:id,device_id:'synthetic_planning',client_updated_at:newerVersion,...extra},account,headers);
+
+  // Exercise actual optional DateField coercion, with the original hooks and decoder.
+  for(const [label,invalid] of [
+    ['impossible day','2026-02-30T12:00:00.000Z'],
+    ['end-of-day hour','2026-12-04T24:00:00.000Z']
+  ]){
+    test('civil boundary PocketBase create refuses '+label+' without a row',async()=>{
+      const id='invalid-civil-'+(++serial);
+      await f.request('POST','/api/collections/tasks/records',[200,201,400],
+        {...wire([]),owner:f.owner.id,task_id:id,planned_date:invalid},f.owner);
+      const status=f.requests.at(-1).status;
+      const query=new URLSearchParams({filter:'task_id = "'+id+'"'});
+      const page=await f.request('GET','/api/collections/tasks/records?'+query,200,undefined,f.owner);
+      assert.deepEqual({status,rows:page.items.map(row=>({task_id:row.task_id,planned_date:row.planned_date}))},
+        {status:400,rows:[]},invalid);
+    });
+    test('civil boundary PocketBase guarded update refuses '+label+' atomically',async()=>{
+      const row=await seed();
+      await patch(row,{title:'must-not-commit',planned_date:invalid,client_updated_at:nextVersion},
+        row.client_updated_at,[204,400]);
+      const status=f.requests.at(-1).status;
+      assert.deepEqual({status,row:await get(row)},{status:400,row},invalid);
+    });
+  }
+  test('civil boundary PocketBase retains valid leap days and offsets',async()=>{
+    for(const value of ['2024-02-29T23:59:59.999Z','2000-02-29 01:02:03.125+0230',
+      '2026-04-30T23:59:59.125-03:30']){
+      const row=await seed({planned_date:value});assertDate(row,Date.parse(value));
+      await patch(row,{planned_date:value,client_updated_at:nextVersion});
+      assertDate(await get(row),Date.parse(value));
+    }
+  });
 
   test('PocketBase create and omission-safe guarded updates preserve planning and exact unrelated fields',async()=>{
     const row=await seed();assertDate(row,planMillis);
