@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-04T12:28:36.717678+00:00",
+  "phases": {
+    "restore-red1": {
+      "exitCode": 1,
+      "finishedAt": "2026-12-04T12:18:55.623362+00:00",
+      "elapsedSeconds": 8.869347375,
+      "logSHA256": "6b17b601c3b698f51cb3a7dff4782601583c3a05b577594aba30c8df241666e0"
+    },
+    "restore-green1": {
+      "exitCode": 0,
+      "finishedAt": "2026-12-04T12:26:55.541336+00:00",
+      "elapsedSeconds": 24.256697042,
+      "logSHA256": "4b8810e73bcb3d487999821ad2bd0c80293ecf79e94cd47c7bd7e752515272f1"
+    }
+  },
+  "ownActiveProcessCount": 0,
+  "otherActiveProcessCount": 0,
+  "rawReference": {
+    "path": "/mnt/development/projects/evidence/gsd-live-restore-atomic-ffe07-20261204/native-terminal-inventory-original.json",
+    "sha256": "ab575881770a5957ec252fbebf9d157052f287000c46387db5a7ea35c04f1735"
+  },
+  "slotReleased": true
+}

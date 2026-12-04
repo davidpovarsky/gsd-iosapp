@@ -1,0 +1,79 @@
+{
+  "at": "2026-12-04T12:32:45.339188+00:00",
+  "base": "671606d0e43cdfc407f8961ddba464c3560f70a6",
+  "scope": "Live restore atomic current-row transaction only",
+  "source": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "50511cfa2425422ae4654e9d8bc32cc86bd475a361a3de6e23fbc36107b11927",
+    "GSDKit/Sources/GSDStore/ArchiveRepository.swift": "cdb447e49814c081ac695f1beeb91f51a387c27d05ab3e226b95db70faf54433"
+  },
+  "evidenceSHA256": {
+    "all-original-restore-callsite-audit.json": "bf76eb39644c22cf08c7696c3d1375ab92705940f4d09e1ed0c0060619999b1b",
+    "candidate-green-summary.json": "0f0434cf5efd38c78963dd184c82e05e6136520cd45c2cb6e4dc64d4d77f42d0",
+    "restore-green1-result.json": "bc3e72a83c8eb731dc01de737e7be5a3ccd9f621d24874f4b8f57aa2b85c8859",
+    "proposed-generation-fixture.patch.json": "6ad28398a887cda618d7395d03f9e5dc7d2636dec97cef5ee447a423a8a0de35",
+    "restore-red1.log.gz": "0d76f640d3e059e7c73d5f2703cfd41a800aa77146f9804b05acef09e173c19f",
+    "restore-red1-result.json": "7bc7bb7ca8de539fced060f0934790846931793cf62a16fff7637b352a9c86dc",
+    "baseline-fixtures-v1.json": "e8c513d401c3c4e8858de07ae50b1b136cdcac877c68207ba2bb7a5acc97aad5",
+    "DESIGN.md": "3ba593e8dd907ab8debbcd4d44dbb094f0767add33cb0ff25184f3ad6036e4ed",
+    "native-artifacts.json": "5a0822d099a34e22941a53ef56dc001101c04f36af32e512c10bc4bb56571ad4",
+    "red1-transfer.json": "6bce06c12c8c4118e1d9bd48f54ff417b227bb0f489858c7292c50165189dc8a",
+    "restore-green1.log.gz": "34b793fe35483c955948de317d2de2ed18ac17c0c8697d75c191c2253315e05d",
+    "original-authority-manifest.json": "72df03cb291a7ec1d79c03ec581e83dc4bad44c787ddf212a8082121f87fcb03",
+    "native-source-binding.json": "331475aaaa6fc484fe0a5ae3e87df99b9c92b685b428ed0ce1c9d7078919ad32",
+    "original-red-summary.json": "1034e67d56e5b367298dc921bdd9a6c4e6c2a9e3e3ecd771a8eadee94b762280",
+    "restore-red1-start.json": "92eccec44647924da7b7276d39403a615dc16e1666f1f3fc5f4926c880a707cd",
+    "allocation-summary.json": "993e7d3f04a9213e838c126229e2d322dfc3ec22462f29533726ceb535f6460c",
+    "proposed-generation-fixture-proof.json": "fd048e9a3a46bb14f42db1469badf103fd6d4cf168aaa9e1dc306047359a30a8",
+    "green1-transfer.json": "7c1f402d51d536df05dd805db8efc6933123818b6126edfff34b89e6b8dbdd76",
+    "native-artifact-retention.json": "72fcfc5567d7e1320679a83aa8bbe69615375a083e7a3b63046f8bdffd9c3393",
+    "README.md": "c4150bfe036e2e9ed6cd1955ad7692f9da70364190c637a7364694232f4dcde8",
+    "product-edit-proof.json": "249d17da9a64af6fa402fcfdb8a2da338b871fd1dde5599f2da7e2dcde14c964",
+    "candidate-test-proof.json": "032136e879a514fd851a390592264e8df3a4d808134043ed2ac0e9de44da3bc7",
+    "native-terminal-closure.json": "071eed01f16e5274f2e3ed9c290456ec1f97c575f98045a88ae70d15c672e3e1",
+    "restore-green1-start.json": "0ad5e3d5b5bca619039066eed25621fa0d6325bbb7dc9e73305a0b571e1bac66"
+  },
+  "nativeBindingSHA256": "331475aaaa6fc484fe0a5ae3e87df99b9c92b685b428ed0ce1c9d7078919ad32",
+  "red": {
+    "functions": 14,
+    "cases": 30,
+    "failed": 18,
+    "passed": 12,
+    "issues": 39,
+    "primaryGroups": {
+      "data": 12,
+      "effects": 5,
+      "newPolicy": 1
+    }
+  },
+  "green": {
+    "functions": 35,
+    "cases": 68,
+    "passed": 68,
+    "originalUnchangedCases": 30,
+    "additiveCases": 31,
+    "affectedOriginalControls": 7
+  },
+  "originalTestAdaptations": 1,
+  "phaseCount": 2,
+  "extraNativeReruns": 0,
+  "gitDiffCheck": true,
+  "wholeSuiteAcceptance": false,
+  "remainingLimits": [
+    "Prior Saved45/46 SQLITE_BUSY remains open",
+    "Automatic archive eligibility selection race is a separate follow-up",
+    "No UI/device/TestFlight acceptance from this gate",
+    "No general save or reminder-order redesign"
+  ],
+  "callsiteAuditSHA256": "bf76eb39644c22cf08c7696c3d1375ab92705940f4d09e1ed0c0060619999b1b",
+  "retainedArtifactsSHA256": "72fcfc5567d7e1320679a83aa8bbe69615375a083e7a3b63046f8bdffd9c3393",
+  "finalizedAt": "2026-12-04T12:36:42.268575+00:00",
+  "documentationPackagingCorrection": {
+    "at": "2026-12-04T12:38:29.488746+00:00",
+    "failedGate": "git diff --cached --check before first commit",
+    "reason": "Standard unified diff blank context line contains its mandatory space marker; Git treated that embedded artifact as trailing documentation whitespace.",
+    "originalArtifactSHA256": "80d504cac7114f6a677c42cad626c883555fa6d1be5b39d40db83808f352c03e",
+    "resolution": "Preserve original external file and publish a JSON wrapper whose decoded rawDiff hashes identically.",
+    "productOrTestChanges": false,
+    "nativeReruns": 0
+  }
+}

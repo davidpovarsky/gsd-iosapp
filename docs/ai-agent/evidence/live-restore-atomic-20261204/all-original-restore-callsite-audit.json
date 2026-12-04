@@ -1,0 +1,108 @@
+{
+  "at": "2026-12-04T12:34:50.477080+00:00",
+  "base": "671606d0e43cdfc407f8961ddba464c3560f70a6",
+  "query": [
+    "-n",
+    "-I",
+    "-E",
+    "(^|[^A-Za-z0-9_])restore[[:space:]]*\\(|\\.restore\\b",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6",
+    "--"
+  ],
+  "allTrackedTextMatchCount": 48,
+  "executableReferences": [
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:App/Archive/ArchiveListView.swift:46:                                        try await store.restore(task)",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:App/Archive/ArchiveListView.swift:82:                                try await store.restore(task)",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:App/Settings/TrashListView.swift:102:            Button { restore(row) } label: {",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:App/Settings/TrashListView.swift:116:            Button { restore(row) } label: {",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:App/Settings/TrashListView.swift:148:    private func restore(_ row: ArchivedTask) {",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:App/Support/UndoTaskToast.swift:67:    func restore(into store: TaskStore) {",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:App/Support/UndoTaskToast.swift:96:                Button(String(localized: \"Undo\")) { undo.restore(into: store) }",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:App/Support/UndoTaskToast.swift:128:                Button(String(localized: \"Undo\")) { undo.restore(into: store) }",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Sources/GSDStore/ArchiveRepository.swift:21:    func restore(id: String) async throws",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Sources/GSDStore/ArchiveRepository.swift:143:    public func restore(id: String) async throws {",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Sources/GSDStore/TaskStore.swift:625:            restored = try await trashRepository.restore(id: id, queueing: { task in",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Sources/GSDStore/TaskStore.swift:1021:    public func restore(_ task: Task) async throws {",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Sources/GSDStore/TaskStore.swift:1025:            try await self.archiveRepository.restore(id: task.id)",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Sources/GSDStore/TrashRepository.swift:30:    func restore(id: String, queueing makeItem: @Sendable (Task) -> SyncQueueItem) async throws -> Task?",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Sources/GSDStore/TrashRepository.swift:78:    public func restore(id: String, queueing makeItem: @Sendable (Task) -> SyncQueueItem) async throws -> Task? {",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Tests/GSDStoreTests/ArchiveRepositoryTests.swift:29:        try await archive.restore(id: \"a\")",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Tests/GSDStoreTests/RichContentPersistenceTests.swift:58:        let restored = try #require(try await trash.restore(id: original.id, queueing: {",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Tests/GSDStoreTests/RichContentPersistenceTests.swift:63:        try await archive.restore(id: original.id)",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Tests/GSDStoreTests/SavedPersistenceTests.swift:56:        let restored = try #require(try await trash.restore(id: saved.id, queueing: {",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Tests/GSDStoreTests/ShareGenerationQueueTests.swift:321:        try await rig.store.restore(original)",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Tests/GSDStoreTests/TaskStoreArchiveTests.swift:48:        try await store.restore(store.archivedTasks[0])",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Tests/GSDStoreTests/TaskStoreEnqueueTests.swift:152:        try await store.restore(sample(\"a\"))",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Tests/GSDStoreTests/TaskStoreLiveArchiveAtomicTests.swift:37:        try await archive.restore(id: current.id)",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Tests/GSDStoreTests/TaskStoreQueueClearingTests.swift:188:        func restore(id: String, queueing makeItem: @Sendable (Task) -> SyncQueueItem) async throws -> Task? {",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Tests/GSDStoreTests/TaskStoreQueueClearingTests.swift:189:            try await base.restore(id: id, queueing: makeItem)",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Tests/GSDStoreTests/TaskStoreWriteOrderTests.swift:55:        func restore(id: String, queueing makeItem: @Sendable (Task) -> SyncQueueItem) async throws -> Task? {",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Tests/GSDStoreTests/TaskStoreWriteOrderTests.swift:81:        func restore(id: String) async throws { log.events.append(\"restore\") }",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Tests/GSDStoreTests/TopThreePersistenceTests.swift:67:        let restored = try #require(try await trash.restore(id: \"pick\", queueing: {",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Tests/GSDSyncTests/RichContentBackfillTests.swift:268:            try await stack.archive.restore(id: \"rich\")",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Tests/GSDSyncTests/RichContentBackfillTests.swift:337:        try await stack.archive.restore(id: local.id)",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Tests/GSDSyncTests/RichContentBackfillTests.swift:351:        try await stack.archive.restore(id: local.id)",
+    "671606d0e43cdfc407f8961ddba464c3560f70a6:GSDKit/Tests/GSDSyncTests/SyncEngineUndoAfterFailedDeleteTests.swift:139:        try await r.store.restore(listedTask())"
+  ],
+  "documentationOrDataReferencePaths": {
+    "docs/specs/2026-05-30-phase-3b-organize.md": 1,
+    "docs/superpowers/plans/2026-05-30-phase-3b-organize.md": 11,
+    "docs/superpowers/plans/2026-05-30-phase-5c-sync-engine.md": 1,
+    "docs/superpowers/plans/2026-06-10-deferred-sync-hardening.md": 1
+  },
+  "originalStoreRestoreTestMethods": [
+    {
+      "path": "GSDKit/Tests/GSDStoreTests/TaskStoreArchiveTests.swift",
+      "method": "archiveThenRestoreRoundTrips",
+      "originalCallLine": 48,
+      "gate": "Included68, unchanged original body",
+      "queue": "Noop default"
+    },
+    {
+      "path": "GSDKit/Tests/GSDStoreTests/TaskStoreEnqueueTests.swift",
+      "method": "archiveEnqueuesDeleteAndRestoreEnqueuesUpdate",
+      "originalCallLine": 152,
+      "gate": "Included68, unchanged from671",
+      "queue": "Direct same-writer GRDB"
+    },
+    {
+      "path": "GSDKit/Tests/GSDStoreTests/ShareGenerationQueueTests.swift",
+      "method": "archiveAndRestoreCarryTheOriginalGeneration",
+      "originalCallLine": 321,
+      "gate": "Included68, explicitly approved one-body real-queue substitution; all assertions unchanged",
+      "queue": "Original FaultQueue wrapper replaced only in this method by existing real GRDB queue"
+    },
+    {
+      "path": "GSDKit/Tests/GSDSyncTests/SyncEngineUndoAfterFailedDeleteTests.swift",
+      "method": "archiveRestoreAfterAFailedDeleteKeepsTheTask",
+      "originalCallLine": 139,
+      "gate": "Included68, unchanged original body and engine",
+      "queue": "Direct same-writer GRDB"
+    }
+  ],
+  "shippedCalls": [
+    {
+      "path": "App/Archive/ArchiveListView.swift",
+      "lines": [
+        46,
+        82
+      ],
+      "constructor": "App/GSDApp.swift uses original same-writer GRDB Archive/queue",
+      "acceptance": "UI/release remains with active native owner; no UI acceptance from68"
+    }
+  ],
+  "sourceSHA256": {
+    "App/Support/UndoTaskToast.swift": "e134295cd4644805fb3c91db9c1926f892b316169f323ee27a4009560d862abb",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreEnqueueTests.swift": "61728109da293576e5867c2228fbcb5612f9dd3e980cc26091e1b12864c725d2",
+    "GSDKit/Tests/GSDStoreTests/ShareGenerationQueueTests.swift": "7656ee88259cb5b602d4468a06ab0281c4ab8aff8eb316d7298878dd0903d708",
+    "App/Settings/TrashListView.swift": "b55ef8228add2afe08b30747ed965ddcce833e6d8390763fb17bbc4991df58ad",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreArchiveTests.swift": "71ae419986eb65af30c9a3c363a38a61c83c3bfe9900adaf03703f3a88727ecb",
+    "GSDKit/Tests/GSDSyncTests/SyncEngineUndoAfterFailedDeleteTests.swift": "99e07a8563c6cd3d1f70ac12c4b944d65d65be7196c2b4383227f6f61f8e0fff",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreWriteOrderTests.swift": "c3826902f8cdde1b4282b68fdea6ecd5319deec2bad3546a0198210cf6c0c203",
+    "App/Archive/ArchiveListView.swift": "45172be4bf371ed90ef5727eae9fc9b6dbc1ce7f6f569bb4b355fb7e4cf63e75",
+    "App/GSDApp.swift": "acfaa45259a0e1ef31986d430e682f42b7c041a19f44a86c3252166e6babc2b3"
+  },
+  "otherRestoreNames": "TrashListView/UndoTaskToast call Trash/Saved undo paths, not TaskStore.restore; ArchiveRepository.restore(id:) is unchanged; LoggingArchive only declares legacy restore and is an intentional default-unsupported API control.",
+  "additionalExecutableStoreRestoreCallersFound": false,
+  "newTestsOrRerunsPerformed": false
+}

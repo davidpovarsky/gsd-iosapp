@@ -1013,17 +1013,34 @@ public final class TaskStore {
         await reminders.cancel(taskID: archived.id)
     }
 
-    /// Restore an archived task to active, stamping `updatedAt` so it sorts fresh.
-    /// Two writes: the repository re-inserts the stored row, then we upsert the freshened
-    /// `updatedAt` (the active observer coalesces both into one snapshot). The task is active again,
-    /// so it enqueues `.update`, which re-uploads it after archiving deleted the server copy and
-    /// keeps deletion-reconcile from removing it. The archive membership itself never syncs.
+    /// Restore the current archived row and its update in one transaction. The caller
+    /// supplies only the identity; a missing archive is a no-op. Only updatedAt changes,
+    /// with the original separate domain/queue clocks and unbound best-effort policy.
+    /// The archive membership itself never syncs.
     public func restore(_ task: Task) async throws {
-        var t = task
-        t.updatedAt = clock()
-        try await upsertEnqueued(t, op: .update, beforeUpsert: {
-            try await self.archiveRepository.restore(id: task.id)
-        })
+        let restored: (task: Task, enqueued: Bool)?
+        do {
+            await beginQueuedMutation()
+            defer { finishQueuedMutation() }
+            try _Concurrency.Task<Never, Never>.checkCancellation()
+            let mutationClock = clock
+            restored = try await archiveRepository.restoreArchivedTaskAndEnqueue(
+                id: task.id, queue: syncQueue,
+                transform: { current in
+                    var updated = current
+                    updated.updatedAt = mutationClock()
+                    return updated
+                },
+                makeQueueItem: { current, queued in
+                    let generation = try SyncQueueItem.resolvedServerDatasetGeneration(
+                        for: current.id, in: queued)
+                    return Self.makeQueueItem(
+                        current.id, .update, payload: current, at: mutationClock(),
+                        serverDatasetGeneration: generation)
+                })
+        }
+        guard let restored else { return }
+        if restored.enqueued { onMutation?() }
     }
 
     public func deletePermanently(_ task: Task) async throws {

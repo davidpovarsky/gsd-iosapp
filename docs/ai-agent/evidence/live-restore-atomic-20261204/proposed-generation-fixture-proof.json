@@ -1,0 +1,9 @@
+{
+  "path": "GSDKit/Tests/GSDStoreTests/ShareGenerationQueueTests.swift",
+  "originalSourceSHA256": "7656ee88259cb5b602d4468a06ab0281c4ab8aff8eb316d7298878dd0903d708",
+  "proposedSourceSHA256": "bb4f7b20d67ded700b135b2c0a715b95b8e884b2077121f52076144a682c8b1e",
+  "originalBody": "    @Test func archiveAndRestoreCarryTheOriginalGeneration() async throws {\n        let rig = try rig()\n        let original = try await seed(rig)\n        try await rig.store.archive(original)\n        let archived = try await rig.queue.all()\n        #expect(archived.count == 1)\n        #expect(archived.first?.operation == .delete)\n        #expect(archived.first?.serverDatasetGeneration == \"generation-A\")\n        try await rig.store.restore(original)\n        let restored = try await rig.queue.all()\n        #expect(restored.contains { $0.operation == .update })\n        #expect(restored.allSatisfy { $0.serverDatasetGeneration == \"generation-A\" })\n        #expect(try await rig.repository.fetch(id: original.id)?.title == original.title)\n    }\n",
+  "proposedBody": "    @Test func archiveAndRestoreCarryTheOriginalGeneration() async throws {\n        let rig = try rig()\n        let store = makeStore(rig.database, repository: rig.repository, queue: rig.queue)\n        let original = try await seed(rig)\n        try await store.archive(original)\n        let archived = try await rig.queue.all()\n        #expect(archived.count == 1)\n        #expect(archived.first?.operation == .delete)\n        #expect(archived.first?.serverDatasetGeneration == \"generation-A\")\n        try await store.restore(original)\n        let restored = try await rig.queue.all()\n        #expect(restored.contains { $0.operation == .update })\n        #expect(restored.allSatisfy { $0.serverDatasetGeneration == \"generation-A\" })\n        #expect(try await rig.repository.fetch(id: original.id)?.title == original.title)\n    }\n",
+  "assertionsIdentical": true,
+  "applied": false
+}

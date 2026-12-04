@@ -1,0 +1,27 @@
+{
+  "base": "671606d0e43cdfc407f8961ddba464c3560f70a6",
+  "sourceSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "659257df4a9474385aab7fdfa67b7602ef7eaba15c3346c13d6242fb9267e309",
+    "GSDKit/Sources/GSDStore/ArchiveRepository.swift": "39571b38eaafa30e195a70357b1ca5eb280ebbc13d478ffd3301c7d856f5e631",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreArchiveTests.swift": "71ae419986eb65af30c9a3c363a38a61c83c3bfe9900adaf03703f3a88727ecb",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreEnqueueTests.swift": "61728109da293576e5867c2228fbcb5612f9dd3e980cc26091e1b12864c725d2",
+    "App/Archive/ArchiveListView.swift": "45172be4bf371ed90ef5727eae9fc9b6dbc1ce7f6f569bb4b355fb7e4cf63e75",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "5086c092e15008c67b3fbbe0d06113cba207c97d44d552231923402235e74f56",
+    "GSDKit/Sources/GSDStore/SyncQueueItem.swift": "94b110669a3e768940d6cfadd753de1e26464859ff814fcbc78cd639a76b8082",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreWriteOrderTests.swift": "c3826902f8cdde1b4282b68fdea6ecd5319deec2bad3546a0198210cf6c0c203",
+    "GSDKit/Sources/GSDStore/ArchivedTaskRecord.swift": "9e9ac9ba5e6956d0cebbc06e0f0bc98736dccac43da0067372506056e290d6f6",
+    "GSDKit/Sources/GSDStore/SyncQueueRecord.swift": "f08295c0656552f281f52676f7718a21151bc469b1711ff4b3091220ba114c06",
+    "GSDKit/Sources/GSDStore/SyncQueueRepository.swift": "ca599a124b62c2a674290c3dba4b775bc1c9c174a663e1e02def0d805e0cdd2c",
+    "GSDKit/Sources/GSDStore/AppDatabase.swift": "ca9bbb78e1ac42ef3357b51c2698ab074fe263506aefc70ba00efe934263388f",
+    "GSDKit/Tests/GSDStoreTests/ArchiveRepositoryTests.swift": "985e5a74ea7c56123abbd71cb523170e8a7cbc7b911657b9cb08e0e9cea88146",
+    "GSDKit/Tests/GSDStoreTests/RichContentPersistenceTests.swift": "880da9f78ae1d3dbdefc19fc1416d64c090f9ba0e94668e67861b8ee0396dcd0",
+    "GSDKit/Tests/GSDStoreTests/CompletionAtomicTestSupport.swift": "be0969e24516e45d71ca5917cd302b5b40c84aa15aa623b9949b00111bbb2081",
+    "App/GSDApp.swift": "acfaa45259a0e1ef31986d430e682f42b7c041a19f44a86c3252166e6babc2b3",
+    "GSDKit/Tests/GSDStoreTests/ShareGenerationQueueTests.swift": "7656ee88259cb5b602d4468a06ab0281c4ab8aff8eb316d7298878dd0903d708",
+    "GSDKit/Tests/GSDSyncTests/SyncEngineUndoAfterFailedDeleteTests.swift": "99e07a8563c6cd3d1f70ac12c4b944d65d65be7196c2b4383227f6f61f8e0fff"
+  },
+  "fullOriginalReference": {
+    "path": "/mnt/development/projects/evidence/gsd-live-restore-atomic-ffe07-20261204/original-authority.json",
+    "sha256": "a24ac2ea2068c0b6d2db9a57992985bbf7fed5b32c24e43171eeeb48f4c92941"
+  }
+}
