@@ -31,12 +31,27 @@ struct GSDTaskWorkspaceView: View {
                 onAction: { action in try await perform(action, isActive: actionAdmission) }
             )
             .id(presentationSession.presentationIdentity)
+            .opacity(store.hasLoadedTasks ? 1 : 0)
+            .allowsHitTesting(store.hasLoadedTasks)
+            .accessibilityHidden(!store.hasLoadedTasks)
         }
         .overlay {
             if !store.hasLoadedTasks {
-                ProgressView(String(localized: "Loading tasks…"))
-                    .padding()
-                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
+                if taskObservationNeedsRetry {
+                    taskObservationNotice(isActive: actionAdmission)
+                        .padding()
+                } else {
+                    ProgressView(String(localized: "Loading tasks…"))
+                        .padding()
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
+                        .accessibilityIdentifier("task-workspace.observation-loading")
+                }
+            }
+        }
+        .safeAreaInset(edge: .top) {
+            if store.hasLoadedTasks && taskObservationNeedsRetry {
+                taskObservationNotice(isActive: actionAdmission)
+                    .padding(.horizontal)
             }
         }
         .sheet(item: $editor) { target in
@@ -63,6 +78,37 @@ struct GSDTaskWorkspaceView: View {
             }
         }
         .onDisappear { presentationSession.disconnect() }
+    }
+
+    private var taskObservationNeedsRetry: Bool {
+        store.taskObservationState == .failed || store.taskObservationState == .stopped
+    }
+
+    private func taskObservationNotice(isActive: @escaping @MainActor () -> Bool) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label(store.hasLoadedTasks || store.taskObservationState == .stopped
+                  ? String(localized: "Task updates have stopped.")
+                  : String(localized: "Couldn't load tasks."),
+                  systemImage: "exclamationmark.triangle")
+                .font(.headline)
+                .accessibilityIdentifier("task-workspace.observation-status")
+            if store.hasLoadedTasks {
+                Text(String(localized: "Showing the last loaded tasks."))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            Button(String(localized: "Retry")) {
+                guard isActive() else { return }
+                store.retryTaskObservation()
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+            .disabled(!isActive())
+            .accessibilityIdentifier("task-workspace.observation-retry")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
     }
 
     private var presentationConnection: GSDTaskWorkspacePresentationConnection {

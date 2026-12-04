@@ -18240,6 +18240,57 @@
           }
         }
       }
+    },
+    "Couldn't load tasks.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't load tasks."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "טעינת המשימות נכשלה."
+          }
+        }
+      }
+    },
+    "Task updates have stopped.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Task updates have stopped."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עדכוני המשימות נעצרו."
+          }
+        }
+      }
+    },
+    "Showing the last loaded tasks.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing the last loaded tasks."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוצגות המשימות שנטענו לאחרונה."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
