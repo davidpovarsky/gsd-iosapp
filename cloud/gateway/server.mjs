@@ -443,6 +443,7 @@ export function createGateway({
     case 'add_subtask':{
       const row=await getRow(token,a.id);
       const subtasks=Array.isArray(row.subtasks)?[...row.subtasks]:[];
+      if(subtasks.length>=50)throw Object.assign(Error('A task can have at most 50 subtasks.'),{http:400});
       subtasks.push({id:localId(),title:a.title,completed:false});
       return updateRow(token,row,{subtasks});
     }
@@ -461,6 +462,8 @@ export function createGateway({
       if(spec.name==='add_dependency'){
         if(!data.some(t=>t.task_id===a.dependency_id))throw Error('Dependency not found in this account');
         if(dependencyWouldCycle(data,a.id,a.dependency_id))throw Error('Dependency would create a cycle');
+        if(!set.has(a.dependency_id)&&set.size>=50)
+          throw Object.assign(Error('A task can depend on at most 50 tasks.'),{http:400});
         set.add(a.dependency_id);
       }
       else set.delete(a.dependency_id);
