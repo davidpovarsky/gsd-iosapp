@@ -41,6 +41,11 @@ The method then checks these connected behaviors:
    its Calendar mode, week range and selected day without reselecting those settings.
    The canonical editor/table and SQLite state retain the date and completion writes.
 
+Control targeting uses the original labeled Toggle and independently verifies the
+underlying native switch value before Save or Cancel. Enabled state, visible
+rectangles, and pre/post interaction PNGs and accessibility trees are retained.
+The outer failure handler captures evidence before recording an XCTest failure.
+
 The date coverage is explicit: nil-to-current-date Save during creation,
 existing-date-to-nil Cancel and Save from Calendar, and cold reload of the saved
 value. This case does not establish arbitrary date-picker date selection or a

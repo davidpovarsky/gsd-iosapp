@@ -37,7 +37,7 @@ final class GSDCalendarPersistenceUITests: XCTestCase {
             try? capture(app, "failure-calendar-native-state")
             receipt["failure"] = String(describing: error)
             try persist()
-            throw error
+            XCTFail("Calendar acceptance failed: \(error)")
         }
     }
 
@@ -121,6 +121,8 @@ final class GSDCalendarPersistenceUITests: XCTestCase {
             let title = hebrew ? "בדיקת לוח שנה \(letter) \(token)" : "Calendar acceptance \(letter) \(token)"
             let task = try createTask(title, in: app)
             tasks.append(task)
+            receipt["tasks"] = tasks.map(\.json)
+            try persist()
             try changeDatePresence(true, action: app.buttons["task-workspace.date.\(task.id)"],
                                    save: true, in: app)
         }
@@ -263,10 +265,27 @@ final class GSDCalendarPersistenceUITests: XCTestCase {
         let before = wanted ? "0" : "1"
         let after = wanted ? "1" : "0"
         try require(native.value as? String == before, "The date must begin in the opposite state.")
-        native.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        try require(row.isHittable && row.isEnabled && native.isEnabled && !native.frame.isEmpty &&
+                    row.frame.contains(native.frame) && app.frame.contains(native.frame),
+                    "The labeled Toggle and its native switch must be enabled and fully visible.")
+        var interactions = receipt["dateInteractions"] as? [[String: Any]] ?? []
+        let interaction = interactions.count + 1
+        interactions.append([
+            "index": interaction, "actionID": action.identifier, "wantedDate": wanted, "save": save,
+            "touchTarget": "labeled_toggle", "rowFrame": NSCoder.string(for: row.frame),
+            "nativeFrame": NSCoder.string(for: native.frame), "nativeBefore": before
+        ])
+        receipt["dateInteractions"] = interactions
+        try persist()
+        try capture(app, "date-\(interaction)-before-toggle")
+        row.tap()
         let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", after), object: native)
         try require(XCTWaiter.wait(for: [changed], timeout: 5) == .completed,
                     "The actual native date switch must change before Save or Cancel.")
+        interactions[interaction - 1]["nativeAfter"] = native.value as? String
+        receipt["dateInteractions"] = interactions
+        try persist()
+        try capture(app, "date-\(interaction)-after-toggle")
         if wanted {
             try require(element("task-workspace.date.picker", in: app).exists,
                         "Enabling a date must expose the original date picker.")
@@ -515,7 +534,7 @@ final class GSDCalendarPersistenceUITests: XCTestCase {
     }
 
     private func require(_ condition: Bool, _ message: String) throws {
-        if !condition { XCTFail(message); throw Failure.condition(message) }
+        if !condition { throw Failure.condition(message) }
     }
 
     private func checked(_ name: String) throws {
