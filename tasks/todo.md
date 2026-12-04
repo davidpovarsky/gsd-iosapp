@@ -860,3 +860,12 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - Deterministic native RED/GREEN uses real snapshot scheduling with child-add/delete actions across store/writer modes. No UI/host/Repository edits; timers and unused moveSubtask are deferred.
 
 - Completed: deterministic RED 8 failing / 3 passing cases, 16 issues; original package GREEN 8 functions / 13 cases / 3 suites PASS. Both generation and Saved regressions pass. All six split-read gaps removed without test-client retry; exact native logs and unchanged-repository proof retained in docs/ai-agent/evidence/quadrant-current-row-20261204.
+
+## Atomic timer actions — 2026-12-04
+
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-timer-current-row-20261204 from06a4. Live ownership audit07:28:55 UTC, coordinator scope approved.
+- Only startTimer/stopTimer and private timestamp-stamping option plus focused actual GRDB tests. Current running entry/Saved guard, one captured new entry ID, one timestamp shared with row, original errors, absent row no-op.
+- Repository, TimeTracking, UI/host/reminders unchanged. Saved-transition concurrency and original maxTimeEntries1000 guard remain explicitly OPEN follow-ups.
+- Native RED then GREEN only for affected timer/current-state behavior and original regressions, no accepted long-suite replay.
+
+- Completed: original RED11 failing/2 passing cases,44 issues; original native GREEN10 functions/17 cases/3 suites PASS. Duplicate start/stop now has one success and one existing refusal in all3 writer modes; actual held writer succeeds3 attempts with one interval/outbox/callback. Exact raw receipts retained in docs/ai-agent/evidence/timer-current-row-20261204. Saved-transition race and max1000 remain OPEN.
