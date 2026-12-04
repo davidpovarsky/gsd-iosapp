@@ -523,7 +523,7 @@ export function createGateway({
       if(a.notes!==undefined)running.notes=a.notes;
       const milliseconds=entries.reduce((sum,t)=>sum+(t.endedAt
         ?Math.max(0,Date.parse(t.endedAt)-Date.parse(t.startedAt))
-        :(t.endedAt===undefined?(Number(t.minutes)||0)*60000:0)),0);
+        :((t.endedAt===undefined||t.endedAt===null)?(Number(t.minutes)||0)*60000:0)),0);
       const minutes=Math.floor(milliseconds/60000);
       await updateRow(token,row,{time_entries:entries,time_spent:minutes});
       return {taskId:a.id,stopped:true,totalMinutes:minutes};
