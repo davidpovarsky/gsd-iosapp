@@ -60,7 +60,8 @@ final class GSDCalendarInputRoutingUITests: XCTestCase {
                 let frame = completion.frame
                 let viewport = visibleViewport(in: app).insetBy(dx: 2, dy: 4)
                 let detail = element("task-workspace.timeline.detail.\(taskID)", in: app)
-                try require(completion.exists && completion.isEnabled && !frame.isEmpty &&
+                try require(app.state == .runningForeground &&
+                            completion.exists && completion.isEnabled && !frame.isEmpty &&
                             viewport.contains(frame) && detail.frame.contains(frame) &&
                             completion.label == "Complete task",
                             "The current unique completion target must be enabled and visibly contained.")
@@ -186,6 +187,7 @@ final class GSDCalendarInputRoutingUITests: XCTestCase {
         }
         let state: [String: Any] = [
             "at": Date().timeIntervalSince1970, "taskID": taskID,
+            "appForeground": app.state == .runningForeground,
             "inspectorIdentifier": detailID, "inspectorCount": inspectors.count,
             "inspectorFrame": rect(detailFrame), "appFrame": rect(app.frame),
             "effectiveViewport": rect(viewport),
@@ -219,6 +221,8 @@ final class GSDCalendarInputRoutingUITests: XCTestCase {
     }
 
     private func validateUniqueTaskControl(_ state: [String: Any]) throws {
+        try require(state["appForeground"] as? Bool == true,
+                    "The original App must remain foreground before any diagnostic input.")
         try require(state["inspectorCount"] as? Int == 1,
                     "There must be one inspector for the canonical task.")
         let controls = state["controls"] as? [[String: Any]] ?? []
