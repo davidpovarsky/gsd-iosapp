@@ -562,6 +562,9 @@ public final class TaskStore {
             var updated = current
             let now = mutationClock()
             updated.timeEntries = try TimeTracking.start(current.timeEntries, now: now, newID: entryID)
+            guard updated.timeEntries.count <= FieldLimits.maxTimeEntries else {
+                throw ValidationError.tooManyTimeEntries
+            }
             updated.updatedAt = now
             return updated
         }

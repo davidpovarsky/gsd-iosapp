@@ -1,0 +1,26 @@
+{
+  "startedAt": "2026-12-04T07:51:45.796915+00:00",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/GSDKit",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build",
+    "--cache-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.swiftpm-cache",
+    "--disable-automatic-resolution",
+    "--filter",
+    "TaskStoreTimeEntryLimitTests"
+  ],
+  "phase": "time-entry limit RED original unguarded start",
+  "baseGitSHA": "83dbeb6555b0de505d40e7614fd3810d79e53abd",
+  "verifiedSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "742036a6329a9184c3540528f3b275a5854c5a5b2a30912da651fa8378062568",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "359c0c0513990a9d138dc9d43b6efd753f8cf120eeca4d79314390256e49073a",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreTimeEntryLimitTests.swift": "6f059a59dd1586e30bdff333813cb89e469d95ea679a40eaca9afacd674ca6b9",
+    "GSDKit/Package.swift": "2885cdd7290c19d11cf124521c3d8cb7a329fa3b5f341dff1e87ca3549af17ad",
+    "GSDKit/Package.resolved": "eefdfbcd29981fbb8288a4268c7804d6e2cfefe17aa874a1fb968c8de336254b"
+  },
+  "beforeDisk": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 336466176  96155500    78% 5006574 961555000    1%   /System/Volumes/Data\n"
+}
