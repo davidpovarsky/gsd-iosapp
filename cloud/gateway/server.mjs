@@ -666,7 +666,7 @@ export function createGateway({
           return renderOAuthError(res,429,pageLanguage,'rateLimit');
         if((languageOnly||req.headers.origin)&&req.headers.origin!==new URL(base).origin)
           return renderOAuthError(res,403,pageLanguage,'invalidOrigin');
-        if(!pending||pending.expires<clock())return renderOAuthError(res,400,pageLanguage,'expired');
+        if(!pending||pending.expires<=clock())return renderOAuthError(res,400,pageLanguage,'expired');
         if(languageOnly){
           if(pending.expires<=clock())return renderOAuthError(res,400,pageLanguage,'expired');
           const language=form.get('language');
@@ -683,6 +683,9 @@ export function createGateway({
           pending.failures+=1;save();
           return renderLogin(res,id,String(e.message).slice(0,150),pageLanguage);
         }
+        // Account authentication may outlive this consent or another successful submission.
+        if(store.pending[id]!==pending||pending.expires<=clock())
+          return renderOAuthError(res,400,pageLanguage,'expired');
         const code=rand(32);
         store.codes[sha(code)]={...pending,type:'code',
           userId:result.record.id,pbToken:seal(result.token),expires:clock()+authTTL};
