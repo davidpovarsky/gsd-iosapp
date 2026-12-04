@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-04T08:30:37.757205+00:00",
+  "base": "52cd5494c86d2d4a830cf3e5191f708411122fb7",
+  "cleanRedJob": "job_48c681c8f2ff",
+  "cleanRedLogSHA256": "115806f9f9fbd8af02808638583e4f575901ea9cec9f548e5658a0e8111326bd",
+  "cleanRed": {
+    "functions": 10,
+    "cases": 39,
+    "failedCases": 33,
+    "passedCases": 6,
+    "issues": 82
+  },
+  "files": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "048ace15069e720e6edd0b34368a38ea080dfa12e30427dd622cd7589bdd2710",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "a8aec50374e6a7dfd904495a7d7b8aa6e318b039fb154a3cc56a005dcb4c1264",
+    "GSDKit/Tests/GSDStoreTests/SavedAtomicTestSupport.swift": "da79e7aa1a00e0af0791781f8aed6ddc16a9137b79b6871398b12abbd54c32b1",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSavedAtomicTests.swift": "e544e6c2ddef2d71fc0a1d6fc61b47e374ab4629841c4faadb2f00ab471bda3a",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSavedAtomicFailureTests.swift": "6059b2655f79edc9e82b3e7d09705a0a3b03243523a5049cc1722b5da87ade8f"
+  }
+}

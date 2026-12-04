@@ -60,6 +60,7 @@ final class RichTaskContentTests: XCTestCase {
     func testContentActionCompletesTheCanonicalTask() throws {
         let app = try launch()
         createTask(app, title: "Rich action acceptance")
+        waitForInitialTitleSaveReadiness(app)
         app.buttons["editor-save"].tap()
         XCTAssertTrue(element(app, "task-editor").waitForNonExistence(timeout: 5))
         reopen(app, title: "Rich action acceptance")
@@ -118,6 +119,53 @@ final class RichTaskContentTests: XCTestCase {
         #endif
     }
 
+    private func waitForInitialTitleSaveReadiness(_ app: XCUIApplication) {
+        waitForKeyboardAndButtonReadiness(app, buttonIdentifier: "editor-save",
+            failureMessage: "The software keyboard and initial Save button must settle before saving")
+    }
+
+    private func waitForKeyboardAndButtonReadiness(_ app: XCUIApplication,
+                                                  buttonIdentifier: String, failureMessage: String) {
+        // Separate samples must span the same stable interval as the composer gate.
+        let inputReadinessTimeout: TimeInterval = 10
+        let minimumStableInterval: TimeInterval = 0.25
+        let inputDeadline = ProcessInfo.processInfo.systemUptime + inputReadinessTimeout
+        var previousInputFrames: [CGRect] = []
+        var inputStableSince: TimeInterval?
+        let inputReady = XCTNSPredicateExpectation(
+            predicate: NSPredicate { object, _ in
+                guard ProcessInfo.processInfo.systemUptime < inputDeadline,
+                      let application = object as? XCUIApplication else { return false }
+                let keyboard = application.keyboards.firstMatch
+                let button = application.buttons[buttonIdentifier]
+                guard keyboard.exists, button.exists, button.isEnabled, button.isHittable else {
+                    previousInputFrames = []
+                    inputStableSince = nil
+                    return false
+                }
+                let viewport = application.frame
+                let frames = [keyboard.frame, button.frame]
+                guard ([viewport] + frames).allSatisfy({ frame in
+                    [frame.origin.x, frame.origin.y, frame.width, frame.height].allSatisfy { $0.isFinite }
+                        && !frame.isEmpty && frame.intersects(viewport)
+                }) else {
+                    previousInputFrames = []
+                    inputStableSince = nil
+                    return false
+                }
+                let now = ProcessInfo.processInfo.systemUptime
+                guard now < inputDeadline else { return false }
+                if frames == previousInputFrames, let since = inputStableSince {
+                    return now - since >= minimumStableInterval
+                }
+                previousInputFrames = frames
+                inputStableSince = now
+                return false
+            }, object: app)
+        XCTAssertEqual(XCTWaiter.wait(for: [inputReady], timeout: inputReadinessTimeout), .completed,
+                       failureMessage)
+    }
+
     private func createTask(_ app: XCUIApplication, title: String) {
         for _ in 0..<4 {
             app.typeKey("n", modifierFlags: .command)
@@ -159,6 +207,8 @@ final class RichTaskContentTests: XCTestCase {
             let field = element(app, "hanlin-rich-insert-\(id)")
             XCTAssertTrue(field.waitForExistence(timeout: 5)); field.tap(); field.typeText(value)
         }
+        waitForKeyboardAndButtonReadiness(app, buttonIdentifier: "hanlin-rich-insert-confirm",
+            failureMessage: "The software keyboard and insertion Add button must settle before inserting")
         app.buttons["hanlin-rich-insert-confirm"].tap()
         XCTAssertTrue(app.buttons["hanlin-rich-insert-confirm"].waitForNonExistence(timeout: 5))
         XCTAssertFalse(element(app, "hanlin-rich-insert-error").exists)

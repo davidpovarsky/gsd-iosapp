@@ -1,0 +1,16 @@
+{
+  "timer-red": {
+    "exitCode": 1,
+    "rawLogSHA256": "0029349a32a18e098f6412b54e308dad04157250e33a8c5e75eb58812c8c49e5",
+    "gzipSHA256": "1edd5f3a535ad5d3c398c7cc742f66eeb7f71cd14d2d468dfaef19fa936d030d",
+    "byteCount": 21376,
+    "resultSHA256": "375244441325dd74f32d9e94beba3b0a5bfa0ace652bf8a643b9561387e2c4ec"
+  },
+  "timer-green": {
+    "exitCode": 0,
+    "rawLogSHA256": "4ad73084a610368af498da33846d4054035b5011299e24d7fb8eafc915c6a59d",
+    "gzipSHA256": "bd0f8274385cf40df2c5a8e1fff4c8e098e323d16c1224daef3ff71a307cd57d",
+    "byteCount": 7900,
+    "resultSHA256": "3b5a3272009125c7c7ae652705f102664e872798ce781c58e0209a845da2d4b0"
+  }
+}

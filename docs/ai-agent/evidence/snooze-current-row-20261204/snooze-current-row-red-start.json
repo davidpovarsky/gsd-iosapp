@@ -1,0 +1,35 @@
+{
+  "startedAt": "2026-12-04T09:16:50.362535+00:00",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/GSDKit",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build",
+    "--cache-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.swiftpm-cache",
+    "--disable-automatic-resolution",
+    "--jobs",
+    "2",
+    "--filter",
+    "TaskStoreSnoozeMutationTests"
+  ],
+  "phase": "Original product Snooze RED; 7 functions / 14 cases, no client retry",
+  "baseGitSHA": "6950deb8dda1570eeb7f17f10b38da5e7b8c8e95",
+  "verifiedSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "048ace15069e720e6edd0b34368a38ea080dfa12e30427dd622cd7589bdd2710",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "a8aec50374e6a7dfd904495a7d7b8aa6e318b039fb154a3cc56a005dcb4c1264",
+    "GSDKit/Tests/GSDStoreTests/SavedAtomicTestSupport.swift": "f5d1fd5837c65ff144d4c3d66268ba985f0a259665404fea92d1323a52ba9e6c",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSavedAtomicTests.swift": "0d3a65c78f2520970de510c4e3ad577cc07689af40e8a1d67304e8eb042adbf3",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSavedAtomicFailureTests.swift": "6059b2655f79edc9e82b3e7d09705a0a3b03243523a5049cc1722b5da87ade8f",
+    "GSDKit/Tests/GSDStoreTests/SavedTransitionTests.swift": "200810165b96de6b56619787d45dd4847c6273a400e2d5cb8a796791c4a66f5b",
+    "GSDKit/Package.swift": "2885cdd7290c19d11cf124521c3d8cb7a329fa3b5f341dff1e87ca3549af17ad",
+    "GSDKit/Package.resolved": "eefdfbcd29981fbb8288a4268c7804d6e2cfefe17aa874a1fb968c8de336254b",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSnoozeMutationTests.swift": "ba3352435733de355f47e68756f99fa0182adf2967bc1ccd167aca74e0b5194e",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreReminderHooksTests.swift": "bb20a0bb577cb26eb903eb623ac14360f6919c88de74f2ceb8cfa3ea7535c502",
+    "GSDKit/Tests/GSDStoreTests/ReminderActionHandlerTests.swift": "026738cffad3af71942789c1ff8d7b0ad4fb08e8d34bc83a9895956948749fdb",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreDepthTests.swift": "c1a45f2ce89bf81839377cd83d2a64b124a572fb8869dbca58cd5dd59eea0c83"
+  },
+  "beforeDisk": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 351626912  78897612    82% 5330594 788976120    1%   /System/Volumes/Data\n"
+}

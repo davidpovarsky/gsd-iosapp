@@ -1,0 +1,121 @@
+{
+  "at": "2026-12-04T10:42:11.809522+00:00",
+  "base": "83a5768558d1883a43657bf350ea658c1c5c2c7c",
+  "branch": "fix/gsd-editor-save-atomic-20261204",
+  "worktree": "/mnt/development/projects/worktrees/gsd-editor-save-atomic-ffe07-20261204",
+  "designSHA256": "391b7a805080027b142aa7a56b0707bedb9a2786078d6b2e082ec39f3b6de637",
+  "ownership": {
+    "utc": "2026-12-04T10:40:03.411383+00:00",
+    "sessions": [
+      {
+        "project": "Lorvex",
+        "run": "chat-arm64-b96943e53e9542729b84e9768577aff1",
+        "state": "working",
+        "stage": "ARM64 original release compile progressing; 39 XCTest gate pending",
+        "evidence": "Original frozen674 build.py unchanged; private PRoot5.5/QEMU; no source edits, Oracle access or deployment. Final resource relocation checker prepared.",
+        "at": 1796380571,
+        "conversation_id": "conv-ffe07ff435bd42b8822960d4fe2aed3c",
+        "agent_id": "agent-6817f345878f4a63bee4b60aa45d5aa0"
+      },
+      {
+        "project": "Lorvex",
+        "run": "chat-ce1a6e28faf149c0917e9f1c6cb46cd7",
+        "state": "working",
+        "stage": "Current a35 original MCP+readonly inspection+whole static PASS917/0skip; native actual-bound e4e2 and next.",
+        "evidence": "Source20851; MCP8e720/terminalfad62; inspector5d656; staticb888/terminal4f035 closed10:32:15. Native c9d978 original12step pending; then runtime, GSDprofile1 interleave, Lor full28; new TestFlight173 pending.",
+        "at": 1796380505,
+        "conversation_id": "conv-03e23d8559944820bacf709f81ab6cde",
+        "agent_id": "agent-386b3bc7b7db45ec89d7ab2f8a7d4c2e"
+      },
+      {
+        "project": "GSD",
+        "run": "chat-08791f8b64f94ed8846bca1688908f56",
+        "state": "working",
+        "stage": "Sealed atomic completion 83a57685; peer binding and next ownership scan",
+        "evidence": "53 prior PASS + targeted1/1PASS; original53/54FAIL and SavedBUSY retained. Same-writer parent/successor/outboxes, original recurrence/generation/clocks. No native job.",
+        "at": 1796380382,
+        "conversation_id": "conv-ffe07ff435bd42b8822960d4fe2aed3c",
+        "agent_id": "agent-e1f176b10cc642a8a92c90a69a5cdda8"
+      },
+      {
+        "project": "Lorvex",
+        "run": "chat-bcbd4febbf7f4605879ed40ed6cf6c17",
+        "state": "working",
+        "stage": "Own isolated ordinary account registration proof fromd8d49695: store.createAccount +new local HTTP/process tests/doc. Product unchanged until actual race.",
+        "evidence": "Fresh AsanaCloud03/Heartbeat/Git/process check10:31UTC. Root push3f released. Only synthetic temporary local SQLite;2/3/4process proof planned. Civil8d sealed; heldUnicode untouched.",
+        "at": 1796380297,
+        "conversation_id": "conv-ffe07ff435bd42b8822960d4fe2aed3c",
+        "agent_id": "agent-9f965cf015d846eeb66092bc707bbcfe"
+      },
+      {
+        "project": "Lorvex",
+        "run": "chat-47f1bc40cfb949e193488876d28c78fd",
+        "state": "working",
+        "stage": "PR1 9adbb9f4 published: default37 + atomic sync3f534 reviewed;14processHTTPPASS, affected32+target1PASS,6sourcegates",
+        "evidence": "Treeb3be3c41=locald8d49695. SyncRED7/7 retained;47cleanPIDs/run, noUIcredit. Civil-date year0 defect proved/authfix active; ARM original39compiling frozen674. Oracle servicesunchanged10:08. Full28/173open.",
+        "at": 1796380048,
+        "conversation_id": "conv-ffe07ff435bd42b8822960d4fe2aed3c",
+        "agent_id": "agent-1fe379997cc54b599f6f6db364641d51"
+      },
+      {
+        "project": "GSD",
+        "run": "chat-2844ea8ed4674945bff9fed560e50793",
+        "state": "working",
+        "stage": "Current e58 native progress5/21 PASS; rich iPad EN visual PASS; baseline iPhone EN23 original PNGs under final visual review.",
+        "evidence": "Actual source2033/tools a756/iOS7f83/audits7b58; rich owner5935+visualbace; baseline owner30cb3/3, all23 media snapshot1c5373. Remaining6 profiles/Catalyst/canonical/TestFlight52 pending.",
+        "at": 1796379947,
+        "conversation_id": "conv-03e23d8559944820bacf709f81ab6cde",
+        "agent_id": "agent-386b3bc7b7db45ec89d7ab2f8a7d4c2e"
+      },
+      {
+        "project": "GSD",
+        "run": "chat-04fbdcf37a3f4dc281480581a866051a",
+        "state": "working",
+        "stage": "Trash26c7b17 independent reviewPASS sealed. Completionbc788 design read-only review clear; GRDB rollback source concern resolved.",
+        "evidence": "No GSD product edits/jobs. Peer owns completion tests/code; original bound/unbound queue and callback contracts retained. Review receipt d1180f25. Root owns integration.",
+        "at": 1796378978,
+        "conversation_id": "conv-ffe07ff435bd42b8822960d4fe2aed3c",
+        "agent_id": "agent-9f965cf015d846eeb66092bc707bbcfe"
+      },
+      {
+        "project": "GSD",
+        "run": "chat-f1e43eae5df84a07ae327d206f67d04f",
+        "state": "working",
+        "stage": "PR5 5d281626 published: Saved+snooze+Trash26c7 reviewed; atomic-completion design active; native21/52 owner active",
+        "evidence": "Tree235603d7=locala83ea9af. Trash14casesPASS reviewed d1180f25; Saved45/46BUSY retained. Original e58 tools/iOS/Watch audits PASS; owner rich-pair running. No duplicate native job.",
+        "at": 1796377811,
+        "conversation_id": "conv-ffe07ff435bd42b8822960d4fe2aed3c",
+        "agent_id": "agent-1fe379997cc54b599f6f6db364641d51"
+      },
+      {
+        "project": "Lorvex",
+        "run": "chat-c62b667f88d84125948a79aca2f0a9ab",
+        "state": "stopped",
+        "stage": "Custom-list69fa delivered; source ownership released to root",
+        "evidence": "69fa clean+peer9ca24f50;10new functions/45pairs/44affected/4static.10k custom994.633ms at15s; Asana1221161868772067. No source edits/jobs remain. Same agent continues ARM runchat-arm64-b96943e53e9542729b84e9768577aff1.",
+        "at": 1796377276,
+        "conversation_id": "conv-ffe07ff435bd42b8822960d4fe2aed3c",
+        "agent_id": "agent-6817f345878f4a63bee4b60aa45d5aa0"
+      }
+    ],
+    "head": "83a5768558d1883a43657bf350ea658c1c5c2c7c",
+    "clean": true,
+    "worktrees": "worktree /mnt/development/projects/worktrees/gsd-native-interpreter-scheduling-canonical-20261203\nHEAD 2f2799043f614d752a71160ff4b2f5adea8dd9df\nbranch refs/heads/fix/gsd-native-interpreter-scheduling-canonical-20261203\n\nworktree /mnt/development/projects/worktrees/gsd-atomic-dependency-ffe07-20261204\nHEAD 928e34138851d285e359a2b6f15e36ede2e142bc\nbranch refs/heads/fix/gsd-atomic-dependency-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-collection-limits-ffe07-20261204\nHEAD f7038b4d43bf58fbe29534589d2690166e8591b6\nbranch refs/heads/fix/gsd-collection-limits-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-completion-atomic-ffe07-20261204\nHEAD 83a5768558d1883a43657bf350ea658c1c5c2c7c\nbranch refs/heads/fix/gsd-completion-atomic-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-completion-integration-ffe07f-20261204\nHEAD 17b88d9bc85ff8a1eddfb61f30d9e8668f2022cf\nbranch refs/heads/integration/gsd-completion-local-ffe07f-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-dependency-busy-retry-ffe07-20261204\nHEAD 1a6ad83b07bb982ea352a947a533387f04d274a3\nbranch refs/heads/fix/gsd-dependency-busy-retry-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-dependency-current-row-ffe07-20261204\nHEAD 4066dc80485f1cd35df42d7a8b3d145505ab9a3d\nbranch refs/heads/fix/gsd-dependency-current-row-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-dependency-queue-ffe07-20261204\nHEAD 4072c79545e10243db04954ae898a594b33b300c\nbranch refs/heads/perf/gsd-dependency-queue-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-oauth-consent-ffe07f-20261204\nHEAD caa37ca385374ca2c0b62cec1ec806e9081a0cbf\nbranch refs/heads/fix/gsd-oauth-consent-ffe07f\n\nworktree /mnt/development/projects/worktrees/gsd-oauth-revocation-ffe07f-20261204\nHEAD 06c6de3f9b3e6219d3209a45847cbca781a51a91\nbranch refs/heads/fix/gsd-oauth-revocation-ffe07f\n\nworktree /mnt/development/projects/worktrees/gsd-pb-capacity-ffe07f-20261204\nHEAD dd4f624b9c3eb333e29209180284932b9e79caea\nbranch refs/heads/test/gsd-pb-capacity-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-quadrant-current-row-ffe07-20261204\nHEAD 06a4a4999f005eb0f4430225bb04596d09b0cd21\nbranch refs/heads/fix/gsd-quadrant-current-row-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-rich-initial-title-save-readiness-20261204\nHEAD 0f9797b6261fef88090855c0f4a2d8126f80bea4\nbranch refs/heads/fix/gsd-initial-title-save-readiness-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-rich-insert-input-readiness-20261204\nHEAD e25a41753e45225d56914454be24dbb5b0a006d9\nbranch refs/heads/fix/gsd-rich-insert-input-readiness-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-saved-atomic-ffe07-20261204\nHEAD 6950deb8dda1570eeb7f17f10b38da5e7b8c8e95\nbranch refs/heads/fix/gsd-saved-atomic-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-sdk-current-notices-20261204\nHEAD ba75e3e1b3a856bd52446977a9d49ea4752713de\nbranch refs/heads/fix/gsd-sdk-current-notices-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-sdk-insertion-lifecycle-20261204\nHEAD 55486b6fe149b010f5670048fdcbb2f5b2eb6d30\nbranch refs/heads/fix/gsd-sdk-insertion-lifecycle-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-snooze-current-row-ffe07-20261204\nHEAD 7192e2a27a1d89421c7681267de2e11d54582f13\nbranch refs/heads/fix/gsd-snooze-current-row-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-subtask-current-row-ffe07-20261204\nHEAD 5c68955c07a8fb0812ca8132a1dc9ee4d58a4999\nbranch refs/heads/fix/gsd-subtask-current-row-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-test04-input-readiness-20261203\nHEAD 21aba2bcc2d5f9bddd4bb24ff4248fa4b200a50c\nbranch refs/heads/fix/gsd-test04-input-readiness-20261203\n\nworktree /mnt/development/projects/worktrees/gsd-time-entry-limit-ffe07-20261204\nHEAD 52cd5494c86d2d4a830cf3e5191f708411122fb7\nbranch refs/heads/fix/gsd-time-entry-limit-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-timer-current-row-ffe07-20261204\nHEAD 83dbeb6555b0de505d40e7614fd3810d79e53abd\nbranch refs/heads/fix/gsd-timer-current-row-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-trash-repeat-preserve-ffe07-20261204\nHEAD 26c7b17da623aedb0bec356f8357c45991b99216\nbranch refs/heads/fix/gsd-trash-repeat-preserve-20261204\n\nworktree /mnt/development/projects/worktrees/gsd-watch-appintents-dependency-20261204\nHEAD e58e16ae645b0537b4e5f940cc546d3df47ecef9\nbranch refs/heads/fix/gsd-watch-appintents-dependency-20261204\n\n",
+    "free_gib": 23.13,
+    "processes": [
+      "1299591       1       41:30 /usr/bin/python3 /mnt/development/projects/evidence/lorvex-arm64-build-ffe07f-20261204/run-arm-build1.py"
+    ]
+  },
+  "asana": {
+    "task": "1221095716300678",
+    "completed": false,
+    "refreshedAt": "2026-12-04T10:34:28Z",
+    "lastOwnHandoffComment": "1221163208734205"
+  },
+  "productUnchanged": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "3319697b8e022574b5c3b5e3a8b71fc00e21a0fc96548d1f2ae499239615f7a7",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "5086c092e15008c67b3fbbe0d06113cba207c97d44d552231923402235e74f56",
+    "GSDKit/Sources/GSDModel/EditorMerge.swift": "a6c24eee2f55c9386e121179385393f204184411840ac609facc81acd6a01ef3",
+    "GSDKit/Sources/GSDModel/Validation.swift": "6cea8df1881976c5d7068094fc087cfafb2b7cc668e6a806f8fa41c01a807623"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "capturedAtUTC": "2026-12-04T07:33:36.579396+00:00",
+  "conversation": "conv-ffe07ff435bd42b8822960d4fe2aed3c",
+  "agent": "agent-e1f176b10cc642a8a92c90a69a5cdda8",
+  "baseCommit": "06a4a4999f005eb0f4430225bb04596d09b0cd21",
+  "status": "Coordinator approved scoped implementation after the recorded live ownership audit",
+  "sourceSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "9fef5186961b925f0411df7fc90988172131d315f8d222d3884aa5347b0aa943",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "359c0c0513990a9d138dc9d43b6efd753f8cf120eeca4d79314390256e49073a",
+    "GSDKit/Sources/GSDModel/TimeTracking.swift": "0acf040800d7780559b76777a68a41f4ba3848353487c40b2b085f02c0681a38",
+    "GSDKit/Sources/GSDModel/TimeEntry.swift": "1c4b8bc211884307da3a33682a53a3da56f55c7d43bada10fab38f8e450f64cf",
+    "App/Matrix/TaskActions.swift": "a006264dc452776a9e51f027e01a461ca1758c9d08514978683b63247116d3ce",
+    "App/Support/UndoTaskToast.swift": "e134295cd4644805fb3c91db9c1926f892b316169f323ee27a4009560d862abb",
+    "App/Saved/SavedListView.swift": "1b414b74786cfab0e0b33b48adf1059a7e1ea660e09d075afc8330f0046471b4",
+    "Packages/GSDHanlinAgent/Sources/GSDHanlinAgent/GSDHanlinHost.swift": "73b605733a6fd203096c9e240ca13e399ae1f6008a92f049af623ce8ace15457"
+  },
+  "liveCallers": [
+    "App/Matrix/QuadrantCell.swift:244:            Button(String(localized: \"Start timer\")) { actions.startTimer(task) }",
+    "App/Matrix/QuadrantCell.swift:246:            Button(String(localized: \"Stop timer\")) { actions.stopTimer(task) }",
+    "App/Matrix/TaskActions.swift:82:    func startTimer(_ t: Task) {",
+    "App/Matrix/TaskActions.swift:84:            try await store.startTimer(t)",
+    "App/Matrix/TaskActions.swift:88:    func stopTimer(_ t: Task) {",
+    "App/Matrix/TaskActions.swift:90:            try await store.stopTimer(t)",
+    "App/Matrix/TaskListRow.swift:68:                Button(String(localized: \"Start timer\")) { actions.startTimer(task) }",
+    "App/Matrix/TaskListRow.swift:70:                Button(String(localized: \"Stop timer\")) { actions.stopTimer(task) }",
+    "App/Matrix/TaskRowMenu.swift:33:            Button(String(localized: \"Start Timer\")) { actions.startTimer(task) }",
+    "App/Matrix/TaskRowMenu.swift:35:            Button(String(localized: \"Stop Timer\")) { actions.stopTimer(task) }",
+    "App/Saved/SavedListView.swift:148:                Button(String(localized: \"Stop Timer\")) { actions.stopTimer(task) }",
+    "Packages/GSDHanlinAgent/Sources/GSDHanlinAgent/GSDHanlinHost.swift:406:            try await store.startTimer(task)",
+    "Packages/GSDHanlinAgent/Sources/GSDHanlinAgent/GSDHanlinHost.swift:411:            try await store.stopTimer(task, notes: a.notes)",
+    "Packages/GSDHanlinAgent/Sources/GSDHanlinAgent/GSDTaskRichContentActions.swift:49:        case \"start_timer\": try await store.startTimer(current)",
+    "Packages/GSDHanlinAgent/Sources/GSDHanlinAgent/GSDTaskRichContentActions.swift:50:        case \"stop_timer\": try await store.stopTimer(current)"
+  ],
+  "semantics": [
+    "TimeEntry is embedded in one Task row; no separate session table or cross-task exclusive timer.",
+    "start rejects current Saved and current running entry; stop acts on current running entry, preserves nil notes and recomputes total completed seconds then floors minutes.",
+    "Saved list deliberately permits stop on a Saved task; no timer-specific Undo action exists. Existing saved/urgent/deletion Undo is untouched."
+  ],
+  "proposedFiles": [
+    "GSDKit/Sources/GSDStore/TaskStore.swift: startTimer, stopTimer and private timestamp-stamping option only",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreTimerMutationTests.swift: focused actual GRDB/outbox tests"
+  ],
+  "proposedDesign": [
+    "Reuse reviewed unchanged atomic repository seam with includingTaskGraph=false. Missing current task stays absent and produces no queue/callback.",
+    "Allocate new running-entry ID once outside retries. Current-row validation and TimeTracking operation execute inside every fresh transaction.",
+    "Read injected clock once inside each successful transform attempt, share exact Date between interval boundary and updatedAt. Add private helper flag defaulting to original stamping behavior; timer transforms opt to retain their timestamp. Do not capture pre-retry time that could precede a newly observed session.",
+    "Keep generation validation, outbox rollback, cancellation, bounded busy recovery and postcommit callback in existing seam."
+  ],
+  "proposedChecks": [
+    "Deterministic concurrent start/start and stop/stop with one store, two stores sharing writer, two SQLite pools: exactly one success and one existing typed error, one entry/outbox/callback.",
+    "Current session identity, stale caller fields, deletion, current Saved guard and existing Saved stop behavior.",
+    "Advancing clock proves one timestamp for entry and row, exact notes and sum-then-floor duration.",
+    "One actual held-writer retry proof with one final entry/outbox/callback and no client retry.",
+    "Affected original three timer tests and original current Saved rejection regression only."
+  ],
+  "deferredGaps": [
+    "moveToSaved, updateSavedNotes, returnToMatrix and undoMoveToSaved remain split-read writes. A concurrent moveToSaved can overwrite a newly committed timer; timer-only fix must not claim closure of all Saved/timer races. Coordinate a following current-row Saved-transition scope with exact undo snapshot and postcommit reminders.",
+    "Existing maxTimeEntries=1000 is not enforced by startTimer; preserve original rules in this atomic scope and propose a separate existing-limit guard.",
+    "Snooze reminder side effects, general editor merge, UI, host, Watch and unused reorder API remain outside this proposal."
+  ],
+  "testsRunForThisProposal": false,
+  "branch": "fix/gsd-timer-current-row-20261204"
+}

@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-04T10:31:21.750428+00:00",
+  "base": "26c7b17da623aedb0bec356f8357c45991b99216",
+  "old_single_row_atomic_unchanged": true,
+  "old_single_row_atomic_sha256": "22a8cee9d7693fb9380a6779d3e6a5b34e33bca86e8c5f59595f42bad73be044",
+  "retry_policy_observer_tail_unchanged": true,
+  "retry_policy_observer_tail_sha256": "479ae00fdb0bd79922b8f90119dcb21db758f38552c9448629fed372ac5b70e3",
+  "unchanged": {
+    "GSDKit/Sources/GSDModel/RecurrenceEngine.swift": "c4423847346f81c97c6f8379bf43d7e7ee726aa9c47c389c371d4b49f34bd8bd",
+    "GSDKit/Sources/GSDStore/SyncQueueRepository.swift": "ca599a124b62c2a674290c3dba4b775bc1c9c174a663e1e02def0d805e0cdd2c",
+    "GSDKit/Sources/GSDStore/TrashRepository.swift": "ed0748e4ec83fc99b1fc4b28ebc51919ee3d523bc3a80e1e84c51925f08ef597",
+    "GSDKit/Sources/GSDStore/AppDatabase.swift": "ca9bbb78e1ac42ef3357b51c2698ab074fe263506aefc70ba00efe934263388f",
+    "GSDKit/Sources/GSDStore/ReminderActionHandler.swift": "e6db90284db8f85f3088756963fa2fb29d4f9795f5c833a3893f8b42d847b91d",
+    "GSDKit/Package.swift": "2885cdd7290c19d11cf124521c3d8cb7a329fa3b5f341dff1e87ca3549af17ad",
+    "GSDKit/Package.resolved": "eefdfbcd29981fbb8288a4268c7804d6e2cfefe17aa874a1fb968c8de336254b"
+  },
+  "verification_tooling_correction": "First range extractor included following retry declarations only from the base and refused equality before creating a receipt. Exact method-body extraction plus separate complete retry-policy/tail comparison resolves the extractor error; no source or tests changed."
+}

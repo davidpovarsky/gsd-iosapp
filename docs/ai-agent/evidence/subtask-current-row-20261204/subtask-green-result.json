@@ -1,0 +1,31 @@
+{
+  "startedAt": "2026-12-04T06:46:24.948010+00:00",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/GSDKit",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build",
+    "--cache-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.swiftpm-cache",
+    "--disable-automatic-resolution",
+    "--filter",
+    "TaskStoreSubtaskMutationTests|addSubtaskAppendsIncompleteItem|toggleSubtaskFlipsCompletion|deleteSubtaskRemovesIt|addDependencyValidatesAndPersists|addDependencyRejectsCycle|removeDependencyDropsIt"
+  ],
+  "phase": "subtask GREEN current-row atomic mutation; no client retries",
+  "baseGitSHA": "1a6ad83b07bb982ea352a947a533387f04d274a3",
+  "verifiedSHA256": {
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSubtaskMutationTests.swift": "e6870430db1497a46bd75e61c1acc16a855fc671ffdb0e61f5efabfb3176eb42",
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "585b2fc23798e7325691e96a1d9c71bca3ea37baafde71d6433829e0bb73b67b",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "359c0c0513990a9d138dc9d43b6efd753f8cf120eeca4d79314390256e49073a",
+    "GSDKit/Package.swift": "2885cdd7290c19d11cf124521c3d8cb7a329fa3b5f341dff1e87ca3549af17ad",
+    "GSDKit/Package.resolved": "eefdfbcd29981fbb8288a4268c7804d6e2cfefe17aa874a1fb968c8de336254b"
+  },
+  "beforeDisk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk2s5   482797652 330617764 102003912    77% 4842705 1020039120    0%   /System/Volumes/Data\n",
+  "exitCode": 0,
+  "elapsedSeconds": 13.379895210266113,
+  "finishedAt": "2026-12-04T06:46:38.331850+00:00",
+  "logSHA256": "8a2355e8db2f633e63156d62b3269f614a2dd142878207a3a9ed0c7c3132f18d",
+  "afterDisk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk2s5   482797652 330619140 102002536    77% 4842724 1020025360    0%   /System/Volumes/Data\n"
+}

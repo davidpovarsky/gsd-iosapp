@@ -1,0 +1,181 @@
+{
+  "at": "2026-12-04T12:28:32.910758+00:00",
+  "job": "job_bccc42cc2a84",
+  "exitCode": 0,
+  "finishedAt": "2026-12-04T12:26:55.541336+00:00",
+  "elapsedSeconds": 24.256697042,
+  "functions": 35,
+  "cases": 68,
+  "groups": {
+    "unchangedBaselineCases": 30,
+    "additiveContractCases": 31,
+    "affectedOriginalControls": 7
+  },
+  "passedTests": [
+    {
+      "name": "\"Restore from the archive after a failed DELETE keeps the task on both sides\"",
+      "cases": 1
+    },
+    {
+      "name": "restoreMovesRowBackToTasks()",
+      "cases": 1
+    },
+    {
+      "name": "trashRestoreAndArchiveRestorePreserveContent()",
+      "cases": 1
+    },
+    {
+      "name": "cancellationBeforeAdmissionHasNoPersistentEffects()",
+      "cases": 1
+    },
+    {
+      "name": "cancellationBeforeAdmissionDoesNotConsumeTheDomainClock()",
+      "cases": 1
+    },
+    {
+      "name": "unsupportedQueueFailsBeforeAnyMissingRowFallback(missing:)",
+      "cases": 2
+    },
+    {
+      "name": "customArchiveRepositoryMustOptIntoTheWholeRestoreTransaction()",
+      "cases": 1
+    },
+    {
+      "name": "absentArchiveDoesNotInvokeEitherFactory()",
+      "cases": 1
+    },
+    {
+      "name": "separatePoolsOnOneFileAreNotAnAtomicRestoreQueuePair()",
+      "cases": 1
+    },
+    {
+      "name": "theArchivedRowKeepsItsOriginalArchivedAt()",
+      "cases": 1
+    },
+    {
+      "name": "originalGlobalQueueDecodingStillRejectsMalformedPayloads(_:)",
+      "cases": 3
+    },
+    {
+      "name": "transformMayOnlyChangeUpdatedAt(_:)",
+      "cases": 7
+    },
+    {
+      "name": "simultaneousLiveAndArchivedIdentityPreservesBothCopies(sameVersion:)",
+      "cases": 2
+    },
+    {
+      "name": "queueFactoryMustCarryTheExactRestoredTask(_:)",
+      "cases": 7
+    },
+    {
+      "name": "occupiedQueueIDCannotOverwriteAnyExistingItem(sameTask:)",
+      "cases": 2
+    },
+    {
+      "name": "callbackObservesOnlyTheCommittedRestoration(noop:)",
+      "cases": 2
+    },
+    {
+      "name": "noopDoesNotConsultAnUnrelatedRetainedQueueID()",
+      "cases": 1
+    },
+    {
+      "name": "noopKeepsTheRetainedOutboxAndStillPublishesOnce()",
+      "cases": 1
+    },
+    {
+      "name": "ignoredArchiveDeletionCannotCommitBothCopies()",
+      "cases": 1
+    },
+    {
+      "name": "archiveEnqueuesDeleteAndRestoreEnqueuesUpdate()",
+      "cases": 1
+    },
+    {
+      "name": "staleCardRestoresTheCurrentArchivedTask(_:)",
+      "cases": 3
+    },
+    {
+      "name": "callbackCancellationCannotUndoAnAlreadyCommittedRestoration()",
+      "cases": 1
+    },
+    {
+      "name": "returnedSnapshotUsesSQLiteDatesWhileQueueUsesTheOriginalCodec()",
+      "cases": 1
+    },
+    {
+      "name": "failedRestorationKeepsTheCurrentArchiveAndOutbox(_:bound:)",
+      "cases": 4
+    },
+    {
+      "name": "generationResolutionKeepsSwiftEquivalentTaskIDs(conflicting:)",
+      "cases": 2
+    },
+    {
+      "name": "invalidGenerationIsRefusedBeforeTheQueueClock(_:)",
+      "cases": 2
+    },
+    {
+      "name": "archiveAndRestoreCarryTheOriginalGeneration()",
+      "cases": 1
+    },
+    {
+      "name": "transactionAbortingQueueFailureCannotEscapeTheOriginalWrite(bound:)",
+      "cases": 2
+    },
+    {
+      "name": "failedNormalizedReadbackRollsBackEveryRestorationWrite(malformed:)",
+      "cases": 2
+    },
+    {
+      "name": "ordinaryQueueFailurePreservesTheOriginalBoundOrBestEffortPolicy(bound:)",
+      "cases": 2
+    },
+    {
+      "name": "repeatedStaleRestorePreservesTheAcknowledgedLiveEdit(_:)",
+      "cases": 3
+    },
+    {
+      "name": "staleRestoreDoesNotRecreateAMissingArchive(_:)",
+      "cases": 3
+    },
+    {
+      "name": "acknowledgedEditCannotBeOverwrittenByTheOriginalSecondWrite(_:)",
+      "cases": 2
+    },
+    {
+      "name": "twoClocksAndEveryRetainedOutboxRowKeepTheOriginalOrder()",
+      "cases": 1
+    },
+    {
+      "name": "archiveThenRestoreRoundTrips()",
+      "cases": 1
+    }
+  ],
+  "sourceBindings": 166,
+  "rawLogSHA256": "4b8810e73bcb3d487999821ad2bd0c80293ecf79e94cd47c7bd7e752515272f1",
+  "artifacts": {
+    "restore-green1-start.json": {
+      "sha256": "0ad5e3d5b5bca619039066eed25621fa0d6325bbb7dc9e73305a0b571e1bac66",
+      "rawSHA256": "0ad5e3d5b5bca619039066eed25621fa0d6325bbb7dc9e73305a0b571e1bac66",
+      "bytes": 21866
+    },
+    "restore-green1-result.json": {
+      "sha256": "bc3e72a83c8eb731dc01de737e7be5a3ccd9f621d24874f4b8f57aa2b85c8859",
+      "rawSHA256": "bc3e72a83c8eb731dc01de737e7be5a3ccd9f621d24874f4b8f57aa2b85c8859",
+      "bytes": 22052
+    },
+    "restore-green1.log.gz": {
+      "sha256": "34b793fe35483c955948de317d2de2ed18ac17c0c8697d75c191c2253315e05d",
+      "rawSHA256": "4b8810e73bcb3d487999821ad2bd0c80293ecf79e94cd47c7bd7e752515272f1",
+      "bytes": 3601
+    }
+  },
+  "wholeTransactionRollback": {
+    "unbound": "Actual SQLite error4 Transaction was aborted at subsequent task INSERT; all state rolled back, no callback.",
+    "bound": "Original SQLite error19 from queue trigger; all state rolled back, no callback."
+  },
+  "oldGapObservation": "Candidate operation-finished in both modes; no separate final upsert gap. This is not a load test.",
+  "wholeSuiteAcceptance": false
+}

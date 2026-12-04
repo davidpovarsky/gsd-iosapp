@@ -38,7 +38,7 @@ extension RecurrenceEngine {
         subtaskID: () -> String = { IDGenerator.generate(size: IDGenerator.Size.task) }
     ) -> Task? {
         guard task.recurrence != .none else { return nil }
-        return Task(
+        var next = Task(
             id: newID,
             title: task.title,
             description: task.description,
@@ -64,5 +64,9 @@ extension RecurrenceEngine {
             timeEntries: [],
             richContent: task.richContent
         )
+        if task.hasReadPlannedDate {
+            next.plannedDate = advance(task.plannedDate, by: task.recurrence, calendar: calendar)
+        }
+        return next
     }
 }

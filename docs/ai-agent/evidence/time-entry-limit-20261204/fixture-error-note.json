@@ -1,0 +1,10 @@
+{
+  "job": "job_3a6d41888417",
+  "actualSwiftExit": 1,
+  "productTestsExecuted": false,
+  "reason": "New fixture placed richContent before urgent, but original Task initializer requires richContent last. Only argument ordering corrected; assertions and product unchanged.",
+  "originalTestSHA256": "6f059a59dd1586e30bdff333813cb89e469d95ea679a40eaca9afacd674ca6b9",
+  "correctedTestSHA256": "a28cfeac3c1414f2ff8e0316bccd8ccd95795dff539131187b64bc0117984e27",
+  "originalTestGzipSHA256": "981367b44526deb15bc69b07eeb2ef6ad554152b87a0042aa57fab8809899b40",
+  "originalLogSHA256": "6a4f36733069576d34b757430d596a3b5b365fc6dad10431e94cce8c88a88b81"
+}

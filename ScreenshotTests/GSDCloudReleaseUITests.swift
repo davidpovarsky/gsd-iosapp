@@ -532,6 +532,45 @@ final class GSDCloudReleaseUITests: XCTestCase {
         XCTAssertTrue(prompt.waitForExistence(timeout: 10))
         prompt.tap()
         prompt.typeText("Create the Hanlin native workspace acceptance task and show it in a table.")
+        // typeText can finish before the software keyboard moves the composer.
+        // A stable interval also rejects immediate repeated predicate evaluations.
+        let inputReadinessTimeout: TimeInterval = 10
+        let minimumStableInterval: TimeInterval = 0.25
+        let inputDeadline = ProcessInfo.processInfo.systemUptime + inputReadinessTimeout
+        var previousInputFrames: [CGRect] = []
+        var inputStableSince: TimeInterval?
+        let inputReady = XCTNSPredicateExpectation(
+            predicate: NSPredicate { object, _ in
+                guard ProcessInfo.processInfo.systemUptime < inputDeadline,
+                      let application = object as? XCUIApplication else { return false }
+                let keyboard = application.keyboards.firstMatch
+                let send = application.buttons["gsd.assistant.send"]
+                guard keyboard.exists, send.exists, send.isEnabled, send.isHittable else {
+                    previousInputFrames = []
+                    inputStableSince = nil
+                    return false
+                }
+                let viewport = application.frame
+                let frames = [keyboard.frame, send.frame]
+                guard ([viewport] + frames).allSatisfy({ frame in
+                    [frame.origin.x, frame.origin.y, frame.width, frame.height].allSatisfy { $0.isFinite }
+                        && !frame.isEmpty && frame.intersects(viewport)
+                }) else {
+                    previousInputFrames = []
+                    inputStableSince = nil
+                    return false
+                }
+                let now = ProcessInfo.processInfo.systemUptime
+                guard now < inputDeadline else { return false }
+                if frames == previousInputFrames, let since = inputStableSince {
+                    return now - since >= minimumStableInterval
+                }
+                previousInputFrames = frames
+                inputStableSince = now
+                return false
+            }, object: app)
+        XCTAssertEqual(XCTWaiter.wait(for: [inputReady], timeout: inputReadinessTimeout), .completed,
+                       "The software keyboard and Send button must settle before sending")
         app.buttons["gsd.assistant.send"].tap()
         let approval = app.buttons["gsd.assistant.allow-change"].firstMatch
         XCTAssertTrue(approval.waitForExistence(timeout: 20), "The real host write must request consent")

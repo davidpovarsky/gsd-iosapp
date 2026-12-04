@@ -1,0 +1,6 @@
+{
+  "originalDiffSHA256": "80d504cac7114f6a677c42cad626c883555fa6d1be5b39d40db83808f352c03e",
+  "encoding": "UTF-8",
+  "rawDiff": "--- a/GSDKit/Tests/GSDStoreTests/ShareGenerationQueueTests.swift\n+++ b/GSDKit/Tests/GSDStoreTests/ShareGenerationQueueTests.swift\n@@ -312,13 +312,14 @@\n \n     @Test func archiveAndRestoreCarryTheOriginalGeneration() async throws {\n         let rig = try rig()\n+        let store = makeStore(rig.database, repository: rig.repository, queue: rig.queue)\n         let original = try await seed(rig)\n-        try await rig.store.archive(original)\n+        try await store.archive(original)\n         let archived = try await rig.queue.all()\n         #expect(archived.count == 1)\n         #expect(archived.first?.operation == .delete)\n         #expect(archived.first?.serverDatasetGeneration == \"generation-A\")\n-        try await rig.store.restore(original)\n+        try await store.restore(original)\n         let restored = try await rig.queue.all()\n         #expect(restored.contains { $0.operation == .update })\n         #expect(restored.allSatisfy { $0.serverDatasetGeneration == \"generation-A\" })\n",
+  "note": "JSON wrapper preserves exact standard unified-diff bytes without treating its blank context marker as documentation trailing whitespace."
+}

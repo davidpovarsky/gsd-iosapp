@@ -1,0 +1,70 @@
+{
+  "ownership-preflight.json": {
+    "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/ownership-preflight.json",
+    "sha256": "221a2fc6b2364961617c923cbcb3e228222fa644abf0f23dd9bae1b0be952247"
+  },
+  "allocation-current-heartbeats.json": {
+    "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/allocation-current-heartbeats.json",
+    "sha256": "5b781b06e1fbf53f1b0efddbafaa3457325e5804540e185ea40a7a3a44fc1d5b"
+  },
+  "asana-original.json": {
+    "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/asana-original.json",
+    "sha256": "edd3bfa389d87bc04e646f145758c75ffd4ebaf792e25176176a60d02d614236"
+  },
+  "original-source-authority.json": {
+    "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/original-source-authority.json",
+    "sha256": "cecad82d09e45d77875c5a4aa40cc09a94738d476cb54741aae1424e82fce1a1"
+  },
+  "archive-conformer-authority.json": {
+    "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/archive-conformer-authority.json",
+    "sha256": "1e8c9274441a5d15d4ca623c68d7ad70182d367a733664f8c1fcad0fe3a809e5"
+  },
+  "red1-ownership-preflight.json": {
+    "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/red1-ownership-preflight.json",
+    "sha256": "17121795d51b07fec34cb4c6082d0784a51bf3f344bd6b98a4ae09284b44ad8b"
+  },
+  "red1-active-owners.json": {
+    "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/red1-active-owners.json",
+    "sha256": "424d33ed0f7e5c4b63754a0670cb4de43b51afd7ae32bc86c81a992ca10f7122"
+  },
+  "red1-dispatch-proof.json": {
+    "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/red1-dispatch-proof.json",
+    "sha256": "8583efb777e6959f8d5a46e42e70d1f5f85f35f8249a8282a1a82448dd411de2"
+  },
+  "red2-dispatch-proof.json": {
+    "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/red2-dispatch-proof.json",
+    "sha256": "ef41cdbfa469a625e4f52c9a88b1fd289efa825267dfce37202543735744ae45"
+  },
+  "green1-dispatch-proof.json": {
+    "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/green1-dispatch-proof.json",
+    "sha256": "3ebe04f1e6944318efc03bc4fb832ca9a14e3e59ef586585c404721099eca8b0"
+  },
+  "original-ArchiveRepository.swift": {
+    "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/original-ArchiveRepository.swift",
+    "sha256": "33849491528db7551aba8fb3383a3e6aa01c55cfa51e08fb0cff04378f0da109"
+  },
+  "original-TaskStore.swift": {
+    "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/original-TaskStore.swift",
+    "sha256": "aa8fc870fa803ceeb275c45287a1eb03674d7371bfe25c337498a202b253ab44"
+  },
+  "pre-dispatch-support-initial.swift": {
+    "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/pre-dispatch-support-initial.swift",
+    "sha256": "c23c14b2f3558550b96bd398d581e55f97821dd9b43b5bd7587d3d9208789646"
+  },
+  "original-adapted-tests/TaskStoreEnqueueTests.swift": {
+    "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/original-adapted-tests/TaskStoreEnqueueTests.swift",
+    "sha256": "d76900007ac3a46563503cbee8692ecdf16c3ae2c7225f6bb28321f05224ce12"
+  },
+  "original-adapted-tests/TaskStoreQueueClearingTests.swift": {
+    "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/original-adapted-tests/TaskStoreQueueClearingTests.swift",
+    "sha256": "acaa7b56625a2a3420c4e5e3fb191d9eb0116a311a455c1764f7e1738b56305b"
+  },
+  "original-adapted-tests/TaskStoreWriteOrderTests.swift": {
+    "path": "/mnt/development/projects/evidence/gsd-live-archive-atomic-ffe07-20261204/original-adapted-tests/TaskStoreWriteOrderTests.swift",
+    "sha256": "84e59f17d41c704f7337266887d7b63ae78b43ee62c727a38fad6789ed9e88dd"
+  },
+  "independent-design-peer-review": {
+    "path": "/mnt/development/projects/evidence/lorvex-arm64-build-ffe07f-20261204/gsd-archive-design-peer-review.json",
+    "sha256": "81f708c61c50fd813b5bedd980e9286b1fc874b40e65bb1868aa346a94bf7199"
+  }
+}

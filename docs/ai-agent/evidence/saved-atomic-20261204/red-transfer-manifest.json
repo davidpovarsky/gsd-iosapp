@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-04T08:18:40.562949+00:00",
+  "phase": "saved-atomic-red",
+  "source": "/mnt/development/projects/worktrees/gsd-saved-atomic-ffe07-20261204",
+  "destination": "/Users/m1/builds/gsd-dependency-ffe07f-20261204",
+  "verifiedSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "babbcb0ea44cec580e790d0672215a5e157a6daa6d417603b1ceaf54a23e155b",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "359c0c0513990a9d138dc9d43b6efd753f8cf120eeca4d79314390256e49073a",
+    "GSDKit/Tests/GSDStoreTests/SavedAtomicTestSupport.swift": "da79e7aa1a00e0af0791781f8aed6ddc16a9137b79b6871398b12abbd54c32b1",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSavedAtomicTests.swift": "824d26292afe5e738a12e6db131295f05f96ba4f51d52c7037d1f8ef9b9b2b7e",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSavedAtomicFailureTests.swift": "6059b2655f79edc9e82b3e7d09705a0a3b03243523a5049cc1722b5da87ade8f"
+  }
+}

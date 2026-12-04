@@ -1,0 +1,17 @@
+{
+  "base": "af0d0078fca4ce5c8c6098ced47710458406a03b",
+  "greenFilter": "TaskStoreLiveArchiveAtomic|ArchiveRepositoryLiveContractTests|ArchiveRepositoryTests|TaskStoreArchiveTests|TaskStoreDeletePayloadTests/anArchiveQueuesADeleteCarryingTheTask|TaskStoreReminderHooksTests/archiveCancelsReminder|TaskStoreQueueClearingTests/(archiveKeepsOtherTasksWrites|failedArchiveKeepsEverything)|TaskStoreEnqueueTests/archiveEnqueuesDeleteAndRestoreEnqueuesUpdate|TaskStoreWriteOrderTests/(archiveMovesTheRowAndQueuesTheDeleteAtomically|archiveKeepsLiveAndRecoveryRowsWhenTheDeleteCannotBeQueued|aFailedArchiveQueuesNothing)|CrossPlatformBackupTests/theArchivedRowKeepsItsOriginalArchivedAt",
+  "actualFunctions": 40,
+  "actualCases": 70,
+  "countsDerivedFromOriginalNativeLog": true,
+  "originalNewFunctions": 12,
+  "originalNewCases": 29,
+  "newAPIContractCases": 20,
+  "originalOrAdaptedControls": 21,
+  "unchangedNewCaseSourcesRED2ToGREEN": {
+    "GSDKit/Tests/GSDStoreTests/LiveArchiveAtomicTestSupport.swift": "e41389f30628d07680107bb7e9b0b0a3e19e97abafcc3210a0da5d7f08fa5025",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreLiveArchiveAtomicTests.swift": "f11fafcf37d51f3f7e0d2b00a9d74fe8e991cba003e8029a2ca730f3e9cab878",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreLiveArchiveAtomicFailureTests.swift": "cd99596a19742353078c08f3ceef2ea8839ec734c2d24bf02d1b9911f05770de"
+  },
+  "scope": "40 functions / 70 cases only, no full suite/UI/release/load gate."
+}

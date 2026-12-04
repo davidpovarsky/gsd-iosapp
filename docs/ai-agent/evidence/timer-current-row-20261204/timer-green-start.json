@@ -1,0 +1,27 @@
+{
+  "startedAt": "2026-12-04T07:41:30.602230+00:00",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/GSDKit",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build",
+    "--cache-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.swiftpm-cache",
+    "--disable-automatic-resolution",
+    "--filter",
+    "TaskStoreTimerMutationTests|startTimerAddsRunningEntry|startingSecondTimerThrows|stopTimerClosesEntryAndRecalculatesTimeSpent|staleCompletionAndTimerCannotActOnARemotelySavedTask"
+  ],
+  "phase": "timer GREEN atomic current row and shared interval timestamp",
+  "baseGitSHA": "06a4a4999f005eb0f4430225bb04596d09b0cd21",
+  "verifiedSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "742036a6329a9184c3540528f3b275a5854c5a5b2a30912da651fa8378062568",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "359c0c0513990a9d138dc9d43b6efd753f8cf120eeca4d79314390256e49073a",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreTimerMutationTests.swift": "c198961a33bdf05f9d3e5042f8af6b0c9ae76e9f361da312dbc3c80fede1d29f",
+    "GSDKit/Package.swift": "2885cdd7290c19d11cf124521c3d8cb7a329fa3b5f341dff1e87ca3549af17ad",
+    "GSDKit/Package.resolved": "eefdfbcd29981fbb8288a4268c7804d6e2cfefe17aa874a1fb968c8de336254b"
+  },
+  "helperSHA256": "a26cbe25d60899d9d47ba05d9dfd312d68eb98779de3d395bf3bb0c6d5a93961",
+  "beforeDisk": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 334931660  97690016    78% 4896174 976900160    0%   /System/Volumes/Data\n"
+}

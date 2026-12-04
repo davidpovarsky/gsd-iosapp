@@ -1,0 +1,57 @@
+{
+  "recordedAt": "2026-12-04T08:44:30.537369+00:00",
+  "sourceSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "048ace15069e720e6edd0b34368a38ea080dfa12e30427dd622cd7589bdd2710",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "a8aec50374e6a7dfd904495a7d7b8aa6e318b039fb154a3cc56a005dcb4c1264",
+    "GSDKit/Tests/GSDStoreTests/SavedAtomicTestSupport.swift": "da79e7aa1a00e0af0791781f8aed6ddc16a9137b79b6871398b12abbd54c32b1",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSavedAtomicTests.swift": "e544e6c2ddef2d71fc0a1d6fc61b47e374ab4629841c4faadb2f00ab471bda3a",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSavedAtomicFailureTests.swift": "6059b2655f79edc9e82b3e7d09705a0a3b03243523a5049cc1722b5da87ade8f",
+    "GSDKit/Tests/GSDStoreTests/SavedTransitionTests.swift": "200810165b96de6b56619787d45dd4847c6273a400e2d5cb8a796791c4a66f5b",
+    "GSDKit/Package.swift": "2885cdd7290c19d11cf124521c3d8cb7a329fa3b5f341dff1e87ca3549af17ad",
+    "GSDKit/Package.resolved": "eefdfbcd29981fbb8288a4268c7804d6e2cfefe17aa874a1fb968c8de336254b"
+  },
+  "fullGate": {
+    "phase": "saved-atomic-green",
+    "actualExit": 1,
+    "functions": 17,
+    "cases": 46,
+    "passedCases": 45,
+    "failedCases": 1,
+    "rawLogSHA256": "62b4fdc9d4d1f78c495d4a29251f26b2051a910f80b5681bc76f73bbfd1c7923",
+    "failedCase": "competingSavesAreOneWriteAndOneExistingNoop / twoStoresSeparatePools",
+    "outcome": [
+      "unexpected: SQLite error 5: database is locked - while executing BEGIN IMMEDIATE TRANSACTION",
+      "success"
+    ],
+    "committedRows": 1,
+    "outboxItems": 1,
+    "callbacks": 1,
+    "reminderCancels": 1,
+    "dataOrAckFailureObserved": false
+  },
+  "isolatedDiagnostic": {
+    "job": "job_05e7346d4555",
+    "actualExit": 0,
+    "functions": 1,
+    "cases": 3,
+    "passedCases": 3,
+    "rawLogSHA256": "d746bcbcf349180c5cefc056a6466e4069ef14233af1fedf855fd8e3a01bce32",
+    "gzipSHA256": "198beda2a6935e7c3f5f65782bf3566c54a02b744385e47fb80afa1bd7e5f7d3",
+    "resultSHA256": "a342b06441ee36bbff118d0afd690e314668bf943a7d2b9bf4f2ad9e2a4caa67",
+    "suiteSeconds": 0.114,
+    "sameProductAndTests": true,
+    "parallelCallsWithinEachCase": true
+  },
+  "busyPolicy": {
+    "production": "AppDatabase.makeConfiguration sets only observesSuspensionNotifications; GRDB 7.12.0 Configuration.busyMode defaults to immediateError",
+    "fixture": "Separate pools use the same original AppDatabase.makeConfiguration without override",
+    "grdbConfigurationSHA256": "54f3718e50734c0df02132c8c40bd148679b6781c7d3cc7ca512202e88230a5b",
+    "retry": "Original unchanged whole-transaction retry: 4 attempts, 10/20/40 ms pauses; only SQLITE_BUSY/SQLITE_LOCKED",
+    "observedAttemptCounts": null,
+    "sourceDerivedMaximumAttempts": 4,
+    "observedLockDuration": null
+  },
+  "classification": "Explicit bounded-contention exhaustion; no false acknowledgement or data/outbox/callback inconsistency observed. Isolated pass does not relabel the failed combined gate. Exact lock timing/cause was not instrumented.",
+  "changesAfterFailure": "None: no product/test/deadline/client retry/assertion change",
+  "remaining": "Full concurrent gate remains failed pending root coordination on test-only tracing or scoped acceptance; no full product/release acceptance claimed."
+}

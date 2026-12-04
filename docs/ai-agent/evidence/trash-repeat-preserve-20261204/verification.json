@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-04T09:40:31.296055+00:00",
+  "base": "7192e2a27a1d89421c7681267de2e11d54582f13",
+  "production_scope": [
+    "GSDKit/Sources/GSDStore/TrashRepository.swift"
+  ],
+  "native_RED": {
+    "functions": 5,
+    "cases": 8,
+    "failed": 4,
+    "passed": 4,
+    "issues": 24,
+    "raw_log_sha256": "a398db183bc3a8573f49084d973befe57ffd906be6962063a37c6d6f5f9b0ea2"
+  },
+  "native_GREEN": {
+    "functions": 10,
+    "cases": 14,
+    "passed": 14,
+    "raw_log_sha256": "a7f4277fddf66abb34094c1fac2b4b0ee32302c11c9bc85ef2aa17c0ed12120b"
+  },
+  "git_diff_check": 0,
+  "evidence_sha256": {
+    "green-transfer-manifest.json": "40f15a29ad939e97fe96b2f9825089eba33d197c3e36c8b1867314255789aeed",
+    "trash-repeat-preserve-red-start.json": "e9a10e1cb7799bae22f763ed26f9e6d57b0ea45946a7a8b1357c144f10fe4f66",
+    "trash-repeat-preserve-red.log.gz": "8e5328c7da234579213ffafb392a00d73f7919be1deffcb14aa8973da0956a30",
+    "red-test-source-proof.json": "8aaee7cc8f69e13bfcdaeb85dd0acf1006c082e63f169e7c7544cebd236b5dee",
+    "trash-repeat-preserve-green-start.json": "06947e588ea201be3bb8782653eac72135a3958870828b4d6b9c14645044fa4b",
+    "trash-repeat-preserve-red-result.json": "ed02b3ec5acad10ee94f5787c4ca98f1ef48904c720d1c95bb34ec1458eb22c5",
+    "trash-repeat-preserve-green.log.gz": "975c63d1ce69696c683c9dde8aab8169ff95e4f76be8a2accf7804279977b5cc",
+    "trash-repeat-preserve-green-result.json": "a65fd5db9755f5aea0e7aca946d910a0587ec11ef56cfca14973a842a5d2755e",
+    "red-transfer-manifest.json": "2dcf14f2ceb96e10955c87e9a994aa859a458890a9973f7428cc7cdde53cc752",
+    "native-resource-observations.json": "537a0bf20ffadfb730c8f9b11a88b69da22f9199817d923f576735d2e623b7f5",
+    "README.md": "417e41a9d2249f8a721f10add5f8a3d7bb01e68fb3b8b41a7a9933b7b47ec1dc",
+    "product-edit-proof.json": "ca2ea7c2d443fb6658fc8fe0869153d588fd3169701b87dc4dafdb2c7361db50",
+    "plan.json": "7e41302d1547fd729679cccbb0e8db92161b582773e268fac0a5f016a500bda6"
+  }
+}

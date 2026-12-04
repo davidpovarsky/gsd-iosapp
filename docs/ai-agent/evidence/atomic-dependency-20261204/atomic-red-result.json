@@ -1,0 +1,27 @@
+{
+  "startedAt": "2026-12-04T06:06:45.759546+00:00",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/GSDKit",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build",
+    "--cache-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.swiftpm-cache",
+    "--disable-automatic-resolution",
+    "--filter",
+    "TaskStoreAtomicDependencyTests"
+  ],
+  "phase": "atomic RED before transaction fix",
+  "baseGitSHA": "4066dc80485f1cd35df42d7a8b3d145505ab9a3d",
+  "verifiedSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "5e5a86e6fb62338df79ae4968fc1c30156cbdf9c79c0a1c270e2ea16b53a560e",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreAtomicDependencyTests.swift": "1830652fb713d71d7a340dc512fc7340bf7fc5582cddd45086837b3fc680a659",
+    "GSDKit/Tests/GSDStoreTests/DependencyReadBarrierRepository.swift": "e5c9f67fc18357fc59cf64bb17e162f106ce66c1e8f24e8f61f0e64e47bf9748"
+  },
+  "exitCode": 1,
+  "elapsedSeconds": 6.435084819793701,
+  "finishedAt": "2026-12-04T06:06:52.195239+00:00",
+  "logSHA256": "47418afd36d47ef58aef548504b9c67cbd012787527f3614bff3de0fa62cc353"
+}

@@ -1,0 +1,27 @@
+{
+  "startedAt": "2026-12-04T06:31:03.877205+00:00",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/GSDKit",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build",
+    "--cache-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.swiftpm-cache",
+    "--disable-automatic-resolution",
+    "--filter",
+    "heldWriterIsRetriedWithoutClientRetry"
+  ],
+  "phase": "busy retry RED before product retry",
+  "baseGitSHA": "928e34138851d285e359a2b6f15e36ede2e142bc",
+  "verifiedSHA256": {
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "0a61c089cbbc72ef6cc933d3f4cb330cf7fe276f53abf3333f370f9e81b3d976",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreDependencyBusyRetryTests.swift": "9f6be882784b88328d074fdfc235f773d70b84fe30d7f367aec651f5c3ed588b"
+  },
+  "beforeDisk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk2s5   482797652 329191016 103430660    77% 4828201 1034306600    0%   /System/Volumes/Data\n",
+  "exitCode": 1,
+  "elapsedSeconds": 5.947221040725708,
+  "finishedAt": "2026-12-04T06:31:09.828305+00:00",
+  "logSHA256": "6f09f5b0f347f989db81769d04610236563c8bc2be8ae27081dd5db848b717e8"
+}

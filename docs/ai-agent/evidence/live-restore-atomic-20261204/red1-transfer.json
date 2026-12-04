@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-04T12:18:19.969811+00:00",
+  "base": "671606d0e43cdfc407f8961ddba464c3560f70a6",
+  "verifiedSourceCount": 161,
+  "transfers": [
+    {
+      "file": "GSDKit/Tests/GSDStoreTests/LiveRestoreAtomicTestSupport.swift",
+      "sha256": "dc2c23fb2643829de3cedfd580dd9147d7294a313bb5a235e8e182b3b6742efe",
+      "exitCode": 0
+    },
+    {
+      "file": "GSDKit/Tests/GSDStoreTests/TaskStoreLiveRestoreAtomicTests.swift",
+      "sha256": "5a0d7975c78d07ed47ae16fbe13abbc135f95ea470cc0b8e5de924e9810c7e2b",
+      "exitCode": 0
+    },
+    {
+      "file": "GSDKit/Tests/GSDStoreTests/TaskStoreLiveRestoreAtomicFailureTests.swift",
+      "sha256": "71855eae71407e17c7b330f6614cd41aa33028c6c56e40215f9a139a6ad6cd0b",
+      "exitCode": 0
+    }
+  ],
+  "productUnchanged": true
+}

@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-04T09:23:44.983575+00:00",
+  "base": "6950deb8dda1570eeb7f17f10b38da5e7b8c8e95",
+  "product_scope": [
+    "GSDKit/Sources/GSDStore/TaskStore.swift"
+  ],
+  "unchangedRepositorySHA256": "a8aec50374e6a7dfd904495a7d7b8aa6e318b039fb154a3cc56a005dcb4c1264",
+  "checks": {
+    "git_diff_check": 0,
+    "native_RED": {
+      "functions": 7,
+      "cases": 14,
+      "failed_cases": 13,
+      "passed_cases": 1,
+      "issues": 24,
+      "raw_log_sha256": "375b9f2d46897daba524634866a87b3012faefbb46ffd98daf7114129182acf4"
+    },
+    "native_GREEN": {
+      "functions": 15,
+      "cases": 23,
+      "failed_cases": 0,
+      "passed_cases": 23,
+      "raw_log_sha256": "531f97ac9d3740151859b13ff9a33c1b8bf303aa7a9c70443f9d60865e5eebb7"
+    }
+  },
+  "evidence_sha256": {
+    "green-transfer-manifest.json": "a0e3c6505125e0894416afb90efcf1ee029d7a118782fad9d776bbbc420e744b",
+    "red-test-source-proof.json": "d641b8791078eb81a50746c9111a5d58f86b5e541d1b6070015f7600920eb32d",
+    "snooze-current-row-red.log.gz": "3156d2a566d829d071f3e869579cebf917c42e720017b62308f05b7be7b4a13e",
+    "snooze-current-row-red-start.json": "3265937a504c59915e9d3a1ed0c5d19c0854a6cc4bf70515628bc00d60415f69",
+    "red-transfer-manifest.json": "11ce170a1ec7b5371896ad13f6b16ff522a4b68dff392cfaa93a30c603066043",
+    "snooze-current-row-green-start.json": "b86ed88c48746acf9f09e4510051d65bc985f59398d704606c330322d0e0927f",
+    "snooze-current-row-green.log.gz": "47641ef704d626c536368096ca437eecfd28f6eceff694574f4a2eb4be1ded7a",
+    "native-resource-observations.json": "89af208cc7529469f93fd56cfb4e6eda123b2c278f8b784a2e007d83c1a96730",
+    "README.md": "a72348607b46057f40dcc034c8c4c860cd49aab08d4c36a3067e79606ee3a5ed",
+    "product-edit-proof.json": "622889793476e57e888a1fee133ecda69fa1880d6cb485076fd57d96fdbd2a03",
+    "snooze-current-row-green-result.json": "950cd4354ed94f01281262c47f14d70189b5185125e6e2ab023980d2ad0ebd9b",
+    "plan.json": "9d0b8921764b3091383da644ce449ed10cec6043ca892225ebb291b3252c3618",
+    "snooze-current-row-red-result.json": "8665fb2887e063ecf10c4082016f75403a1f07adc4f9a5e99e8bf073701bd7b2"
+  }
+}

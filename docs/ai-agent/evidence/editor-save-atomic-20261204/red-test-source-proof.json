@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-04T10:49:16.889210+00:00",
+  "base": "83a5768558d1883a43657bf350ea658c1c5c2c7c",
+  "newTestsSHA256": {
+    "GSDKit/Tests/GSDStoreTests/EditorSaveAtomicTestSupport.swift": "996acb5a36dbbb83e42a570e3a7688c4af67dfaf461f45c570cb79efc3f1f03d",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreEditorSaveAtomicTests.swift": "3a3fcacbc73e6c5bca43f5f0b317b9a5edfbf10ef63fee1e005c1c9c95d79fcc",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreEditorSaveAtomicFailureTests.swift": "1e229ca374375f2d9081b5fecbd03c625212a588909ef6848b75ee7481c99735"
+  },
+  "originalProductSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "3319697b8e022574b5c3b5e3a8b71fc00e21a0fc96548d1f2ae499239615f7a7",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "5086c092e15008c67b3fbbe0d06113cba207c97d44d552231923402235e74f56",
+    "GSDKit/Sources/GSDModel/EditorMerge.swift": "a6c24eee2f55c9386e121179385393f204184411840ac609facc81acd6a01ef3"
+  },
+  "fixture_policy": "Original CompletionAtomicFixture and SavedMutationRepository delegate to actual GRDB. Snapshot/finished gate releases before a later archive read only if editor already finished; no client retry or timing change."
+}

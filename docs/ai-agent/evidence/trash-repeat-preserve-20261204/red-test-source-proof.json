@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-04T09:33:33.516947+00:00",
+  "base": "7192e2a27a1d89421c7681267de2e11d54582f13",
+  "product_unchanged": true,
+  "functions": 5,
+  "cases": 8,
+  "sha256": {
+    "GSDKit/Tests/GSDStoreTests/TaskStoreRepeatedDeleteTests.swift": "1e423b11730c0e61f85b010eba47ed493197f28c3a446a079a52a60a559d23f2",
+    "GSDKit/Sources/GSDStore/TrashRepository.swift": "746e378283af2b334ec99c31d4f4b27400f3f438e2f9c289326c5ef3646ed2c1"
+  },
+  "scope": "Real Store repeated-delete/restore with original GRDB/outbox. No client retry or other test edits."
+}

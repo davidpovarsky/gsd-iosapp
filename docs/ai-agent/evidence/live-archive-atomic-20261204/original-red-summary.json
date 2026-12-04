@@ -1,0 +1,20 @@
+{
+  "time": "2026-12-04T11:41:24.142283+00:00",
+  "testFunctions": 12,
+  "cases": 29,
+  "failedCases": 14,
+  "passedCases": 15,
+  "failedFunctions": 5,
+  "passedFunctions": 7,
+  "issues": 43,
+  "dataPreservationFailures": 13,
+  "deliberateUnrelatedMalformedPayloadPolicyFailure": 1,
+  "fixturesPassed": true,
+  "note": "Original RED1 was compile-only. Corrected RED2 has actual accepted-edit loss (2), repeated recovery replacement/restamp (3), absent/trash archive creation (2), queue failure destroys prior archive recovery (6), plus explicit new isolation policy (1). No unexpected throw or load/BUSY failure.",
+  "closed": {
+    "gsd-live-archive-red2-20261204-start.json": "884ecb061e97df79f389d60b71c811f5d83392d50d4d389474af2ba3b130b8b4",
+    "gsd-live-archive-red2-20261204-result.json": "6ccbb55aa482349b81e000669b4e6012bf911b61011900c7d713971cc164e02b",
+    "rawLogSHA256": "e65b6681efcb3ab3c2ee921cc0a23d999b18c75e1ed08a4dd5802a6fe6c9b8d5",
+    "gsd-live-archive-red2-20261204.log.gz": "a6b9c0053f0ba7cdd9106edb55c8b76f099885283285c85eb972a4619c224d08"
+  }
+}

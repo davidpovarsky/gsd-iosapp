@@ -218,10 +218,23 @@ struct TaskStoreQueueClearingTests {
         #expect(try await tasks.fetch(id: "a") == nil)
     }
 
-    @Test("an archive whose delete can't be queued with its clearing returns the task to active and keeps the rows")
+    @Test("an archive whose delete or clearing fails keeps the live task and all queue rows")
     func failedArchiveKeepsEverything() async throws {
-        let (store, queue, tasks) = try make(wrap: { FailingClearQueue($0) })
+        let db = try AppDatabase.inMemory()
+        let queue = GRDBSyncQueueRepository(db), tasks = GRDBTaskRepository(db)
+        let store = TaskStore(
+            repository: tasks, smartViewRepository: GRDBSmartViewRepository(db),
+            archiveRepository: GRDBArchiveRepository(db), trashRepository: GRDBTrashRepository(db),
+            defaults: UserDefaults(suiteName: "clear.\(UUID().uuidString)")!,
+            clock: { Date(timeIntervalSince1970: 1_800_000_000) }, syncQueue: queue)
         try await seed(tasks, queue)
+        try await db.writer.write { db in
+            try db.execute(sql: """
+                CREATE TRIGGER archive_clear_failure BEFORE DELETE ON syncQueue
+                WHEN OLD.taskId = 'a' AND OLD.operation != 'delete'
+                BEGIN SELECT RAISE(ABORT, 'synthetic archive clear failure'); END
+                """)
+        }
         await #expect(throws: TaskStoreError.archiveNotRecorded) { try await store.archive(task("a")) }
         #expect(try await tasks.fetch(id: "a") != nil)
         #expect(Set(try await queue.all().filter { $0.taskId == "a" }.map(\.id)) == ["c-a", "u-a"])

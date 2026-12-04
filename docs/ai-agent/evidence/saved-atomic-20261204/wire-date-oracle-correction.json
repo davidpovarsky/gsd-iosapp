@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-04T08:28:38.648002+00:00",
+  "phase": "saved-atomic-red-v2",
+  "job": "job_ffc05be54905",
+  "actualProductTestsExecuted": true,
+  "result": "39 cases/10 functions, 83 issues. All stale-write and token regressions executed. One additional assertion compared Date values across different original decoders too strictly.",
+  "correction": "Only queue-payload oracle changed to original GSDJSON roundtrip of the exact authored expected Task. SQLite return identity, one clock read, original queue serializer and all other assertions remain unchanged.",
+  "authority": "GSDJSON.swift millisecond ISO-8601 codec and TaskRepository.swift135 comment on sub-millisecond Date differences.",
+  "oldTestSHA256": "76034da6cee3f38ab832bab23cb1e4ba0a5bb371b5342389cb9cccc87ac14181",
+  "newTestSHA256": "e544e6c2ddef2d71fc0a1d6fc61b47e374ab4629841c4faadb2f00ab471bda3a",
+  "originalLogSHA256": "98947f7b8a38e90afe3e9d7231fb6dc9d5d975fc9ffdce7cd5442a105f69611a"
+}
