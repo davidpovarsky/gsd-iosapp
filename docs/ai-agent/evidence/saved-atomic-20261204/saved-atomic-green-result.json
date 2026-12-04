@@ -1,0 +1,35 @@
+{
+  "startedAt": "2026-12-04T08:33:38.662839+00:00",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/GSDKit",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build",
+    "--cache-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.swiftpm-cache",
+    "--disable-automatic-resolution",
+    "--jobs",
+    "2",
+    "--filter",
+    "TaskStoreSavedAtomic|savingPreservesContextCancelsReminderAndQueuesPlacement|returnUsesLatestNotesAndReviewedPlacement|savingRejectsCompletedAndRunningTasksWithoutWrites|missingOrReturnedItemsAreNeverResurrectedByNotesOrReturn|undoOnlyAppliesToTheUnchangedSavedTransition|undoRejectsAnEditInTheSameClockTick|undoSnapshotUsesThePersistedTimestampPrecision"
+  ],
+  "phase": "Atomic Saved current rows and own committed Undo token;7originalregressions",
+  "baseGitSHA": "52cd5494c86d2d4a830cf3e5191f708411122fb7",
+  "verifiedSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "048ace15069e720e6edd0b34368a38ea080dfa12e30427dd622cd7589bdd2710",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "a8aec50374e6a7dfd904495a7d7b8aa6e318b039fb154a3cc56a005dcb4c1264",
+    "GSDKit/Tests/GSDStoreTests/SavedAtomicTestSupport.swift": "da79e7aa1a00e0af0791781f8aed6ddc16a9137b79b6871398b12abbd54c32b1",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSavedAtomicTests.swift": "e544e6c2ddef2d71fc0a1d6fc61b47e374ab4629841c4faadb2f00ab471bda3a",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSavedAtomicFailureTests.swift": "6059b2655f79edc9e82b3e7d09705a0a3b03243523a5049cc1722b5da87ade8f",
+    "GSDKit/Tests/GSDStoreTests/SavedTransitionTests.swift": "200810165b96de6b56619787d45dd4847c6273a400e2d5cb8a796791c4a66f5b",
+    "GSDKit/Package.swift": "2885cdd7290c19d11cf124521c3d8cb7a329fa3b5f341dff1e87ca3549af17ad",
+    "GSDKit/Package.resolved": "eefdfbcd29981fbb8288a4268c7804d6e2cfefe17aa874a1fb968c8de336254b"
+  },
+  "beforeDisk": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 342855596  88717504    80% 5087095 887175040    1%   /System/Volumes/Data\n",
+  "exitCode": 1,
+  "elapsedSeconds": 26.037053167,
+  "finishedAt": "2026-12-04T08:34:04.703896+00:00",
+  "logSHA256": "62b4fdc9d4d1f78c495d4a29251f26b2051a910f80b5681bc76f73bbfd1c7923"
+}

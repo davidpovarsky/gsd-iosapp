@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-04T08:23:58.425656+00:00",
+  "job": "job_df0d5f1070f8",
+  "phase": "saved-atomic-red",
+  "nativeProductTestsExecuted": false,
+  "diagnosis": "New fixture used wrong argument labels at two addSubtask call sites; original API is addSubtask(to:title:). Swift compile failed before any test executed.",
+  "change": "Only the two call labels corrected; no assertions or original product source changed.",
+  "oldTestSHA256": "824d26292afe5e738a12e6db131295f05f96ba4f51d52c7037d1f8ef9b9b2b7e",
+  "newTestSHA256": "76034da6cee3f38ab832bab23cb1e4ba0a5bb371b5342389cb9cccc87ac14181",
+  "initialLogSHA256": "66c0d2e5e2d5e6b9ecbc86d39abdc9625716ef9b7596699d3b5b444762c3305b"
+}

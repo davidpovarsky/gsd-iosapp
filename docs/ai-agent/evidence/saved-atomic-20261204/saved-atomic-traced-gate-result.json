@@ -1,0 +1,35 @@
+{
+  "startedAt": "2026-12-04T08:48:35.929473+00:00",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/GSDKit",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build",
+    "--cache-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.swiftpm-cache",
+    "--disable-automatic-resolution",
+    "--jobs",
+    "2",
+    "--filter",
+    "TaskStoreSavedAtomic|savingPreservesContextCancelsReminderAndQueuesPlacement|returnUsesLatestNotesAndReviewedPlacement|savingRejectsCompletedAndRunningTasksWithoutWrites|missingOrReturnedItemsAreNeverResurrectedByNotesOrReturn|undoOnlyAppliesToTheUnchangedSavedTransition|undoRejectsAnEditInTheSameClockTick|undoSnapshotUsesThePersistedTimestampPrecision"
+  ],
+  "phase": "Single approved same 46-case gate with test-only GRDB transaction tracing; product/assertions/parallel scheduling/retry/deadline unchanged",
+  "baseGitSHA": "52cd5494c86d2d4a830cf3e5191f708411122fb7",
+  "verifiedSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "048ace15069e720e6edd0b34368a38ea080dfa12e30427dd622cd7589bdd2710",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "a8aec50374e6a7dfd904495a7d7b8aa6e318b039fb154a3cc56a005dcb4c1264",
+    "GSDKit/Tests/GSDStoreTests/SavedAtomicTestSupport.swift": "f5d1fd5837c65ff144d4c3d66268ba985f0a259665404fea92d1323a52ba9e6c",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSavedAtomicTests.swift": "0d3a65c78f2520970de510c4e3ad577cc07689af40e8a1d67304e8eb042adbf3",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSavedAtomicFailureTests.swift": "6059b2655f79edc9e82b3e7d09705a0a3b03243523a5049cc1722b5da87ade8f",
+    "GSDKit/Tests/GSDStoreTests/SavedTransitionTests.swift": "200810165b96de6b56619787d45dd4847c6273a400e2d5cb8a796791c4a66f5b",
+    "GSDKit/Package.swift": "2885cdd7290c19d11cf124521c3d8cb7a329fa3b5f341dff1e87ca3549af17ad",
+    "GSDKit/Package.resolved": "eefdfbcd29981fbb8288a4268c7804d6e2cfefe17aa874a1fb968c8de336254b"
+  },
+  "beforeDisk": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 345677552  85895548    81% 5150990 858955480    1%   /System/Volumes/Data\n",
+  "exitCode": 0,
+  "elapsedSeconds": 6.203353165999999,
+  "finishedAt": "2026-12-04T08:48:42.136578+00:00",
+  "logSHA256": "05aba8491503cab4abb25323e87e1601f788e9d07028a7be57f4ca1fac80a076"
+}

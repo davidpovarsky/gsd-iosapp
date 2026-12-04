@@ -81,6 +81,11 @@ public enum TaskStoreError: Error, LocalizedError, Equatable {
     }
 }
 
+/// Carries a transaction-current successful no-op without changing the repository contract.
+private enum SavedTransitionNoop: Error, Sendable {
+    case alreadySaved(Task)
+}
+
 /// The single mutation path and observable task snapshot for the UI. Bridges
 /// `TaskRepository.observeAll()` into `tasks`, and stamps `updatedAt` (via an
 /// injected clock) on every PRIMARY mutation — satisfying the §3.3 invariant at
@@ -246,21 +251,29 @@ public final class TaskStore {
 
     @discardableResult
     public func moveToSaved(_ task: Task) async throws -> Task {
-        guard var current = try await repository.fetch(id: task.id) else { throw TaskStoreError.savedItemUnavailable }
-        switch SavedPlacement.refusal(for: current) {
-        case .completed: throw TaskStoreError.completedTaskCannotBeSaved
-        case .timerRunning: throw TaskStoreError.stopTimerBeforeSaving
-        case nil: break
+        let mutationClock = clock
+        do {
+            let result = try await mutateCurrentTask(
+                id: task.id, includingTaskGraph: false, stampUpdatedAt: false
+            ) { current, _ in
+                switch SavedPlacement.refusal(for: current) {
+                case .completed: throw TaskStoreError.completedTaskCannotBeSaved
+                case .timerRunning: throw TaskStoreError.stopTimerBeforeSaving
+                case nil: break
+                }
+                if current.isSaved { throw SavedTransitionNoop.alreadySaved(current) }
+                var updated = current
+                let now = mutationClock()
+                updated.savedAt = now
+                updated.updatedAt = now
+                return updated
+            }
+            guard let saved = result else { throw TaskStoreError.savedItemUnavailable }
+            await reminders.cancel(taskID: saved.id)
+            return saved
+        } catch SavedTransitionNoop.alreadySaved(let current) {
+            return current
         }
-        if current.isSaved { return current }
-        let now = clock()
-        current.savedAt = now
-        current.updatedAt = now
-        try await upsertEnqueued(current, op: .update)
-        // SQLite normalizes fractional dates; Undo must compare the committed snapshot.
-        let saved = try await repository.fetch(id: current.id) ?? current
-        await reminders.cancel(taskID: current.id)
-        return saved
     }
 
     public func updateSavedNotes(id: String, notes: String) async throws {
@@ -277,29 +290,31 @@ public final class TaskStore {
     }
 
     public func returnToMatrix(id: String, quadrant: Quadrant, dueDate: Date?) async throws {
-        guard var current = try await repository.fetch(id: id), current.isSaved else {
-            throw TaskStoreError.savedItemUnavailable
+        let result = try await mutateCurrentTask(id: id, includingTaskGraph: false) { current, _ in
+            guard current.isSaved else { throw TaskStoreError.savedItemUnavailable }
+            var updated = current
+            updated.savedAt = nil
+            updated.urgent = quadrant.isUrgent
+            updated.important = quadrant.isImportant
+            updated.dueDate = dueDate
+            updated.notificationSent = false
+            updated.lastNotificationAt = nil
+            updated.snoozedUntil = nil
+            return updated
         }
-        current.savedAt = nil
-        current.urgent = quadrant.isUrgent
-        current.important = quadrant.isImportant
-        current.dueDate = dueDate
-        current.notificationSent = false
-        current.lastNotificationAt = nil
-        current.snoozedUntil = nil
-        current.updatedAt = clock()
-        try await upsertEnqueued(current, op: .update)
-        await refreshReminder(current)
+        guard let returned = result else { throw TaskStoreError.savedItemUnavailable }
+        await refreshReminder(returned)
     }
 
     public func undoMoveToSaved(_ saved: Task) async throws {
-        guard var current = try await repository.fetch(id: saved.id), current.isSaved, current == saved else {
-            throw TaskStoreError.savedItemUnavailable
+        let result = try await mutateCurrentTask(id: saved.id, includingTaskGraph: false) { current, _ in
+            guard current.isSaved, current == saved else { throw TaskStoreError.savedItemUnavailable }
+            var updated = current
+            updated.savedAt = nil
+            return updated
         }
-        current.savedAt = nil
-        current.updatedAt = clock()
-        try await upsertEnqueued(current, op: .update)
-        await refreshReminder(current)
+        guard let restored = result else { throw TaskStoreError.savedItemUnavailable }
+        await refreshReminder(restored)
     }
 
     // MARK: Mutations (all stamp updatedAt via the injected clock)
@@ -664,10 +679,11 @@ public final class TaskStore {
         }
     }
 
+    @discardableResult
     private func mutateCurrentTask(
         id: String, includingTaskGraph: Bool, stampUpdatedAt: Bool = true,
         transform: @Sendable (Task, [Task]) throws -> Task?
-    ) async throws {
+    ) async throws -> Task? {
         // Coordinate with this store's queued writes/imports; the repository transaction
         // also protects independent stores/connections using the same SQLite database.
         await beginQueuedMutation()
@@ -690,6 +706,7 @@ public final class TaskStore {
             }
         )
         if result?.enqueued == true { onMutation?() }
+        return result?.task
     }
 
     /// Shared write path: stamp `updatedAt` and upsert. (Subtask/dependency edits do

@@ -877,3 +877,12 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - Actual GRDB regression: current1000 rejection without effects, stale caller,999-to1000 acceptance, error priority, stop nil/empty/visible-note behavior. Repository, TimeTracking, UI and Saved transition methods stay unchanged.
 
 - Completed: clean original RED one failing / six passing cases, four assertions; GREEN four functions / seven cases PASS. Three-line guard uses current persisted history and existing error ordering. Initial fixture-only compile error is preserved separately and excluded from product RED. Exact native commands, source transfer and logs: docs/ai-agent/evidence/time-entry-limit-20261204. Saved-transition concurrency remains OPEN.
+
+## Atomic Saved transitions — 2026-12-04
+
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-saved-atomic-20261204 from52cd549. Live Heartbeat, Asana, Git and process ownership refreshed08:12:23 UTC; exact scope coordinated with parent.
+- Only shipped moveToSaved/returnToMatrix/undoMoveToSaved, private helper return and same-transaction committed-row return from existing repository seam. Preserve public protocol, original errors/no-op/equality, queue payload/generation and bounded retry.
+- Prove actual stale races and Undo token corruption RED, normalized snapshot precision, alreadySaved/no-write, deletion refusal, timer interaction, queue rollback and once-only effects. No UI/saveEdits/updateSavedNotes or notification-order redesign.
+
+- Scoped atomic correctness completed: clean original RED 33 failed / 6 passed; first candidate full gate remains FAIL at 45/46 with explicit bounded SQLITE_BUSY; unchanged isolated diagnostic3/3 PASS; one test-only traced follow-up17 functions/46 cases PASS. Product, assertions, parallel callers and retry policy unchanged across candidate phases. Trace measures successful recovery after a95.258ms writer interval, without attributing the earlier untraced failure.
+- Preserve all distinct raw logs and sources under docs/ai-agent/evidence/saved-atomic-20261204. Explicit bounded contention, general load acceptance, cross-store async reminder ordering and UI/release remain OPEN. No timeout increase or repeated run-until-pass.

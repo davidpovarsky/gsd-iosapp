@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-04T08:47:46.577862+00:00",
+  "scope": "Only test-level statement/profile tracing on competing-save fixture writer connections; original parallel calls/assertions/suite scheduling/retry/deadline unchanged",
+  "changed": {
+    "GSDKit/Tests/GSDStoreTests/SavedAtomicTestSupport.swift": "f5d1fd5837c65ff144d4c3d66268ba985f0a259665404fea92d1323a52ba9e6c",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSavedAtomicTests.swift": "0d3a65c78f2520970de510c4e3ad577cc07689af40e8a1d67304e8eb042adbf3"
+  },
+  "productUnchanged": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "048ace15069e720e6edd0b34368a38ea080dfa12e30427dd622cd7589bdd2710",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "a8aec50374e6a7dfd904495a7d7b8aa6e318b039fb154a3cc56a005dcb4c1264"
+  },
+  "pretraceSourcesGzipped": true,
+  "allAssertionsUnchanged": true,
+  "note": "Observed timestamps are monotonic relative to trace construction; SQLite profile durations are engine estimates. No expanded SQL or synthetic content is logged."
+}

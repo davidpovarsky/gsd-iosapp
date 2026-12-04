@@ -1,0 +1,227 @@
+{
+  "at": "2026-12-04T08:49:45.486426+00:00",
+  "job": "job_01c5ca0951ef",
+  "phase": "saved-atomic-traced-gate",
+  "actualExit": 0,
+  "functions": 17,
+  "cases": 46,
+  "passedCases": 46,
+  "failedCases": 0,
+  "rawLogSHA256": "05aba8491503cab4abb25323e87e1601f788e9d07028a7be57f4ca1fac80a076",
+  "gzipSHA256": "81960cb7591a415742d919c0b8b246fc30f9151d41ea22a37ca63a652e775aae",
+  "resultSHA256": "d3fdefa129c13d4339bad5af8f6e813659735d2479dd157133de54c7f2421d0c",
+  "sourceSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "048ace15069e720e6edd0b34368a38ea080dfa12e30427dd622cd7589bdd2710",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "a8aec50374e6a7dfd904495a7d7b8aa6e318b039fb154a3cc56a005dcb4c1264",
+    "GSDKit/Tests/GSDStoreTests/SavedAtomicTestSupport.swift": "f5d1fd5837c65ff144d4c3d66268ba985f0a259665404fea92d1323a52ba9e6c",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSavedAtomicTests.swift": "0d3a65c78f2520970de510c4e3ad577cc07689af40e8a1d67304e8eb042adbf3",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSavedAtomicFailureTests.swift": "6059b2655f79edc9e82b3e7d09705a0a3b03243523a5049cc1722b5da87ade8f",
+    "GSDKit/Tests/GSDStoreTests/SavedTransitionTests.swift": "200810165b96de6b56619787d45dd4847c6273a400e2d5cb8a796791c4a66f5b",
+    "GSDKit/Package.swift": "2885cdd7290c19d11cf124521c3d8cb7a329fa3b5f341dff1e87ca3549af17ad",
+    "GSDKit/Package.resolved": "eefdfbcd29981fbb8288a4268c7804d6e2cfefe17aa874a1fb968c8de336254b"
+  },
+  "beginAttemptCountsPerWriter": {
+    "twoStoresOneWriter": {
+      "0": 2
+    },
+    "oneStore": {
+      "0": 2
+    },
+    "twoStoresSeparatePools": {
+      "0": 1,
+      "1": 3
+    }
+  },
+  "traces": {
+    "twoStoresOneWriter": [
+      {
+        "elapsedNanoseconds": 102291,
+        "kind": "statement",
+        "sql": "BEGIN IMMEDIATE TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 103583,
+        "kind": "profile",
+        "profileSeconds": 0,
+        "sql": "BEGIN IMMEDIATE TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 84880208,
+        "kind": "statement",
+        "sql": "COMMIT TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 84885708,
+        "kind": "profile",
+        "profileSeconds": 0,
+        "sql": "COMMIT TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 84906291,
+        "kind": "statement",
+        "sql": "BEGIN IMMEDIATE TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 84908208,
+        "kind": "profile",
+        "profileSeconds": 0,
+        "sql": "BEGIN IMMEDIATE TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 104176750,
+        "kind": "statement",
+        "sql": "ROLLBACK TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 104178916,
+        "kind": "profile",
+        "profileSeconds": 0,
+        "sql": "ROLLBACK TRANSACTION",
+        "writer": 0
+      }
+    ],
+    "oneStore": [
+      {
+        "elapsedNanoseconds": 2074542,
+        "kind": "statement",
+        "sql": "BEGIN IMMEDIATE TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 2079458,
+        "kind": "profile",
+        "profileSeconds": 0,
+        "sql": "BEGIN IMMEDIATE TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 116436333,
+        "kind": "statement",
+        "sql": "COMMIT TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 116441125,
+        "kind": "profile",
+        "profileSeconds": 0,
+        "sql": "COMMIT TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 116523750,
+        "kind": "statement",
+        "sql": "BEGIN IMMEDIATE TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 116525667,
+        "kind": "profile",
+        "profileSeconds": 0,
+        "sql": "BEGIN IMMEDIATE TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 130713917,
+        "kind": "statement",
+        "sql": "ROLLBACK TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 130715500,
+        "kind": "profile",
+        "profileSeconds": 0,
+        "sql": "ROLLBACK TRANSACTION",
+        "writer": 0
+      }
+    ],
+    "twoStoresSeparatePools": [
+      {
+        "elapsedNanoseconds": 2516167,
+        "kind": "statement",
+        "sql": "BEGIN IMMEDIATE TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 2521375,
+        "kind": "statement",
+        "sql": "BEGIN IMMEDIATE TRANSACTION",
+        "writer": 1
+      },
+      {
+        "elapsedNanoseconds": 2524042,
+        "kind": "profile",
+        "profileSeconds": 0,
+        "sql": "BEGIN IMMEDIATE TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 2528917,
+        "kind": "profile",
+        "profileSeconds": 0,
+        "sql": "BEGIN IMMEDIATE TRANSACTION",
+        "writer": 1
+      },
+      {
+        "elapsedNanoseconds": 92476584,
+        "kind": "statement",
+        "sql": "BEGIN IMMEDIATE TRANSACTION",
+        "writer": 1
+      },
+      {
+        "elapsedNanoseconds": 92481250,
+        "kind": "profile",
+        "profileSeconds": 0,
+        "sql": "BEGIN IMMEDIATE TRANSACTION",
+        "writer": 1
+      },
+      {
+        "elapsedNanoseconds": 97696000,
+        "kind": "statement",
+        "sql": "COMMIT TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 97773917,
+        "kind": "profile",
+        "profileSeconds": 0,
+        "sql": "COMMIT TRANSACTION",
+        "writer": 0
+      },
+      {
+        "elapsedNanoseconds": 243649834,
+        "kind": "statement",
+        "sql": "BEGIN IMMEDIATE TRANSACTION",
+        "writer": 1
+      },
+      {
+        "elapsedNanoseconds": 243660625,
+        "kind": "profile",
+        "profileSeconds": 0,
+        "sql": "BEGIN IMMEDIATE TRANSACTION",
+        "writer": 1
+      },
+      {
+        "elapsedNanoseconds": 244589792,
+        "kind": "statement",
+        "sql": "ROLLBACK TRANSACTION",
+        "writer": 1
+      },
+      {
+        "elapsedNanoseconds": 244593125,
+        "kind": "profile",
+        "profileSeconds": 0,
+        "sql": "ROLLBACK TRANSACTION",
+        "writer": 1
+      }
+    ]
+  },
+  "earlierFailedGateRemainsFail": true,
+  "note": "One approved instrumented gate only. Added observation may influence timing. It does not measure the preceding uninstrumented failure; no original lock-hold attribution is claimed."
+}

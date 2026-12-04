@@ -1,0 +1,26 @@
+{
+  "saved-atomic-red-v2": {
+    "exitCode": 1,
+    "rawLogSHA256": "98947f7b8a38e90afe3e9d7231fb6dc9d5d975fc9ffdce7cd5442a105f69611a",
+    "gzipSHA256": "6635b4e18eeff0ddcdbac2d0751f34a7db60629cb0439b3010be01bf3bb3129e",
+    "resultSHA256": "2e1b28f1028bafd906f4f04a5bb0fa5672a93a213c20b8efeb61de49d779f75f",
+    "originalBytes": 62420,
+    "distinctFailingCases": 33,
+    "issueLines": 83,
+    "summary": [
+      "\u2718 Test run with 10 tests in 2 suites failed after 0.501 seconds with 83 issues."
+    ]
+  },
+  "saved-atomic-red-v3": {
+    "exitCode": 1,
+    "rawLogSHA256": "115806f9f9fbd8af02808638583e4f575901ea9cec9f548e5658a0e8111326bd",
+    "gzipSHA256": "354f8a96e1777a5dcdc09a105f4208b56505f808ea1811055a4643843b57c3c6",
+    "resultSHA256": "f4e1c07a98fa25248e26bf3497d04909a8b6a30d707bd67adf52fb900054d6e8",
+    "originalBytes": 55618,
+    "distinctFailingCases": 33,
+    "issueLines": 82,
+    "summary": [
+      "\u2718 Test run with 10 tests in 2 suites failed after 0.586 seconds with 82 issues."
+    ]
+  }
+}
