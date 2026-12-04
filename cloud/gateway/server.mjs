@@ -29,6 +29,16 @@ for(const tool of catalog)if(tool.writes)tool.inputSchema={...tool.inputSchema,
 const byName = new Map(catalog.map(x=>[x.name,x]));
 if (byName.size !== 24) throw Error('Unexpected GSD Hanlin catalog shape');
 
+// The original Hanlin JSON Schema validator counts ordinary text in Unicode code points.
+const scalarTextArguments = new Set(['title','description','query','notes','tags']);
+function validArgumentStringLength(key,value,schema) {
+  const minimum=schema?.minLength||0, maximum=schema?.maxLength||10000;
+  if(!scalarTextArguments.has(key))return value.length>=minimum&&value.length<=maximum;
+  let length=0;
+  for(const _ of value)if(++length>maximum)return false;
+  return length>=minimum;
+}
+
 function filterValidArgs(schema,args) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) return false;
   if (Object.keys(args).some(k=>!(k in schema.properties))) return false;
@@ -37,7 +47,7 @@ function filterValidArgs(schema,args) {
     const def=schema.properties[k];
     if (!def) return false;
     if (def.type==='string') {
-      if(typeof v!=='string'||v.length<(def.minLength||0)||v.length>(def.maxLength||10000) ||
+      if(typeof v!=='string'||!validArgumentStringLength(k,v,def) ||
         (def.enum&&!def.enum.includes(v)))return false;
     } else if (def.type==='boolean') {
       if(typeof v!=='boolean')return false;
@@ -45,7 +55,7 @@ function filterValidArgs(schema,args) {
       if(!Number.isInteger(v)||v<(def.minimum??Number.MIN_SAFE_INTEGER)||v>(def.maximum??Number.MAX_SAFE_INTEGER))return false;
     } else if (def.type==='array') {
       if(!Array.isArray(v)||v.length>(def.maxItems||100)||!v.every(y=>
-        typeof y==='string'&&y.length>=(def.items?.minLength||0)&&y.length<=(def.items?.maxLength||10000)))return false;
+        typeof y==='string'&&validArgumentStringLength(k,y,def.items)))return false;
     } else return false;
   }
   return true;
@@ -433,6 +443,7 @@ export function createGateway({
     case 'add_subtask':{
       const row=await getRow(token,a.id);
       const subtasks=Array.isArray(row.subtasks)?[...row.subtasks]:[];
+      if(subtasks.length>=50)throw Object.assign(Error('A task can have at most 50 subtasks.'),{http:400});
       subtasks.push({id:localId(),title:a.title,completed:false});
       return updateRow(token,row,{subtasks});
     }
@@ -451,6 +462,8 @@ export function createGateway({
       if(spec.name==='add_dependency'){
         if(!data.some(t=>t.task_id===a.dependency_id))throw Error('Dependency not found in this account');
         if(dependencyWouldCycle(data,a.id,a.dependency_id))throw Error('Dependency would create a cycle');
+        if(!set.has(a.dependency_id)&&set.size>=50)
+          throw Object.assign(Error('A task can depend on at most 50 tasks.'),{http:400});
         set.add(a.dependency_id);
       }
       else set.delete(a.dependency_id);
@@ -473,7 +486,10 @@ export function createGateway({
           const row=await getRow(token,id);
           let changes={};
           if(spec.name==='bulk_complete'){await completeRow(token,row,true);completed.push(id);continue;}
-          if(spec.name==='bulk_add_tags')changes={tags:[...new Set([...(row.tags||[]),...a.tags])]};
+          if(spec.name==='bulk_add_tags'){
+            changes={tags:[...new Set([...(row.tags||[]),...a.tags])]};
+            if(changes.tags.length>20)throw Error('A task can have at most 20 tags.');
+          }
           if(spec.name==='bulk_move'){
             changes={
               urgent:['do_first','delegate'].includes(a.quadrant),
@@ -493,6 +509,7 @@ export function createGateway({
       if(saved(row))throw Error('Return this saved item to a quadrant before starting a timer');
       const entries=[...(row.time_entries||[])];
       if(entries.some(t=>t.endedAt===''))throw Error('A timer is already running');
+      if(entries.length>=1000)throw Object.assign(Error('A task can have at most 1000 time entries.'),{http:400});
       entries.push({id:localId(),startedAt:iso(),endedAt:'',minutes:0});
       await updateRow(token,row,{time_entries:entries});
       return {taskId:a.id,started:true};
@@ -506,7 +523,7 @@ export function createGateway({
       if(a.notes!==undefined)running.notes=a.notes;
       const milliseconds=entries.reduce((sum,t)=>sum+(t.endedAt
         ?Math.max(0,Date.parse(t.endedAt)-Date.parse(t.startedAt))
-        :(t.endedAt===undefined?(Number(t.minutes)||0)*60000:0)),0);
+        :((t.endedAt===undefined||t.endedAt===null)?(Number(t.minutes)||0)*60000:0)),0);
       const minutes=Math.floor(milliseconds/60000);
       await updateRow(token,row,{time_entries:entries,time_spent:minutes});
       return {taskId:a.id,stopped:true,totalMinutes:minutes};
