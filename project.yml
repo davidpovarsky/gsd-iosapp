@@ -231,6 +231,7 @@ targets:
           CODE_SIGN_IDENTITY: Apple Distribution
           PROVISIONING_PROFILE_SPECIFIER: GSD_Tasks_WATCH_AppStore_20261123
     dependencies:
+      - sdk: AppIntents.framework
       - package: GSDKit
         product: GSDModel
       - package: GSDKit
