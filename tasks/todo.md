@@ -886,3 +886,11 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 
 - Scoped atomic correctness completed: clean original RED 33 failed / 6 passed; first candidate full gate remains FAIL at 45/46 with explicit bounded SQLITE_BUSY; unchanged isolated diagnostic3/3 PASS; one test-only traced follow-up17 functions/46 cases PASS. Product, assertions, parallel callers and retry policy unchanged across candidate phases. Trace measures successful recovery after a95.258ms writer interval, without attributing the earlier untraced failure.
 - Preserve all distinct raw logs and sources under docs/ai-agent/evidence/saved-atomic-20261204. Explicit bounded contention, general load acceptance, cross-store async reminder ordering and UI/release remain OPEN. No timeout increase or repeated run-until-pass.
+
+## Atomic current-row snooze — 2026-12-04
+
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-snooze-current-row-20261204 from6950deb8. Exact Store-only scope approved after fresh ownership/caller/fixture audit.
+- Preserve original interval clamp and Saved/completed semantics; no missing-row resurrection or stale child overwrite. One timestamp and atomic outbox with postcommit effects. Repository, handlers, UI/Watch/general save/focus remain unchanged.
+- Focused actual GRDB RED/GREEN including original delete tombstone, advancing clock, queue/row abort and minimal original fixture substitutions. Prior Saved contention limitation remains open.
+
+- Completed Snooze: original RED13/14 failed with24 issues; candidate original-package GREEN15 functions/23 cases PASS. Real-deletion tombstone, child/Saved preservation, one-clock identity and bound queue/row abort with zero effects are proven. Repository unchanged; exact phases and minimal fixture substitutions are documented in docs/ai-agent/evidence/snooze-current-row-20261204. Prior Saved contention and cross-store reminder ordering limits remain open.

@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-04T09:09:31.226182+00:00",
+  "base": "6950deb8dda1570eeb7f17f10b38da5e7b8c8e95",
+  "testSHA256": {
+    "GSDKit/Tests/GSDStoreTests/TaskStoreSnoozeMutationTests.swift": "ba3352435733de355f47e68756f99fa0182adf2967bc1ccd167aca74e0b5194e",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreReminderHooksTests.swift": "bb20a0bb577cb26eb903eb623ac14360f6919c88de74f2ceb8cfa3ea7535c502",
+    "GSDKit/Tests/GSDStoreTests/ReminderActionHandlerTests.swift": "026738cffad3af71942789c1ff8d7b0ad4fb08e8d34bc83a9895956948749fdb"
+  },
+  "productionSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "048ace15069e720e6edd0b34368a38ea080dfa12e30427dd622cd7589bdd2710",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "a8aec50374e6a7dfd904495a7d7b8aa6e318b039fb154a3cc56a005dcb4c1264"
+  },
+  "fixtures": "Only three coordinated snooze fixtures use seeded data/original GRDB queue; unrelated RecordingQueue/LoggingQueue callers keep default behavior; outcome/time/queue-operation and background order assertions preserved."
+}

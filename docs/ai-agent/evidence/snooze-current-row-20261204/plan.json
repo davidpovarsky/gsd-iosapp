@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-04T09:07:30.701421+00:00",
+  "conversation": "conv-ffe07ff435bd42b8822960d4fe2aed3c",
+  "agent": "agent-e1f176b10cc642a8a92c90a69a5cdda8",
+  "branch": "fix/gsd-snooze-current-row-20261204",
+  "base": "6950deb8dda1570eeb7f17f10b38da5e7b8c8e95",
+  "productionScope": [
+    "TaskStore.snooze"
+  ],
+  "semantics": [
+    "Existing atomic current-row transaction and queue seam; Repository unchanged",
+    "One clock per committed transform shared by snoozedUntil,updatedAt and queued timestamp",
+    "Preserve min(preset.interval,maxSnoozeInterval), Saved/completed flags and all other fields",
+    "Missing row no-op with no clock/queue/callback/reminder",
+    "Postcommit reminder refresh once with returned persisted row",
+    "Explicit unsupported queue failure, no bypass"
+  ],
+  "approvedTestFixtures": [
+    "Seed original persisted task in snoozeReschedules",
+    "Snooze reminder action success uses real original same-writer queue",
+    "Only background snooze case uses original queue and records postcommit callback as write completion; unrelated fixtures unchanged"
+  ],
+  "tests": [
+    "Actual child/Saved/delete tombstone races in three store/writer modes",
+    "Missing row, advancing clock and unchanged-state action semantics",
+    "Actual bound queue/row abort rollback and no callbacks",
+    "Original clamp, Saved cancellation and reminder/background cases"
+  ],
+  "excluded": [
+    "Repository",
+    "ReminderActionHandler",
+    "BackgroundDatabaseWindow",
+    "UI",
+    "Watch",
+    "general save",
+    "setFocus",
+    "new return contract",
+    "retry policy"
+  ],
+  "remaining": [
+    "Saved original45/46 BUSY failure remains retained; no general load claim",
+    "Cross-store async reminder ordering and wrapper eligibility precheck race unchanged"
+  ],
+  "ownership": "Worker08:56 Heartbeat/Git/process and08:54 Asana; root09:05 fresh refresh authorized this exact scope; original e58 owner UI/Watch disjoint"
+}
