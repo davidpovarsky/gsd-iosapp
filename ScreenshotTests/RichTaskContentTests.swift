@@ -133,9 +133,9 @@ final class RichTaskContentTests: XCTestCase {
         var previousInputFrames: [CGRect] = []
         var inputStableSince: TimeInterval?
         let inputReady = XCTNSPredicateExpectation(
-            predicate: NSPredicate { object, _ in
-                guard ProcessInfo.processInfo.systemUptime < inputDeadline,
-                      let application = object as? XCUIApplication else { return false }
+            predicate: NSPredicate { [app] _, _ in
+                guard ProcessInfo.processInfo.systemUptime < inputDeadline else { return false }
+                let application = app
                 let keyboard = application.keyboards.firstMatch
                 let button = application.buttons[buttonIdentifier]
                 guard keyboard.exists, button.exists, button.isEnabled, button.isHittable else {
@@ -161,7 +161,7 @@ final class RichTaskContentTests: XCTestCase {
                 previousInputFrames = frames
                 inputStableSince = now
                 return false
-            }, object: app)
+            }, object: nil)
         XCTAssertEqual(XCTWaiter.wait(for: [inputReady], timeout: inputReadinessTimeout), .completed,
                        failureMessage)
     }
