@@ -1,0 +1,75 @@
+{
+  "time": "2026-12-04T11:51:13.410772+00:00",
+  "base": "af0d0078fca4ce5c8c6098ced47710458406a03b",
+  "branch": "fix/gsd-live-archive-atomic-20261204",
+  "status": "Original RED established; focused native GREEN40functions70cases; source peer clear, final commit binding pending",
+  "productSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "659257df4a9474385aab7fdfa67b7602ef7eaba15c3346c13d6242fb9267e309",
+    "GSDKit/Sources/GSDStore/ArchiveRepository.swift": "39571b38eaafa30e195a70357b1ca5eb280ebbc13d478ffd3301c7d856f5e631"
+  },
+  "unchangedSourceSHA256": {
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "5086c092e15008c67b3fbbe0d06113cba207c97d44d552231923402235e74f56",
+    "GSDKit/Sources/GSDStore/SyncQueueRepository.swift": "ca599a124b62c2a674290c3dba4b775bc1c9c174a663e1e02def0d805e0cdd2c",
+    "GSDKit/Sources/GSDStore/GSDJSON.swift": "4766a86079c40342b61f99575a71c25339277647071876ccfeef5f07db115f66"
+  },
+  "testResults": {
+    "red1": "compile-only fixture label error, zero tests",
+    "red2": {
+      "functions": 12,
+      "cases": 29,
+      "passed": 15,
+      "failed": 14,
+      "dataFailures": 13,
+      "newPolicyFailure": 1,
+      "issues": 43
+    },
+    "green1": {
+      "functions": 40,
+      "cases": 70,
+      "passed": 70,
+      "failed": 0,
+      "issues": 0
+    }
+  },
+  "sourceBindingSHA256": "526dc1a6e3a34f4967fcb7b6400831be792ab602eb4665b57d2f416a8a429960",
+  "nativeTerminalClosureSHA256": "872238fa078da1cdbeeeb5c06036299ba5e708068df9be8c52f9f3018211ac90",
+  "evidenceSHA256": {
+    "DESIGN.md": "309842071ea702f7cf9392ced403f0cc40fd3f2e24b91a849f7aaa4f1267c876",
+    "DESIGN_ADDENDUM.md": "cbc9d648817a5d85d1a148c97e609485460d68eb7e5736bf13a10af890b543e3",
+    "README.md": "ab53b209dd2e0a43abd19f42cefc67a82ae601f84c3f394931078203643956d0",
+    "allocation.json": "d3c1a6c3fd2039794419aa8ded783e1aee8c565d7e9643a69a1c0d43167f2342",
+    "candidate-green-summary.json": "b8fe26ad20aa0487ce4da212d1646ef1ae1372883e29e835521f77d0270c96fa",
+    "external-source-and-ownership-references.json": "2eb92ae0f1218d415a88f29968afb1def96c76e6e5d33477b35642d10d20eac6",
+    "gate-plan.json": "6045d724e7334d3c472c0e34c01b2f64dc26dd1ae18d6ce5760a32cfb6f197cf",
+    "green1-mac-preflight.json": "176ad8d09b6bb33d43c8a8c3f174a4d8f9be72bbac3ea4a1781dc5a3954b4711",
+    "gsd-live-archive-green1-20261204-result.json": "0ad504d7929b1e19a33b9e7a21a563b12a64740c5add07e2f5477e60a455e5f6",
+    "gsd-live-archive-green1-20261204-start.json": "dd5ab05a7f64f43631d775fdc46f019c3f97a0440c66c91c40a2f80b1a501916",
+    "gsd-live-archive-green1-20261204.log.gz": "3dc443b854b61c237463464037b847317a522399e910f5e5adf41d507d787df8",
+    "gsd-live-archive-red1-20261204-result.json": "6e9f8ea1e2ced3befabae7d04f3c94b3f220c56a9872bba278646d1385a77bb1",
+    "gsd-live-archive-red1-20261204-start.json": "15ee8d1ddfdf1707dbc8446be99941f6d13e04887874234a8ec763f32a0c29f7",
+    "gsd-live-archive-red1-20261204.log.gz": "8e6b06a7f8860c58b8399cd38388a8a1a573e25e6396cb3eaeb54865b8129710",
+    "gsd-live-archive-red2-20261204-result.json": "6ccbb55aa482349b81e000669b4e6012bf911b61011900c7d713971cc164e02b",
+    "gsd-live-archive-red2-20261204-start.json": "884ecb061e97df79f389d60b71c811f5d83392d50d4d389474af2ba3b130b8b4",
+    "gsd-live-archive-red2-20261204.log.gz": "a6b9c0053f0ba7cdd9106edb55c8b76f099885283285c85eb972a4619c224d08",
+    "native-runner.py": "37a4c9ccaad4fa1f116de10e3d030f2f07904b3560791989fd5c987dcf612447",
+    "native-source-binding.json": "526dc1a6e3a34f4967fcb7b6400831be792ab602eb4665b57d2f416a8a429960",
+    "native-terminal-closure.json": "872238fa078da1cdbeeeb5c06036299ba5e708068df9be8c52f9f3018211ac90",
+    "original-red-summary.json": "18dbcc213b45a9bb9b5d2e7f84f41b83a63c7517349a6dc40a3ef1477b9f4afb",
+    "product-edit-proof.json": "ec5e8a231ee0108171cf7451696e643f099905c134a129f2a21c69ed0f434650",
+    "red1-mac-preflight.json": "486774c0d34a73c4ba83bcae58489cf038ec9570db8a0a99ed497ba6d1f5daf5",
+    "red1-test-source/TaskStoreLiveArchiveAtomicTests.swift": "9f0f086cd32dff0ba7a3069264178cbd206cb8f3bcf8175ddce9067d27a805bf",
+    "red2-mac-preflight.json": "9c1752dbb05f4efb1d22635df0b13fd0fde337f5fa5f7d6d5e199035d5a8a5eb",
+    "test-adaptation-proof.json": "22565697b8a7957f88fcb54b7d2846add9833d2bc98bf40e4697807918ea5c3d"
+  },
+  "excluded": [
+    "backup/import/convenience/restore/eligibility policy changes",
+    "TaskRepository/SyncQueueRepository/GSDJSON/schema/retry changes",
+    "UI/native-owner/release/TestFlight/full load acceptance"
+  ],
+  "openLimits": [
+    "Auto-sweep eligibility remains external to the live command",
+    "Earlier Saved45/46 BUSY plus trace perturbation caveat remains open",
+    "Original archive busy policy can return an explicit contention error",
+    "Cross-store async reminder ordering remains outside scope"
+  ]
+}

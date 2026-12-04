@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-04T11:48:42.200251+00:00",
+  "testFunctions": 40,
+  "cases": 70,
+  "newCases": 49,
+  "originalOrAdaptedControls": 21,
+  "issues": 0,
+  "closed": {
+    "gsd-live-archive-green1-20261204-start.json": "dd5ab05a7f64f43631d775fdc46f019c3f97a0440c66c91c40a2f80b1a501916",
+    "gsd-live-archive-green1-20261204-result.json": "0ad504d7929b1e19a33b9e7a21a563b12a64740c5add07e2f5477e60a455e5f6",
+    "rawLogSHA256": "9e25fb44fada1dcd5a6ee81f4f280d8b871a9d76042f06fb3e98d063d0223087",
+    "gsd-live-archive-green1-20261204.log.gz": "3dc443b854b61c237463464037b847317a522399e910f5e5adf41d507d787df8"
+  },
+  "bindings": 158,
+  "nativeRuntimeSeconds": 0.517,
+  "noClientRetries": true,
+  "unchangedDeadline": true,
+  "concurrencyObservation": "Original external-fetch gate snapshot allowed an editor acknowledgement then lost its data. Candidate uses no external fetch, archives first, and the later editor returns false; both one-writer/two-pool cases report finished/accepted=false. This is scoped serializable outcome proof, not a simultaneous lock/load benchmark."
+}

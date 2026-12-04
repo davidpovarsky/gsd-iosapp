@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-04T11:42:54.905782+00:00",
+  "base": "af0d0078fca4ce5c8c6098ced47710458406a03b",
+  "onlyAdditiveArchiveMethodAndStoreArchive": true,
+  "reversePatchExact": true,
+  "productSHA256": {
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "659257df4a9474385aab7fdfa67b7602ef7eaba15c3346c13d6242fb9267e309",
+    "GSDKit/Sources/GSDStore/ArchiveRepository.swift": "39571b38eaafa30e195a70357b1ca5eb280ebbc13d478ffd3301c7d856f5e631"
+  },
+  "unchangedSHA256": {
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "5086c092e15008c67b3fbbe0d06113cba207c97d44d552231923402235e74f56",
+    "GSDKit/Sources/GSDStore/SyncQueueRepository.swift": "ca599a124b62c2a674290c3dba4b775bc1c9c174a663e1e02def0d805e0cdd2c",
+    "GSDKit/Sources/GSDStore/GSDJSON.swift": "4766a86079c40342b61f99575a71c25339277647071876ccfeef5f07db115f66"
+  },
+  "oldStoreSpan": "    /// Move a task into the archive (removed from active). Goes through the archive\n    /// repository's single-transaction move; the observers refresh `tasks`/`archivedTasks`.\n    /// Archiving also deletes the server copy, as web and Android do and product spec \u00a76.12 says\n    /// (parity B-43): the archive row lives on this device only, other devices drop the task, and\n    /// `restore` re-uploads it. Until 2026-10-13 archive was device-local, which left an archived\n    /// task active on every other client.\n    ///\n    /// Unlike `delete`, the row moves BEFORE the delete is queued. The two are separate writes, and\n    /// the database can be suspended between them in the background. Moving first means a failure\n    /// can at worst leave an archived task whose server copy survives. Queuing first could leave a\n    /// delete pending for a task that is still live, and once it pushed, deletion reconcile would\n    /// remove that task with no archive or trash copy. If the queue write fails, the task goes\n    /// back to active and nothing changes on the server.\n    public func archive(_ task: Task) async throws {\n        do {\n            await beginQueuedMutation()\n            defer { finishQueuedMutation() }\n            try _Concurrency.Task<Never, Never>.checkCancellation()\n            let task = try await repository.fetch(id: task.id) ?? task\n            let generation = try await resolvedGeneration(for: task.id)\n            // Preserve the original move-before-delete order and one clock reading (B-47).\n            let archivedAt = clock()\n            try await archiveRepository.archive(task, at: archivedAt)\n            do {\n                guard try await enqueue(\n                    task.id, .delete, payload: task, at: archivedAt, clearingWrites: true,\n                    serverDatasetGeneration: generation) != nil else {\n                    throw TaskStoreError.archiveNotRecorded\n                }\n            } catch {\n                try? await archiveRepository.restore(id: task.id)\n                throw TaskStoreError.archiveNotRecorded\n            }\n        }\n        await reminders.cancel(taskID: task.id)   // an archived task must not fire a reminder\n    }\n\n"
+}

@@ -139,14 +139,18 @@ struct TaskStoreEnqueueTests {
     }
 
     @Test func archiveEnqueuesDeleteAndRestoreEnqueuesUpdate() async throws {
-        let q = RecordingQueue(); let store = try makeStore(q)
-        try await store.create(sample("a")); q.ops.removeAll()
+        let db = try AppDatabase.inMemory()
+        let q = GRDBSyncQueueRepository(db); let store = try makeStore(q, db: db)
+        try await store.create(sample("a"))
+        for item in try await q.all() { try await q.remove(id: item.id) }
         try await store.archive(sample("a"))
         // Archiving deletes the server copy, as on web and Android (parity B-43). The archive row
         // itself stays on this device.
-        #expect(q.ops.count == 1 && q.ops.contains { $0.taskId == "a" && $0.op == .delete })
-        q.ops.removeAll()
+        let archivedRows = try await q.all()
+        #expect(archivedRows.count == 1 && archivedRows.contains { $0.taskId == "a" && $0.operation == .delete })
+        for item in archivedRows { try await q.remove(id: item.id) }
         try await store.restore(sample("a"))
-        #expect(q.ops.count == 1 && q.ops.contains { $0.taskId == "a" && $0.op == .update })   // restore re-activates → push it
+        let restoredRows = try await q.all()
+        #expect(restoredRows.count == 1 && restoredRows.contains { $0.taskId == "a" && $0.operation == .update })   // restore re-activates → push it
     }
 }

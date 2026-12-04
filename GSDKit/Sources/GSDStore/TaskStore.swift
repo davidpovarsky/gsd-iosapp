@@ -54,8 +54,8 @@ public enum TaskStoreError: Error, LocalizedError, Equatable {
     /// pull resurrect the task (a deleted row is gone, so the next sync's seed cannot re-enqueue the
     /// lost delete). Surfaced so the user can retry, instead of a silent delete-then-resurrect.
     case deleteNotRecorded
-    /// An archive's server delete could not be queued. The task is put back to active when that
-    /// write succeeds, rather than left archived here with a server copy other devices keep showing.
+    /// An archive's server delete could not be queued. The whole archive transaction rolls back,
+    /// preserving the live task, any previous recovery row, and the original queue.
     case archiveNotRecorded
     case completedTaskCannotBeSaved
     case stopTimerBeforeSaving
@@ -982,41 +982,35 @@ public final class TaskStore {
 
     // MARK: Archive
 
-    /// Move a task into the archive (removed from active). Goes through the archive
-    /// repository's single-transaction move; the observers refresh `tasks`/`archivedTasks`.
-    /// Archiving also deletes the server copy, as web and Android do and product spec §6.12 says
-    /// (parity B-43): the archive row lives on this device only, other devices drop the task, and
-    /// `restore` re-uploads it. Until 2026-10-13 archive was device-local, which left an archived
-    /// task active on every other client.
-    ///
-    /// Unlike `delete`, the row moves BEFORE the delete is queued. The two are separate writes, and
-    /// the database can be suspended between them in the background. Moving first means a failure
-    /// can at worst leave an archived task whose server copy survives. Queuing first could leave a
-    /// delete pending for a task that is still live, and once it pushed, deletion reconcile would
-    /// remove that task with no archive or trash copy. If the queue write fails, the task goes
-    /// back to active and nothing changes on the server.
+    /// Move the transaction-current task into the archive and record its server delete
+    /// in the same write (B-43/B-47). The device-local archive and full delete payload
+    /// preserve that task together; a failed write leaves live/recovery/queue rows intact.
+    /// Missing live rows are no-ops. Explicit backup imports use archive(_:at:) separately.
     public func archive(_ task: Task) async throws {
+        let archived: Task?
         do {
             await beginQueuedMutation()
             defer { finishQueuedMutation() }
             try _Concurrency.Task<Never, Never>.checkCancellation()
-            let task = try await repository.fetch(id: task.id) ?? task
-            let generation = try await resolvedGeneration(for: task.id)
-            // Preserve the original move-before-delete order and one clock reading (B-47).
-            let archivedAt = clock()
-            try await archiveRepository.archive(task, at: archivedAt)
+            let mutationClock = clock
             do {
-                guard try await enqueue(
-                    task.id, .delete, payload: task, at: archivedAt, clearingWrites: true,
-                    serverDatasetGeneration: generation) != nil else {
-                    throw TaskStoreError.archiveNotRecorded
-                }
-            } catch {
-                try? await archiveRepository.restore(id: task.id)
+                archived = try await archiveRepository.archiveLiveTaskAndEnqueue(
+                    id: task.id, queue: syncQueue,
+                    makeArchive: { current, queued in
+                        let generation = try SyncQueueItem.resolvedServerDatasetGeneration(
+                            for: current.id, in: queued)
+                        let stamp = mutationClock()
+                        return (archivedAt: stamp, item: Self.makeQueueItem(
+                            current.id, .delete, payload: current, at: stamp,
+                            serverDatasetGeneration: generation))
+                    })
+            } catch AtomicArchiveMutationError.queueNotRecorded {
                 throw TaskStoreError.archiveNotRecorded
             }
         }
-        await reminders.cancel(taskID: task.id)   // an archived task must not fire a reminder
+        guard let archived else { return }
+        onMutation?()
+        await reminders.cancel(taskID: archived.id)
     }
 
     /// Restore an archived task to active, stamping `updatedAt` so it sorts fresh.
