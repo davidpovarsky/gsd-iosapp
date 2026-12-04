@@ -15,6 +15,7 @@
 		052F228DC3DF13B25763A8FA /* TaskShareText.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD40180D8547F48338624F7D /* TaskShareText.swift */; };
 		078572FF5D6D75D1FB0987F5 /* ShareScopePublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D468CCD53783F76D767ACDC /* ShareScopePublisher.swift */; };
 		07BCFBE87C111355CD21C930 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 635E2003B08A25BC163EE4DB /* InfoPlist.strings */; };
+		0AA3466BEC5D797F58DB9F22 /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C697729392877D5C8B50AC9 /* AppIntents.framework */; };
 		0CA7E6A6FEB1F27CAEB97085 /* SweepEntryLine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79545DD25D0A940D8EB9D945 /* SweepEntryLine.swift */; };
 		0E6081602B1BE91CA8756449 /* GSDTaskWorkspaceUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 521DEAF8257ADFDE36872D56 /* GSDTaskWorkspaceUITests.swift */; };
 		0E93D023C335817A371DBFF3 /* DemoSeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2C9EE64F35A42788D229B1E /* DemoSeed.swift */; };
@@ -286,6 +287,7 @@
 		1722C62916E4BD3A4B940F7C /* WatchModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchModel.swift; sourceTree = "<group>"; };
 		18D8BB8C39DEADCA05DC6DDE /* BackgroundRefresh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundRefresh.swift; sourceTree = "<group>"; };
 		19D26EFEBE9C0792638FBAFE /* GSDChatGPTCopy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSDChatGPTCopy.swift; sourceTree = "<group>"; };
+		1C697729392877D5C8B50AC9 /* AppIntents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppIntents.framework; path = System/Library/Frameworks/AppIntents.framework; sourceTree = SDKROOT; };
 		1E44544249232FE202E59EB0 /* GSD.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GSD.entitlements; sourceTree = "<group>"; };
 		1FA0D2F82C759037F6A2DD38 /* GSDWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSDWidgetBundle.swift; sourceTree = "<group>"; };
 		201AED667DF059BD3CEA6C01 /* ReminderResyncer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderResyncer.swift; sourceTree = "<group>"; };
@@ -464,6 +466,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0AA3466BEC5D797F58DB9F22 /* AppIntents.framework in Frameworks */,
 				32A2F1299F2A15FF3D699C1F /* GSDModel in Frameworks */,
 				F79BB4ACFBC3611C3437A5D8 /* GSDSnapshot in Frameworks */,
 			);
@@ -792,6 +795,14 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		AE86E42552100C281A81994A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				1C697729392877D5C8B50AC9 /* AppIntents.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		B04168E073460512D3FB1A61 /* Store */ = {
 			isa = PBXGroup;
 			children = (
@@ -823,6 +834,7 @@
 				768ECED25F45702267520064 /* WatchShared */,
 				57D4453528321EB8F831A0DA /* WatchWidgets */,
 				1EB3D99838DFC3431761508F /* Widgets */,
+				AE86E42552100C281A81994A /* Frameworks */,
 				A8F4EE28B10703F63C52EDE9 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -1972,7 +1984,7 @@
 			repositoryURL = "https://github.com/davidpovarsky/task-visualization-kit.git";
 			requirement = {
 				kind = revision;
-				revision = e11b142e561158e9a8a6e7693eb0d128772560ac;
+				revision = 402f7c1187fb9c9c3db26050c6a7272628e91a96;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
