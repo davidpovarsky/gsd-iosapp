@@ -506,6 +506,7 @@ export function createGateway({
       if(saved(row))throw Error('Return this saved item to a quadrant before starting a timer');
       const entries=[...(row.time_entries||[])];
       if(entries.some(t=>t.endedAt===''))throw Error('A timer is already running');
+      if(entries.length>=1000)throw Object.assign(Error('A task can have at most 1000 time entries.'),{http:400});
       entries.push({id:localId(),startedAt:iso(),endedAt:'',minutes:0});
       await updateRow(token,row,{time_entries:entries});
       return {taskId:a.id,started:true};
