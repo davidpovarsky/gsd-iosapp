@@ -1,0 +1,30 @@
+{
+  "red": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_a4f003e9050a46f78d80a088c2f8c31d/script.py"
+    ],
+    "output": "{\"at\": \"2026-12-04T09:34:21.051342+00:00\", \"processes\": [], \"disk\": \"Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\\n/dev/disk2s5   482797652 353049060  77475464    83% 5378139 774754640    1%   /System/Volumes/Data\\n\"}",
+    "duration": 0.7,
+    "returncode": 0
+  },
+  "green": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_10abe9be95574d93bac3e5df398021ab/script.py"
+    ],
+    "output": "{\"at\": \"2026-12-04T09:36:58.893802+00:00\", \"processes\": [], \"disk\": \"Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\\n/dev/disk2s5   482797652 353066060  77458464    83% 5378224 774584640    1%   /System/Volumes/Data\\n\"}",
+    "duration": 0.18,
+    "returncode": 0
+  }
+}

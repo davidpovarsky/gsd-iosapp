@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-12-04T09:37:14.328446+00:00",
+  "command": [
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/GSDKit",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.build",
+    "--cache-path",
+    "/Users/m1/builds/gsd-dependency-ffe07f-20261204/.swiftpm-cache",
+    "--disable-automatic-resolution",
+    "--jobs",
+    "2",
+    "--filter",
+    "TaskStoreRepeatedDeleteTests|trashUsesOneClockReading|trashKeepsOtherTasksWrites|trashIsOneWrite|trashCancelsTheReminderOnlyAfterItCommits|trashKeepsAnEditThatLandedBeforeItsWrite"
+  ],
+  "phase": "Candidate repeated Trash GREEN; 10 functions / 14 cases including original affected gates",
+  "baseGitSHA": "7192e2a27a1d89421c7681267de2e11d54582f13",
+  "verifiedSHA256": {
+    "GSDKit/Tests/GSDStoreTests/TaskStoreRepeatedDeleteTests.swift": "1e423b11730c0e61f85b010eba47ed493197f28c3a446a079a52a60a559d23f2",
+    "GSDKit/Sources/GSDStore/TrashRepository.swift": "ed0748e4ec83fc99b1fc4b28ebc51919ee3d523bc3a80e1e84c51925f08ef597",
+    "GSDKit/Sources/GSDStore/TaskStore.swift": "105db40dbf9a305e79319f66d3056f1512f25d7aff4b5312d25d7633d704bdd3",
+    "GSDKit/Sources/GSDStore/TaskRepository.swift": "a8aec50374e6a7dfd904495a7d7b8aa6e318b039fb154a3cc56a005dcb4c1264",
+    "GSDKit/Sources/GSDStore/SyncQueueRepository.swift": "ca599a124b62c2a674290c3dba4b775bc1c9c174a663e1e02def0d805e0cdd2c",
+    "GSDKit/Tests/GSDStoreTests/SavedAtomicTestSupport.swift": "f5d1fd5837c65ff144d4c3d66268ba985f0a259665404fea92d1323a52ba9e6c",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreQueueClearingTests.swift": "acaa7b56625a2a3420c4e5e3fb191d9eb0116a311a455c1764f7e1738b56305b",
+    "GSDKit/Tests/GSDStoreTests/TaskStoreTrashTests.swift": "a2aafdd0826862dc3edce51e7a5e1b6fcd04f9495cbea34b377d18aad406b894",
+    "GSDKit/Package.swift": "2885cdd7290c19d11cf124521c3d8cb7a329fa3b5f341dff1e87ca3549af17ad",
+    "GSDKit/Package.resolved": "eefdfbcd29981fbb8288a4268c7804d6e2cfefe17aa874a1fb968c8de336254b"
+  },
+  "beforeDisk": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 353068996  77455528    83% 5378434 774555280    1%   /System/Volumes/Data\n"
+}
