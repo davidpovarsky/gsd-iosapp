@@ -148,3 +148,9 @@ archive, trash and schema digests to match the baseline. It performs no date Sav
 Its classification can report that either or both inputs failed. A passing
 diagnostic means the observation and Cancel/no-write checks completed; it does not
 establish Calendar acceptance or replace any assertion in the full workflow.
+
+## Completion control diagnostic
+
+A separate phone English diagnostic creates one ordinary task through the original editor, saves its due date through the shared date sheet, and captures an original read-only SQLite baseline. It records the global and same-ID inspector query counts, native enabled/hittable flags, target/app/TabBar frames, and the exact full-workflow viewport before asserting readiness. A second bounded readiness observation is retained before any completion tap.
+
+Only when those native readiness conditions pass does the diagnostic call the original completion button once, require its Reopen label, and verify the original task row plus update outbox. A readiness failure retains the measurements and performs no completion tap. There is no coordinate fallback, product change, or full Calendar acceptance claim; the existing full workflow and date-control diagnostic remain unchanged.

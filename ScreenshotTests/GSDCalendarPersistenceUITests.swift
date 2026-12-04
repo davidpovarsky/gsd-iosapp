@@ -216,6 +216,147 @@ final class GSDCalendarPersistenceUITests: XCTestCase {
         return ack
     }
 
+
+    // MARK: - Completion control diagnostic
+
+    /// Measures native readiness before one original completion action; not Calendar acceptance.
+    func testCalendarCompletionControlDiagnosticUsesOriginalTask() throws {
+        continueAfterFailure = false
+        try configure()
+        try require(family == "phone" && !hebrew, "This bounded diagnostic uses a fresh English phone.")
+        receipt["scope"] = "calendar_completion_control_diagnostic_original_store"
+        receipt["calendarAcceptanceEstablished"] = false
+        receipt["diagnosticComplete"] = false
+        receipt["diagnosticActions"] = []
+        try persist()
+        let app = XCUIApplication(bundleIdentifier: "com.itorah.gsd")
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        defer { app.terminate() }
+        do {
+            app.launch()
+            try openWorkspace(app)
+            try tapMode("table", in: app)
+            tasks = [try createTask("Calendar completion B \(String(UUID().uuidString.prefix(8)))", in: app)]
+            receipt["tasks"] = tasks.map(\.json)
+            try persist()
+            let task = tasks[0]
+            try changeDatePresence(true, action: app.buttons["task-workspace.date.\(task.id)"],
+                                   save: true, in: app)
+            let baseline = try diagnosticCheckpoint("completion-baseline")
+            try require(taskState(task.id, in: baseline)["dueDatePresent"] as? Bool == true &&
+                        taskState(task.id, in: baseline)["completed"] as? Bool == false,
+                        "The original SQLite baseline must contain the same incomplete dated task.")
+            try checked("ordinaryTaskAndDueBaselineCaptured")
+            try enterCalendar(app)
+            try selectTask(task, in: app)
+
+            let initial = try captureCompletionControl("completion-before-readiness", task: task, in: app)
+            try require(initial["globalQueryCount"] as? Int == 1 &&
+                        initial["inspectorQueryCount"] as? Int == 1 &&
+                        initial["scopedQueryCount"] as? Int == 1,
+                        "The actual global and same-ID inspector queries must each resolve one completion control.")
+            // Use the same global query as the full workflow after recording both scopes.
+            let completion = app.buttons["task-workspace.complete.\(task.id)"]
+            let ready = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "exists == true AND hittable == true AND enabled == true"),
+                object: completion)
+            receipt["completionReadinessWaitCompleted"] = XCTWaiter.wait(for: [ready], timeout: 5) == .completed
+            let settled = try captureCompletionControl("completion-after-readiness", task: task, in: app)
+            try checked("nativeCompletionReadinessMeasured")
+            let controls = settled["globalControls"] as? [[String: Any]] ?? []
+            let scoped = settled["scopedControls"] as? [[String: Any]] ?? []
+            let measured = controls.first ?? [:]
+            let scopedControl = scoped.first ?? [:]
+            try require(settled["globalQueryCount"] as? Int == 1 &&
+                        settled["inspectorQueryCount"] as? Int == 1 &&
+                        settled["scopedQueryCount"] as? Int == 1 &&
+                        measured["exists"] as? Bool == true && measured["enabled"] as? Bool == true &&
+                        measured["hittable"] as? Bool == true && measured["nonemptyFrame"] as? Bool == true &&
+                        measured["insideEffectiveViewport"] as? Bool == true &&
+                        measured["insideInspector"] as? Bool == true &&
+                        scopedControl["frame"] as? String == measured["frame"] as? String &&
+                        scopedControl["label"] as? String == measured["label"] as? String,
+                        "The measured original native completion readiness must pass before any tap.")
+            try require(completion.label == "Complete task",
+                        "The same original native action must initially offer completion.")
+            try recordDiagnosticAction("native_completion_button_tap")
+            completion.tap()
+            let changed = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "label == 'Reopen task'"), object: completion)
+            let changedInTime = XCTWaiter.wait(for: [changed], timeout: 10) == .completed
+            receipt["completionChangedWaitCompleted"] = changedInTime
+            _ = try captureCompletionControl("completion-after-native-tap", task: task, in: app)
+            try require(changedInTime, "The original completion action must publish the same task's completed state.")
+            let completed = try diagnosticCheckpoint("completion-completed")
+            try require(taskState(task.id, in: completed)["completed"] as? Bool == true,
+                        "The actual original task row and update outbox must confirm completion.")
+            try checked("nativeCompletionTapPublishesCanonicalState")
+            receipt["diagnosticComplete"] = true
+            receipt["finishedAt"] = Date().timeIntervalSince1970
+            receipt["passed"] = true
+            try persist()
+        } catch {
+            try? capture(app, "failure-calendar-completion-diagnostic")
+            receipt["failure"] = String(describing: error)
+            try persist()
+            XCTFail("Calendar completion diagnostic failed: \(error)")
+        }
+    }
+
+    private func captureCompletionControl(_ name: String, task: TaskIdentity,
+                                          in app: XCUIApplication) throws -> [String: Any] {
+        let identifier = "task-workspace.complete.\(task.id)"
+        let inspectorID = "task-workspace.timeline.detail.\(task.id)"
+        let global = app.buttons.matching(identifier: identifier).allElementsBoundByIndex
+        let inspectors = app.descendants(matching: .any).matching(identifier: inspectorID).allElementsBoundByIndex
+        let inspector = inspectors.first
+        let inspectorFrame = inspector?.exists == true ? inspector!.frame : .zero
+        let scoped = inspector?.exists == true
+            ? inspector!.buttons.matching(identifier: identifier).allElementsBoundByIndex : []
+        let viewport = visibleViewport(in: app)
+        let effective = viewport.insetBy(dx: 2, dy: 4)
+        let state: [String: Any] = [
+            "at": Date().timeIntervalSince1970,
+            "taskID": task.id, "targetIdentifier": identifier, "inspectorIdentifier": inspectorID,
+            "chosenActionQuery": "global_app_buttons_identifier",
+            "globalQueryCount": global.count, "inspectorQueryCount": inspectors.count,
+            "scopedQueryCount": scoped.count,
+            "appFrame": NSCoder.string(for: app.frame),
+            "visibleViewport": NSCoder.string(for: viewport),
+            "effectiveViewport": NSCoder.string(for: effective),
+            "inspectorFrame": NSCoder.string(for: inspectorFrame),
+            "tabBars": app.tabBars.allElementsBoundByIndex.map {
+                ["exists": $0.exists, "frame": NSCoder.string(for: $0.frame),
+                 "intersectsApp": $0.frame.intersects(app.frame)] as [String: Any]
+            },
+            "globalControls": global.map {
+                completionControlState($0, viewport: effective, inspector: inspectorFrame)
+            },
+            "scopedControls": scoped.map {
+                completionControlState($0, viewport: effective, inspector: inspectorFrame)
+            }
+        ]
+        receipt[name] = state
+        try persist()
+        try capture(app, name)
+        return state
+    }
+
+    private func completionControlState(_ control: XCUIElement, viewport: CGRect,
+                                        inspector: CGRect) -> [String: Any] {
+        let exists = control.exists
+        let frame = exists ? control.frame : .zero
+        return [
+            "at": Date().timeIntervalSince1970,
+            "identifier": control.identifier, "exists": exists,
+            "enabled": exists && control.isEnabled, "hittable": exists && control.isHittable,
+            "label": exists ? control.label : "<missing>",
+            "frame": NSCoder.string(for: frame), "nonemptyFrame": !frame.isEmpty,
+            "insideEffectiveViewport": viewport.contains(frame),
+            "insideInspector": inspector.contains(frame)
+        ]
+    }
+
     private func configure() throws {
         let environment = ProcessInfo.processInfo.environment
         guard environment["GSD_SYSTEM_SURFACE_FRESH_SIMULATOR"] == "1",
