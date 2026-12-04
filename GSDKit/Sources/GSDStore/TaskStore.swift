@@ -23,6 +23,12 @@ public enum SnoozePreset: Equatable, Sendable {
     }
 }
 
+/// Lifecycle of the task snapshot stream. A failed or stopped observer retains
+/// its last snapshot and can be explicitly restarted without mutating tasks.
+public enum TaskObservationState: Equatable, Sendable {
+    case idle, observing, stopped, failed
+}
+
 public struct BulkActionFailure: Equatable, Sendable {
     public let taskID: String
     public let message: String
@@ -131,6 +137,7 @@ public final class TaskStore {
     /// True once the task observer has delivered its first snapshot. Lets the UI tell
     /// "loaded, and empty" apart from "not loaded yet" — `tasks` starts empty either way.
     public private(set) var hasLoadedTasks = false
+    public private(set) var taskObservationState: TaskObservationState = .idle
     public private(set) var customViews: [SmartView] = []
     public private(set) var archivedTasks: [Task] = []
     public var matrixTasks: [Task] { tasks.filter { !$0.isSaved } }
@@ -201,6 +208,12 @@ public final class TaskStore {
         startArchiveObserver()
     }
 
+    /// Retry only the task snapshot stream. Active observation, including its
+    /// original bounded error backoff, makes this call a no-op.
+    public func retryTaskObservation() {
+        startTaskObserver()
+    }
+
     /// Observation streams retry on error (bounded): a transient I/O failure must not freeze
     /// the UI for the session (design 2026-06-10 Fix D). The failure counter resets on any
     /// successful emission; on final give-up the last good snapshot stays visible. Each
@@ -213,6 +226,8 @@ public final class TaskStore {
         let repository = self.repository
         observerTask = _Concurrency.Task { [weak self] in
             var failures = 0
+            var terminalState = TaskObservationState.stopped
+            defer { self?.finishTaskObservation(terminalState) }
             while !_Concurrency.Task.isCancelled && failures < Self.observerMaxConsecutiveFailures {
                 do {
                     for try await snapshot in repository.observeAll() {
@@ -227,7 +242,22 @@ public final class TaskStore {
                     try? await _Concurrency.Task.sleep(for: .seconds(1))
                 }
             }
+            if !_Concurrency.Task.isCancelled && failures >= Self.observerMaxConsecutiveFailures {
+                terminalState = .failed
+            }
         }
+        // A synchronous Observation callback may retry here. Install the active
+        // handle first, so that callback cannot start a second subscription.
+        taskObservationState = .observing
+    }
+
+    private func finishTaskObservation(_ terminalState: TaskObservationState) {
+        observerTask = nil
+        taskObservationState = terminalState
+        // Observation notifies before a property is written. A terminal-state
+        // callback can already have installed a replacement; retain its handle
+        // and restore its state after the older terminal publication unwinds.
+        if observerTask != nil { taskObservationState = .observing }
     }
     private func startSmartViewObserver() {
         guard smartViewObserverTask == nil else { return }
