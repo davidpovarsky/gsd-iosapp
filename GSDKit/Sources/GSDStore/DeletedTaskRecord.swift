@@ -38,6 +38,8 @@ struct DeletedTaskRecord: Codable, FetchableRecord, PersistableRecord {
     var focusDate: String? = nil
     var focusRank: Int? = nil
     var richContent: String? = nil
+    var plannedDate: Date? = nil
+    var plannedDateKnown: Bool = false
 }
 
 extension DeletedTaskRecord {
@@ -59,6 +61,7 @@ extension DeletedTaskRecord {
         savedAt = r.savedAt
         focusDate = r.focusDate; focusRank = r.focusRank
         richContent = r.richContent
+        plannedDate = r.plannedDate; plannedDateKnown = r.plannedDateKnown
     }
 
     /// Reconstruct the domain task (drops `deletedAt`, which is trash-only metadata).
@@ -72,7 +75,8 @@ extension DeletedTaskRecord {
                            notificationSent: notificationSent, lastNotificationAt: lastNotificationAt,
                            snoozedUntil: snoozedUntil, estimatedMinutes: estimatedMinutes,
                            timeSpent: timeSpent, timeEntries: timeEntries, savedAt: savedAt,
-                           focusDate: focusDate, focusRank: focusRank, richContent: richContent)
+                           focusDate: focusDate, focusRank: focusRank, richContent: richContent,
+                           plannedDate: plannedDate, plannedDateKnown: plannedDateKnown)
         return try r.toDomain()
     }
 }
