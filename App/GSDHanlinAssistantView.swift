@@ -15,7 +15,9 @@ struct GSDHanlinAssistantView: View {
     @State private var sendTask: _Concurrency.Task<Void, Never>?
     @State private var requestID: UUID?
     @State private var assistant: GSDHanlinAssistantState
-    @State private var loadedScope: GSDHanlinConversationScope?
+    @State private var admission = GSDHanlinConversationAdmission()
+    @State private var loadedAdmission: GSDHanlinConversationAdmission.Lease?
+    @State private var cancellationDrain: _Concurrency.Task<Void, Never>?
     @State private var restorationFailed = false
     private let taskStore: TaskStore
     let remoteBridge: GSDRemoteBridgeState?
@@ -23,7 +25,7 @@ struct GSDHanlinAssistantView: View {
     @State private var prompt = ""
     @FocusState private var promptFocused: Bool
     @State private var chartBreakdown = "quadrant"
-    @State private var expandedWorkspace: GSDWorkspaceSheet?
+    @State private var expandedWorkspace: GSDHanlinWorkspacePresentation?
     @State private var showModelSettings = false
     @State private var apiToken = ""
     @State private var providerCredential: GSDHanlinProviderCredential?
@@ -56,8 +58,8 @@ struct GSDHanlinAssistantView: View {
         #endif
     }
 
-    private var conversationScope: GSDHanlinConversationScope {
-        GSDHanlinConversationAdmission.scope(
+    private var conversationAdmission: GSDHanlinConversationAdmission.Lease? {
+        admission.lease(
             session: cloudSession, provider: provider,
             providerAccountID: provider == "ChatGPT"
                 ? (chatGPT.canUsePlan ? chatGPT.activeID : nil)
@@ -66,7 +68,8 @@ struct GSDHanlinAssistantView: View {
     }
 
     var body: some View {
-        let isCurrentConversation = loadedScope == conversationScope
+        let renderedAdmission = conversationAdmission
+        let isCurrentConversation = renderedAdmission != nil && loadedAdmission == renderedAdmission
         let visibleMessages = isCurrentConversation ? assistant.messages : []
         let approvalOwner = assistant
         let approvalID = isCurrentConversation ? approvalOwner.pendingApprovalID : nil
@@ -101,18 +104,20 @@ struct GSDHanlinAssistantView: View {
                             if isCurrentConversation, assistant.dashboard != nil {
                                 TimelineView(.everyMinute) { context in
                                     if let dashboard = assistant.dashboard(at: context.date) {
-                                        visualDashboard(dashboard)
+                                        visualDashboard(dashboard, admission: renderedAdmission)
                                     }
                                 }
                             }
                             if isCurrentConversation, let request = assistant.workspace {
                                 VStack(alignment: .leading, spacing: 8) {
-                                    GSDTaskWorkspaceView(store: taskStore, request: request)
+                                    GSDTaskWorkspaceView(store: taskStore, request: request, isActive: {
+                                        renderedAdmission != nil && conversationAdmission == renderedAdmission
+                                    })
                                         .id(request)
                                         .frame(height: 580)
                                         .clipShape(RoundedRectangle(cornerRadius: 16))
                                     Button("Expand task workspace", systemImage: "arrow.up.left.and.arrow.down.right") {
-                                        expandedWorkspace = .init(request: request)
+                                        openWorkspace(request, admission: renderedAdmission)
                                     }
                                     .accessibilityIdentifier("gsd.assistant.expand-workspace")
                                 }
@@ -141,7 +146,7 @@ struct GSDHanlinAssistantView: View {
                     }
                     .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("gsd.assistant.conversation")
-                    .onChange(of: loadedScope) { _, _ in
+                    .onChange(of: loadedAdmission) { _, _ in
                         if isCurrentConversation, let last = assistant.messages.last?.id {
                             proxy.scrollTo(last, anchor: .bottom)
                         }
@@ -183,7 +188,7 @@ struct GSDHanlinAssistantView: View {
                         (isPreparingRequest && isCurrentConversation && assistant.isConversationReady) {
                         Button {
                             guard assistant.isRunning ||
-                                (isPreparingRequest && loadedScope == conversationScope &&
+                                (isPreparingRequest && loadedAdmission == conversationAdmission &&
                                  assistant.isConversationReady) else { return }
                             cancelAssistantRequest()
                         } label: { Image(systemName: "stop.circle") }
@@ -207,8 +212,9 @@ struct GSDHanlinAssistantView: View {
                 ToolbarItem(placement: .topBarLeading) { Button("Close") { dismiss() } }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Task workspace", systemImage: "point.3.connected.trianglepath.dotted") {
-                        expandedWorkspace = .init()
+                        openWorkspace(admission: renderedAdmission)
                     }
+                    .disabled(renderedAdmission == nil)
                     .accessibilityIdentifier("gsd.assistant.workspace")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
@@ -219,6 +225,7 @@ struct GSDHanlinAssistantView: View {
                 }
             }
             .onAppear {
+                admission.connect(session: cloudSession) { invalidateAssistantConversation() }
                 loadProviderCredential()
                 if provider == "ChatGPT" ? !chatGPT.canUsePlan : modelID.isEmpty {
                     openModelSettings()
@@ -230,10 +237,12 @@ struct GSDHanlinAssistantView: View {
                     loadProviderCredential()
                 }
             }
-            .task(id: conversationScope) {
+            .task(id: conversationAdmission) {
                 await resetAssistantConversation()
             }
             .onDisappear {
+                // The expanded workspace continues to own this same live admission.
+                if expandedWorkspace == nil { admission.disconnect() }
                 cancelAssistantRequest()
                 chatGPT.cancelSignIn()
             }
@@ -242,7 +251,13 @@ struct GSDHanlinAssistantView: View {
                 dismiss()
             }
             .fullScreenCover(item: $expandedWorkspace) { sheet in
-                GSDTaskWorkspaceSheet(store: taskStore, request: sheet.request)
+                if conversationAdmission == sheet.admission {
+                    GSDTaskWorkspaceSheet(store: taskStore, request: sheet.request, isActive: {
+                        conversationAdmission == sheet.admission
+                    })
+                } else {
+                    ProgressView(String(localized: "Loading tasks…"))
+                }
             }
             .sheet(isPresented: $showModelSettings) { settings }
             .sheet(isPresented: $showRemoteBridgeSettings) {
@@ -252,7 +267,8 @@ struct GSDHanlinAssistantView: View {
                 "Allow the AI to modify your tasks?",
                 isPresented: Binding(
                     get: {
-                        !showModelSettings && !showRemoteBridgeSettings && approvalID != nil &&
+                        renderedAdmission != nil && conversationAdmission == renderedAdmission &&
+                            !showModelSettings && !showRemoteBridgeSettings && approvalID != nil &&
                             approvalOwner.pendingApprovalID == approvalID
                     },
                     set: { presented in
@@ -267,6 +283,8 @@ struct GSDHanlinAssistantView: View {
             ) {
                 if let approvalID {
                     Button("Allow change") {
+                        guard let renderedAdmission, conversationAdmission == renderedAdmission,
+                              loadedAdmission == renderedAdmission, assistant === approvalOwner else { return }
                         approvalOwner.resolveApproval(true, approvalID: approvalID)
                     }
                     .accessibilityIdentifier("gsd.assistant.allow-change")
@@ -284,7 +302,8 @@ struct GSDHanlinAssistantView: View {
     }
 
     @ViewBuilder
-    private func visualDashboard(_ summary: GSDHanlinDashboard) -> some View {
+    private func visualDashboard(_ summary: GSDHanlinDashboard,
+                                 admission renderedAdmission: GSDHanlinConversationAdmission.Lease?) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("GSD task dashboard").font(.headline)
             HStack {
@@ -309,9 +328,10 @@ struct GSDHanlinAssistantView: View {
                 HStack {
                     ForEach(summary.buckets(mode: chartBreakdown)) { bucket in
                         Button {
+                            guard let renderedAdmission, conversationAdmission == renderedAdmission else { return }
                             if let request = GSDHanlinDashboard.workspaceRequest(
                                 bucket: bucket.name, mode: chartBreakdown, tasks: taskStore.tasks) {
-                                expandedWorkspace = .init(request: request)
+                                openWorkspace(request, admission: renderedAdmission)
                             }
                         } label: {
                             HStack {
@@ -470,6 +490,21 @@ struct GSDHanlinAssistantView: View {
     }
 
     @MainActor
+    private func openWorkspace(_ request: GSDTaskWorkspaceRequest = .init(),
+                               admission expected: GSDHanlinConversationAdmission.Lease?) {
+        guard let expected, conversationAdmission == expected else { return }
+        expandedWorkspace = .init(admission: expected, request: request)
+    }
+
+    @MainActor
+    private func invalidateAssistantConversation() {
+        // Called synchronously by the original account's willSet observation, before a UI render.
+        loadedAdmission = nil
+        expandedWorkspace = nil
+        cancelAssistantRequest()
+    }
+
+    @MainActor
     @discardableResult
     private func cancelAssistantRequest() -> _Concurrency.Task<Void, Never> {
         // Revoke credential preparation before a delayed lookup can start an old request.
@@ -477,19 +512,26 @@ struct GSDHanlinAssistantView: View {
         sendTask?.cancel()
         sendTask = nil
         isPreparingRequest = false
-        return assistant.cancelCurrentRequest()
+        let previous = cancellationDrain
+        let current = assistant.cancelCurrentRequest()
+        let drain = _Concurrency.Task { @MainActor in
+            await previous?.value
+            await current.value
+        }
+        cancellationDrain = drain
+        return drain
     }
 
     @MainActor
     private func resetAssistantConversation() async {
-        let scope = conversationScope
-        if loadedScope == scope, assistant.isConversationReady { return }
+        let scope = conversationAdmission
+        if let scope, loadedAdmission == scope, assistant.isConversationReady { return }
         let previous = assistant
         let cancellation = cancelAssistantRequest()
         let resetID = UUID()
         requestID = resetID
         isPreparingRequest = true
-        loadedScope = nil
+        loadedAdmission = nil
         restorationFailed = false
         followsConversation = true
         conversationNearBottom = true
@@ -504,18 +546,18 @@ struct GSDHanlinAssistantView: View {
             }
         }
         await cancellation.value
-        guard requestID == resetID, assistant === previous,
-              conversationScope == scope, !Task.isCancelled else { return }
+        guard let scope, requestID == resetID, assistant === previous,
+              conversationAdmission == scope, !Task.isCancelled else { return }
         do {
-            let restored = try GSDHanlinAssistantState(store: taskStore, scope: scope)
+            let restored = try GSDHanlinAssistantState(store: taskStore, scope: scope.scope)
             assistant = restored
             await restored.restoreConversation()
             guard requestID == resetID, assistant === restored,
-                  conversationScope == scope, !Task.isCancelled else { return }
-            loadedScope = scope
+                  conversationAdmission == scope, !Task.isCancelled else { return }
+            loadedAdmission = scope
             restorationFailed = !restored.isConversationReady
         } catch {
-            guard requestID == resetID, conversationScope == scope else { return }
+            guard requestID == resetID, conversationAdmission == scope else { return }
             restorationFailed = true
             configurationError = String(localized: "The saved conversation could not be read. Its existing data has been preserved.")
         }
@@ -523,9 +565,9 @@ struct GSDHanlinAssistantView: View {
 
     private func send() {
         let text = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
-        let scope = conversationScope
-        guard !text.isEmpty, !assistant.isRunning, !isPreparingRequest,
-              loadedScope == scope, assistant.isConversationReady else { return }
+        let scope = conversationAdmission
+        guard let scope, !text.isEmpty, !assistant.isRunning, !isPreparingRequest,
+              loadedAdmission == scope, assistant.isConversationReady else { return }
         let id = UUID()
         requestID = id
         isPreparingRequest = true
@@ -551,14 +593,14 @@ struct GSDHanlinAssistantView: View {
                     let access = try await chatGPT.accessForInference()
                     try Task.checkCancellation()
                     guard requestID == id, assistant === sendingAssistant,
-                          loadedScope == scope, conversationScope == scope else { return }
+                          loadedAdmission == scope, conversationAdmission == scope else { return }
                     await sendingAssistant.send(text, modelID: access.modelID,
                         endpoint: "https://api.openai.com/v1/responses",
                         credential: access.token, provider: "ChatGPT")
                 } else {
                     try Task.checkCancellation()
                     guard requestID == id, assistant === sendingAssistant,
-                          loadedScope == scope, conversationScope == scope else { return }
+                          loadedAdmission == scope, conversationAdmission == scope else { return }
                     await sendingAssistant.send(text, modelID: selectedModel, endpoint: selectedEndpoint,
                                                 credential: selectedCredential, provider: selectedProvider)
                 }
@@ -566,7 +608,7 @@ struct GSDHanlinAssistantView: View {
                 if requestID == id, prompt.isEmpty { prompt = text }
             } catch {
                 guard requestID == id, assistant === sendingAssistant,
-                          loadedScope == scope, conversationScope == scope else { return }
+                          loadedAdmission == scope, conversationAdmission == scope else { return }
                 configurationError = String(format: String(localized: "ChatGPT access failed: %@"), GSDChatGPTCopy.error(error))
                 if prompt.isEmpty { prompt = text }
             }
