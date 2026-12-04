@@ -56,7 +56,7 @@ routerAdd("DELETE","/api/gsd/tasks/{id}",(e)=>{
       const prior=helper.find(tx,auth.id,kind,task.getString("task_id"));
       if(!prior||Date.parse(prior.getString("client_updated_at"))<Date.parse(stamp))
         helper.save(tx,auth.id,kind,task.getString("task_id"),
-          JSON.stringify(helper.domainTask(task.publicExport())),stamp,false);
+          JSON.stringify(helper.domainTask(JSON.parse(toString(task.marshalJSON())))),stamp,false);
     }
     tx.delete(task);
   });
