@@ -97,6 +97,27 @@ final class GSDHanlinLocalAdmissionTests: XCTestCase {
         XCTAssertEqual(fixture.gate.writeCount, writes)
         let replayQueue = try await fixture.queue.all()
         XCTAssertEqual(replayQueue, committedQueue)
+
+        let currentCatalog = try await host.catalog(for: fixture.contextA)
+        let wrongContext = try fixture.invocation(catalog: currentCatalog, alias: "update_task",
+            arguments: #"{"id":"editable","title":"Current phase edit"}"#, id: current.request.id,
+            session: .init(conversationID: UUID(), context: fixture.contextB))
+        let wrongReplay = try await host.execute(wrongContext, progress: { _ in })
+        XCTAssertEqual(wrongReplay.effectState, .notDispatched,
+                       "A receipt ID does not admit a different context to the current cache")
+        XCTAssertEqual(wrongReplay.context, fixture.contextB)
+        XCTAssertNotEqual(wrongReplay, accepted)
+        XCTAssertEqual(fixture.approvals.count, approvals)
+        XCTAssertEqual(fixture.gate.writeCount, writes)
+
+        await host.cancel(current.request.id)
+        let committedAfterCancel = try await host.execute(current, progress: { _ in })
+        XCTAssertEqual(committedAfterCancel, accepted,
+                       "Later cancellation must not relabel a truthful same-context committed receipt")
+        XCTAssertEqual(fixture.approvals.count, approvals)
+        XCTAssertEqual(fixture.gate.writeCount, writes)
+        let finalQueue = try await fixture.queue.all()
+        XCTAssertEqual(finalQueue, committedQueue)
     }
 
     func testLateSuccessfulAndFailedReadsCannotRefillAResetHostReceiptCache() async throws {
@@ -275,7 +296,7 @@ private final class LocalHostDatabaseFixture {
             id: invocationID, logicalToolID: tool.route.logicalToolID, aliasUsed: alias,
             descriptorRevision: tool.route.descriptorRevision, routingTableRevision: catalog.revision,
             arguments: try HanlinJSONValue.decodeCanonicalJSON(bytes), origin: .assistantModel,
-            idempotencyKey: invocationID.rawValue, deadline: Date().addingTimeInterval(30), limits: .init())
+            idempotencyKey: invocationID.rawValue, deadline: Date().addingTimeInterval(30), limits: try .init())
         return .init(request: request, session: overrideSession ?? session, runID: run, step: 0,
                      providerCallID: providerCallID, writeGuarantee: tool.writeGuarantee,
                      originalArgumentsJSON: bytes)
