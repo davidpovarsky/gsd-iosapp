@@ -110,6 +110,77 @@ final class GSDHanlinDashboardProjectionTests: XCTestCase {
         XCTAssertNil(reopened.pendingApproval)
     }
 
+
+    func testProjectionPreservesOriginalMetricSemanticsAndToolEncoding() throws {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let overdue = GSDModel.Task(id: "overdue", title: "Overdue", urgent: false, important: true,
+                                    createdAt: now, updatedAt: now, dueDate: now.addingTimeInterval(-1),
+                                    estimatedMinutes: 25)
+        let dueNow = GSDModel.Task(id: "due-now", title: "Due now", urgent: true, important: true,
+                                   createdAt: now, updatedAt: now, dueDate: now)
+        var completed = overdue
+        completed.id = "completed"
+        completed.completed = true
+        var saved = overdue
+        saved.id = "saved"
+        saved.savedAt = now
+        var completedSaved = saved
+        completedSaved.id = "completed-saved"
+        completedSaved.completed = true
+        let projection = GSDHanlinDashboard(
+            tasks: [overdue, dueNow, completed, saved, completedSaved], now: now)
+        XCTAssertEqual(projection.total, 5)
+        XCTAssertEqual(projection.open, 2)
+        XCTAssertEqual(projection.completed, 2)
+        XCTAssertEqual(projection.saved, 2)
+        XCTAssertEqual(projection.overdue, 1, "An exact due-date boundary is not overdue")
+        XCTAssertEqual(projection.estimatedOpenMinutes, 25)
+        XCTAssertEqual(projection.byQuadrant, [
+            Quadrant.notUrgentImportant.rawValue: 1,
+            Quadrant.urgentImportant.rawValue: 1
+        ])
+        let data = try JSONEncoder().encode(projection)
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        XCTAssertEqual(Set(object.keys), Set([
+            "total", "open", "completed", "overdue", "saved", "estimatedOpenMinutes", "byQuadrant"
+        ]), "The original get_dashboard JSON contract must remain unchanged")
+        let decoded = try JSONDecoder().decode(GSDHanlinDashboard.self, from: data)
+        XCTAssertEqual(decoded.buckets(mode: "status").map(\.value), [2, 2, 2])
+        XCTAssertEqual(decoded.byQuadrant, projection.byQuadrant)
+    }
+
+
+    func testBucketNavigationUsesCanonicalIDsAndKeepsDependencyContext() throws {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let prerequisite = GSDModel.Task(id: "saved-prerequisite", title: "Context", urgent: false,
+            important: true, createdAt: now, updatedAt: now, savedAt: now)
+        let open = GSDModel.Task(id: "open", title: "Open", urgent: true, important: true,
+            createdAt: now, updatedAt: now, dependencies: [prerequisite.id])
+        let completed = GSDModel.Task(id: "completed", title: "Completed", urgent: true, important: true,
+            completed: true, createdAt: now, updatedAt: now)
+        let rows = [prerequisite, open, completed]
+        let selected = try XCTUnwrap(GSDHanlinDashboard.workspaceRequest(
+            bucket: "Open", mode: "status", tasks: rows))
+        XCTAssertEqual(selected.presentation, .table)
+        XCTAssertEqual(selected.taskIDs, [open.id])
+        XCTAssertEqual(selected.visibleTasks(in: rows).map(\.id), [prerequisite.id, open.id])
+        XCTAssertEqual(GSDHanlinDashboard.workspaceRequest(
+            bucket: "Completed", mode: "status", tasks: rows)?.taskIDs, [completed.id])
+        XCTAssertEqual(GSDHanlinDashboard.workspaceRequest(
+            bucket: "Saved", mode: "status", tasks: rows)?.taskIDs, [prerequisite.id])
+        XCTAssertEqual(GSDHanlinDashboard.workspaceRequest(
+            bucket: Quadrant.urgentImportant.rawValue, mode: "quadrant", tasks: rows)?.taskIDs, [open.id])
+        var moved = open
+        moved.urgent = false
+        let current = [prerequisite, moved, completed]
+        let empty = try XCTUnwrap(GSDHanlinDashboard.workspaceRequest(
+            bucket: Quadrant.urgentImportant.rawValue, mode: "quadrant", tasks: current))
+        XCTAssertEqual(empty.taskIDs, [])
+        XCTAssertTrue(empty.visibleTasks(in: current).isEmpty, "An emptied bucket must not open every task")
+        XCTAssertNil(GSDHanlinDashboard.workspaceRequest(bucket: "Unavailable", mode: "status", tasks: rows))
+        XCTAssertNil(GSDHanlinDashboard.workspaceRequest(bucket: "Unavailable", mode: "quadrant", tasks: rows))
+    }
+
     private func fixture() throws -> TaskStore {
         let database = try AppDatabase.inMemory()
         return TaskStore(repository: GRDBTaskRepository(database),

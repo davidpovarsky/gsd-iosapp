@@ -16,7 +16,7 @@ public struct GSDHanlinMessage: Identifiable, Codable, Equatable, Sendable {
 }
 
 /// Typed chart data from GSD's canonical get_dashboard tool.
-public struct GSDHanlinDashboard: Decodable, Sendable {
+public struct GSDHanlinDashboard: Codable, Sendable {
     public struct Bucket: Identifiable, Sendable {
         public let name: String
         public let value: Int
@@ -59,8 +59,15 @@ public final class GSDHanlinAssistantState {
     public private(set) var failure: (any Error)?
     public private(set) var pendingApproval: GSDHanlinWriteRequest?
     public private(set) var pendingApprovalID: UUID?
-    public private(set) var dashboard: GSDHanlinDashboard?
+    private var dashboardWasRequested = false
+    public var dashboard: GSDHanlinDashboard? { dashboard(at: Date()) }
     public private(set) var workspace: GSDTaskWorkspaceRequest?
+
+    /// Store observation drives every chart update; provider output only requests the surface.
+    public func dashboard(at date: Date) -> GSDHanlinDashboard? {
+        guard dashboardWasRequested, store.hasLoadedTasks else { return nil }
+        return GSDHanlinDashboard(tasks: store.tasks, now: date)
+    }
 
     @ObservationIgnored private let store: TaskStore
     @ObservationIgnored private var bundle: GSDHanlinAgentBundle?
@@ -119,16 +126,21 @@ public final class GSDHanlinAssistantState {
             var restoredWorkspace: GSDTaskWorkspaceRequest?
             if let request = snapshot?.workspace {
                 let tasks = try await store.fetchAllTasks()
-                // Deleted or replaced task IDs never recreate a task or regain a prior grant.
-                restoredWorkspace = try? GSDTaskWorkspaceRequest.validated(
-                    presentation: request.presentation.rawValue, title: request.title,
-                    taskIDs: request.taskIDs, tasks: tasks)
+                // Keep surviving roots and the view's missing-task warning after a deletion.
+                // An entirely missing explicit selection still cannot regain a prior surface.
+                let existingIDs = Set(tasks.map(\.id))
+                if let roots = request.taskIDs, !roots.isEmpty,
+                   !roots.contains(where: existingIDs.contains) {
+                    restoredWorkspace = nil
+                } else {
+                    restoredWorkspace = request
+                }
             }
             try _Concurrency.Task<Never, Never>.checkCancellation()
             guard restorationID == id else { return }
             messages = snapshot?.messages ?? []
             workspace = restoredWorkspace
-            dashboard = nil
+            dashboardWasRequested = false
             errorMessage = nil
             failure = nil
             isConversationReady = true
@@ -307,8 +319,8 @@ public final class GSDHanlinAssistantState {
                     }
                     if !failed, name == "get_dashboard",
                        let data = jsonText.data(using: .utf8),
-                       let decoded = try? JSONDecoder().decode(GSDHanlinDashboard.self, from: data) {
-                        dashboard = decoded
+                       (try? JSONDecoder().decode(GSDHanlinDashboard.self, from: data)) != nil {
+                        dashboardWasRequested = true
                     }
                     messages.append(.init(role: .status,
                         text: (failed ? "Tool failed: " : "Tool completed: ") + name))
