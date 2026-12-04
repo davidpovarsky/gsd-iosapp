@@ -2,12 +2,14 @@ import SwiftUI
 import GSDModel
 import GSDStore
 import GSDHanlinAgent
+import HanlinHostContracts
 import TaskVisualizationKit
 
 /// Every view is a projection of the existing store; no card owns a second task value.
 struct GSDTaskWorkspaceView: View {
     let store: TaskStore
     var request = GSDTaskWorkspaceRequest()
+    var isActive: @MainActor () -> Bool = { true }
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(SessionStore.self) private var session
     @State private var editor: WorkspaceEditor?
@@ -15,12 +17,21 @@ struct GSDTaskWorkspaceView: View {
         store: GSDTaskWorkspacePresentationDefaults.store)
 
     var body: some View {
-        TaskWorkspaceView(
-            snapshot: snapshot,
-            initialPresentation: TaskWorkspacePresentation(rawValue: request.presentation.rawValue) ?? .graph,
-            presentationState: presentationSession.binding,
-            onAction: perform
-        )
+        let presentationAdmission = presentationSession.actionAdmission
+        let hostAdmission = isActive
+        let actionAdmission: @MainActor () -> Bool = {
+            hostAdmission() && presentationAdmission()
+        }
+        // The host keeps its connection lifetime; only the Kit's transient state is scoped.
+        ZStack {
+            TaskWorkspaceView(
+                snapshot: snapshot,
+                initialPresentation: TaskWorkspacePresentation(rawValue: request.presentation.rawValue) ?? .graph,
+                presentationState: presentationSession.binding,
+                onAction: { action in try await perform(action, isActive: actionAdmission) }
+            )
+            .id(presentationSession.presentationIdentity)
+        }
         .overlay {
             if !store.hasLoadedTasks {
                 ProgressView(String(localized: "Loading tasks…"))
@@ -29,12 +40,14 @@ struct GSDTaskWorkspaceView: View {
             }
         }
         .sheet(item: $editor) { target in
-            switch target {
-            case .task(let request):
-                TaskEditorView(request: request, compactPresenter: sizeClass == .compact)
-                    .environment(store)
-            case .saved(let target):
-                SavedEditorView(target: target).environment(store)
+            if isActive() {
+                switch target {
+                case .task(let request):
+                    TaskEditorView(request: request, compactPresenter: sizeClass == .compact)
+                        .environment(store)
+                case .saved(let target):
+                    SavedEditorView(target: target).environment(store)
+                }
             }
         }
         .task(id: presentationConnection) {
@@ -99,13 +112,16 @@ struct GSDTaskWorkspaceView: View {
     }
 
     @MainActor
-    private func perform(_ action: TaskWorkspaceAction) async throws {
-        let commands = GSDTaskWorkspaceMutations(store: store)
+    private func perform(_ action: TaskWorkspaceAction,
+                         isActive: @escaping @MainActor () -> Bool) async throws {
+        guard isActive() else { throw HanlinHostError.staleContext }
+        let commands = GSDTaskWorkspaceMutations(store: store, isActive: isActive)
         switch action {
         case .openTask(let id):
             guard let task = try await store.fetchTask(id: id) else {
                 throw GSDTaskWorkspaceError.missingTask
             }
+            guard isActive() else { throw HanlinHostError.staleContext }
             editor = task.isSaved ? .saved(.returnToMatrix(task)) : .task(.edit(task))
         case .createTask:
             editor = .task(.new(.notUrgentImportant, prefill: nil))
@@ -157,11 +173,12 @@ struct GSDWorkspaceSheet: Identifiable {
 struct GSDTaskWorkspaceSheet: View {
     let store: TaskStore
     let request: GSDTaskWorkspaceRequest
+    var isActive: @MainActor () -> Bool = { true }
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
-            GSDTaskWorkspaceView(store: store, request: request)
+            GSDTaskWorkspaceView(store: store, request: request, isActive: isActive)
                 .navigationTitle(String(localized: "Task workspace"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {

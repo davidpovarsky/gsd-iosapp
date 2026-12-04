@@ -64,6 +64,14 @@ public actor GSDHanlinHost: HanlinHostIntegration {
     private let store: TaskStore
     private let writeAuthorizer: WriteAuthorizer
     private var activeContext: HanlinHostContext
+    private var localContextEpoch = UUID()
+    private struct LocalInvocationAdmission: Sendable {
+        let epoch: UUID
+        let context: HanlinHostContext
+        let invocationID: String
+    }
+    /// Only thrown at a proven boundary before this Host enters its first Store mutator.
+    private enum LocalAdmissionError: Error { case revoked }
     private var cancelled: Set<String> = []
     private var results: [String: HanlinHostExecutionResult] = [:]
     private var remoteReceipts: [String: GSDHanlinRemoteToolResult] = [:]
@@ -76,6 +84,7 @@ public actor GSDHanlinHost: HanlinHostIntegration {
     /// Invalidate old scene/account sessions rather than allowing an AI run to mutate
     /// data after an account switch.
     public func setContext(_ context: HanlinHostContext) {
+        localContextEpoch = UUID()
         activeContext = context
         results.removeAll()
         remoteReceipts.removeAll()
@@ -104,9 +113,20 @@ public actor GSDHanlinHost: HanlinHostIntegration {
     public func execute(_ invocation: HanlinHostInvocation,
                         progress: @escaping HanlinHostProgressHandler) async throws -> HanlinHostExecutionResult {
         let request = invocation.request
-        if let prior = results[request.id.rawValue] { return prior }
+        // Capture before validation/consent can suspend. A -> B -> identical A cannot revive it.
+        let admission = LocalInvocationAdmission(epoch: localContextEpoch,
+            context: invocation.session.context, invocationID: request.id.rawValue)
+        guard invocation.session.context == activeContext else {
+            return failed(invocation, "The tool or context is no longer valid", effect: .notDispatched)
+        }
+        if let prior = results[request.id.rawValue] {
+            guard prior.context == invocation.session.context else {
+                return failed(invocation, "The tool or context is no longer valid", effect: .notDispatched)
+            }
+            // A later cancellation cannot erase an already-committed receipt in this context.
+            return prior
+        }
         guard !cancelled.contains(request.id.rawValue),
-              invocation.session.context == activeContext,
               request.routingTableRevision == .init(1),
               invocation.expectedRevision == nil,
               let spec = GSDHanlinToolCatalog.specs.first(where: { $0.alias == request.aliasUsed }),
@@ -136,6 +156,10 @@ public actor GSDHanlinHost: HanlinHostIntegration {
         do {
             try Self.validateRichArguments(args, tool: spec.alias)
             try await validateRichState(args, tool: spec.alias)
+            try requireLocalAdmission(admission)
+        }
+        catch LocalAdmissionError.revoked {
+            return failed(invocation, "The tool or context is no longer valid", effect: .notDispatched)
         }
         catch { return failed(invocation, error.localizedDescription, effect: .notDispatched) }
 
@@ -145,17 +169,14 @@ public actor GSDHanlinHost: HanlinHostIntegration {
                 description: "\(spec.title): \(args.title ?? args.id ?? String(localized: "several tasks"))" + Self.richStateSummary(args, tool: spec.alias))
             // Explicit host consent, even if the provider/tool loop granted its own approval.
             let allowed = await writeAuthorizer(approval)
-            guard allowed, activeContext == invocation.session.context,
-                  !cancelled.contains(request.id.rawValue), !_Concurrency.Task<Never, Never>.isCancelled else {
+            guard allowed, localAdmissionIsCurrent(admission) else {
                 return failed(invocation, "The change was not approved", effect: .notDispatched)
             }
         }
 
         do {
-            try _Concurrency.Task<Never, Never>.checkCancellation()
-            guard activeContext == invocation.session.context,
-                  !cancelled.contains(request.id.rawValue) else { throw HanlinHostError.staleContext }
-            let json = try await perform(spec.alias, args)
+            try requireLocalAdmission(admission)
+            let json = try await perform(spec.alias, args, localAdmission: admission)
             // A completed DB commit must remain committed even if the caller stops
             // waiting. Never label a post-commit cancellation as rollback.
             let response = HanlinHostExecutionResult(
@@ -164,14 +185,16 @@ public actor GSDHanlinHost: HanlinHostIntegration {
                 effectState: spec.writes ? .confirmedCommitted : .confirmedNoEffect,
                 context: invocation.session.context,
                 reconciliationReference: spec.writes ? request.id.rawValue : nil)
-            results[request.id.rawValue] = response
+            if admission.epoch == localContextEpoch { results[request.id.rawValue] = response }
             return response
+        } catch LocalAdmissionError.revoked {
+            return failed(invocation, "The tool or context is no longer valid", effect: .notDispatched)
         } catch {
             // GSD bulk operations may partly succeed. Do not blindly retry a write.
             let response = failed(invocation, spec.writes
                 ? "Write outcome needs reconciliation before retry"
                 : "Task read failed", effect: spec.writes ? .uncertain : .confirmedNoEffect)
-            results[request.id.rawValue] = response
+            if admission.epoch == localContextEpoch { results[request.id.rawValue] = response }
             return response
         }
     }
@@ -252,7 +275,19 @@ public actor GSDHanlinHost: HanlinHostIntegration {
               reconciliationReference: effect == .uncertain ? invocation.request.id.rawValue : nil)
     }
 
-    private func perform(_ tool: String, _ a: GSDHanlinArguments) async throws -> String {
+    private func localAdmissionIsCurrent(_ admission: LocalInvocationAdmission) -> Bool {
+        admission.epoch == localContextEpoch && admission.context == activeContext
+            && !cancelled.contains(admission.invocationID) && !_Concurrency.Task<Never, Never>.isCancelled
+    }
+
+    private func requireLocalAdmission(_ admission: LocalInvocationAdmission?) throws {
+        // The remote entry keeps its original contract; this lease belongs only to local execute.
+        guard let admission else { return }
+        guard localAdmissionIsCurrent(admission) else { throw LocalAdmissionError.revoked }
+    }
+
+    private func perform(_ tool: String, _ a: GSDHanlinArguments,
+                         localAdmission: LocalInvocationAdmission? = nil) async throws -> String {
         switch tool {
         case "list_tasks":
             var tasks = try await store.fetchAllTasks()
@@ -281,17 +316,7 @@ public actor GSDHanlinHost: HanlinHostIntegration {
             return try Self.encode(GSDRichContent.catalog())
         case "get_dashboard":
             let tasks = try await store.fetchAllTasks()
-            let now = Date()
-            let open = tasks.filter { !$0.completed && !$0.isSaved }
-            let quadrantCounts = Dictionary(grouping: open, by: { $0.quadrant.rawValue })
-                .mapValues(\.count)
-            let summary = Dashboard(
-                total: tasks.count, open: open.count,
-                completed: tasks.filter(\.completed).count,
-                overdue: open.filter { ($0.dueDate ?? .distantFuture) < now }.count,
-                saved: tasks.filter(\.isSaved).count,
-                estimatedOpenMinutes: open.reduce(0) { $0 + ($1.estimatedMinutes ?? 0) },
-                byQuadrant: quadrantCounts)
+            let summary = GSDHanlinDashboard(tasks: tasks, now: Date())
             return try Self.encode(summary)
         case "list_tags":
             let tasks = try await store.fetchAllTasks()
@@ -318,6 +343,7 @@ public actor GSDHanlinHost: HanlinHostIntegration {
                 dueDate: try Self.date(a.dueAt),
                 tags: a.tags ?? [], estimatedMinutes: a.estimateMinutes)
             task = try Self.applyingRichArguments(a, to: task)
+            try requireLocalAdmission(localAdmission)
             try await store.create(task)
             return try Self.encode(task)
         case "update_task":
@@ -336,6 +362,7 @@ public actor GSDHanlinHost: HanlinHostIntegration {
             if let tags = a.tags { task.tags = tags }
             if let estimate = a.estimateMinutes { task.estimatedMinutes = estimate }
             task = try Self.applyingRichArguments(a, to: task)
+            try requireLocalAdmission(localAdmission)
             guard try await store.saveEdits(task, openedAs: original) else {
                 throw HanlinHostError.staleContext
             }
@@ -349,46 +376,56 @@ public actor GSDHanlinHost: HanlinHostIntegration {
             else if let source = a.source, let plainText = a.plainText {
                 edited = try GSDRichContent.replacing(task: original, source: source, plainText: plainText, resetState: a.resetState == true)
             } else { throw GSDRichContentError.invalidArguments }
+            try requireLocalAdmission(localAdmission)
             guard try await store.saveEdits(edited, openedAs: original) else { throw HanlinHostError.staleContext }
             return try Self.encode(try await store.fetchTask(id: id))
         case "set_completed":
             guard let id = a.id, let completed = a.completed,
                   let task = try await store.fetchTask(id: id) else { throw HanlinHostError.invalidArguments }
+            try requireLocalAdmission(localAdmission)
             if task.completed != completed { try await store.toggleComplete(task) }
             return try Self.encode(CompletionSummary(id: id, completed: completed))
         case "delete_task":
             guard let id = a.id, let task = try await store.fetchTask(id: id)
             else { throw HanlinHostError.invalidArguments }
+            try requireLocalAdmission(localAdmission)
             try await store.delete(task)
             return try Self.encode(["trashed": id])
         case "add_subtask":
             guard let id = a.id, let title = a.title, let task = try await store.fetchTask(id: id)
             else { throw HanlinHostError.invalidArguments }
+            try requireLocalAdmission(localAdmission)
             try await store.addSubtask(to: task, title: title)
             return try Self.encode(try await store.fetchTask(id: id))
         case "toggle_subtask":
             guard let id = a.id, let subtaskID = a.subtaskId, let task = try await store.fetchTask(id: id)
             else { throw HanlinHostError.invalidArguments }
+            try requireLocalAdmission(localAdmission)
             try await store.toggleSubtask(in: task, subtaskID: subtaskID)
             return try Self.encode(try await store.fetchTask(id: id))
         case "add_dependency":
             guard let id = a.id, let dependency = a.dependencyId, let task = try await store.fetchTask(id: id)
             else { throw HanlinHostError.invalidArguments }
+            try requireLocalAdmission(localAdmission)
             try await store.addDependency(dependency, to: task)
             return try Self.encode(try await store.fetchTask(id: id))
         case "remove_dependency":
             guard let id = a.id, let dependency = a.dependencyId, let task = try await store.fetchTask(id: id)
             else { throw HanlinHostError.invalidArguments }
+            try requireLocalAdmission(localAdmission)
             try await store.removeDependency(dependency, from: task)
             return try Self.encode(try await store.fetchTask(id: id))
         case "bulk_complete":
+            try requireLocalAdmission(localAdmission)
             let outcome = try await store.bulkComplete(ids: Set(a.ids ?? []))
             return try Self.encode(BulkSummary(outcome))
         case "bulk_add_tags":
+            try requireLocalAdmission(localAdmission)
             let outcome = try await store.bulkAddTags(ids: Set(a.ids ?? []), tags: a.tags ?? [])
             return try Self.encode(BulkSummary(outcome))
         case "bulk_move":
             guard let q = a.quadrant.flatMap(Self.quadrant) else { throw HanlinHostError.invalidArguments }
+            try requireLocalAdmission(localAdmission)
             let outcome = try await store.bulkMove(ids: Set(a.ids ?? []), to: q)
             return try Self.encode(BulkSummary(outcome))
         case "set_focus":
@@ -398,16 +435,19 @@ public actor GSDHanlinHost: HanlinHostIntegration {
             guard a.clear == true || (date != nil && rank != nil) else {
                 throw HanlinHostError.invalidArguments
             }
+            try requireLocalAdmission(localAdmission)
             try await store.setFocus(id: id, date: date, rank: rank)
             return try Self.encode(try await store.fetchTask(id: id))
         case "start_timer":
             guard let id = a.id, let task = try await store.fetchTask(id: id)
             else { throw HanlinHostError.invalidArguments }
+            try requireLocalAdmission(localAdmission)
             try await store.startTimer(task)
             return try Self.encode(["timerStarted": id])
         case "stop_timer":
             guard let id = a.id, let task = try await store.fetchTask(id: id)
             else { throw HanlinHostError.invalidArguments }
+            try requireLocalAdmission(localAdmission)
             try await store.stopTimer(task, notes: a.notes)
             return try Self.encode(["timerStopped": id])
         default: throw HanlinHostError.unknownTool
@@ -523,15 +563,6 @@ public actor GSDHanlinHost: HanlinHostIntegration {
     }
 
     private struct CompletionSummary: Encodable { let id: String; let completed: Bool }
-    private struct Dashboard: Encodable {
-        let total: Int
-        let open: Int
-        let completed: Int
-        let overdue: Int
-        let saved: Int
-        let estimatedOpenMinutes: Int
-        let byQuadrant: [String: Int]
-    }
     private struct ViewSummary: Encodable {
         let id: String
         let name: String
