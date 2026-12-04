@@ -21,6 +21,8 @@ function domainTask(row) {
   }
   // Empty is an explicit clear; an absent field remains unread for older clients.
   if(typeof row.rich_content==='string')out.richContent=row.rich_content;
+  if(Object.prototype.hasOwnProperty.call(row,'planned_date'))
+    out.plannedDate=plannedMillisFromWire(row.planned_date);
   if(row.focus_date&&row.focus_rank){out.focusDate=row.focus_date;out.focusRank=row.focus_rank;}
   return out;
 }
@@ -41,4 +43,50 @@ function save(app,owner,kind,id,payload,version,deleted,expected) {
   app.save(record);
   return record;
 }
-module.exports={domainTask,find,save};
+function representableMillis(value) {
+  if(typeof value!=='number'||!Number.isFinite(value))throw Error('Invalid planned date');
+  const date=new Date(value);
+  if(!Number.isFinite(date.getTime()))throw Error('Invalid planned date');
+  const text=date.toISOString();
+  if(text.length!==24||!/^\d{4}-/.test(text))throw Error('Invalid planned date');
+  return value;
+}
+function plannedMillisFromWire(value) {
+  if(value===null||value==='')return null;
+  if(typeof value!=='string'||
+    !/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})$/.test(value))
+    throw Error('Invalid planned date');
+  return representableMillis(Date.parse(value.replace(' ','T')));
+}
+function domainPlanning(task) {
+  if(!Object.prototype.hasOwnProperty.call(task,'plannedDate'))return {known:false};
+  return {known:true,value:task.plannedDate===null?null:representableMillis(task.plannedDate)};
+}
+function libraryPlanning(app,owner,kind,id) {
+  // An empty result means absence; actual query/decoding failures must abort the transaction.
+  const rows=app.findRecordsByFilter('gsd_library',
+    'owner={:owner} && kind={:kind} && entity_id={:id}','',1,0,{owner,kind,id});
+  if(!rows.length||rows[0].getBool('deleted'))return {known:false};
+  const task=JSON.parse(rows[0].getString('payload'));
+  if(!task||task.id!==id)throw Error('Invalid recovery task identity');
+  return domainPlanning(task);
+}
+function preserveLibraryPlanning(app,owner,kind,id,payload,active) {
+  const task=JSON.parse(payload);
+  if(domainPlanning(task).known)return payload;
+  let planning={known:false};
+  if(active&&active.collection().fields.getByName('planned_date'))
+    planning={known:true,value:plannedMillisFromWire(active.getString('planned_date'))};
+  if(!planning.known)planning=libraryPlanning(app,owner,kind,id);
+  if(!planning.known)planning=libraryPlanning(app,owner,kind==='archive'?'trash':'archive',id);
+  if(!planning.known)return payload;
+  task.plannedDate=planning.value;
+  return JSON.stringify(task);
+}
+function restorePlanning(app,owner,id,record) {
+  // Match the original native recovery preference; known clear stops fallback too.
+  let planning=libraryPlanning(app,owner,'trash',id);
+  if(!planning.known)planning=libraryPlanning(app,owner,'archive',id);
+  if(planning.known)record.set('planned_date',planning.value===null?'':new Date(planning.value).toISOString());
+}
+module.exports={domainTask,find,save,plannedMillisFromWire,domainPlanning,preserveLibraryPlanning,restorePlanning};
