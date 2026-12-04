@@ -832,3 +832,12 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 
 
 - Completed: original held-writer RED returned SQLite5; product retry GREEN passed 26 tests / 30 cases in five native suites. All calls use no test-client retry. Success and fresh graph/generation validation took three attempts, cancellation two, exhaustion four with no partial writes. Exact commands, hashes and raw logs in docs/ai-agent/evidence/dependency-busy-retry-20261204. Independent read-only review found no blocking defect.
+
+## Current-row subtask mutations — 2026-12-04
+
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-subtask-current-row-20261204 from 1a6ad83. Fresh Asana, Heartbeat, worktree and core-file status checked at 06:39–06:41 UTC.
+- Scope addSubtask, toggleSubtask and deleteSubtask using stable child IDs and the existing domain-neutral atomic task/outbox seam. Preserve unrelated current row content, avoid deleted-row resurrection and duplicate no-op writes.
+- Generate each new child ID once per action before the retryable transform. Move/reorder, UI, Hanlin host, schema and general upsert remain outside this patch.
+- Original native RED then focused GREEN on reserved Mac2 only after its resource check. Preserve raw failures and exact source proofs.
+
+- Native RED reproduced all 17 new cases (44 issues); GREEN passed 10 test functions / 23 cases, including six original affected methods. Only TaskStore product source changed, repository remains byte-identical. Full source hashes, raw logs and commands are under docs/ai-agent/evidence/subtask-current-row-20261204.

@@ -579,23 +579,31 @@ public final class TaskStore {
     // MARK: Subtasks (product spec §6.6)
 
     public func addSubtask(to task: Task, title: String) async throws {
-        var t = task
-        t.subtasks.append(Subtask(id: newID(), title: title, completed: false))
-        try await persist(t)
+        // Allocate once per action: a contention retry must append the same child.
+        let child = Subtask(id: newID(), title: title, completed: false)
+        try await mutateCurrentTask(id: task.id, includingTaskGraph: false) { current, _ in
+            var updated = current
+            updated.subtasks.append(child)
+            return updated
+        }
     }
 
     public func toggleSubtask(in task: Task, subtaskID: String) async throws {
-        var t = task
-        guard let index = t.subtasks.firstIndex(where: { $0.id == subtaskID }) else { return }
-        t.subtasks[index].completed.toggle()
-        try await persist(t)
+        try await mutateCurrentTask(id: task.id, includingTaskGraph: false) { current, _ in
+            guard let index = current.subtasks.firstIndex(where: { $0.id == subtaskID }) else { return nil }
+            var updated = current
+            updated.subtasks[index].completed.toggle()
+            return updated
+        }
     }
 
     public func deleteSubtask(in task: Task, subtaskID: String) async throws {
-        var t = task
-        guard t.subtasks.contains(where: { $0.id == subtaskID }) else { return }
-        t.subtasks.removeAll { $0.id == subtaskID }
-        try await persist(t)
+        try await mutateCurrentTask(id: task.id, includingTaskGraph: false) { current, _ in
+            guard current.subtasks.contains(where: { $0.id == subtaskID }) else { return nil }
+            var updated = current
+            updated.subtasks.removeAll { $0.id == subtaskID }
+            return updated
+        }
     }
 
     public func moveSubtask(in task: Task, fromOffsets: IndexSet, toOffset: Int) async throws {
@@ -619,7 +627,7 @@ public final class TaskStore {
     /// The original graph rejects self-reference, missing prerequisites and cycles.
     /// A removed target or already applied edge is a no-op.
     public func addDependency(_ dependencyID: String, to task: Task) async throws {
-        try await mutateDependencies(id: task.id, includingTaskGraph: true) { current, snapshot in
+        try await mutateCurrentTask(id: task.id, includingTaskGraph: true) { current, snapshot in
             try DependencyGraph(tasks: snapshot).validateAdd(dependency: dependencyID, to: current.id)
             guard !current.dependencies.contains(dependencyID) else { return nil }
             var updated = current
@@ -630,7 +638,7 @@ public final class TaskStore {
 
     /// Remove only this edge from the transaction-current row. A removed edge or task is a no-op.
     public func removeDependency(_ dependencyID: String, from task: Task) async throws {
-        try await mutateDependencies(id: task.id, includingTaskGraph: false) { current, _ in
+        try await mutateCurrentTask(id: task.id, includingTaskGraph: false) { current, _ in
             guard current.dependencies.contains(dependencyID) else { return nil }
             var updated = current
             updated.dependencies.removeAll { $0 == dependencyID }
@@ -638,7 +646,7 @@ public final class TaskStore {
         }
     }
 
-    private func mutateDependencies(
+    private func mutateCurrentTask(
         id: String, includingTaskGraph: Bool,
         transform: @Sendable (Task, [Task]) throws -> Task?
     ) async throws {
