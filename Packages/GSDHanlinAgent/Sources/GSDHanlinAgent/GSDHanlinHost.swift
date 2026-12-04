@@ -281,17 +281,7 @@ public actor GSDHanlinHost: HanlinHostIntegration {
             return try Self.encode(GSDRichContent.catalog())
         case "get_dashboard":
             let tasks = try await store.fetchAllTasks()
-            let now = Date()
-            let open = tasks.filter { !$0.completed && !$0.isSaved }
-            let quadrantCounts = Dictionary(grouping: open, by: { $0.quadrant.rawValue })
-                .mapValues(\.count)
-            let summary = Dashboard(
-                total: tasks.count, open: open.count,
-                completed: tasks.filter(\.completed).count,
-                overdue: open.filter { ($0.dueDate ?? .distantFuture) < now }.count,
-                saved: tasks.filter(\.isSaved).count,
-                estimatedOpenMinutes: open.reduce(0) { $0 + ($1.estimatedMinutes ?? 0) },
-                byQuadrant: quadrantCounts)
+            let summary = GSDHanlinDashboard(tasks: tasks, now: Date())
             return try Self.encode(summary)
         case "list_tags":
             let tasks = try await store.fetchAllTasks()
@@ -523,15 +513,6 @@ public actor GSDHanlinHost: HanlinHostIntegration {
     }
 
     private struct CompletionSummary: Encodable { let id: String; let completed: Bool }
-    private struct Dashboard: Encodable {
-        let total: Int
-        let open: Int
-        let completed: Int
-        let overdue: Int
-        let saved: Int
-        let estimatedOpenMinutes: Int
-        let byQuadrant: [String: Int]
-    }
     private struct ViewSummary: Encodable {
         let id: String
         let name: String

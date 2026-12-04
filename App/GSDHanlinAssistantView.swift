@@ -101,8 +101,12 @@ struct GSDHanlinAssistantView: View {
                                 }
                                 .id(entry.id)
                             }
-                            if isCurrentConversation, let dashboard = assistant.dashboard {
-                                visualDashboard(dashboard)
+                            if isCurrentConversation, assistant.dashboard != nil {
+                                TimelineView(.everyMinute) { context in
+                                    if let dashboard = assistant.dashboard(at: context.date) {
+                                        visualDashboard(dashboard)
+                                    }
+                                }
                             }
                             if isCurrentConversation, let request = assistant.workspace {
                                 VStack(alignment: .leading, spacing: 8) {
@@ -304,6 +308,27 @@ struct GSDHanlinAssistantView: View {
             .chartLegend(.hidden)
             .frame(height: 180)
             .accessibilityLabel("Interactive task metrics")
+            ScrollView(.horizontal) {
+                HStack {
+                    ForEach(summary.buckets(mode: chartBreakdown)) { bucket in
+                        Button {
+                            if let request = GSDHanlinDashboard.workspaceRequest(
+                                bucket: bucket.name, mode: chartBreakdown, tasks: taskStore.tasks) {
+                                expandedWorkspace = .init(request: request)
+                            }
+                        } label: {
+                            HStack {
+                                Text(AssistantCopy.bucket(bucket.name))
+                                Text(bucket.value, format: .number).monospacedDigit()
+                                Image(systemName: "arrow.up.right")
+                            }
+                        }
+                        .buttonStyle(.bordered)
+                        .accessibilityHint("Task workspace")
+                        .accessibilityIdentifier("gsd.assistant.dashboard.\(chartBreakdown).\(bucket.name)")
+                    }
+                }
+            }
             Text("\(summary.overdue) overdue · \(summary.estimatedOpenMinutes) estimated minutes remaining")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
