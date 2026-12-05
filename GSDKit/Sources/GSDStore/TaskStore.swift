@@ -161,6 +161,7 @@ public final class TaskStore {
     private let calendar: Calendar
     private let reminders: any ReminderScheduling
     private let syncQueue: any SyncQueueRepository
+    private let taskUndoScope = TaskUndoScope()
     // Stored var so @Observable tracks mutations; UserDefaults is the persistence backing.
     private var pinnedIDs: [String] = []
     /// Fired after every enqueue so the App can schedule a debounced push (5d). Not observed.
@@ -601,6 +602,192 @@ public final class TaskStore {
         if let successor = result.successor {
             if result.successorEnqueued { onMutation?() }
             await refreshReminder(successor)
+        }
+    }
+
+    /// Commit a visual intent through the original task engine. The receipt contains
+    /// transaction-current, storage-normalized snapshots, never the renderer's old copy.
+    /// No-op/missing targets return nil. Task/outbox failures roll back the entire action.
+    public func performUndoable(
+        _ action: UndoableTaskAction, taskID: String
+    ) async throws -> TaskMutationReceipt? {
+        let mutationClock = clock
+        let makeID = newID
+        let recurrenceCalendar = calendar
+        let ids = CompletionMutationIDs()
+        let scope = taskUndoScope
+        let result: TaskMutationCommit?
+        await beginQueuedMutation()
+        let scopeID = scope.current
+        do {
+            defer { finishQueuedMutation() }
+            try _Concurrency.Task<Never, Never>.checkCancellation()
+            result = try await repository.mutateTaskWithReceipt(
+                id: taskID, includingTaskGraph: action.requiresTaskGraph, queue: syncQueue,
+                transform: { current, snapshot in
+                    guard scope.matches(scopeID) else { return nil }
+                    var updated = current
+                    switch action {
+                    case .quadrant(let quadrant):
+                        guard current.quadrant != quadrant else { return nil }
+                        updated.urgent = quadrant.isUrgent
+                        updated.important = quadrant.isImportant
+                    case .dueDate(let date):
+                        guard current.dueDate != date else { return nil }
+                        updated.dueDate = date
+                    case .plannedDate(let date):
+                        guard current.plannedDate != date else { return nil }
+                        updated.plannedDate = date
+                    case .addDependency(let dependency):
+                        try DependencyGraph(tasks: snapshot).validateAdd(dependency: dependency, to: current.id)
+                        guard !current.dependencies.contains(dependency) else { return nil }
+                        guard current.dependencies.count < FieldLimits.maxDependencies else {
+                            throw ValidationError.tooManyDependencies
+                        }
+                        updated.dependencies.append(dependency)
+                    case .removeDependency(let dependency):
+                        guard current.dependencies.contains(dependency) else { return nil }
+                        updated.dependencies.removeAll { $0 == dependency }
+                    case .completed(let completed):
+                        guard current.completed != completed else { return nil }
+                        updated.completed = completed
+                    }
+                    let now = mutationClock()
+                    updated.updatedAt = now
+                    if case .completed = action {
+                        guard !current.isSaved else { throw TaskStoreError.savedItemRequiresReturn }
+                        updated.completedAt = updated.completed ? now : nil
+                    }
+                    try TaskValidator.validate(updated)
+                    var successor: Task?
+                    if case .completed(true) = action {
+                        // The existing recurrence engine and retry-stable ID factory are
+                        // shared with desired completion; no visualization recurrence model.
+                        let successorID = ids.successor(using: makeID)
+                        var subtaskIndex = 0
+                        successor = RecurrenceEngine.spawnNext(
+                            from: updated, now: now, newID: successorID, calendar: recurrenceCalendar,
+                            subtaskID: {
+                                defer { subtaskIndex += 1 }
+                                return ids.subtask(at: subtaskIndex)
+                            })
+                        if let successor { try TaskValidator.validate(successor) }
+                    }
+                    return TaskMutationPlan(task: updated, successor: successor)
+                },
+                isMeaningfulChange: { before, after in
+                    scope.matches(scopeID) && !TaskMutationField.changes(from: before, to: after).isEmpty
+                },
+                makeQueueItem: { updated, operation, queued in
+                    let generation = try SyncQueueItem.resolvedServerDatasetGeneration(for: updated.id, in: queued)
+                    return Self.makeQueueItem(
+                        updated.id, operation, payload: operation == .delete ? nil : updated,
+                        at: mutationClock(), serverDatasetGeneration: generation)
+                })
+        }
+        guard let result else { return nil }
+        let receipt = TaskMutationReceipt(commit: result, scopeID: scopeID)
+        await finishReceiptMutation(result, fields: receipt.changedFields)
+        // The committed action's effects still run if cancellation/scope change arrived
+        // after commit. An old-account or reset offer is never handed back to the UI.
+        guard scope.matches(scopeID) else { return nil }
+        return receipt
+    }
+
+    /// Invert only the receipt's changed fields while preserving current unrelated edits.
+    /// Missing/moved/stale tasks, changed recurrence successors, newly referenced successors,
+    /// and invalid dependency inverses return false with no writes. Persistence errors throw.
+    @discardableResult
+    public func undo(_ receipt: TaskMutationReceipt) async throws -> Bool {
+        let scope = taskUndoScope
+        let mutationClock = clock
+        let result: TaskMutationCommit?
+        await beginQueuedMutation()
+        do {
+            defer { finishQueuedMutation() }
+            try _Concurrency.Task<Never, Never>.checkCancellation()
+            guard scope.matches(receipt.scopeID), receipt.consumption.isUnused else { return false }
+            let needsGraph = receipt.changedFields.contains(.dependencies) || receipt.successor != nil
+            result = try await repository.mutateTaskWithReceipt(
+                id: receipt.after.id, includingTaskGraph: needsGraph, queue: syncQueue,
+                transform: { current, snapshot in
+                    guard scope.matches(receipt.scopeID), receipt.consumption.isUnused,
+                          TaskMutationIdentity.sameID(current.id, receipt.after.id),
+                          current.createdAt == receipt.after.createdAt,
+                          current.savedAt == receipt.after.savedAt,
+                          receipt.changedFields.allSatisfy({ $0.matches(current, receipt.after) }) else {
+                        return nil
+                    }
+                    var updated = current
+                    for field in receipt.changedFields { field.restore(from: receipt.before, into: &updated) }
+                    if receipt.changedFields.contains(.dependencies) {
+                        let graph = DependencyGraph(tasks: snapshot)
+                        do {
+                            for prerequisite in updated.dependencies {
+                                try graph.validateAdd(dependency: prerequisite, to: current.id)
+                            }
+                        } catch is DependencyError {
+                            return nil
+                        }
+                    }
+                    var removedSuccessor: Task?
+                    if let expected = receipt.successor {
+                        guard let successor = snapshot.first(where: {
+                            TaskMutationIdentity.sameID($0.id, expected.id)
+                        }), try TaskMutationIdentity.sameTask(successor, expected) else {
+                            return nil
+                        }
+                        let hasReference = snapshot.contains { task in
+                            !TaskMutationIdentity.sameID(task.id, expected.id) &&
+                            (task.dependencies.contains(expected.id) || task.parentTaskId == expected.id)
+                        }
+                        guard !hasReference else { return nil }
+                        removedSuccessor = successor
+                    }
+                    do { try TaskValidator.validate(updated) }
+                    catch is ValidationError { return nil }
+                    updated.updatedAt = mutationClock()
+                    return TaskMutationPlan(task: updated, removingSuccessor: removedSuccessor)
+                },
+                isMeaningfulChange: { before, after in
+                    scope.matches(receipt.scopeID) &&
+                        !TaskMutationField.changes(from: before, to: after).isEmpty
+                },
+                makeQueueItem: { updated, operation, queued in
+                    let generation = try SyncQueueItem.resolvedServerDatasetGeneration(for: updated.id, in: queued)
+                    return Self.makeQueueItem(
+                        updated.id, operation, payload: operation == .delete ? nil : updated,
+                        at: mutationClock(), serverDatasetGeneration: generation)
+                })
+            if result != nil { receipt.consumption.markConsumed() }
+        }
+        guard let result else { return false }
+        await finishReceiptMutation(result, fields: receipt.changedFields)
+        return true
+    }
+
+    /// Call when the existing account/action admission changes. Import Replace and
+    /// Erase All also invalidate automatically. UI ownership remains per window.
+    public func invalidateUndoReceipts() {
+        taskUndoScope.invalidate()
+    }
+
+    private func finishReceiptMutation(_ result: TaskMutationCommit, fields: Set<TaskMutationField>) async {
+        // The original callbacks/reminder seam runs only after every affected row and
+        // queue entry commits. It must not be skipped by postcommit cancellation.
+        onMutation?()
+        if fields.contains(.completion), result.after.completed {
+            await reminders.cancel(taskID: result.after.id)
+        } else if fields.contains(.completion) || fields.contains(.dueDate) {
+            await refreshReminder(result.after)
+        }
+        if let successor = result.successor {
+            onMutation?()
+            await refreshReminder(successor)
+        }
+        if let removed = result.removedSuccessor {
+            onMutation?()
+            await reminders.cancel(taskID: removed.id)
         }
     }
 
@@ -1403,6 +1590,7 @@ public final class TaskStore {
                     serverDatasetGeneration: generationByTaskID[$0.id])
             }
             try _Concurrency.Task<Never, Never>.checkCancellation()
+            invalidateUndoReceipts()
             try await repository.replaceAll(stamped, queueing: items, deletingLeftOut: { id in
                 Self.makeQueueItem(
                     id, .delete, payload: nil, at: now,
@@ -1488,6 +1676,7 @@ public final class TaskStore {
             await beginQueuedMutation()
             defer { finishQueuedMutation() }
             try _Concurrency.Task<Never, Never>.checkCancellation()
+            invalidateUndoReceipts()
             try await repository.replaceAll([])
             for archived in try await archiveRepository.fetchAll() {
                 try await archiveRepository.deletePermanently(id: archived.id)
