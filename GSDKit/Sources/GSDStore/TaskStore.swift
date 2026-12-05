@@ -1553,116 +1553,54 @@ public final class TaskStore {
         return try TaskExport.encode(export)
     }
 
-    /// Parse and persist an import. Limits and lenient decode live in `TaskImporter`. Returns the parse
-    /// result so the UI can report the skipped count. Each imported task gets a queued `.update`, so it
-    /// pushes and survives deletion reconcile.
-    ///
-    /// Replace is one write. It queues those updates and a `.delete` for each task the backup leaves
-    /// out, read in that write, removes the left-out tasks' queued creates and updates, and swaps the
-    /// task table. If the write fails, nothing changes. Then the backup's companion stores are restored, and the app
-    /// drains the deletes through `SyncCoordinator.flushAfterReplace`.
-    ///
-    /// Merge regenerates colliding ids and remaps references, then upserts each task with a fresh
-    /// `updatedAt`.
+    /// Parse once, then commit every carried original store and the outbox together.
+    /// The original importer remaps merge collisions against IDs read inside that write.
+    /// Omitted companion tables stay untouched; explicit empty arrays clear on Replace.
     @discardableResult
     public func importTasks(_ data: Data, mode: ImportMode) async throws -> ImportResult {
-        switch mode {
-        case .replace:
-            await beginQueuedMutation()
-            defer { finishQueuedMutation() }
-            try _Concurrency.Task<Never, Never>.checkCancellation()
-            let result = try TaskImporter.replace(from: data)
-            let now = clock()
-            // D3: the import restores the backup's settings, so its default is the one in effect after.
-            let defaultReminder = result.notificationSettings?.defaultReminder ?? notificationSettings.defaultReminder
-            let stamped = result.tasks.map { task -> Task in
-                var t = task; t.updatedAt = now
-                t.notifyBefore = t.notifyBefore ?? defaultReminder   // D-10: a backup with no offset
-                return t
-            }
-            // §3.4: left-out tasks are deleted remotely too. The app drains those deletes right after,
-            // under the pull-suppression gate, so a create or update still queued for one would find no
-            // record later and POST it back. The same write clears them (I3). It also reads which tasks
-            // are left out, so a task saved after this point is deleted like the rest.
-            let queued = try await syncQueue.all()
-            var bindings: [String: String] = [:]
-            for taskID in Set(queued.map(\.taskId)) {
-                if let generation = try SyncQueueItem.resolvedServerDatasetGeneration(for: taskID, in: queued) {
-                    bindings[taskID] = generation
+        let parsed = try TaskImporter.replace(from: data)
+        await beginQueuedMutation()
+        defer { finishQueuedMutation() }
+        try _Concurrency.Task<Never, Never>.checkCancellation()
+        let replacing = mode == .replace
+        let mutationClock = clock, makeID = newID
+        let replacementStamp = replacing ? mutationClock() : nil
+        let defaultReminder = parsed.notificationSettings?.defaultReminder ?? notificationSettings.defaultReminder
+        let result = try await repository.importDataset(
+            replacing: replacing, stores: datasetStores,
+            prepare: { existingIDs in
+                let result = replacing ? parsed : TaskImporter.merge(parsed, existingIDs: existingIDs, newID: makeID)
+                let stamped = try result.tasks.map { task -> Task in
+                    var task = task
+                    task.updatedAt = replacementStamp ?? mutationClock()
+                    task.notifyBefore = task.notifyBefore ?? defaultReminder
+                    try TaskValidator.validate(task)
+                    return task
                 }
-            }
-            let generationByTaskID = bindings
-            let items = stamped.map {
-                Self.makeQueueItem(
-                    $0.id, .update, payload: $0, at: now,
-                    serverDatasetGeneration: generationByTaskID[$0.id])
-            }
-            try _Concurrency.Task<Never, Never>.checkCancellation()
-            invalidateUndoReceipts()
-            try await repository.replaceAll(stamped, queueing: items, deletingLeftOut: { id in
-                Self.makeQueueItem(
-                    id, .delete, payload: nil, at: now,
-                    serverDatasetGeneration: generationByTaskID[id])
+                return TaskDatasetImportPlan(result: result, tasks: stamped)
+            },
+            makeQueueItem: { id, operation, payload, queued in
+                let generation = try SyncQueueItem.resolvedServerDatasetGeneration(for: id, in: queued)
+                return Self.makeQueueItem(id, operation, payload: payload,
+                                          at: replacementStamp ?? mutationClock(),
+                                          serverDatasetGeneration: generation)
             })
-            onMutation?()
-            try await restoreCompanionStores(result, mode: .replace)
-            return result
-        case .merge:
-            let existing = Set(try await repository.fetchAll().map(\.id))
-            let result = try TaskImporter.merge(from: data, existingIDs: existing, newID: { self.newID() })
-            let defaultReminder = result.notificationSettings?.defaultReminder ?? notificationSettings.defaultReminder
-            for task in result.tasks {
-                var t = task; t.updatedAt = clock()
-                t.notifyBefore = t.notifyBefore ?? defaultReminder
-                try await upsertEnqueued(t, op: .update)
-            }
-            try await restoreCompanionStores(result, mode: .merge)
-            return result
-        }
+        // No suspension separates the committed dataset, preferences and scope change.
+        // A failed write retains every original row and its still-valid Undo offers.
+        if replacing { invalidateUndoReceipts() }
+        restoreImportedPreferences(result)
+        onMutation?()
+        return result
     }
 
-    /// Write back the non-task stores a backup carried: archive, trash, custom smart
-    /// views, the two settings singletons and pinned view ids.
-    ///
-    /// A nil store means the backup said nothing about it, and is left untouched — the
-    /// distinction that lets an old tasks-only export restore without wiping the archive.
-    /// An empty array is a statement and does clear, but only under `.replace`.
-    ///
-    /// None of this enqueues. Archive and trash membership is device-local state that has
-    /// no column in the §7.1 wire model, and the settings singletons never sync at all;
-    /// the tasks themselves were already enqueued by the caller.
-    private func restoreCompanionStores(_ result: ImportResult, mode: ImportMode) async throws {
-        if let archived = result.archivedTasks {
-            if mode == .replace {
-                for existing in try await archiveRepository.fetchAll() {
-                    try await archiveRepository.deletePermanently(id: existing.id)
-                }
-            }
-            for row in archived { try await archiveRepository.archive(row.task, at: row.stampedAt) }
-        }
+    private var datasetStores: TaskDatasetStores {
+        TaskDatasetStores(archive: archiveRepository, trash: trashRepository,
+                          smartViews: smartViewRepository, queue: syncQueue)
+    }
 
-        if let trashed = result.deletedTasks {
-            if mode == .replace {
-                for existing in try await trashRepository.fetchAll() {
-                    try await trashRepository.deleteForever(id: existing.id)
-                }
-            }
-            for row in trashed { try await trashRepository.trash(row.task, at: row.stampedAt) }
-        }
-
-        if let views = result.smartViews {
-            if mode == .replace {
-                for existing in try await smartViewRepository.fetchAll() {
-                    try await smartViewRepository.delete(id: existing.id)
-                }
-            }
-            for wire in views where !wire.isBuiltIn {
-                let view = SmartView(id: wire.id, name: wire.name, icon: wire.icon ?? "line.3.horizontal.decrease.circle",
-                                     criteria: wire.criteria, isBuiltIn: false)
-                try await smartViewRepository.upsert(view, createdAt: wire.createdAt, updatedAt: wire.updatedAt)
-            }
-        }
-
+    /// UserDefaults settings have no throwing write API; apply them only after the
+    /// original database transaction commits, before publishing the mutation.
+    private func restoreImportedPreferences(_ result: ImportResult) {
         if let settings = result.notificationSettings { notificationSettings = settings }
         if let archive = result.archiveSettings {
             archiveSettings = ArchiveSettings(autoEnabled: archive.autoEnabled, afterDays: archive.afterDays)
@@ -1680,33 +1618,21 @@ public final class TaskStore {
     /// `appTheme` + `hasOnboarded` live in the App layer's `@AppStorage` and are intentionally
     /// untouched.
     public func eraseAllData() async throws {
-        do {
-            await beginQueuedMutation()
-            defer { finishQueuedMutation() }
-            try _Concurrency.Task<Never, Never>.checkCancellation()
-            invalidateUndoReceipts()
-            try await repository.replaceAll([])
-            for archived in try await archiveRepository.fetchAll() {
-                try await archiveRepository.deletePermanently(id: archived.id)
-            }
-            // "Erase all data" must mean all of it — leaving the trash behind would keep a
-            // recoverable copy of tasks the user just asked to be rid of.
-            _ = try await trashRepository.empty()
-            for view in try await smartViewRepository.fetchAll() {
-                try await smartViewRepository.delete(id: view.id)
-            }
-            for item in try await syncQueue.all() {
-                try await syncQueue.remove(id: item.id)
-            }
-        }
-        await reminders.cancelAll()
-        await reminders.setBadge(0)
+        await beginQueuedMutation()
+        defer { finishQueuedMutation() }
+        try _Concurrency.Task<Never, Never>.checkCancellation()
+        try await repository.eraseDataset(stores: datasetStores)
+        invalidateUndoReceipts()
         pinnedIDs = []
         defaults.removeObject(forKey: AppGroupDefaults.Key.pinnedSmartViewIds)
         defaults.removeObject(forKey: AppGroupDefaults.Key.archiveAutoEnabled)
         defaults.removeObject(forKey: AppGroupDefaults.Key.archiveAfterDays)
-        defaults.removeObject(forKey: AppGroupDefaults.Key.resurrectOnSight)   // resurrect on sight, rule 2
+        defaults.removeObject(forKey: AppGroupDefaults.Key.resurrectOnSight)
         FeedbackLocalState.reset(in: feedbackDefaults)
         WeeklySweepSettings.reset(in: defaults)
+        // Keep the Store FIFO until postcommit effects finish, so a newly queued
+        // creation cannot have its reminder removed by the previous erase.
+        await reminders.cancelAll()
+        await reminders.setBadge(0)
     }
 }

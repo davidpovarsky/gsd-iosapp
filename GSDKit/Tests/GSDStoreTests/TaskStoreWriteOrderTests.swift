@@ -30,6 +30,14 @@ struct TaskStoreWriteOrderTests {
         func replaceAll(_ tasks: [Task], queueing items: [SyncQueueItem], deletingLeftOut makeDelete: @Sendable (String) -> SyncQueueItem) async throws {
             log.events.append("replaceAllQueueing")
         }
+        func importDataset(
+            replacing: Bool, stores: TaskDatasetStores,
+            prepare: @Sendable (Set<String>) throws -> TaskDatasetImportPlan,
+            makeQueueItem: @Sendable (String, SyncQueueItem.Operation, GSDModel.Task?, [SyncQueueItem]) throws -> SyncQueueItem
+        ) async throws -> ImportResult {
+            log.events.append("importDataset")
+            return try prepare([]).result
+        }
         func observeAll() -> AsyncThrowingStream<[Task], Error> {
             AsyncThrowingStream { $0.finish() }
         }
@@ -149,7 +157,7 @@ struct TaskStoreWriteOrderTests {
         let store = try makeStore(repo: LoggingRepository(log: log), queue: queue)
         let backup = try TaskExport.encode(TaskExport(tasks: [task("a")], exportedAt: Date(timeIntervalSince1970: 0)))
         try await store.importTasks(backup, mode: .replace)
-        #expect(log.events == ["replaceAllQueueing"])
+        #expect(log.events == ["importDataset"])
         #expect(queue.items.isEmpty)
     }
 

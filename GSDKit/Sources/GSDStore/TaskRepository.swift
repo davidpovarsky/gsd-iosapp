@@ -71,6 +71,18 @@ public protocol TaskRepository: Sendable {
         isMeaningfulChange: @Sendable (Task, Task) -> Bool,
         makeQueueItem: @Sendable (Task, SyncQueueItem.Operation, [SyncQueueItem]) throws -> SyncQueueItem
     ) async throws -> TaskMutationCommit?
+    /// Import all carried stores and the active-task outbox in one transaction.
+    /// prepare reads transaction-current IDs from live, archive and Trash before
+    /// the original importer resolves collisions. Missing companion arrays preserve
+    /// their tables; explicit empty arrays clear them only when replacing.
+    func importDataset(
+        replacing: Bool, stores: TaskDatasetStores,
+        prepare: @Sendable (Set<String>) throws -> TaskDatasetImportPlan,
+        makeQueueItem: @Sendable (String, SyncQueueItem.Operation, Task?, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> ImportResult
+    /// Erase the original live/recovery/view/outbox tables together. Cloud generation
+    /// metadata remains governed by the existing caller's dataset-reset boundary.
+    func eraseDataset(stores: TaskDatasetStores) async throws
     func observeAll() -> AsyncThrowingStream<[Task], Error>
 }
 
@@ -83,6 +95,20 @@ public enum AtomicTaskMutationError: Error, Equatable, Sendable {
 }
 
 public extension TaskRepository {
+    /// A custom repository must delegate the complete original transaction.
+    /// Sequential save/delete calls cannot implement this contract.
+    func importDataset(
+        replacing: Bool, stores: TaskDatasetStores,
+        prepare: @Sendable (Set<String>) throws -> TaskDatasetImportPlan,
+        makeQueueItem: @Sendable (String, SyncQueueItem.Operation, Task?, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> ImportResult {
+        throw TaskDatasetMutationError.unsupportedRepository
+    }
+
+    func eraseDataset(stores: TaskDatasetStores) async throws {
+        throw TaskDatasetMutationError.unsupportedRepository
+    }
+
     func mutateTaskWithReceipt(
         id: String, includingTaskGraph: Bool, queue: any SyncQueueRepository,
         transform: @Sendable (Task, [Task]) throws -> TaskMutationPlan?,
@@ -477,6 +503,148 @@ public final class GRDBTaskRepository: TaskRepository {
         } catch TaskReceiptTransactionNoop.unchanged {
             return nil
         }
+    }
+
+    public func importDataset(
+        replacing: Bool, stores: TaskDatasetStores,
+        prepare: @Sendable (Set<String>) throws -> TaskDatasetImportPlan,
+        makeQueueItem: @Sendable (String, SyncQueueItem.Operation, Task?, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> ImportResult {
+        let usesNoopQueue = try validateDatasetStores(stores)
+        return try await withAtomicTaskTransaction {
+            try await self.dbWriter.write { db in
+                let liveIDs = try TaskRecord.select(Column("id"), as: String.self).fetchSet(db)
+                let archiveIDs = try ArchivedTaskRecord.select(Column("id"), as: String.self).fetchSet(db)
+                let trashIDs = try DeletedTaskRecord.select(Column("id"), as: String.self).fetchSet(db)
+                let plan = try prepare(liveIDs.union(archiveIDs).union(trashIDs))
+                guard plan.tasks.map({ Data($0.id.utf8) }) ==
+                        plan.result.tasks.map({ Data($0.id.utf8) }) else {
+                    throw TaskDatasetMutationError.invalidPlan
+                }
+                let active = Set(plan.tasks.map(\.id))
+                let importedArchive = plan.result.archivedTasks.map { Set($0.map(\.task.id)) }
+                let importedTrash = plan.result.deletedTasks.map { Set($0.map(\.task.id)) }
+                // A single imported identity cannot simultaneously be active and retained
+                // in recovery. Never resolve contradictory placement by silently deleting data.
+                guard active.isDisjoint(with: importedArchive ?? []),
+                      active.isDisjoint(with: importedTrash ?? []),
+                      (importedArchive ?? []).isDisjoint(with: importedTrash ?? []) else {
+                    throw TaskDatasetMutationError.conflictingPlacement
+                }
+                if replacing {
+                    let finalArchive = importedArchive ?? archiveIDs
+                    let finalTrash = importedTrash ?? trashIDs
+                    guard active.isDisjoint(with: finalArchive),
+                          active.isDisjoint(with: finalTrash),
+                          finalArchive.isDisjoint(with: finalTrash) else {
+                        throw TaskDatasetMutationError.conflictingPlacement
+                    }
+                } else {
+                    let existing = liveIDs.union(archiveIDs).union(trashIDs)
+                    guard active.union(importedArchive ?? []).union(importedTrash ?? []).isDisjoint(with: existing) else {
+                        throw TaskDatasetMutationError.invalidPlan
+                    }
+                }
+
+                // Resolve legacy unread planning before any replace clears a source table.
+                // Explicit clear/value still wins through the original preservation helper.
+                let records = try plan.tasks.map {
+                    try TaskRecord(PlannedDatePreservation.resolve($0, from: [.live], in: db))
+                }
+                let archiveRecords = try plan.result.archivedTasks?.map {
+                    try ArchivedTaskRecord(
+                        PlannedDatePreservation.resolve($0.task, from: [.live, .archive], in: db),
+                        archivedAt: $0.stampedAt)
+                }
+                let trashRecords = try plan.result.deletedTasks?.map {
+                    try DeletedTaskRecord(
+                        PlannedDatePreservation.resolve($0.task, from: [.live, .trash], in: db),
+                        deletedAt: $0.stampedAt)
+                }
+                let viewRecords = try plan.result.smartViews?.filter { !$0.isBuiltIn }.map { wire in
+                    try SmartViewRecord(
+                        SmartView(id: wire.id, name: wire.name,
+                                  icon: wire.icon ?? "line.3.horizontal.decrease.circle",
+                                  criteria: wire.criteria, isBuiltIn: false),
+                        createdAt: wire.createdAt, updatedAt: wire.updatedAt)
+                }
+                // Group once: generation resolution is per ID, with no quadratic account scan.
+                let queued = usesNoopQueue ? [] : try SyncQueueRecord
+                    .order(Column("timestamp")).fetchAll(db).map { try $0.toDomain() }
+                let queuedByID = Dictionary(grouping: queued, by: \.taskId)
+                func enqueue(_ id: String, operation: SyncQueueItem.Operation, payload: Task?) throws {
+                    guard !usesNoopQueue else { return }
+                    let item = try makeQueueItem(id, operation, payload, queuedByID[id] ?? [])
+                    guard TaskMutationIdentity.sameID(item.taskId, id), item.operation == operation,
+                          try !SyncQueueRecord.exists(db, key: item.id) else {
+                        throw TaskDatasetMutationError.invalidPlan
+                    }
+                    if let payload {
+                        guard let queuedPayload = item.payload,
+                              try TaskMutationIdentity.sameTask(queuedPayload, payload) else {
+                            throw TaskDatasetMutationError.invalidPlan
+                        }
+                    } else if item.payload != nil {
+                        throw TaskDatasetMutationError.invalidPlan
+                    }
+                    try SyncQueueRecord(item).insert(db)
+                }
+
+                if replacing {
+                    let removed = liveIDs.subtracting(active)
+                    for id in removed { try enqueue(id, operation: .delete, payload: nil) }
+                    _ = try SyncQueueRecord.writes(of: removed).deleteAll(db)
+                    _ = try TaskRecord.deleteAll(db)
+                    if archiveRecords != nil { _ = try ArchivedTaskRecord.deleteAll(db) }
+                    if trashRecords != nil { _ = try DeletedTaskRecord.deleteAll(db) }
+                    if viewRecords != nil { _ = try SmartViewRecord.deleteAll(db) }
+                }
+                // Inserts refuse duplicated/colliding imported identities. Neither mode
+                // can overwrite a transaction-current task from another writer.
+                for record in records {
+                    try record.insert(db)
+                    guard let committed = try TaskRecord.fetchOne(db, key: record.id) else {
+                        throw TaskDatasetMutationError.invalidPlan
+                    }
+                    try enqueue(record.id, operation: .update, payload: committed.toDomain())
+                }
+                for record in archiveRecords ?? [] { try record.insert(db) }
+                for record in trashRecords ?? [] { try record.insert(db) }
+                for record in viewRecords ?? [] { try record.save(db) }
+                return plan.result
+            }
+        }
+    }
+
+    public func eraseDataset(stores: TaskDatasetStores) async throws {
+        _ = try validateDatasetStores(stores)
+        try await withAtomicTaskTransaction {
+            try await self.dbWriter.write { db in
+                _ = try TaskRecord.deleteAll(db)
+                _ = try ArchivedTaskRecord.deleteAll(db)
+                _ = try DeletedTaskRecord.deleteAll(db)
+                _ = try SmartViewRecord.deleteAll(db)
+                _ = try SyncQueueRecord.deleteAll(db)
+            }
+        }
+    }
+
+    private func validateDatasetStores(_ stores: TaskDatasetStores) throws -> Bool {
+        guard let archive = stores.archive as? GRDBArchiveRepository,
+              let trash = stores.trash as? GRDBTrashRepository,
+              let views = stores.smartViews as? GRDBSmartViewRepository else {
+            throw TaskDatasetMutationError.unsupportedStore
+        }
+        guard archive.usesSameWriter(as: dbWriter), trash.usesSameWriter(as: dbWriter),
+              views.usesSameWriter(as: dbWriter) else {
+            throw TaskDatasetMutationError.mismatchedWriter
+        }
+        if stores.queue is NoopSyncQueueRepository { return true }
+        guard let queue = stores.queue as? GRDBSyncQueueRepository else {
+            throw TaskDatasetMutationError.unsupportedStore
+        }
+        guard queue.usesSameWriter(as: dbWriter) else { throw TaskDatasetMutationError.mismatchedWriter }
+        return false
     }
 
     private func withAtomicTaskTransaction<Value: Sendable>(

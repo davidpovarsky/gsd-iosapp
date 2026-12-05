@@ -76,6 +76,10 @@ public final class GRDBArchiveRepository: ArchiveRepository {
         self.now = now
     }
 
+    func usesSameWriter(as writer: any DatabaseWriter) -> Bool {
+        ObjectIdentifier(dbWriter) == ObjectIdentifier(writer)
+    }
+
     public func archive(_ task: Task) async throws {
         try await archive(task, at: now())
     }

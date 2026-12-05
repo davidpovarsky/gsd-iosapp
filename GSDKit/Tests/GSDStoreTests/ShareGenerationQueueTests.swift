@@ -84,6 +84,14 @@ struct ShareGenerationQueueTests {
         ) async throws {
             try await base.replaceAll(tasks, queueing: items, deletingLeftOut: makeDelete)
         }
+        func importDataset(
+            replacing: Bool, stores: TaskDatasetStores,
+            prepare: @Sendable (Set<String>) throws -> TaskDatasetImportPlan,
+            makeQueueItem: @Sendable (String, SyncQueueItem.Operation, GSDModel.Task?, [SyncQueueItem]) throws -> SyncQueueItem
+        ) async throws -> ImportResult {
+            return try await base.importDataset(replacing: replacing, stores: stores,
+                                                prepare: prepare, makeQueueItem: makeQueueItem)
+        }
         nonisolated func observeAll() -> AsyncThrowingStream<[GSDModel.Task], Error> {
             base.observeAll()
         }
@@ -328,6 +336,7 @@ struct ShareGenerationQueueTests {
 
     @Test func replaceRetainsBindingsForKeptAndRemovedTasks() async throws {
         let rig = try rig()
+        let store = makeStore(rig.database, repository: rig.repository, queue: rig.queue)
         let removed = task("removed")
         let kept = task("kept")
         try await rig.repository.upsert(removed)
@@ -335,7 +344,7 @@ struct ShareGenerationQueueTests {
         try await rig.queue.enqueue(item(removed, id: "removed-old", generation: "generation-A", status: .failed))
         try await rig.queue.enqueue(item(kept, id: "kept-old", generation: "generation-B", timestamp: 2))
         let data = try TaskExport.encode(TaskExport(tasks: [kept], exportedAt: Date(timeIntervalSince1970: 3_000)))
-        _ = try await rig.store.importTasks(data, mode: .replace)
+        _ = try await store.importTasks(data, mode: .replace)
         let rows = try await rig.queue.all()
         let deletion = try #require(rows.first { $0.taskId == removed.id && $0.operation == .delete })
         let update = try #require(rows.first { $0.taskId == kept.id && $0.id != "kept-old" })
