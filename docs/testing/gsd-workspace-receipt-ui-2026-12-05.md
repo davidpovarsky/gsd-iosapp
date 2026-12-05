@@ -57,3 +57,12 @@ outbox rollback. These are inherited Core evidence, not proof of a native UI tap
 Original candidate52 integration9ee033c is included via root0d0a1a0. This source-only
 checkout does not mutate root's running build or the separately frozen Mac2 Calendar
 75d59a2/Kit0aa native test. No release or full21/28 acceptance is claimed.
+
+## Late recovery feedback
+
+The existing controller captures both its account admission and offer UUID before an
+async restore. After the original Store finishes, stale refusal/error feedback is shown
+only if both are still current. Opening a newer offer or changing account already clears
+old feedback; a late result can no longer repopulate that alert or announce it through
+VoiceOver. Original conditional inverse and Trash/Saved recovery calls are unchanged.
+This is an App source change; native account/window interaction acceptance remains open.
