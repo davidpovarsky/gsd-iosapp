@@ -126,16 +126,27 @@ def routing(name):
         inventory=json.loads(command(["xcrun","simctl","list","devices","--json"]))
         before={x["udid"]:x for v in inventory["devices"].values() for x in v}
         assert before[origin]["state"]=="Shutdown"
-        name="GSD-Calendar-Routing-a81ecac4-"+uuid.uuid4().hex[:8]
-        clone=prior.short_command(["xcrun","simctl","clone",origin,name],environment=ENV,timeout=90)
-        new_inventory=json.loads(command(["xcrun","simctl","list","devices","--json"]))
-        found=[x for v in new_inventory["devices"].values() for x in v if x["name"]==name and x["udid"] not in before]
-        assert len(found)==1,clone
-        device=found[0]["udid"]
+        reuse=os.environ.get("GSD_ROUTING_REUSE_OWNED_RECORD")
+        if reuse:
+            owned=pathlib.Path(reuse).resolve()
+            assert owned.is_relative_to(ROOT) and owned.name=="owned-clone.json"
+            previous=json.loads(owned.read_text())
+            device=previous["device"]
+            assert previous["origin"]==origin and device!=origin and previous["task"]==task
+            assert device in before and before[device]["name"].startswith("GSD-Calendar-Routing-a81ecac4-")
+            clone={"returncode":0,"reusedOwnedRecord":str(owned),"recordSHA256":prior.sha(owned)}
+            found=[before[device]]
+        else:
+            name="GSD-Calendar-Routing-a81ecac4-"+uuid.uuid4().hex[:8]
+            clone=prior.short_command(["xcrun","simctl","clone",origin,name],environment=ENV,timeout=90)
+            new_inventory=json.loads(command(["xcrun","simctl","list","devices","--json"]))
+            found=[x for v in new_inventory["devices"].values() for x in v if x["name"]==name and x["udid"] not in before]
+            assert len(found)==1,clone
+            device=found[0]["udid"]
         record.update(device=device,cloneCommand=clone);dump(evidence/"owned-clone.json",record)
-        assert clone["returncode"]==0 and found[0]["state"]=="Shutdown"
+        assert clone["returncode"]==0 and found[0]["state"] in ["Shutdown","Booted"]
         assert record["originRawBefore"]==raw_files()
-        command(["xcrun","simctl","boot",device])
+        if found[0]["state"]=="Shutdown":command(["xcrun","simctl","boot",device])
         command(["xcrun","simctl","bootstatus",device,"-b"],300)
         installed=pathlib.Path(command(["xcrun","simctl","get_app_container",device,"com.itorah.gsd","app"]).strip())
         assert native.tree_digest(installed)==native.tree_digest(ROOT/"reconstructed-build-v1/Products/Debug-iphonesimulator/GSD.app")
@@ -153,7 +164,10 @@ def routing(name):
             dump(evidence/(phase+".logical-database.json"),result)
             return result
         def debugger(request):
-            executable=str(installed/"GSD")
+            current_app=pathlib.Path(command(["xcrun","simctl","get_app_container",device,"com.itorah.gsd","app"]).strip())
+            assert device in str(current_app)
+            assert native.tree_digest(current_app)==native.tree_digest(ROOT/"reconstructed-build-v1/Products/Debug-iphonesimulator/GSD.app")
+            executable=str(current_app/"GSD")
             entries=command(["ps","-axo","pid=,comm="]).splitlines()
             matches=[int(line.strip().split(None,1)[0]) for line in entries if line.strip().split(None,1)[-1]==executable]
             assert len(matches)==1,{"matchingAppPIDs":matches}
@@ -193,7 +207,7 @@ def routing(name):
             result["detached"]=detail.get("detached") is True or (not detail and "T" not in stat)
             result["resumed"]="T" not in stat and result["detached"]
             result["routingOutcome"]="opaque"
-            result["physicalProbeAuthorized"]=result["resumed"]
+            result["physicalProbeAuthorized"]=result["resumed"] and not DATE_ROUTING
             dump(evidence/"debugger-observation.json",result)
             assert result["detached"] and result["resumed"],result
             return result
@@ -267,14 +281,14 @@ def __lldb_init_module(debugger, internal_dict):
         thread=candidates[0];process.SetSelectedThread(thread)
         record["mainThread"]={"id":thread.GetThreadID(),"queue":thread.GetQueueName()}
         options=lldb.SBExpressionOptions()
-        options.SetLanguage(lldb.eLanguageTypeObjC_plus_plus)
+        options.SetLanguage(lldb.eLanguageTypeObjC)
         options.SetTimeoutInMicroSeconds(5000000)
         options.SetUnwindOnError(True);options.SetIgnoreBreakpoints(True);options.SetTryAllThreads(False);options.SetStopOthers(True)
         frame=thread.GetFrameAtIndex(0)
         imported=frame.EvaluateExpression("@import UIKit;",options)
         record["importError"]=str(imported.GetError())
         points="@["+",".join('@{@"role":@"'+p["role"]+'",@"x":@('+str(p["x"])+'),@"y":@('+str(p["y"])+')}' for p in data["points"])+"]"
-        expr='''+"'"+r'''({ NSMutableArray *output=[NSMutableArray array]; NSArray *points=POINTS; NSUInteger windowIndex=0; for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) { if (![scene isKindOfClass:[UIWindowScene class]] || scene.activationState != UISceneActivationStateForegroundActive) continue; for (UIWindow *window in ((UIWindowScene *)scene).windows) { if (windowIndex++ >= 8) break; NSMutableArray *hits=[NSMutableArray array]; for (NSDictionary *point in points) { CGPoint screenPoint=CGPointMake([point[@"x"] doubleValue],[point[@"y"] doubleValue]); CGPoint local=[window convertPoint:screenPoint fromCoordinateSpace:window.windowScene.screen.coordinateSpace]; UIView *hit=[window hitTest:local withEvent:nil]; NSMutableArray *ancestors=[NSMutableArray array]; UIView *view=hit; for (NSUInteger depth=0; view && depth<12; depth++,view=view.superview) { [ancestors addObject:@{@"class":NSStringFromClass([view class]),@"frame":NSStringFromCGRect(view.frame),@"bounds":NSStringFromCGRect(view.bounds),@"hidden":@(view.hidden),@"alpha":@(view.alpha),@"userInteractionEnabled":@(view.userInteractionEnabled)}]; } [hits addObject:@{@"role":point[@"role"],@"screenX":point[@"x"],@"screenY":point[@"y"],@"localPoint":NSStringFromCGPoint(local),@"ancestors":ancestors}]; } [output addObject:@{@"window":NSStringFromClass([window class]),@"key":@(window.isKeyWindow),@"windowLevel":@(window.windowLevel),@"frame":NSStringFromCGRect(window.frame),@"bounds":NSStringFromCGRect(window.bounds),@"hidden":@(window.hidden),@"alpha":@(window.alpha),@"userInteractionEnabled":@(window.userInteractionEnabled),@"hits":hits}]; } } NSData *json=[NSJSONSerialization dataWithJSONObject:output options:0 error:nil]; [[NSString alloc] initWithData:json encoding:NSUTF8StringEncoding]; })'''+ "'"+r'''
+        expr='''+"'"+r'''({ NSMutableArray *output=[NSMutableArray array]; NSArray *points=POINTS; NSUInteger windowIndex=0; for (UIScene *scene in [UIApplication sharedApplication].connectedScenes) { if (![scene isKindOfClass:[UIWindowScene class]] || scene.activationState != UISceneActivationStateForegroundActive) continue; for (UIWindow *window in ((UIWindowScene *)scene).windows) { if (windowIndex++ >= 8) break; NSMutableArray *hits=[NSMutableArray array]; for (NSDictionary *point in points) { CGPoint screenPoint=CGPointMake([(NSNumber *)point[@"x"] doubleValue],[(NSNumber *)point[@"y"] doubleValue]); CGPoint local=[window convertPoint:screenPoint fromCoordinateSpace:window.windowScene.screen.coordinateSpace]; UIView *hit=[window hitTest:local withEvent:nil]; NSMutableArray *ancestors=[NSMutableArray array]; UIView *view=hit; for (NSUInteger depth=0; view && depth<12; depth++,view=view.superview) { [ancestors addObject:@{@"class":NSStringFromClass([view class]),@"frame":NSStringFromCGRect(view.frame),@"bounds":NSStringFromCGRect(view.bounds),@"hidden":@(view.hidden),@"alpha":@(view.alpha),@"userInteractionEnabled":@(view.userInteractionEnabled)}]; } [hits addObject:@{@"role":point[@"role"],@"screenX":point[@"x"],@"screenY":point[@"y"],@"localPoint":NSStringFromCGPoint(local),@"ancestors":ancestors}]; } [output addObject:@{@"window":NSStringFromClass([window class]),@"key":@(window.isKeyWindow),@"windowLevel":@(window.windowLevel),@"frame":NSStringFromCGRect(window.frame),@"bounds":NSStringFromCGRect(window.bounds),@"hidden":@(window.hidden),@"alpha":@(window.alpha),@"userInteractionEnabled":@(window.userInteractionEnabled),@"hits":hits}]; } } NSData *json=[NSJSONSerialization dataWithJSONObject:output options:0 error:nil]; [[NSString alloc] initWithData:json encoding:NSUTF8StringEncoding]; })'''+ "'"+r'''
         value=frame.EvaluateExpression(expr.replace("POINTS",points),options)
         record["expressionError"]=str(value.GetError())
         record["description"]=value.GetObjectDescription()
