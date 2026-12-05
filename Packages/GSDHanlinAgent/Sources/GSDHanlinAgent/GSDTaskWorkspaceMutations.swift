@@ -3,7 +3,8 @@ import GSDModel
 import GSDStore
 import HanlinHostContracts
 
-/// Resolves action IDs again so a visual card cannot write an obsolete task snapshot.
+/// Resolves action IDs again and returns only receipts issued by the original Store's
+/// complete transaction. Visual projections never manufacture task snapshots for Undo.
 @MainActor
 public struct GSDTaskWorkspaceMutations {
     private let store: TaskStore
@@ -14,39 +15,42 @@ public struct GSDTaskWorkspaceMutations {
         self.isActive = isActive
     }
 
-    public func setCompleted(id: String, completed: Bool) async throws {
-        let task = try await editableTask(id)
-        try requireAdmission()
-        if task.completed != completed { try await store.toggleComplete(task) }
+    @discardableResult
+    public func setCompleted(id: String, completed: Bool) async throws -> TaskMutationReceipt? {
+        try await apply(.completed(completed), id: id)
     }
 
-    public func moveTask(id: String, quadrant: Quadrant) async throws {
-        let task = try await editableTask(id)
-        try requireAdmission()
-        try await store.move(task, to: quadrant)
+    @discardableResult
+    public func moveTask(id: String, quadrant: Quadrant) async throws -> TaskMutationReceipt? {
+        try await apply(.quadrant(quadrant), id: id)
     }
 
-    public func setDueDate(id: String, date: Date?) async throws {
-        let original = try await editableTask(id)
-        var edited = original
-        edited.dueDate = date
-        if date == nil { edited.notificationEnabled = false }
-        try requireAdmission()
-        guard try await store.saveEdits(edited, openedAs: original) else {
-            throw GSDTaskWorkspaceError.missingTask
-        }
+    @discardableResult
+    public func setDueDate(id: String, date: Date?) async throws -> TaskMutationReceipt? {
+        try await apply(.dueDate(date), id: id)
     }
 
-    public func addDependency(prerequisiteID: String, dependentID: String) async throws {
-        let dependent = try await editableTask(dependentID)
-        try requireAdmission()
-        try await store.addDependency(prerequisiteID, to: dependent)
+    @discardableResult
+    public func setPlannedDate(id: String, date: Date?) async throws -> TaskMutationReceipt? {
+        try await apply(.plannedDate(date), id: id)
     }
 
-    public func removeDependency(prerequisiteID: String, dependentID: String) async throws {
-        let dependent = try await editableTask(dependentID)
+    @discardableResult
+    public func addDependency(prerequisiteID: String, dependentID: String) async throws -> TaskMutationReceipt? {
+        try await apply(.addDependency(prerequisiteID), id: dependentID)
+    }
+
+    @discardableResult
+    public func removeDependency(prerequisiteID: String, dependentID: String) async throws -> TaskMutationReceipt? {
+        try await apply(.removeDependency(prerequisiteID), id: dependentID)
+    }
+
+    private func apply(_ action: UndoableTaskAction, id: String) async throws -> TaskMutationReceipt? {
+        _ = try await editableTask(id)
         try requireAdmission()
-        try await store.removeDependency(prerequisiteID, from: dependent)
+        // The original Store repeats Saved/admission checks against the transaction-current
+        // row and commits all changed fields and their original outbox writes together.
+        return try await store.performUndoable(action, taskID: id)
     }
 
     private func editableTask(_ id: String) async throws -> GSDModel.Task {
@@ -58,8 +62,8 @@ public struct GSDTaskWorkspaceMutations {
         return task
     }
 
-    /// The lookup may suspend across account/root changes. Each public action also checks
-    /// after awaiting this helper, before entering the original Store's mutation contract.
+    /// The lookup may suspend across account/root changes. Check again immediately
+    /// before entering the original Store's shared mutation admission.
     private func requireAdmission() throws {
         guard isActive() else { throw HanlinHostError.staleContext }
     }

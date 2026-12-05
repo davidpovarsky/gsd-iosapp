@@ -205,6 +205,7 @@ struct SmartViewRow: View {
 /// The ⌘K palette also finds tasks, but it's a modal picker; this is a working list.
 private struct BrowseSearchResults: View {
     @Environment(TaskStore.self) private var store
+    @Environment(UndoTaskController.self) private var undo: UndoTaskController?
     @Environment(PaletteController.self) private var palette
     let query: String
 
@@ -217,6 +218,7 @@ private struct BrowseSearchResults: View {
     var body: some View {
         let rowActions = TaskActions(
             store: store,
+            undo: undo,
             onCompleted: { confettiTrigger += 1 },
             onError: { actionFailure = TaskActionFailure($0) }
         )

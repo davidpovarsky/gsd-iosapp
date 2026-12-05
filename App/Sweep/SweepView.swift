@@ -8,6 +8,7 @@ import GSDStore
 /// or tapping Done, stamps "last swept" on this device; leaving another way stamps nothing.
 struct SweepView: View {
     @Environment(TaskStore.self) private var store
+    @Environment(UndoTaskController.self) private var undo: UndoTaskController?
     @Environment(PaletteController.self) private var palette
     @Environment(\.escalationWindow) private var escalationWindow
     @Environment(\.dismiss) private var dismiss
@@ -19,7 +20,7 @@ struct SweepView: View {
     @AccessibilityFocusState private var endFocused: Bool
 
     private var actions: TaskActions {
-        TaskActions(store: store, onCompleted: {}, onError: { failure = TaskActionFailure($0) })
+        TaskActions(store: store,undo: undo, onCompleted: {}, onError: { failure = TaskActionFailure($0) })
     }
 
     var body: some View {

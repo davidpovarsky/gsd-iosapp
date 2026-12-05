@@ -6,64 +6,71 @@ import GSDStore
 @MainActor
 struct TaskActions {
     let store: TaskStore
+    private let undo: UndoTaskController?
     let onCompleted: () -> Void   // fire confetti when a task becomes complete
     let onError: (String) -> Void
 
     init(
         store: TaskStore,
+        undo: UndoTaskController? = nil,
         onCompleted: @escaping () -> Void,
         onError: @escaping (String) -> Void = { _ in }
     ) {
         self.store = store
+        self.undo = undo
         self.onCompleted = onCompleted
         self.onError = onError
     }
 
     /// `then` runs only after the write succeeds, so the weekly sweep moves to its next card on a
     /// success and stays put on an error.
-    func toggle(_ t: Task, then: @escaping () -> Void = {}) {
-        let willComplete = !t.completed
+    func toggle(_ task: Task, then: @escaping () -> Void = {}) {
+        let admission = undo?.admissionID
         run(String(localized: "Couldn’t update that task")) {
-            try await store.toggleComplete(t)
+            if let receipt = try await store.performUndoable(.completed(!task.completed), taskID: task.id) {
+                undo?.noteCommitted(receipt, admitted: admission)
+                if receipt.after.completed { onCompleted() }
+            }
         } onSuccess: {
             UINotificationFeedbackGenerator().notificationOccurred(.success)
-            if willComplete { onCompleted() }
             then()
         }
     }
 
-    func delete(_ t: Task, then: @escaping () -> Void = {}) {
+    func delete(_ task: Task, then: @escaping () -> Void = {}) {
+        let admission = undo?.admissionID
         run(String(localized: "Couldn’t delete that task")) {
-            try await store.delete(t)
+            try await store.delete(task)
         } onSuccess: {
-            // The root UndoTaskToast listens and offers a recovery window; delete
-            // itself commits immediately (tombstone-safe), so this is fire-and-forget.
-            NotificationCenter.default.post(name: .gsdTaskDeleted, object: t)
+            undo?.noteDeleted(task, admitted: admission)
             then()
         }
     }
 
-    func move(_ t: Task, to q: Quadrant, then: @escaping () -> Void = {}) {
+    func move(_ task: Task, to quadrant: Quadrant, then: @escaping () -> Void = {}) {
+        let admission = undo?.admissionID
         run(String(localized: "Couldn’t move that task")) {
-            try await store.move(t, to: q)
+            if let receipt = try await store.performUndoable(.quadrant(quadrant), taskID: task.id) {
+                undo?.noteCommitted(receipt, admitted: admission)
+            }
         } onSuccess: { then() }
     }
 
-    /// Escalation's one action: set urgent through the ordinary move, then offer Undo.
-    /// No celebration; the card simply changes quadrant.
-    func markUrgent(_ t: Task, target: Escalation.Target, then: @escaping () -> Void = {}) {
+    /// Escalation uses the same transaction-current move and conditional inverse.
+    func markUrgent(_ task: Task, target: Escalation.Target, then: @escaping () -> Void = {}) {
+        let admission = undo?.admissionID
         run(String(localized: "Couldn’t mark that task urgent")) {
-            try await store.move(t, to: target.quadrant)
-        } onSuccess: {
-            NotificationCenter.default.post(name: .gsdTaskMarkedUrgent, object: t)
-            then()
-        }
+            if let receipt = try await store.performUndoable(.quadrant(target.quadrant), taskID: task.id) {
+                undo?.noteCommitted(receipt, admitted: admission)
+            }
+        } onSuccess: { then() }
     }
 
     func moveToSaved(_ task: Task, then: @escaping () -> Void = {}) {
+        let admission = undo?.admissionID
         run(String(localized: "Couldn’t move that task to Saved")) {
             let saved = try await store.moveToSaved(task)
-            NotificationCenter.default.post(name: .gsdTaskSaved, object: saved)
+            undo?.noteSaved(saved, admitted: admission)
         } onSuccess: { then() }
     }
 

@@ -5,6 +5,7 @@ import GSDStore
 
 struct SavedListView: View {
     @Environment(TaskStore.self) private var store
+    @Environment(UndoTaskController.self) private var undo: UndoTaskController?
     @Environment(PaletteController.self) private var palette
     @Environment(SyncCoordinator.self) private var sync
     @State private var searchText = ""
@@ -74,7 +75,7 @@ struct SavedListView: View {
     }
 
     private var actions: TaskActions {
-        TaskActions(store: store, onCompleted: {}, onError: { failure = TaskActionFailure($0) })
+        TaskActions(store: store,undo: undo, onCompleted: {}, onError: { failure = TaskActionFailure($0) })
     }
 
     private func focusSavedItem(_ proxy: ScrollViewProxy) {
