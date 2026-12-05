@@ -71,6 +71,12 @@ public protocol TaskRepository: Sendable {
         isMeaningfulChange: @Sendable (Task, Task) -> Bool,
         makeQueueItem: @Sendable (Task, SyncQueueItem.Operation, [SyncQueueItem]) throws -> SyncQueueItem
     ) async throws -> TaskMutationCommit?
+    /// Read all backup tables through one original same-writer SQLite snapshot.
+    /// The context check is repeated between table reads and before returning;
+    /// a stale account/context never receives a partially assembled snapshot.
+    func readDataset(
+        stores: TaskDatasetStores, isCurrent: @Sendable () -> Bool
+    ) async throws -> TaskDatasetSnapshot
     /// Import all carried stores and the active-task outbox in one transaction.
     /// prepare reads transaction-current IDs from live, archive and Trash before
     /// the original importer resolves collisions. Missing companion arrays preserve
@@ -95,6 +101,13 @@ public enum AtomicTaskMutationError: Error, Equatable, Sendable {
 }
 
 public extension TaskRepository {
+    /// A custom repository must delegate one complete consistent read.
+    func readDataset(
+        stores: TaskDatasetStores, isCurrent: @Sendable () -> Bool
+    ) async throws -> TaskDatasetSnapshot {
+        throw TaskDatasetMutationError.unsupportedRepository
+    }
+
     /// A custom repository must delegate the complete original transaction.
     /// Sequential save/delete calls cannot implement this contract.
     func importDataset(
@@ -502,6 +515,40 @@ public final class GRDBTaskRepository: TaskRepository {
             }
         } catch TaskReceiptTransactionNoop.unchanged {
             return nil
+        }
+    }
+
+    public func readDataset(
+        stores: TaskDatasetStores, isCurrent: @Sendable () -> Bool
+    ) async throws -> TaskDatasetSnapshot {
+        _ = try validateDatasetStores(stores)
+        // GRDB read isolates every query below in one read-only transaction,
+        // including when another original writer commits a placement transition.
+        return try await dbWriter.read { db in
+            guard isCurrent() else { throw TaskDatasetMutationError.contextChanged }
+            let tasks = try TaskRecord.order(Column("updatedAt").desc)
+                .fetchAll(db).map { try $0.toDomain() }
+            guard isCurrent() else { throw TaskDatasetMutationError.contextChanged }
+            let archived = try ArchivedTaskRecord.order(Column("archivedAt").desc)
+                .fetchAll(db).map {
+                    ArchivedTask(task: try $0.toDomain(), stampedAt: $0.archivedAt, stampKey: .archivedAt)
+                }
+            guard isCurrent() else { throw TaskDatasetMutationError.contextChanged }
+            let deleted = try DeletedTaskRecord.order(Column("deletedAt").desc)
+                .fetchAll(db).map {
+                    ArchivedTask(task: try $0.toDomain(), stampedAt: $0.deletedAt, stampKey: .deletedAt)
+                }
+            guard isCurrent() else { throw TaskDatasetMutationError.contextChanged }
+            let views = try SmartViewRecord.order(Column("updatedAt").desc)
+                .fetchAll(db).map { record in
+                    let view = try record.toDomain()
+                    return SmartViewWire(id: view.id, name: view.name, icon: view.icon,
+                                         criteria: view.criteria, isBuiltIn: view.isBuiltIn,
+                                         createdAt: record.createdAt, updatedAt: record.updatedAt)
+                }
+            guard isCurrent() else { throw TaskDatasetMutationError.contextChanged }
+            return TaskDatasetSnapshot(tasks: tasks, archivedTasks: archived,
+                                       deletedTasks: deleted, smartViews: views)
         }
     }
 

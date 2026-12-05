@@ -1541,18 +1541,32 @@ public final class TaskStore {
     /// smart views and settings from every backup a user had ever taken — the same failure
     /// the web app fixed in its ADR 0014. Async because the archive and view stores are
     /// behind repositories.
+    /// Export committed rows through one original SQLite snapshot. Observation is
+    /// for presentation and may lag a completed mutation or another process's write.
     public func exportJSON() async throws -> Data {
+        let scope = taskUndoScope
+        let scopeID = scope.current
+        await beginQueuedMutation()
+        defer { finishQueuedMutation() }
+        try _Concurrency.Task<Never, Never>.checkCancellation()
+        guard scope.matches(scopeID) else { throw TaskDatasetMutationError.contextChanged }
+        // Freeze the original nonthrowing preferences while this Store owns the FIFO.
+        // Export never invalidates receipts or changes persisted rows/settings.
+        let exportedAt = clock()
+        let notifications = NotificationSettingsWire(notificationSettings, updatedAt: clock())
+        let archivePreferences = ArchiveSettingsWire(autoEnabled: archiveSettings.autoEnabled,
+                                                     afterDays: archiveSettings.afterDays)
+        let appPreferences = AppPreferencesWire(pinnedSmartViewIds: pinnedSmartViewIds,
+                                                maxPinnedViews: SmartViewPinning.maxPins)
+        let snapshot = try await repository.readDataset(
+            stores: datasetStores, isCurrent: { scope.matches(scopeID) })
+        try _Concurrency.Task<Never, Never>.checkCancellation()
+        guard scope.matches(scopeID) else { throw TaskDatasetMutationError.contextChanged }
         let export = TaskExport(
-            tasks: tasks,
-            exportedAt: clock(),
-            archivedTasks: try await archiveRepository.fetchAllStamped(),
-            deletedTasks: try await trashRepository.fetchAllStamped(),
-            smartViews: try await smartViewRepository.fetchAllForBackup(),
-            notificationSettings: NotificationSettingsWire(notificationSettings, updatedAt: clock()),
-            archiveSettings: ArchiveSettingsWire(autoEnabled: archiveSettings.autoEnabled,
-                                                 afterDays: archiveSettings.afterDays),
-            appPreferences: AppPreferencesWire(pinnedSmartViewIds: pinnedSmartViewIds,
-                                               maxPinnedViews: SmartViewPinning.maxPins))
+            tasks: snapshot.tasks, exportedAt: exportedAt,
+            archivedTasks: snapshot.archivedTasks, deletedTasks: snapshot.deletedTasks,
+            smartViews: snapshot.smartViews, notificationSettings: notifications,
+            archiveSettings: archivePreferences, appPreferences: appPreferences)
         return try TaskExport.encode(export)
     }
 
