@@ -83,6 +83,10 @@ public final class GRDBArchiveRepository: ArchiveRepository {
     public func archive(_ task: Task, at archivedAt: Date) async throws {
         let record = try ArchivedTaskRecord(task, archivedAt: archivedAt)
         try await dbWriter.write { db in
+            var record = record
+            let resolved = try PlannedDatePreservation.resolve(task, from: [.live, .archive], in: db)
+            record.plannedDate = resolved.plannedDate
+            record.plannedDateKnown = resolved.hasReadPlannedDate
             try record.save(db)
             _ = try TaskRecord.deleteOne(db, key: task.id)
         }
@@ -238,7 +242,7 @@ public final class GRDBArchiveRepository: ArchiveRepository {
     public func restore(id: String) async throws {
         try await dbWriter.write { db in
             guard let archived = try ArchivedTaskRecord.fetchOne(db, key: id) else { return }
-            let task = try archived.toDomain()
+            let task = try PlannedDatePreservation.resolve(archived.toDomain(), from: [.live], in: db)
             try TaskRecord(task).save(db)
             _ = try ArchivedTaskRecord.deleteOne(db, key: id)
         }

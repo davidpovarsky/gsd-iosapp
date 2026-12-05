@@ -44,7 +44,8 @@ package enum TaskWireMapper {
             savedAt: WireDate.format(task.savedAt),
             focusDate: pick.focusDate,
             focusRank: Double(pick.focusRank),
-            richContent: task.richContent
+            richContent: task.richContent,
+            plannedDate: task.hasReadPlannedDate ? WireDate.format(task.plannedDate) : nil
         )
     }
 
@@ -57,6 +58,7 @@ package enum TaskWireMapper {
                           defaultReminder: defaultReminder)
         wire.savedAt = current.map { WireDate.format($0.savedAt) }
         wire.richContent = current?.richContent
+        wire.plannedDate = current.flatMap { $0.hasReadPlannedDate ? WireDate.format($0.plannedDate) : nil }
         if let current { wire.description = current.description }
         let focus = TopThree.pushFocus(payload: (payload.focusDate, payload.focusRank),
                                        current: current.map { ($0.focusDate, $0.focusRank) })
@@ -81,8 +83,13 @@ package enum TaskWireMapper {
     /// `local == nil` → reconstruct best-effort; `local != nil` → merge (remote wins for synced
     /// fields, device-local + derived fields preserved from `local`). `quadrant` is always recomputed.
     package static func toDomain(_ record: PocketBaseTaskRecord, mergingInto local: Task?) -> Task {
-        guard let local else { return reconstructed(from: record) }
-        return merged(record, into: local)
+        var task = local.map { merged(record, into: $0) } ?? reconstructed(from: record)
+        if let raw = record.plannedDate {
+            task.plannedDate = WireDate.parse(raw)
+        } else if let local, local.hasReadPlannedDate {
+            task.plannedDate = local.plannedDate
+        }
+        return task
     }
 
     /// New-from-remote: reconstruct. No local lineage; device-local fields come from the wire.

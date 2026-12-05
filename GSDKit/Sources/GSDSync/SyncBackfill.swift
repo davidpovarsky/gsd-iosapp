@@ -32,6 +32,7 @@ enum SyncBackfill {
             filled.focusRank = remote.focusRank
         }
         if copy.savedAt, SavedPlacement.canSave(local) { filled.savedAt = remote.savedAt }
+        if !local.hasReadPlannedDate, remote.hasReadPlannedDate { filled.plannedDate = remote.plannedDate }
         return filled == local ? nil : filled
     }
 

@@ -56,6 +56,10 @@ public final class GRDBTrashRepository: TrashRepository {
     public func trash(_ task: Task, at deletedAt: Date) async throws {
         let record = try DeletedTaskRecord(task, deletedAt: deletedAt)
         try await dbWriter.write { db in
+            var record = record
+            let resolved = try PlannedDatePreservation.resolve(task, from: [.live, .trash], in: db)
+            record.plannedDate = resolved.plannedDate
+            record.plannedDateKnown = resolved.hasReadPlannedDate
             try record.save(db)
             _ = try TaskRecord.deleteOne(db, key: task.id)
         }
@@ -65,7 +69,8 @@ public final class GRDBTrashRepository: TrashRepository {
         let queued = try SyncQueueRecord(item)
         try await dbWriter.write { db in
             if let live = try TaskRecord.fetchOne(db, key: task.id)?.toDomain() {
-                try DeletedTaskRecord(live, deletedAt: deletedAt).save(db)
+                let resolved = try PlannedDatePreservation.resolve(live, from: [.trash], in: db)
+                try DeletedTaskRecord(resolved, deletedAt: deletedAt).save(db)
             } else if try DeletedTaskRecord.fetchOne(db, key: task.id) == nil {
                 try DeletedTaskRecord(task, deletedAt: deletedAt).save(db)
             }
@@ -78,7 +83,7 @@ public final class GRDBTrashRepository: TrashRepository {
     public func restore(id: String, queueing makeItem: @Sendable (Task) -> SyncQueueItem) async throws -> Task? {
         try await dbWriter.write { db in
             guard let trashed = try DeletedTaskRecord.fetchOne(db, key: id) else { return nil }
-            let task = try trashed.toDomain()
+            let task = try PlannedDatePreservation.resolve(trashed.toDomain(), from: [.live], in: db)
             try TaskRecord(task).save(db)
             _ = try DeletedTaskRecord.deleteOne(db, key: id)
             _ = try SyncQueueRecord.deletes(of: id).deleteAll(db)

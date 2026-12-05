@@ -106,7 +106,13 @@ public final class GRDBTaskRepository: TaskRepository {
 
     public func upsert(_ task: Task) async throws {
         let record = try TaskRecord(task)
-        try await dbWriter.write { db in try record.save(db) }
+        try await dbWriter.write { db in
+            var record = record
+            let resolved = try PlannedDatePreservation.resolve(task, from: [.live], in: db)
+            record.plannedDate = resolved.plannedDate
+            record.plannedDateKnown = resolved.hasReadPlannedDate
+            try record.save(db)
+        }
     }
 
     public func fetchAll() async throws -> [Task] {
@@ -131,7 +137,8 @@ public final class GRDBTaskRepository: TaskRepository {
                   current.richContent.map({ Array($0.utf8) }) == expected.richContent.map({ Array($0.utf8) }) else {
                 return false
             }
-            try TaskRecord(replacement).update(db)
+            let resolved = PlannedDatePreservation.resolve(replacement, current: current)
+            try TaskRecord(resolved).update(db)
             return true
         }
     }
@@ -225,8 +232,9 @@ public final class GRDBTaskRepository: TaskRepository {
                 let snapshot = includingTaskGraph
                     ? try TaskRecord.fetchAll(db).map { try $0.toDomain() }
                     : [current]
-                guard let updated = try transform(current, snapshot) else { return nil }
-                guard updated.id == id else { throw AtomicTaskMutationError.invalidMutation }
+                guard let proposed = try transform(current, snapshot) else { return nil }
+                guard proposed.id == id else { throw AtomicTaskMutationError.invalidMutation }
+                let updated = PlannedDatePreservation.resolve(proposed, current: current)
 
                 let queued = usesNoopQueue ? [] : try SyncQueueRecord
                     .filter(Column("taskId") == id)
@@ -281,10 +289,12 @@ public final class GRDBTaskRepository: TaskRepository {
         return try await withAtomicTaskTransaction {
             try await self.dbWriter.write { db in
                 guard let record = try TaskRecord.fetchOne(db, key: id) else { return nil }
-                let mutation = try transform(record.toDomain())
+                let current = try record.toDomain()
+                var mutation = try transform(current)
                 guard mutation.task.id == id, mutation.successor?.id != id else {
                     throw AtomicTaskMutationError.invalidMutation
                 }
+                mutation.task = PlannedDatePreservation.resolve(mutation.task, current: current)
 
                 func enqueue(_ task: Task, operation: SyncQueueItem.Operation) throws -> Bool {
                     let queued = usesNoopQueue ? [] : try SyncQueueRecord
