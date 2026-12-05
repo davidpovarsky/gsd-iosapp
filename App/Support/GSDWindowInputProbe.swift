@@ -29,11 +29,11 @@ import UIKit
         for window in windows { walk(window, depth: 0) }
         guard !switches.isEmpty else { return }
         func info(_ view: UIView) -> [String: Any] {
-            ["class": String(describing: type(of: view)), "frame": NSStringFromCGRect(view.frame),
-             "bounds": NSStringFromCGRect(view.bounds), "hidden": view.isHidden, "alpha": Double(view.alpha),
+            ["class": String(describing: type(of: view)), "frame": String(describing: view.frame),
+             "bounds": String(describing: view.bounds), "hidden": view.isHidden, "alpha": Double(view.alpha),
              "interaction": view.isUserInteractionEnabled, "clips": view.clipsToBounds,
-             "screenFrame": NSStringFromCGRect(view.convert(view.bounds, to: nil)),
-             "presentationFrame": view.layer.presentation().map { NSStringFromCGRect($0.frame) } ?? "<none>"]
+             "screenFrame": String(describing: view.convert(view.bounds, to: nil)),
+             "presentationFrame": view.layer.presentation().map { String(describing: $0.frame) } ?? "<none>"]
         }
         let controls: [[String: Any]] = switches.map { control in
             let center = control.convert(CGPoint(x: control.bounds.midX, y: control.bounds.midY), to: nil)
