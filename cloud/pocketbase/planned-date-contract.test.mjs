@@ -2,7 +2,8 @@ import test, {before, after} from 'node:test';
 import {nextRecurringTask} from '../gateway/task-domain.mjs';
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {createHash} from 'node:crypto';
+import {createHash,randomBytes} from 'node:crypto';
+import {createGateway} from '../gateway/server.mjs';
 import {spawn, spawnSync} from 'node:child_process';
 import {createServer} from 'node:net';
 import {fileURLToPath} from 'node:url';
@@ -15,7 +16,7 @@ const here=dirname(fileURLToPath(import.meta.url));
 const require=createRequire(import.meta.url);
 const {domainTask}=require('./pb_hooks/gsd_library_helpers.js');
 const mode=process.env.GSD_PLANNED_TEST_MODE??'all';
-assert.ok(['module','pocketbase','all'].includes(mode),'Select module, pocketbase or all');
+assert.ok(['module','pocketbase','mcp','all'].includes(mode),'Select module, pocketbase, mcp or all');
 const start='2026-12-04T12:00:00.125Z',version='2026-12-04T12:05:00.000Z';
 const disposed='2026-12-04T12:10:00.000Z',startMillis=Date.parse(start);
 const rich='{"version":1,"content":[{"type":"text","text":"Keep authored Hebrew אבג é 😀"}],"state":{"choice":"original"}}';
@@ -90,7 +91,7 @@ function pocketbaseFixture(){
       method+' '+path+': expected '+expected+', got '+response.status+' '+String(value?.message??''));
     return value;
   };
-  const f={root,binarySHA,sources,requests,
+  const f={root,binarySHA,sources,requests,get origin(){return 'http://127.0.0.1:'+port;},
     async start(){
       port=await freePort();
       const args=['serve','--http=127.0.0.1:'+port,'--dir='+join(root,'data'),
@@ -185,7 +186,7 @@ const nextVersion='2026-12-04T12:20:00.000Z';
 const newerVersion='2026-12-04T12:30:00.000Z';
 const withoutPlan=value=>{const copy=structuredClone(value);delete copy.plannedDate;return copy;};
 
-if(mode!=='pocketbase'){
+if(mode==='module'||mode==='all'){
   const storageSentinel=Date.parse('0001-01-01T00:00:00.000Z');
   test('storage sentinel module refuses wire equivalents of the empty Go instant',()=>{
     for(const value of ['0001-01-01T00:00:00.000Z','0001-01-01T02:00:00.000+02:00'])
@@ -248,7 +249,7 @@ if(mode!=='pocketbase'){
   });
 }
 
-if(mode!=='module'){
+if(mode==='pocketbase'||mode==='all'){
   let f,serial=0;
   before(async()=>{f=pocketbaseFixture();try{await f.start();}catch(error){await f.close();throw error;}});
   after(async()=>{if(f)await f.close();});
@@ -486,5 +487,180 @@ if(mode!=='module'){
     const q=new URLSearchParams({filter:'task_id = "'+next.task_id+'"'});
     const page=await f.request('GET','/api/collections/tasks/records?'+q,200,undefined,f.owner);
     assert.equal(page.items.length,1);assertDate(page.items[0],Date.parse('2026-02-28T08:45:30.125Z'));
+  });
+}
+
+if(mode==='mcp'){
+  const issuer='https://cloud.example/gsd-cloud';
+  const mcpPlan='2026-12-06T10:15:30.125+02:00';
+  const mcpISO='2026-12-06T08:15:30.125Z';
+  let f,app,origin,writer,reader,foreign,callSerial=0;
+  const resultValue=result=>{
+    assert.equal(result?.isError,false,JSON.stringify(result));
+    return JSON.parse(result.content[0].text);
+  };
+  const request=async(route,body,token,form=false)=>{
+    const response=await fetch(origin+route,{
+      method:body===undefined?'GET':'POST',redirect:'manual',
+      headers:{'content-type':form?'application/x-www-form-urlencoded':'application/json',
+        ...(token?{authorization:'Bearer '+token}:{})},
+      body:body===undefined?undefined:form?new URLSearchParams(body):JSON.stringify(body),
+      signal:AbortSignal.timeout(14000)
+    });
+    const raw=await response.text();let value;try{value=JSON.parse(raw);}catch{value=raw;}
+    return {status:response.status,headers:response.headers,value};
+  };
+  const grant=async(label='owner',scope='gsd.read gsd.write offline_access')=>{
+    const redirect='https://chatgpt.com/connector_platform_oauth_redirect';
+    const registered=await request('/oauth/register',{redirect_uris:[redirect]});
+    assert.equal(registered.status,201);
+    const client=registered.value.client_id,verifier=randomBytes(36).toString('base64url');
+    const page=await request('/oauth/authorize?'+new URLSearchParams({
+      client_id:client,redirect_uri:redirect,response_type:'code',
+      code_challenge:createHash('sha256').update(verifier).digest('base64url'),
+      code_challenge_method:'S256',scope,resource:issuer+'/mcp'
+    }));
+    assert.equal(page.status,200);
+    const pending=page.value.match(/name="request" value="([^"]+)"/);
+    assert.ok(pending,'Original consent form is required');
+    const login=await request('/oauth/login',{request:pending[1],
+      email:'library-timer-'+label+'@example.invalid',
+      password:'Synthetic-library-timer-'+label+'-Password1!'},null,true);
+    assert.equal(login.status,302);
+    const code=new URL(login.headers.get('location')).searchParams.get('code');
+    const exchanged=await request('/oauth/token',{grant_type:'authorization_code',
+      client_id:client,redirect_uri:redirect,code,code_verifier:verifier,resource:issuer+'/mcp'},null,true);
+    assert.equal(exchanged.status,200);
+    return exchanged.value.access_token;
+  };
+  const rpc=async(token,method,params={})=>{
+    const response=await request('/mcp',{jsonrpc:'2.0',id:++callSerial,method,params},token);
+    assert.equal(response.status,200);
+    assert.equal(response.value.error,undefined,JSON.stringify(response.value));
+    return response.value.result;
+  };
+  const call=(name,args,token=writer)=>rpc(token,'tools/call',{name,arguments:args});
+  const create=async(extra={})=>resultValue(await call('create_task',{title:'MCP canonical plan',...extra}));
+  const read=async(id)=>resultValue(await call('get_task',{id})).task;
+  const allRows=()=>f.request('GET','/api/collections/tasks/records?perPage=500',200,undefined,f.owner);
+  const assertPlan=(row,iso=mcpISO)=>{
+    assert.equal(typeof row.planned_date,'string');
+    assert.equal(row.planned_date.replace(' ','T'),iso);
+  };
+  before(async()=>{
+    f=pocketbaseFixture();
+    try{
+      await f.start();
+      const stateDir=join(resolve(process.env.GSD_PLANNED_EVIDENCE_DIR),'gateway');
+      mkdirSync(stateDir,{mode:0o700});
+      app=createGateway({publicOrigin:issuer,pbOrigin:f.origin,stateDir});
+      await new Promise((resolve,reject)=>{
+        app.server.once('error',reject);app.server.listen(0,'127.0.0.1',resolve);
+      });
+      origin='http://127.0.0.1:'+app.server.address().port;
+      writer=await grant();reader=await grant('owner','gsd.read');foreign=await grant('foreign');
+    }catch(error){
+      if(app?.server.listening){app.server.closeAllConnections();await new Promise(r=>app.server.close(r));}
+      await f.close();throw error;
+    }
+  });
+  after(async()=>{
+    try{
+      if(app?.server.listening){app.server.closeAllConnections();await new Promise(r=>app.server.close(r));}
+      assert.equal(Boolean(app?.server.listening),false);
+    }finally{if(f)await f.close();}
+  });
+  test('MCP planning discovery exposes distinct canonical create update and clear arguments',async()=>{
+    const list=await rpc(writer,'tools/list');
+    for(const name of ['create_task','update_task']){
+      const spec=list.tools.find(t=>t.name===name);assert.ok(spec);
+      assert.equal(spec.inputSchema.properties.planned_at.type,'string');
+      assert.equal(spec.inputSchema.properties.due_at.type,'string');
+      assert.ok(spec.inputSchema.required.includes(name==='create_task'?'title':'id'));
+      assert.equal(spec.inputSchema.additionalProperties,false);
+    }
+    assert.equal(list.tools.find(t=>t.name==='update_task').inputSchema.properties.clear_planned.type,'boolean');
+  });
+  test('MCP planning create preserves original ID rich content and independent due date',async()=>{
+    const created=await create({planned_at:mcpPlan,due_at:'2026-12-08T17:00:00Z',
+      rich_source:'# Plan\nKeep authored Hebrew שלום',rich_plain_text:'Keep authored Hebrew שלום'});
+    const row=await read(created.taskId);
+    assert.equal(row.id,created.recordId);assert.equal(row.task_id,created.taskId);assertPlan(row);
+    assert.equal(row.due_date.replace(' ','T'),'2026-12-08T17:00:00.000Z');
+    assert.equal(JSON.parse(row.rich_content).source,'# Plan\nKeep authored Hebrew שלום');
+    const list=resultValue(await call('list_tasks',{}));
+    const found=list.tasks.find(t=>t.task_id===created.taskId);assert.ok(found);assertPlan(found);
+    assert.equal(found.hasRichContent,true);assert.equal(found.rich_content,undefined);
+  });
+  test('MCP planning edit and unrelated updates retain canonical data and exact rich document',async()=>{
+    const created=await create({planned_at:mcpPlan,due_at:'2026-12-08T17:00:00Z',
+      rich_source:'Original notes',rich_plain_text:'Original notes',tags:['שלום','retained']});
+    const original=await read(created.taskId);
+    resultValue(await call('update_task',{id:created.taskId,planned_at:'2026-12-07T11:30:00.250Z'}));
+    const edited=await read(created.taskId);
+    assert.equal(edited.id,original.id);assert.equal(edited.task_id,original.task_id);
+    assertPlan(edited,'2026-12-07T11:30:00.250Z');
+    for(const key of ['rich_content','description','due_date','tags','dependencies','time_entries'])
+      assert.deepEqual(edited[key],original[key]);
+    resultValue(await call('update_task',{id:created.taskId,title:'A separate edit',clear_planned:false}));
+    const renamed=await read(created.taskId);assertPlan(renamed,'2026-12-07T11:30:00.250Z');
+    assert.equal(renamed.rich_content,original.rich_content);
+  });
+  test('MCP planning explicit clear is separate from omission and clearing the deadline',async()=>{
+    const created=await create({planned_at:mcpPlan,due_at:'2026-12-08T17:00:00Z'});
+    resultValue(await call('update_task',{id:created.taskId,clear_due:true}));
+    assertPlan(await read(created.taskId));assert.equal((await read(created.taskId)).due_date,'');
+    resultValue(await call('update_task',{id:created.taskId,clear_planned:true}));
+    assert.equal((await read(created.taskId)).planned_date,'');
+    resultValue(await call('update_task',{id:created.taskId,title:'Still intentionally unplanned'}));
+    assert.equal((await read(created.taskId)).planned_date,'');
+    assert.equal((await read((await create()).taskId)).planned_date,'');
+  });
+  test('MCP planning rejects impossible ambiguous unrepresentable and mistyped values without task writes',async()=>{
+    const created=await create({planned_at:mcpPlan,rich_source:'Keep',rich_plain_text:'Keep'});
+    const invalid=[
+      '2026-02-30T12:00:00Z','2026-12-06T24:00:00Z','2026-12-06T12:00:00',
+      '0001-01-01T00:00:00.000Z','0001-01-01T02:00:00.000+02:00',
+      '+010000-01-01T00:00:00Z','bad-date','',null,42
+    ];
+    for(const [i,planned_at] of invalid.entries()){
+      const before=await allRows();
+      assert.equal((await call('create_task',{title:'Must not create',planned_at,request_id:'invalid-plan-create-'+i})).isError,true);
+      assert.equal((await call('update_task',{id:created.taskId,title:'Must not commit',planned_at,request_id:'invalid-plan-update-'+i})).isError,true);
+      assert.deepEqual(await allRows(),before,'Invalid planning cannot commit any task field');
+    }
+    const before=await allRows();
+    assert.equal((await call('update_task',{id:created.taskId,planned_at:mcpPlan,clear_planned:true})).isError,true);
+    assert.deepEqual(await allRows(),before,'Conflicting set and clear must not silently lose data');
+  });
+  test('MCP planning neighboring representable instant survives the original DateField',async()=>{
+    const created=await create({planned_at:'0001-01-01T00:00:00.001Z'});
+    assertPlan(await read(created.taskId),'0001-01-01T00:00:00.001Z');
+  });
+  test('MCP planning request replay cannot create or apply a second mutation',async()=>{
+    const args={title:'Idempotent plan',planned_at:mcpPlan,request_id:'planning-create-replay'};
+    const first=await call('create_task',args),before=await allRows();
+    assert.deepEqual(await call('create_task',args),first);assert.deepEqual(await allRows(),before);
+    const id=resultValue(first).taskId;
+    const update={id,planned_at:'2026-12-09T05:00:00.375Z',request_id:'planning-update-replay'};
+    const changed=await call('update_task',update),after=await allRows();
+    resultValue(changed);assert.deepEqual(await call('update_task',update),changed);
+    assert.deepEqual(await allRows(),after);assertPlan(await read(id),'2026-12-09T05:00:00.375Z');
+  });
+  test('MCP planning respects read-only scope and account isolation',async()=>{
+    const created=await create({planned_at:mcpPlan}),before=await allRows();
+    assert.equal((await call('update_task',{id:created.taskId,clear_planned:true},reader)).isError,true);
+    assert.equal((await call('update_task',{id:created.taskId,planned_at:mcpPlan},foreign)).isError,true);
+    assert.deepEqual(await allRows(),before);
+  });
+  test('MCP planning trash carries the same canonical task and numeric recovery timestamp',async()=>{
+    const created=await create({planned_at:mcpPlan,rich_source:'Retained document',rich_plain_text:'Retained document'});
+    const original=await read(created.taskId);
+    resultValue(await call('delete_task',{id:created.taskId}));
+    const records=await f.library(created.taskId,'trash');assert.equal(records.length,1);
+    const payload=JSON.parse(records[0].payload);
+    assert.equal(payload.id,created.taskId);assert.equal(payload.plannedDate,Date.parse(mcpISO));
+    assert.equal(payload.richContent,original.rich_content);
+    assert.equal(payload.description,original.description);
   });
 }

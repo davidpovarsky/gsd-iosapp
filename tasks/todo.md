@@ -916,3 +916,9 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - [x] Unchanged-product neighbor 1/1 PASS; canonical helper guard 7/7 PASS on original PocketBase.
 - [x] Preserve raw logs, exact source hashes and complete process closure.
 - [ ] Integrate the source with the accepted native planning validator and expose planning writes through the original MCP tool catalog.
+
+
+### Canonical AI planning — 2026-12-05
+- [ ] Expose planned_at and clear_planned through the original MCP and native Hanlin surfaces.
+- [ ] Preserve omission, explicit clear, independent deadline, rich content, task identity, receipts and authorization.
+- [ ] Verify the original gateway with real private PocketBase; verify native TaskStore on Apple.
