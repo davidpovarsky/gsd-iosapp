@@ -186,6 +186,16 @@ const newerVersion='2026-12-04T12:30:00.000Z';
 const withoutPlan=value=>{const copy=structuredClone(value);delete copy.plannedDate;return copy;};
 
 if(mode!=='pocketbase'){
+  const storageSentinel=Date.parse('0001-01-01T00:00:00.000Z');
+  test('storage sentinel module refuses wire equivalents of the empty Go instant',()=>{
+    for(const value of ['0001-01-01T00:00:00.000Z','0001-01-01T02:00:00.000+02:00'])
+      assert.throws(()=>domainTask({...wire([]),planned_date:value}),undefined,value);
+  });
+  test('storage sentinel module refuses numeric values that serialize to the empty Go instant',()=>{
+    const {domainPlanning}=require('./pb_hooks/gsd_library_helpers.js');
+    for(const value of [storageSentinel,storageSentinel-0.01])
+      assert.throws(()=>domainPlanning({plannedDate:value}),undefined,String(value));
+  });
   // Added after independent review: keep the original 21 cases unchanged.
   for(const [label,invalid] of [
     ['impossible day','2026-02-30T12:00:00.000Z'],
@@ -290,6 +300,54 @@ if(mode!=='module'){
       await patch(row,{planned_date:value,client_updated_at:nextVersion});
       assertDate(await get(row),Date.parse(value));
     }
+  });
+
+  const storageSentinel=Date.parse('0001-01-01T00:00:00.000Z');
+  test('storage sentinel PocketBase create refuses a represented value without a row',async()=>{
+    for(const value of ['0001-01-01T00:00:00.000Z','0001-01-01T02:00:00.000+02:00']){
+      const id='invalid-sentinel-'+(++serial);
+      await f.request('POST','/api/collections/tasks/records',[200,201,400],
+        {...wire([]),owner:f.owner.id,task_id:id,planned_date:value},f.owner);
+      const status=f.requests.at(-1).status;
+      const query=new URLSearchParams({filter:'task_id = "'+id+'"'});
+      const page=await f.request('GET','/api/collections/tasks/records?'+query,200,undefined,f.owner);
+      assert.deepEqual({status,rows:page.items.map(row=>({task_id:row.task_id,planned_date:row.planned_date}))},
+        {status:400,rows:[]},value);
+    }
+  });
+  test('storage sentinel PocketBase guarded update refuses a represented value atomically',async()=>{
+    for(const value of ['0001-01-01T00:00:00.000Z','0001-01-01T02:00:00.000+02:00']){
+      const row=await seed();
+      await patch(row,{title:'must-not-commit',planned_date:value,client_updated_at:nextVersion},
+        row.client_updated_at,[204,400]);
+      const status=f.requests.at(-1).status;
+      assert.deepEqual({status,row:await get(row)},{status:400,row},value);
+    }
+  });
+  for(const kind of ['archive','trash']){
+    test('storage sentinel PocketBase '+kind+' refuses an unrepresentable payload before live deletion',async()=>{
+      const row=await seed();
+      await put(row.task_id,kind,payloadFor(row.task_id,{plannedDate:storageSentinel}),
+        '',nextVersion,[204,400]);
+      const status=f.requests.at(-1).status;
+      const current=await f.request('GET','/api/collections/tasks/records/'+row.id,[200,404],undefined,f.owner);
+      const rows=await f.library(row.task_id,kind);
+      assert.deepEqual({status,row:current,rows},{status:400,row,rows:[]});
+    });
+  }
+  test('storage sentinel PocketBase preserves a neighboring valid millisecond through restore',async()=>{
+    const value='0001-01-01T00:00:00.001Z',millis=Date.parse(value);
+    assert.equal(domainTask({...wire([]),planned_date:value}).plannedDate,millis);
+    // PocketBase uses a space separator; Date.parse treats early years in that
+    // non-ISO form as two-digit years. Assert the exact wire bytes before parsing.
+    const assertNeighbor=row=>{
+      assert.equal(row.planned_date,value.replace('T',' '));
+      assert.equal(Date.parse(row.planned_date.replace(' ','T')),millis);
+    };
+    const row=await seed({planned_date:value});assertNeighbor(row);
+    await f.dispose(row,'archive');
+    assert.equal((await libraryPayload(row.task_id,'archive')).plannedDate,millis);
+    const restored=await create(row.task_id);assertNeighbor(restored);
   });
 
   test('PocketBase create and omission-safe guarded updates preserve planning and exact unrelated fields',async()=>{
