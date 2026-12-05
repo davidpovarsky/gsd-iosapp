@@ -902,3 +902,23 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - Original-product RED before edit; focused real Store/delete/restore and retention/rollback controls. No recurrence/completion, retry expansion, UI or duplicate-tombstone claim.
 
 - Completed repeated Trash: original RED4/8 cases failed with24 issues; candidate original-package GREEN10 functions/14 cases PASS. Three real Store/writer histories preserve exact recovery bytes and restore latest content; original deletion stamp survives repeat and day31 purge, while live/fallback and queue rollback controls pass. Store/TaskRepository/SyncQueue and all original tests remain unchanged. Exact evidence: docs/ai-agent/evidence/trash-repeat-preserve-20261204.
+
+## Planned-date storage sentinel continuation — 2026-12-05
+
+- Owner conv-a81ecac4a0fd467489df337f56ebd9e5; isolated Mac source c858bbd. Standard bounded fix of the existing representability contract.
+- Preserve the seven original failures. Correct only the new neighboring-year control by asserting exact PocketBase wire bytes and applying the existing ISO separator normalization.
+- Run that one corrected control on unchanged product, then reject only dates serialized to PocketBase's empty Go instant in the original helper. Run the seven affected cases with the original PocketBase binary and budgets.
+- Resuming from here: source correction and focused Linux runtime pending. Prior 9 + 12 + 8 cases stay bound to their original sources. No production activation or app acceptance claimed.
+
+
+### Next completion cloud boundary — accepted 2026-12-05
+- [x] Preserve inherited seven failures and isolate the original wire-format control.
+- [x] Unchanged-product neighbor 1/1 PASS; canonical helper guard 7/7 PASS on original PocketBase.
+- [x] Preserve raw logs, exact source hashes and complete process closure.
+- [ ] Integrate the source with the accepted native planning validator and expose planning writes through the original MCP tool catalog.
+
+
+### Canonical AI planning — 2026-12-05
+- [ ] Expose planned_at and clear_planned through the original MCP and native Hanlin surfaces.
+- [ ] Preserve omission, explicit clear, independent deadline, rich content, task identity, receipts and authorization.
+- [ ] Verify the original gateway with real private PocketBase; verify native TaskStore on Apple.

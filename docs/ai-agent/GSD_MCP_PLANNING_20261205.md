@@ -1,0 +1,11 @@
+# Canonical planning through GSD MCP
+
+Conversation conv-a81ecac4a0fd467489df337f56ebd9e5; root agent-9c13910eff5546c78338a21f116b0dd7.
+
+The original create_task and update_task tools now expose planned_at. update_task also exposes clear_planned. Planning is independent of due_at. Omission preserves current data; conflicting explicit set and clear are rejected. The original task ID, guarded PocketBase mutation, OAuth scopes, account isolation, request ledger and rich document all remain in use. The gateway uses the original PocketBase planning validator in both source and installed/backup layouts; no second parser or task engine was added.
+
+Product commit f9c43ba759ced4e814d004d930c04955dd9895b8. A real original-gateway/PocketBase baseline failed to create with planned_at, raw08cd59701d3d0ac5acdb555cc6f9dd4625be6a765e9bf3a75c2c81a2b73dceef. The candidate passed8/9 cases; the remaining new test used native camelCase hasRichContent instead of the original cloud has_rich_content. That oracle alone was corrected in4087a9c. The affected case passed1/1 on unchanged product, raw5019d4fb371cd2dfa8aea55b80957895522a64e514255acb303889fd6c63ed19. The failed candidate raw06ef50d0c033d7ac3181b381543f3588759b1b1fedfdb77db30779835849868e is retained. No full9 rerun is claimed.
+
+Accepted nine distinct cases cover discovery; create/read/list identity, rich document and separate deadline; edits and unrelated writes; clear/omit; invalid and ambiguous inputs with atomic rejection; valid sentinel neighbor; create/update replay; read-only and foreign-account refusal; and exact trash recovery payload. All use original PocketBase0.40.6 binary SHA8e9805c9d92c50a4ff2bce97579d13e2ddfa138cab10cf6f9e8f6db8016ffa30 and Nodev24.22.0 in fresh private RAM databases, through the original OAuthPKCE flow. No production account writes. Every process session closed without survivors and source hashes were unchanged.
+
+An additional original installed/backup layout check passed1/1, raw2497641ec2e5623304db8e2cbc3d39d229d4d2459533370388b3bde96c456aa2; copied original helper bytes were identical. Raw logs, controllers and source manifests are in /Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/mcp-planning-results.tar. This evidence accepts the cloud feature only. Native Hanlin arguments, complete product acceptance and deployment remain pending.

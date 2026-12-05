@@ -52,6 +52,7 @@ final class RichTaskContentTests: XCTestCase {
         openContent(app)
         XCTAssertTrue(app.buttons["hanlin-rich-document-arrange"].waitForExistence(timeout: 5),
                       "The saved mixed document remains editable")
+        waitForReopenedRichContentReadiness(app)
         let screenshot = XCTAttachment(screenshot: app.screenshot())
         screenshot.name = "rich-content-reopened"; screenshot.lifetime = .keepAlways
         add(screenshot)
@@ -112,7 +113,7 @@ final class RichTaskContentTests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         let language = isHebrew ? "he" : "en"
-        app.launchArguments = ["--demo-clock", "1789146000", "--demo-appearance", "light",
+        app.launchArguments = ["--demo-rich-input-observation", "--demo-clock", "1789146000", "--demo-appearance", "light",
                                "-AppleLanguages", "(\(language))", "-AppleLocale", isHebrew ? "he_IL" : "en_US"]
         app.launch()
         return app
@@ -133,9 +134,9 @@ final class RichTaskContentTests: XCTestCase {
         var previousInputFrames: [CGRect] = []
         var inputStableSince: TimeInterval?
         let inputReady = XCTNSPredicateExpectation(
-            predicate: NSPredicate { object, _ in
-                guard ProcessInfo.processInfo.systemUptime < inputDeadline,
-                      let application = object as? XCUIApplication else { return false }
+            predicate: NSPredicate { [app] _, _ in
+                guard ProcessInfo.processInfo.systemUptime < inputDeadline else { return false }
+                let application = app
                 let keyboard = application.keyboards.firstMatch
                 let button = application.buttons[buttonIdentifier]
                 guard keyboard.exists, button.exists, button.isEnabled, button.isHittable else {
@@ -161,7 +162,7 @@ final class RichTaskContentTests: XCTestCase {
                 previousInputFrames = frames
                 inputStableSince = now
                 return false
-            }, object: app)
+            }, object: nil)
         XCTAssertEqual(XCTWaiter.wait(for: [inputReady], timeout: inputReadinessTimeout), .completed,
                        failureMessage)
     }
@@ -184,6 +185,51 @@ final class RichTaskContentTests: XCTestCase {
         waitForFrame(app.scrollViews["task-rich-editor-scroll"])
     }
 
+    private func waitForReopenedRichContentReadiness(_ app: XCUIApplication) {
+        let readinessTimeout: TimeInterval = 10
+        let readinessDeadline = ProcessInfo.processInfo.systemUptime + readinessTimeout
+        var lastObservation = "No reopened-editor readiness sample completed."
+        let ready = XCTNSPredicateExpectation(
+            predicate: NSPredicate { [app] _, _ in
+                guard ProcessInfo.processInfo.systemUptime < readinessDeadline else { return false }
+                let scroll = app.scrollViews["task-rich-editor-scroll"]
+                let nativeHeading = scroll.staticTexts.matching(NSPredicate(
+                    format: "identifier BEGINSWITH 'openui-native-TextContent-' AND label == %@",
+                    "Preparation")).firstMatch
+                let tableValue = scroll.webViews.staticTexts["75"].firstMatch
+                let savedField = scroll.textFields.matching(NSPredicate(
+                    format: "identifier BEGINSWITH 'openui-native-Input-' AND identifier ENDSWITH '_field0'")).firstMatch
+                let elements = [scroll, nativeHeading, tableValue, savedField]
+                let exists = elements.map { $0.exists }
+                let frames = zip(elements, exists).map { pair in
+                    pair.1 ? pair.0.frame : CGRect.null
+                }
+                let savedValue = exists[3] ? savedField.value as? String : nil
+                let withinDeadline = ProcessInfo.processInfo.systemUptime < readinessDeadline
+                lastObservation = """
+                    Scope: the newly reopened task-rich-editor-scroll.
+                    Element order: scroll, native Preparation heading, React table 75, native saved field.
+                    Exists: \(exists)
+                    Frames: \(frames)
+                    Saved field value: \(savedValue ?? "<unavailable>")
+                    Sample completed within the ten-second diagnostic readiness bound: \(withinDeadline)
+                    """
+                return withinDeadline && exists.allSatisfy { $0 }
+                    && frames.allSatisfy { frame in
+                        [frame.origin.x, frame.origin.y, frame.width, frame.height].allSatisfy { $0.isFinite }
+                            && !frame.isNull && !frame.isEmpty
+                    }
+                    && frames[1].intersects(frames[0])
+                    && savedValue == "Saved from the task editor"
+            }, object: nil)
+        let result = XCTWaiter.wait(for: [ready], timeout: readinessTimeout)
+        let observation = XCTAttachment(string: lastObservation)
+        observation.name = "rich-content-reopened-readiness"; observation.lifetime = .keepAlways
+        add(observation)
+        XCTAssertEqual(result, .completed,
+                       "The reopened editor must expose its native heading, React table value, and saved native field before its screenshot")
+    }
+
     private func openTemplate(_ app: XCUIApplication, _ template: String) {
         let add = app.buttons["hanlin-rich-document-add"]
         waitForFrame(add)
@@ -197,13 +243,31 @@ final class RichTaskContentTests: XCTestCase {
         XCTAssertTrue(choice.waitForExistence(timeout: 5)); choice.tap()
     }
 
+    private var richInputObservationScreenshots = 0
+
+    private func attachRichInputObservationScreen(_ app: XCUIApplication, name: String) {
+        guard app.launchArguments.contains("--demo-rich-input-observation"),
+              richInputObservationScreenshots < 2 else { return }
+        richInputObservationScreenshots += 1
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
     private func insert(_ app: XCUIApplication, template: String, title: String? = nil,
                         content: String? = nil, firstColumn: String? = nil, secondColumn: String? = nil,
                         row: String? = nil, value: String? = nil) {
         openTemplate(app, template)
+        if template == "chart" {
+            attachRichInputObservationScreen(app, name: "rich-input-observation-chart-open")
+        }
         for (id, value) in [("title", title), ("first-column", firstColumn), ("second-column", secondColumn),
                             ("row-label-0", row), ("row-value-0", value), ("content", content)] {
             guard let value else { continue }
+            if template == "chart", id == "row-value-0" {
+                attachRichInputObservationScreen(app, name: "rich-input-observation-before-chart-row-value")
+            }
             let field = element(app, "hanlin-rich-insert-\(id)")
             XCTAssertTrue(field.waitForExistence(timeout: 5)); field.tap(); field.typeText(value)
         }
