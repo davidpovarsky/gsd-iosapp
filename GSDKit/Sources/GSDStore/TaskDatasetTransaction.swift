@@ -30,12 +30,30 @@ public struct TaskDatasetImportPlan: Sendable {
     }
 }
 
+/// One read-only snapshot of the original database tables for backup encoding.
+/// Rows retain their original task IDs, recovery stamps and wire-domain values.
+public struct TaskDatasetSnapshot: Sendable {
+    public let tasks: [Task]
+    public let archivedTasks: [ArchivedTask]
+    public let deletedTasks: [ArchivedTask]
+    public let smartViews: [SmartViewWire]
+
+    public init(tasks: [Task], archivedTasks: [ArchivedTask],
+                deletedTasks: [ArchivedTask], smartViews: [SmartViewWire]) {
+        self.tasks = tasks
+        self.archivedTasks = archivedTasks
+        self.deletedTasks = deletedTasks
+        self.smartViews = smartViews
+    }
+}
+
 public enum TaskDatasetMutationError: Error, Equatable, Sendable {
     case unsupportedRepository
     case unsupportedStore
     case mismatchedWriter
     case conflictingPlacement
     case invalidPlan
+    case contextChanged
 }
 
 extension TaskDatasetMutationError: LocalizedError {
@@ -45,6 +63,8 @@ extension TaskDatasetMutationError: LocalizedError {
             String(localized: "These data stores cannot be changed together safely.")
         case .conflictingPlacement:
             String(localized: "The backup assigns a task to conflicting locations.")
+        case .contextChanged:
+            String(localized: "The account changed before this backup was ready. Try exporting again.")
         case .invalidPlan:
             String(localized: "The backup could not be saved without changing its data.")
         }

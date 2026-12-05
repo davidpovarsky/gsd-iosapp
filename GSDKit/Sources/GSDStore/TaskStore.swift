@@ -479,13 +479,43 @@ public final class TaskStore {
         await refreshReminder(t)
     }
 
-    /// Writes (or clears) a top three pick on the row as it is now, not on a copy the caller read
-    /// earlier, so an edit that landed in between survives. Does nothing for a row that is gone.
+    /// Writes (or clears) a top three pick on the transaction-current row, preserving edits
+    /// by another writer. A missing row stays missing. The row and its sync intent commit
+    /// together under the original bound/unbound queue policy before effects are delivered.
     public func setFocus(id: String, date: String?, rank: Int?) async throws {
-        guard var current = try await repository.fetch(id: id) else { return }
-        current.focusDate = date
-        current.focusRank = rank
-        try await save(current)
+        let result: (task: Task, enqueued: Bool)?
+        do {
+            await beginQueuedMutation()
+            defer { finishQueuedMutation() }
+            try _Concurrency.Task<Never, Never>.checkCancellation()
+            let mutationClock = clock
+            let defaultReminder = notificationSettings.defaultReminder
+            result = try await repository.mutateTaskAndEnqueue(
+                id: id, includingTaskGraph: false, queue: syncQueue,
+                transform: { current, _ in
+                    guard !(current.isSaved && current.completed) else {
+                        throw TaskStoreError.savedItemRequiresReturn
+                    }
+                    var updated = current
+                    updated.focusDate = date
+                    updated.focusRank = rank
+                    updated.tags = Self.canonicalTags(updated.tags)
+                    updated.notifyBefore = updated.notifyBefore ?? defaultReminder
+                    updated.updatedAt = mutationClock()
+                    try TaskValidator.validate(updated)
+                    return updated
+                },
+                makeQueueItem: { updated, queued in
+                    let generation = try SyncQueueItem.resolvedServerDatasetGeneration(for: id, in: queued)
+                    return Self.makeQueueItem(
+                        id, .update, payload: updated, at: mutationClock(),
+                        serverDatasetGeneration: generation)
+                }
+            )
+        }
+        guard let result else { return }
+        if result.enqueued { onMutation?() }
+        await refreshReminder(result.task)
     }
 
     /// The editor's Save for an existing task (parity C10). Merges the fields the user changed onto
@@ -634,6 +664,9 @@ public final class TaskStore {
                     guard !current.isSaved else { throw TaskStoreError.savedItemRequiresReturn }
                     var updated = current
                     switch action {
+                    case .urgent(let urgent):
+                        guard current.urgent != urgent else { return nil }
+                        updated.urgent = urgent
                     case .quadrant(let quadrant):
                         guard current.quadrant != quadrant else { return nil }
                         updated.urgent = quadrant.isUrgent
@@ -1538,18 +1571,32 @@ public final class TaskStore {
     /// smart views and settings from every backup a user had ever taken — the same failure
     /// the web app fixed in its ADR 0014. Async because the archive and view stores are
     /// behind repositories.
+    /// Export committed rows through one original SQLite snapshot. Observation is
+    /// for presentation and may lag a completed mutation or another process's write.
     public func exportJSON() async throws -> Data {
+        let scope = taskUndoScope
+        let scopeID = scope.current
+        await beginQueuedMutation()
+        defer { finishQueuedMutation() }
+        try _Concurrency.Task<Never, Never>.checkCancellation()
+        guard scope.matches(scopeID) else { throw TaskDatasetMutationError.contextChanged }
+        // Freeze the original nonthrowing preferences while this Store owns the FIFO.
+        // Export never invalidates receipts or changes persisted rows/settings.
+        let exportedAt = clock()
+        let notifications = NotificationSettingsWire(notificationSettings, updatedAt: clock())
+        let archivePreferences = ArchiveSettingsWire(autoEnabled: archiveSettings.autoEnabled,
+                                                     afterDays: archiveSettings.afterDays)
+        let appPreferences = AppPreferencesWire(pinnedSmartViewIds: pinnedSmartViewIds,
+                                                maxPinnedViews: SmartViewPinning.maxPins)
+        let snapshot = try await repository.readDataset(
+            stores: datasetStores, isCurrent: { scope.matches(scopeID) })
+        try _Concurrency.Task<Never, Never>.checkCancellation()
+        guard scope.matches(scopeID) else { throw TaskDatasetMutationError.contextChanged }
         let export = TaskExport(
-            tasks: tasks,
-            exportedAt: clock(),
-            archivedTasks: try await archiveRepository.fetchAllStamped(),
-            deletedTasks: try await trashRepository.fetchAllStamped(),
-            smartViews: try await smartViewRepository.fetchAllForBackup(),
-            notificationSettings: NotificationSettingsWire(notificationSettings, updatedAt: clock()),
-            archiveSettings: ArchiveSettingsWire(autoEnabled: archiveSettings.autoEnabled,
-                                                 afterDays: archiveSettings.afterDays),
-            appPreferences: AppPreferencesWire(pinnedSmartViewIds: pinnedSmartViewIds,
-                                               maxPinnedViews: SmartViewPinning.maxPins))
+            tasks: snapshot.tasks, exportedAt: exportedAt,
+            archivedTasks: snapshot.archivedTasks, deletedTasks: snapshot.deletedTasks,
+            smartViews: snapshot.smartViews, notificationSettings: notifications,
+            archiveSettings: archivePreferences, appPreferences: appPreferences)
         return try TaskExport.encode(export)
     }
 
