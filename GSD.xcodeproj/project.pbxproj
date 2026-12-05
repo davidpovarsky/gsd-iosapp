@@ -167,6 +167,7 @@
 		D49A8F90670A18338CFB846E /* GSDChatGPTCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19D26EFEBE9C0792638FBAFE /* GSDChatGPTCopy.swift */; };
 		D60CB7324BAB1C0C08155644 /* GSDWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5EDBD5EA890785FDB28B334 /* GSDWatchApp.swift */; };
 		D6B9C09BDC9C8E560A15D8DB /* ReminderNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = C997150B1A6CB40674C2D6A7 /* ReminderNotifications.swift */; };
+		D9CDF0AAA290E4340C9C26DD /* RichInputObservation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A52767A1F82B7BD7CAF6549B /* RichInputObservation.swift */; };
 		DACC42097CA817467D39DB1C /* HanlinChatUI in Frameworks */ = {isa = PBXBuildFile; productRef = CA16396C2702795CC7BA0486 /* HanlinChatUI */; };
 		DAD1C4162E0C6658137A4C21 /* GSDModel in Frameworks */ = {isa = PBXBuildFile; productRef = A10EBE9AD3F19E9BF692E87E /* GSDModel */; };
 		DB380D23011DF9BDF0944B77 /* SavedEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B93691C9CC9D87C7E8FEB5B8 /* SavedEditorView.swift */; };
@@ -402,6 +403,7 @@
 		A2C9EE64F35A42788D229B1E /* DemoSeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoSeed.swift; sourceTree = "<group>"; };
 		A39B990BF91EC1589069C726 /* GSDShareExtension-Catalyst.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "GSDShareExtension-Catalyst.entitlements"; sourceTree = "<group>"; };
 		A3CD41483C583795D056DD22 /* GSDCloudReleaseUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSDCloudReleaseUITests.swift; sourceTree = "<group>"; };
+		A52767A1F82B7BD7CAF6549B /* RichInputObservation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RichInputObservation.swift; sourceTree = "<group>"; };
 		A706546D6BC547A4D13660DC /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		A92D91657DBB6423E6BBE725 /* DataStorageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataStorageView.swift; sourceTree = "<group>"; };
 		AB571C8749323E0E3C429823 /* RefreshBaseline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefreshBaseline.swift; sourceTree = "<group>"; };
@@ -649,6 +651,7 @@
 				6CE116337BD91A8A51962B63 /* DependencyPickerView.swift */,
 				BE64C979A3393D96E7C11339 /* DueDateFields.swift */,
 				BBA78CA912A99CB33C5276C0 /* EditorRequest.swift */,
+				A52767A1F82B7BD7CAF6549B /* RichInputObservation.swift */,
 				B64E529DD477AC5E05C0EB91 /* TaskEditorView.swift */,
 				42E456CC84036DE7F2BA44C1 /* TaskRichContentSection.swift */,
 			);
@@ -1401,6 +1404,7 @@
 				7A957DC7F1948AE07FD27927 /* RelativeDate.swift in Sources */,
 				48CB01575B1329F3DB509651 /* ReminderActionInbox.swift in Sources */,
 				4CA5862BAD963FCB53AE3285 /* ReminderResyncer.swift in Sources */,
+				D9CDF0AAA290E4340C9C26DD /* RichInputObservation.swift in Sources */,
 				DB380D23011DF9BDF0944B77 /* SavedEditorView.swift in Sources */,
 				9CD308BFBB0E718A9CCB091E /* SavedListView.swift in Sources */,
 				863728DE9F16D23835B6548A /* SessionStore.swift in Sources */,
@@ -1684,7 +1688,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 51;
+				CURRENT_PROJECT_VERSION = 52;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = NA6HPWARQ2;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -1871,7 +1875,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 51;
+				CURRENT_PROJECT_VERSION = 52;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = NA6HPWARQ2;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -1996,7 +2000,7 @@
 			repositoryURL = "https://github.com/davidpovarsky/task-visualization-kit.git";
 			requirement = {
 				kind = revision;
-				revision = 8541932808a568e9bb5a385180cb7f12d7a22c7c;
+				revision = 26ae43cb7adc54c216051e6ada65efa372a6807c;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
