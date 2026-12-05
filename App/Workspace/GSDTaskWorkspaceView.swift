@@ -62,6 +62,9 @@ struct GSDTaskWorkspaceView: View {
                     hasPendingAccountSwitch: observedSession.pendingAccountSwitch != nil)
             }
         }
+        #if DEBUG
+        .onAppear { GSDWindowInputProbe.start() }
+        #endif
         .onDisappear { presentationSession.disconnect() }
     }
 

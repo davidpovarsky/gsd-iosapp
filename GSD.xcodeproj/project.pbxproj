@@ -67,6 +67,7 @@
 		46DBB1CB1140B6A1BD7A187C /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = 34FA2C2CB5358499499583BB /* THIRD_PARTY_NOTICES.md */; };
 		485687599CEB0F40E2CC2AB0 /* EditorDiscardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C8E104EE6182557CF60E607 /* EditorDiscardTests.swift */; };
 		48CB01575B1329F3DB509651 /* ReminderActionInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 107F6AD74CE5EC416DF2E1AA /* ReminderActionInbox.swift */; };
+		4936B3572A3F1F6F4FE41B49 /* GSDWindowInputProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64A5E170E3027AA27B2C117D /* GSDWindowInputProbe.swift */; };
 		4A297BF5B9DB7F065BC85EE1 /* TodaysFocusProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA24761F3BB6078DC0F318A8 /* TodaysFocusProvider.swift */; };
 		4C05C5BFBBD1A5A3E3BFA8F1 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 2986CDC741E24F511659201D /* AppShortcuts.xcstrings */; };
 		4CA5862BAD963FCB53AE3285 /* ReminderResyncer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 201AED667DF059BD3CEA6C01 /* ReminderResyncer.swift */; };
@@ -353,6 +354,7 @@
 		5F7DB716736DD601688EE816 /* GSDSystemSurfaceUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSDSystemSurfaceUITests.swift; sourceTree = "<group>"; };
 		600E46409F14DC6B71CFFC32 /* GSDWatchWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = GSDWatchWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		61A7E9970FE867C632A2835E /* GSDWorkspacePresentationPersistenceUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSDWorkspacePresentationPersistenceUITests.swift; sourceTree = "<group>"; };
+		64A5E170E3027AA27B2C117D /* GSDWindowInputProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSDWindowInputProbe.swift; sourceTree = "<group>"; };
 		664E6FF5137DE167118E123D /* PreviewChoreography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewChoreography.swift; sourceTree = "<group>"; };
 		6929A33C9F2CE065B24A7B00 /* QuadrantSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuadrantSection.swift; sourceTree = "<group>"; };
 		6B5B63F4644937DA0EA0B403 /* ConfettiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfettiView.swift; sourceTree = "<group>"; };
@@ -871,6 +873,7 @@
 				74518A608B88BA73A9C96C80 /* DemoLaunch.swift */,
 				A2C9EE64F35A42788D229B1E /* DemoSeed.swift */,
 				52B7ABECA93D5E1F65DC3F8C /* EmptyStateView.swift */,
+				64A5E170E3027AA27B2C117D /* GSDWindowInputProbe.swift */,
 				94ED783FE5C2324C295B0273 /* RelativeDate.swift */,
 				531AB1F6701988603C7B9B09 /* StatusBadge.swift */,
 				FDA709F7D76DD1A4951BD326 /* TaskListSkeleton.swift */,
@@ -1382,6 +1385,7 @@
 				1F6721700983447468D664C1 /* GSDMenuCommands.swift in Sources */,
 				E9BEAA69285FAD69C96316FC /* GSDTaskWorkspacePresentationStore.swift in Sources */,
 				52BB38A05D60B25F27465779 /* GSDTaskWorkspaceView.swift in Sources */,
+				4936B3572A3F1F6F4FE41B49 /* GSDWindowInputProbe.swift in Sources */,
 				5588BCC2EC76EC2BB763FD0C /* HelpView.swift in Sources */,
 				CD46F261D6842C4865DDACB6 /* KeychainTokenStore.swift in Sources */,
 				34A8E574358FAB0570162302 /* LiveReminderScheduler.swift in Sources */,

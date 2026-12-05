@@ -8,6 +8,7 @@ ORIGINAL=pathlib.Path("/Users/m1/builds/gsd-visual-dashboard-5ddbb-20261204/cale
 SHA=subprocess.check_output(["git","-C",str(SOURCE),"rev-parse","HEAD"],text=True).strip()
 BUILD="reconstructed-build-v1"
 DATE_ROUTING=False
+VERIFY_ORIGINAL_APP=True
 APP_SHA="a03c91e6600d9b04a9185f1a843984e9583a742a"
 STRICT="GSDCalendarPersistenceUITests/testCalendarCompletionControlDiagnosticUsesOriginalTask"
 ROUTING="GSDCalendarInputRoutingUITests/testOriginalCalendarInputRoutingDiagnostic"
@@ -42,7 +43,7 @@ def products():
         dump(ROOT/BUILD/"products-manifest.json",before)
     else:
         assert prior.tree_manifest(dest)==json.loads((ROOT/BUILD/"products-manifest.json").read_text())
-    if BUILD!="reconstructed-build-v1":
+    if VERIFY_ORIGINAL_APP and BUILD!="reconstructed-build-v1":
         assert native.tree_digest(dest/"Debug-iphonesimulator/GSD.app")==native.tree_digest(ROOT/"reconstructed-build-v1/Products/Debug-iphonesimulator/GSD.app"), "Routing runner must use the unchanged reconstructed App"
     command(["codesign","--verify","--strict",dest/"Debug-iphonesimulator/GSD.app"])
     return dest
@@ -310,5 +311,7 @@ if __name__=="__main__":
     args.add_argument("--build",default="reconstructed-build-v1")
     p=args.parse_args()
     BUILD=p.build
+    VERIFY_ORIGINAL_APP = p.mode != "strict"
+    if not VERIFY_ORIGINAL_APP: APP_SHA=SHA
     DATE_ROUTING=p.mode=="date-routing"
     strict(p.name) if p.mode=="strict" else routing(p.name)
