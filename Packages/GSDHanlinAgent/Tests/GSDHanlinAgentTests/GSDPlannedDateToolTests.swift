@@ -32,9 +32,8 @@ struct GSDPlannedDateToolTests {
         try #require(try JSONSerialization.jsonObject(with: Data(result.text.utf8)) as? [String: Any])
     }
 
-    private func queueBytes(_ queue: GRDBSyncQueueRepository) async throws -> Data {
-        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
-        return try encoder.encode(try await queue.all())
+    private func queueSnapshot(_ queue: GRDBSyncQueueRepository) async throws -> [SyncQueueItem] {
+        try await queue.all()
     }
 
     private func date(_ raw: String) throws -> Date {
@@ -142,23 +141,23 @@ struct GSDPlannedDateToolTests {
     func invalidPlanningRefusesWholeMutationWithoutChangingTaskOrOutbox(_ raw: String) async throws {
         let (store, host, queue) = try fixture()
         let before = try await seed(store)
-        let beforeQueue = try await queueBytes(queue)
+        let beforeQueue = try await queueSnapshot(queue)
         let edit = try await call(host, "update_task", [
             "id": before.id, "title": "Must not commit", "planned_at": raw
         ])
         #expect(edit.isError)
         #expect(try await store.fetchTask(id: before.id) == before)
-        #expect(try await queueBytes(queue) == beforeQueue)
+        #expect(try await queueSnapshot(queue) == beforeQueue)
         let create = try await call(host, "create_task", ["title": "Must not exist", "planned_at": raw])
         #expect(create.isError)
         #expect(try await store.fetchAllTasks().map(\.id) == [before.id])
-        #expect(try await queueBytes(queue) == beforeQueue)
+        #expect(try await queueSnapshot(queue) == beforeQueue)
     }
 
     @Test func ambiguousOrWrongTypedPlanningNeverChangesAnyField() async throws {
         let (store, host, queue) = try fixture()
         let before = try await seed(store)
-        let beforeQueue = try await queueBytes(queue)
+        let beforeQueue = try await queueSnapshot(queue)
         let invalid: [[String: Any]] = [
             ["planned_at": "2026-12-07T12:00:00Z", "clear_planned": true],
             ["planned_at": NSNull()], ["planned_at": 1_800_000_000],
@@ -169,7 +168,7 @@ struct GSDPlannedDateToolTests {
             let result = try await call(host, "update_task", fields)
             #expect(result.isError)
             #expect(try await store.fetchTask(id: before.id) == before)
-            #expect(try await queueBytes(queue) == beforeQueue)
+            #expect(try await queueSnapshot(queue) == beforeQueue)
         }
     }
 
@@ -180,7 +179,8 @@ struct GSDPlannedDateToolTests {
             #expect(!result.isError)
             let reply = try object(result)
             #expect(reply["plannedDate"] as? String == raw)
-            let task = try #require(try await store.fetchTask(id: #require(reply["id"] as? String)))
+            let id = try #require(reply["id"] as? String)
+            let task = try #require(try await store.fetchTask(id: id))
             #expect(task.plannedDate == (try date(raw)))
         }
     }
@@ -188,13 +188,13 @@ struct GSDPlannedDateToolTests {
     @Test func declinedPlanningNeverChangesStorageOrOutbox() async throws {
         let (store, host, queue) = try fixture(authorizer: { _ in false })
         let before = try await seed(store)
-        let beforeQueue = try await queueBytes(queue)
+        let beforeQueue = try await queueSnapshot(queue)
         let result = try await call(host, "update_task", [
             "id": before.id, "planned_at": "2026-12-07T12:00:00.125Z"
         ])
         #expect(result.isError)
         #expect(try await store.fetchTask(id: before.id) == before)
-        #expect(try await queueBytes(queue) == beforeQueue)
+        #expect(try await queueSnapshot(queue) == beforeQueue)
     }
 
     @Test func replayReturnsOriginalReceiptWithoutSecondTaskOrQueueWrite() async throws {
@@ -202,11 +202,11 @@ struct GSDPlannedDateToolTests {
         let args: [String: Any] = ["title": "Once", "planned_at": "2026-12-07T12:00:00.125Z"]
         let result = try await call(host, "create_task", args, id: "planning-create-replay")
         #expect(!result.isError)
-        let beforeQueue = try await queueBytes(queue)
+        let beforeQueue = try await queueSnapshot(queue)
         let replay = try await call(host, "create_task", args, id: "planning-create-replay")
         #expect(!replay.isError && replay.text == result.text)
         #expect(try await store.fetchAllTasks().count == 1)
-        #expect(try await queueBytes(queue) == beforeQueue)
+        #expect(try await queueSnapshot(queue) == beforeQueue)
     }
 
     @Test func trashAndItsSummaryKeepPlanningPrecisionAndOriginalRichBytes() async throws {
