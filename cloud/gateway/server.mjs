@@ -5,7 +5,7 @@ import { createHash, randomBytes, createCipheriv, createDecipheriv, timingSafeEq
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { quadrant, validDate, nextRecurringTask, dependencyWouldCycle, builtInViews } from './task-domain.mjs';
+import { quadrant, validDate, validPlannedDate, nextRecurringTask, dependencyWouldCycle, builtInViews } from './task-domain.mjs';
 import {createRequestLedger,requestIDSchema} from './request-ledger.mjs';
 import {richContentPatch, optionalRichContentPatch, richDocumentCatalog, taskRichSummary, richContentPlainText} from './rich-content.mjs';
 
@@ -348,6 +348,7 @@ export function createGateway({
       snoozed_until:'',client_updated_at:now,client_created_at:now,
       device_id:'chatgpt-cloud',saved_at:'',focus_date:'',focus_rank:0
     };
+    if(args.planned_at!==undefined)row.planned_date=validPlannedDate(args.planned_at);
     Object.assign(row,optionalRichContentPatch(row,args));
     const created=await pb('/api/collections/tasks/records',{method:'POST',token,body:row});
     return {taskId:created.task_id,recordId:created.id,title:created.title,created:true};
@@ -419,6 +420,8 @@ export function createGateway({
       return {taskId:a.id,deleted:true,trashed:true,undoAvailableInCloud:true};
     }
     case 'update_task':{
+      if(a.clear_planned===true&&a.planned_at!==undefined)
+        throw Error('Provide planned_at or clear_planned, not both');
       const row=await getRow(token,a.id);
       const patch={};
       for(const [arg,field] of [['title','title'],['description','description'],
@@ -426,6 +429,8 @@ export function createGateway({
         ['estimate_minutes','estimated_minutes']])if(a[arg]!==undefined)patch[field]=a[arg];
       if(a.clear_due)patch.due_date='';
       else if(a.due_at!==undefined)patch.due_date=validDate(a.due_at);
+      if(a.clear_planned===true)patch.planned_date='';
+      else if(a.planned_at!==undefined)patch.planned_date=validPlannedDate(a.planned_at);
       Object.assign(patch,optionalRichContentPatch(row,a));
       if(patch.urgent!==undefined||patch.important!==undefined){
         const urgent=patch.urgent??row.urgent;

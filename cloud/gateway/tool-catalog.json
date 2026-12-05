@@ -160,6 +160,12 @@
           "minLength": 1,
           "maxLength": 50
         },
+        "planned_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Intended planning/start timestamp with timezone, independent of due_at. Omit to preserve existing planning."
+        },
         "tags": {
           "type": "array",
           "maxItems": 20,
@@ -228,6 +234,16 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 50
+        },
+        "planned_at": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "Intended planning/start timestamp with timezone, independent of due_at. Omit to preserve existing planning."
+        },
+        "clear_planned": {
+          "type": "boolean",
+          "description": "Explicitly remove the planning date. Do not combine true with planned_at."
         },
         "clear_due": {
           "type": "boolean"

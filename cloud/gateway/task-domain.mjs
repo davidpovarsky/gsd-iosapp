@@ -1,3 +1,18 @@
+import {createRequire} from 'node:module';
+import {existsSync} from 'node:fs';
+// Source checkouts and the original installed/backup layout share one validator.
+const planningPath=existsSync(new URL('../pocketbase/pb_hooks/gsd_library_helpers.js',import.meta.url))
+  ? '../pocketbase/pb_hooks/gsd_library_helpers.js' : '../pb_hooks/gsd_library_helpers.js';
+const {plannedMillisFromWire}=createRequire(import.meta.url)(planningPath);
+
+export function validPlannedDate(value) {
+  if(typeof value!=='string'||!value||!/^\d{4}-\d{2}-\d{2}T/.test(value))
+    throw Error('Use an ISO-8601 planning date with time and timezone');
+  const millis=plannedMillisFromWire(value);
+  if(millis===null)throw Error('Use clear_planned to remove the planning date');
+  return new Date(millis).toISOString();
+}
+
 // Wire semantics shared with GSDModel's documented Task/Recurrence/TimeTracking contract.
 export const quadrant = (urgent, important) => urgent
   ? (important ? 'urgentImportant' : 'urgentNotImportant')
