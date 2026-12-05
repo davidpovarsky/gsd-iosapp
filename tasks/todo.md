@@ -909,3 +909,10 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - Preserve the seven original failures. Correct only the new neighboring-year control by asserting exact PocketBase wire bytes and applying the existing ISO separator normalization.
 - Run that one corrected control on unchanged product, then reject only dates serialized to PocketBase's empty Go instant in the original helper. Run the seven affected cases with the original PocketBase binary and budgets.
 - Resuming from here: source correction and focused Linux runtime pending. Prior 9 + 12 + 8 cases stay bound to their original sources. No production activation or app acceptance claimed.
+
+
+### Next completion cloud boundary — accepted 2026-12-05
+- [x] Preserve inherited seven failures and isolate the original wire-format control.
+- [x] Unchanged-product neighbor 1/1 PASS; canonical helper guard 7/7 PASS on original PocketBase.
+- [x] Preserve raw logs, exact source hashes and complete process closure.
+- [ ] Integrate the source with the accepted native planning validator and expose planning writes through the original MCP tool catalog.

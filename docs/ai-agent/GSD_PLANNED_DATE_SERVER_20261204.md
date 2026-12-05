@@ -108,3 +108,16 @@ the raw-body fix, and eight new civil-boundary passes. It is not a fresh
 29-case full run. Native GSD local/Wire qualifications, UI interaction,
 production deployment, full app acceptance and TestFlight remain separate
 requirements.
+
+## 2026-12-05 next completion: PocketBase zero instant
+Conversation conv-a81ecac4a0fd467489df337f56ebd9e5; root agent-9c13910eff5546c78338a21f116b0dd7.
+
+The late c858bbd source retained seven failing storage-sentinel cases from the previous session. Six exposed a real optional DateField loss at Go's zero instant: an accepted represented date could become an empty field, including during guarded updates and library operations. The seventh exposed a Node oracle issue with PocketBase's space-separated year 0001 format. Its replacement checks the exact original wire string before parsing the normalized ISO separator. None of the prior 29 assertions changed.
+
+Fixture commit 254f8858f55ff7aec2937714989cebca92bb078a: test SHA-256 39cdffe03689274006f9f83964dfa5fc7ef032004ed00bee4c5efda630811752.
+An unchanged-product neighbor control passed 1/1, raw SHA-256 5d2e899d7ef2658243662e23df679f95cc025dd3a6a1aa8889d18b85b04ccb0d.
+Product commit 88c37fc64d9cca791dc92ef09fe56634cf7dfb15 adds a guard only to the original representableMillis helper for the exact encoded value 0001-01-01T00:00:00.000Z. Null, empty, missing, preceding and following representable milliseconds retain their contracts.
+
+The seven affected tests passed 7/7 with the original PocketBase 0.40.6 binary (SHA-256 8e9805c9d92c50a4ff2bce97579d13e2ddfa138cab10cf6f9e8f6db8016ffa30), Node v24.22.0, isolated synthetic databases, and no production writes. Raw result SHA-256 907f8ab5d46801b5d6d7cc4fea211fc35b8b7575662b60802c2919bddfff51e0. All 34 source inputs were identical before and after; each process session closed without remaining members. Prior failures remain preserved. This is a scoped acceptance, not a rerun of all earlier tests or evidence of a deployed release.
+
+Closed raw evidence and controllers are preserved at /Users/m1/builds/gsd-next-cloud-evidence-a81ecac4. Native formatter validation is being aligned separately using the original encoding contract. Next work is exposing canonical planning writes through the existing MCP/native AI tool surface.
