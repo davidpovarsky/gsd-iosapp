@@ -143,7 +143,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/davidpovarsky/task-visualization-kit.git",
       "state" : {
-        "revision" : "0aa3a4341fa658e7a988cbb44faee8379baeff11"
+        "revision" : "adaf2796c40172f37f2dbf789562e29f7192c4df"
       }
     }
   ],
