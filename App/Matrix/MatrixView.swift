@@ -23,6 +23,7 @@ struct MatrixView: View {
 /// are hosted inside parent-provided stacks).
 private struct MatrixListContent: View {
     @Environment(TaskStore.self) private var store
+    @Environment(UndoTaskController.self) private var undo: UndoTaskController?
     @Environment(PaletteController.self) private var palette
     @Environment(SyncCoordinator.self) private var sync
     @AppStorage("showCompleted", store: .shared) private var showCompleted = false
@@ -50,6 +51,7 @@ private struct MatrixListContent: View {
                                 .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
                             TopThreeSection(actions: TaskActions(
                                                 store: store,
+                                                undo: undo,
                                                 onCompleted: onCompleted,
                                                 onError: { actionFailure = TaskActionFailure($0) }),
                                             onEdit: { palette.editor = .edit($0) })
@@ -62,6 +64,7 @@ private struct MatrixListContent: View {
                                 quadrant: q, showCompleted: showCompleted,
                                 actions: TaskActions(
                                     store: store,
+                                    undo: undo,
                                     onCompleted: onCompleted,
                                     onError: { actionFailure = TaskActionFailure($0) }
                                 ),

@@ -7,6 +7,7 @@ import GSDStore
 /// own confetti (mirrors `MatrixView`); the editor is the root sheet. Read-only of `store.tasks(matching:)`.
 struct FilteredTaskListView: View {
     @Environment(TaskStore.self) private var store
+    @Environment(UndoTaskController.self) private var undo: UndoTaskController?
     @Environment(PaletteController.self) private var palette
     let view: SmartView
 
@@ -51,6 +52,7 @@ struct FilteredTaskListView: View {
     var body: some View {
         let rowActions = TaskActions(
             store: store,
+            undo: undo,
             onCompleted: { confettiTrigger += 1 },
             onError: { actionFailure = TaskActionFailure($0) }
         )

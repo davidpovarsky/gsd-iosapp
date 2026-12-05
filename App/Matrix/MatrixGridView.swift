@@ -22,6 +22,7 @@ struct MatrixGridView: View {
 /// button would flip its label and multi-select would never activate.
 private struct MatrixGridContent: View {
     @Environment(TaskStore.self) private var store
+    @Environment(UndoTaskController.self) private var undo: UndoTaskController?
     @Environment(PaletteController.self) private var palette
     @Environment(SyncCoordinator.self) private var sync
     @AppStorage("showCompleted", store: .shared) private var showCompleted = false
@@ -76,6 +77,7 @@ private struct MatrixGridContent: View {
                             .padding(.horizontal, Self.gridInset)
                         TopThreeSection(actions: TaskActions(
                                             store: store,
+                                            undo: undo,
                                             onCompleted: onCompleted,
                                             onError: { actionFailure = TaskActionFailure($0) }),
                                         onEdit: { palette.editor = .edit($0) })
@@ -87,6 +89,7 @@ private struct MatrixGridContent: View {
                                     quadrant: q, showCompleted: showCompleted,
                                     actions: TaskActions(
                                         store: store,
+                                        undo: undo,
                                         onCompleted: onCompleted,
                                         onError: { actionFailure = TaskActionFailure($0) }
                                     ),

@@ -67,6 +67,12 @@ struct ContentView: View {
             }
     }
 
+    private var undoAccountScope: GSDUndoAccountScope {
+        .init(identity: ObjectIdentifier(session), userID: session.currentUserID,
+              isSignedIn: session.isSignedIn, inProgress: session.inProgress,
+              hasPendingSwitch: session.pendingAccountSwitch != nil)
+    }
+
     // Opaque return boundaries keep the root modifier chain tractable for Swift's
     // type checker while preserving modifier order and state ownership.
     private var assistantContent: some View {
@@ -110,6 +116,11 @@ struct ContentView: View {
     private var actionContent: some View {
         assistantContent
             .environment(palette)
+            .environment(undo)
+            .onChange(of: undoAccountScope) { _, _ in
+                undo.discardOffers()
+                store.invalidateUndoReceipts()
+            }
             .environment(\.escalationWindow, EscalationWindow(rawValue: escalationWindowRaw) ?? .default)
             // Hidden ⌘K trigger — a zero-size button carrying the keyboard shortcut so the
             // hardware ⌘K opens the palette anywhere in the app.
@@ -120,18 +131,6 @@ struct ContentView: View {
                 if sizeClass != .compact {
                     UndoTaskToast(undo: undo).padding(.bottom, 24)
                 }
-            }
-            .onReceive(NotificationCenter.default.publisher(for: .gsdTaskDeleted)) { note in
-                guard let task = note.object as? Task else { return }
-                undo.noteDeleted(task)
-            }
-            .onReceive(NotificationCenter.default.publisher(for: .gsdTaskSaved)) { note in
-                guard let task = note.object as? Task else { return }
-                undo.noteSaved(task)
-            }
-            .onReceive(NotificationCenter.default.publisher(for: .gsdTaskMarkedUrgent)) { note in
-                guard let task = note.object as? Task else { return }
-                undo.noteMarkedUrgent(task)
             }
             .taskActionFailureAlert($undo.failure)
             // An iPhone Duo closes and opens mid-session (an iPad window resizes), and each root
@@ -604,4 +603,15 @@ private struct RegularRootView<DashboardAssistant: View, WorkspaceAssistant: Vie
             }
         }
     }
+}
+
+
+/// Account admission changes retire offers in every window without broadcasting
+/// a particular window's task action or keeping a second task model.
+private struct GSDUndoAccountScope: Equatable {
+    let identity: ObjectIdentifier
+    let userID: String?
+    let isSignedIn: Bool
+    let inProgress: Bool
+    let hasPendingSwitch: Bool
 }

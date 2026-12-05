@@ -20,10 +20,10 @@ public enum UndoableTaskAction: Sendable {
 /// Only fields actually changed by the committed action participate in its inverse.
 /// Completion and its timestamp form one field; unrelated edits remain untouched.
 public enum TaskMutationField: String, Hashable, Sendable {
-    case urgent, important, dueDate, plannedDate, dependencies, completion
+    case urgent, important, dueDate, plannedDate, dependencies, notificationEnabled, completion
 
     static func changes(from before: Task, to after: Task) -> Set<Self> {
-        Set([Self.urgent, .important, .dueDate, .plannedDate, .dependencies, .completion]
+        Set([Self.urgent, .important, .dueDate, .plannedDate, .dependencies, .notificationEnabled, .completion]
             .filter { !$0.matches(before, after) })
     }
 
@@ -32,6 +32,7 @@ public enum TaskMutationField: String, Hashable, Sendable {
         case .urgent: a.urgent == b.urgent
         case .important: a.important == b.important
         case .dueDate: a.dueDate == b.dueDate
+        case .notificationEnabled: a.notificationEnabled == b.notificationEnabled
         case .plannedDate:
             a.plannedDate == b.plannedDate && a.hasReadPlannedDate == b.hasReadPlannedDate
         case .dependencies:
@@ -46,6 +47,7 @@ public enum TaskMutationField: String, Hashable, Sendable {
         case .urgent: current.urgent = before.urgent
         case .important: current.important = before.important
         case .dueDate: current.dueDate = before.dueDate
+        case .notificationEnabled: current.notificationEnabled = before.notificationEnabled
         case .plannedDate:
             // Undoing a first plan must send an explicit clear. Reintroducing legacy
             // "unread" presence would omit the inverse from the original wire contract.

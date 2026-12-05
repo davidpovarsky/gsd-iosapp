@@ -2,39 +2,68 @@ import SwiftUI
 import GSDModel
 import GSDStore
 import GSDHanlinAgent
+import HanlinHostContracts
 import TaskVisualizationKit
 
 /// Every view is a projection of the existing store; no card owns a second task value.
 struct GSDTaskWorkspaceView: View {
     let store: TaskStore
     var request = GSDTaskWorkspaceRequest()
+    var isActive: @MainActor () -> Bool = { true }
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(SessionStore.self) private var session
+    @Environment(UndoTaskController.self) private var undo: UndoTaskController?
     @State private var editor: WorkspaceEditor?
     @State private var presentationSession = GSDTaskWorkspacePresentationSession(
         store: GSDTaskWorkspacePresentationDefaults.store)
 
     var body: some View {
-        TaskWorkspaceView(
-            snapshot: snapshot,
-            initialPresentation: TaskWorkspacePresentation(rawValue: request.presentation.rawValue) ?? .graph,
-            presentationState: presentationSession.binding,
-            onAction: perform
-        )
+        let presentationAdmission = presentationSession.actionAdmission
+        let hostAdmission = isActive
+        let actionAdmission: @MainActor () -> Bool = {
+            hostAdmission() && presentationAdmission()
+        }
+        // The host keeps its connection lifetime; only the Kit's transient state is scoped.
+        ZStack {
+            TaskWorkspaceView(
+                snapshot: snapshot,
+                initialPresentation: TaskWorkspacePresentation(rawValue: request.presentation.rawValue) ?? .graph,
+                presentationState: presentationSession.binding,
+                onAction: { action in try await perform(action, isActive: actionAdmission) }
+            )
+            .id(presentationSession.presentationIdentity)
+            .opacity(store.hasLoadedTasks ? 1 : 0)
+            .allowsHitTesting(store.hasLoadedTasks)
+            .accessibilityHidden(!store.hasLoadedTasks)
+        }
         .overlay {
             if !store.hasLoadedTasks {
-                ProgressView(String(localized: "Loading tasks…"))
-                    .padding()
-                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
+                if taskObservationNeedsRetry {
+                    taskObservationNotice(isActive: actionAdmission)
+                        .padding()
+                } else {
+                    ProgressView(String(localized: "Loading tasks…"))
+                        .padding()
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
+                        .accessibilityIdentifier("task-workspace.observation-loading")
+                }
+            }
+        }
+        .safeAreaInset(edge: .top) {
+            if store.hasLoadedTasks && taskObservationNeedsRetry {
+                taskObservationNotice(isActive: actionAdmission)
+                    .padding(.horizontal)
             }
         }
         .sheet(item: $editor) { target in
-            switch target {
-            case .task(let request):
-                TaskEditorView(request: request, compactPresenter: sizeClass == .compact)
-                    .environment(store)
-            case .saved(let target):
-                SavedEditorView(target: target).environment(store)
+            if isActive() {
+                switch target {
+                case .task(let request):
+                    TaskEditorView(request: request, compactPresenter: sizeClass == .compact)
+                        .environment(store)
+                case .saved(let target):
+                    SavedEditorView(target: target).environment(store)
+                }
             }
         }
         .task(id: presentationConnection) {
@@ -52,6 +81,37 @@ struct GSDTaskWorkspaceView: View {
         .onDisappear { presentationSession.disconnect() }
     }
 
+    private var taskObservationNeedsRetry: Bool {
+        store.taskObservationState == .failed || store.taskObservationState == .stopped
+    }
+
+    private func taskObservationNotice(isActive: @escaping @MainActor () -> Bool) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label(store.hasLoadedTasks || store.taskObservationState == .stopped
+                  ? String(localized: "Task updates have stopped.")
+                  : String(localized: "Couldn't load tasks."),
+                  systemImage: "exclamationmark.triangle")
+                .font(.headline)
+                .accessibilityIdentifier("task-workspace.observation-status")
+            if store.hasLoadedTasks {
+                Text(String(localized: "Showing the last loaded tasks."))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            Button(String(localized: "Retry")) {
+                guard isActive() else { return }
+                store.retryTaskObservation()
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+            .disabled(!isActive())
+            .accessibilityIdentifier("task-workspace.observation-retry")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
+    }
+
     private var presentationConnection: GSDTaskWorkspacePresentationConnection {
         .init(identity: ObjectIdentifier(session),
               rootTaskIDs: GSDTaskWorkspacePresentationScope.canonicalRoots(request.taskIDs))
@@ -67,7 +127,7 @@ struct GSDTaskWorkspaceView: View {
                 subtitle: task.isSaved ? String(localized: "Saved prerequisite") : task.description,
                 laneID: task.isSaved ? "saved-reference" : task.quadrant.rawValue,
                 isCompleted: task.completed, isBlocked: graph.isBlocked(task.id),
-                isReadOnly: task.isSaved, dueDate: task.dueDate,
+                isReadOnly: task.isSaved, dueDate: task.dueDate, plannedDate: task.plannedDate,
                 estimatedMinutes: task.estimatedMinutes, dependencyIDs: task.dependencies,
                 subtaskCount: task.subtasks.count,
                 completedSubtaskCount: task.subtasks.filter(\.completed).count)
@@ -80,7 +140,8 @@ struct GSDTaskWorkspaceView: View {
         }
         return TaskWorkspaceSnapshot(
             title: request.title ?? String(localized: "Task workspace"),
-            tasks: tasks, lanes: lanes, warnings: warnings(allTasks: allTasks, visible: visible))
+            tasks: tasks, lanes: lanes, warnings: warnings(allTasks: allTasks, visible: visible),
+            allowsPlannedDate: true)
     }
 
     private func warnings(allTasks: [GSDModel.Task], visible: [GSDModel.Task]) -> [String] {
@@ -99,32 +160,41 @@ struct GSDTaskWorkspaceView: View {
     }
 
     @MainActor
-    private func perform(_ action: TaskWorkspaceAction) async throws {
-        let commands = GSDTaskWorkspaceMutations(store: store)
+    private func perform(_ action: TaskWorkspaceAction,
+                         isActive: @escaping @MainActor () -> Bool) async throws {
+        guard isActive() else { throw HanlinHostError.staleContext }
+        let commands = GSDTaskWorkspaceMutations(store: store, isActive: isActive)
+        let receipt: TaskMutationReceipt?
         switch action {
         case .openTask(let id):
             guard let task = try await store.fetchTask(id: id) else {
                 throw GSDTaskWorkspaceError.missingTask
             }
+            guard isActive() else { throw HanlinHostError.staleContext }
             editor = task.isSaved ? .saved(.returnToMatrix(task)) : .task(.edit(task))
+            return
         case .createTask:
             editor = .task(.new(.notUrgentImportant, prefill: nil))
+            return
         case .setCompleted(let id, let completed):
-            try await commands.setCompleted(id: id, completed: completed)
+            receipt = try await commands.setCompleted(id: id, completed: completed)
         case .moveTask(let id, let laneID):
             guard let quadrant = Quadrant(rawValue: laneID) else {
                 throw GSDTaskWorkspaceError.invalidLane
             }
-            try await commands.moveTask(id: id, quadrant: quadrant)
+            receipt = try await commands.moveTask(id: id, quadrant: quadrant)
         case .setDueDate(let id, let date):
-            try await commands.setDueDate(id: id, date: date)
-        case .setPlannedDate:
-            throw GSDTaskWorkspaceError.unsupportedPlannedDate
+            receipt = try await commands.setDueDate(id: id, date: date)
+        case .setPlannedDate(let id, let date):
+            receipt = try await commands.setPlannedDate(id: id, date: date)
         case .addDependency(let prerequisiteID, let dependentID):
-            try await commands.addDependency(prerequisiteID: prerequisiteID, dependentID: dependentID)
+            receipt = try await commands.addDependency(prerequisiteID: prerequisiteID, dependentID: dependentID)
         case .removeDependency(let prerequisiteID, let dependentID):
-            try await commands.removeDependency(prerequisiteID: prerequisiteID, dependentID: dependentID)
+            receipt = try await commands.removeDependency(prerequisiteID: prerequisiteID, dependentID: dependentID)
         }
+        // No-op, failed and stale presentations never create an Undo offer. This
+        // controller belongs to the presenting window, not a global notification.
+        if let receipt, isActive() { undo?.noteCommitted(receipt) }
     }
 
     private func tone(for quadrant: Quadrant) -> TaskVisualTone {
@@ -157,11 +227,12 @@ struct GSDWorkspaceSheet: Identifiable {
 struct GSDTaskWorkspaceSheet: View {
     let store: TaskStore
     let request: GSDTaskWorkspaceRequest
+    var isActive: @MainActor () -> Bool = { true }
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
-            GSDTaskWorkspaceView(store: store, request: request)
+            GSDTaskWorkspaceView(store: store, request: request, isActive: isActive)
                 .navigationTitle(String(localized: "Task workspace"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {

@@ -2,28 +2,35 @@ import SwiftUI
 import GSDModel
 import GSDStore
 
-extension Notification.Name {
-    /// Posted by `TaskActions.delete` after the store commits, carrying the deleted `Task`
-    /// snapshot as the notification object so the root undo window can offer restore.
-    static let gsdTaskDeleted = Notification.Name("com.itorah.gsd.taskDeleted")
-    static let gsdTaskSaved = Notification.Name("com.itorah.gsd.taskSaved")
-    /// Posted by `TaskActions.markUrgent`, carrying the task as it was BEFORE the move.
-    static let gsdTaskMarkedUrgent = Notification.Name("com.itorah.gsd.taskMarkedUrgent")
-}
-
 enum UndoTaskAction {
     case deleted(Task)
     case saved(Task)
-    /// Carries the task as it was before Mark urgent, so Undo can move it back.
-    case markedUrgent(Task)
+    case committed(TaskMutationReceipt)
 
-    var task: Task { switch self { case .deleted(let task), .saved(let task), .markedUrgent(let task): task } }
+    var task: Task {
+        switch self {
+        case .deleted(let task), .saved(let task): task
+        case .committed(let receipt): receipt.after
+        }
+    }
     var message: String {
         switch self {
         case .deleted(let task): String(localized: "Deleted “\(task.title)”")
         case .saved(let task): String(localized: "Moved “\(task.title)” to Saved")
-        case .markedUrgent(let task):
-            String(localized: "Marked “\(task.title)” urgent. Moved to \(Quadrant(urgent: true, important: task.important).title)")
+        case .committed(let receipt):
+            if receipt.changedFields.contains(.completion) {
+                receipt.after.completed
+                    ? String(localized: "Completed “\(receipt.after.title)”")
+                    : String(localized: "Marked “\(receipt.after.title)” incomplete")
+            } else if receipt.changedFields.contains(.plannedDate) {
+                String(localized: "Updated the planned date for “\(receipt.after.title)”")
+            } else if receipt.changedFields.contains(.dueDate) || receipt.changedFields.contains(.notificationEnabled) {
+                String(localized: "Updated the due date for “\(receipt.after.title)”")
+            } else if receipt.changedFields.contains(.dependencies) {
+                String(localized: "Updated dependencies for “\(receipt.after.title)”")
+            } else {
+                String(localized: "Moved “\(receipt.after.title)” to \(receipt.after.quadrant.title)")
+            }
         }
     }
 }
@@ -35,21 +42,38 @@ final class UndoTaskController {
     private(set) var action: UndoTaskAction?
     var failure: TaskActionFailure?
     private var expiry: _Concurrency.Task<Void, Never>?
+    private var offerID = UUID()
+    private(set) var admissionID = UUID()
 
     /// Opens the window for `task` and schedules its close.
-    func noteDeleted(_ task: Task) {
-        note(.deleted(task))
+    func noteDeleted(_ task: Task, admitted: UUID? = nil) {
+        note(.deleted(task), admitted: admitted)
     }
 
-    func noteSaved(_ task: Task) {
-        note(.saved(task))
+    func noteSaved(_ task: Task, admitted: UUID? = nil) {
+        note(.saved(task), admitted: admitted)
     }
 
-    func noteMarkedUrgent(_ before: Task) {
-        note(.markedUrgent(before))
+    /// The caller owns this window; only the original Store can issue this receipt.
+    func noteCommitted(_ receipt: TaskMutationReceipt, admitted: UUID? = nil) {
+        guard !receipt.changedFields.isEmpty else { return }
+        note(.committed(receipt), admitted: admitted)
     }
 
-    private func note(_ next: UndoTaskAction) {
+    func discardOffers() {
+        admissionID = UUID()
+        expiry?.cancel()
+        expiry = nil
+        offerID = UUID()
+        action = nil
+        failure = nil
+    }
+
+    private func note(_ next: UndoTaskAction, admitted: UUID? = nil) {
+        guard admitted == nil || admitted == admissionID else { return }
+        let nextID = UUID()
+        offerID = nextID
+        failure = nil
         withAnimation { action = next }
         UIAccessibility.post(
             notification: .announcement,
@@ -59,20 +83,28 @@ final class UndoTaskController {
             // VoiceOver users navigate slower than sighted users tap: hold longer.
             let seconds: Double = UIAccessibility.isVoiceOverRunning ? 12 : 6
             try? await _Concurrency.Task.sleep(for: .seconds(seconds))
-            guard !_Concurrency.Task.isCancelled, let self, self.action?.task.id == next.task.id else { return }
+            guard !_Concurrency.Task.isCancelled, let self, self.offerID == nextID else { return }
             withAnimation { self.action = nil }
         }
     }
 
     func restore(into store: TaskStore) {
         guard let action else { return }
+        expiry?.cancel()
+        expiry = nil
         withAnimation { self.action = nil }
         _Concurrency.Task { @MainActor in
             do {
                 switch action {
                 case .deleted(let task): try await store.restoreFromTrash(id: task.id)
                 case .saved(let task): try await store.undoMoveToSaved(task)
-                case .markedUrgent(let before): try await store.move(before, to: before.quadrant)
+                case .committed(let receipt):
+                    guard try await store.undo(receipt) else {
+                        let message = String(localized: "That action can no longer be undone because the task changed.")
+                        failure = TaskActionFailure(message)
+                        UIAccessibility.post(notification: .announcement, argument: message)
+                        return
+                    }
                 }
             } catch {
                 failure = TaskActionFailure(String(localized: "Couldn’t undo that action: \(error.localizedDescription)"))
@@ -94,6 +126,7 @@ struct UndoTaskToast: View {
                     .lineLimit(1)
                     .truncationMode(.middle)
                 Button(String(localized: "Undo")) { undo.restore(into: store) }
+                    .accessibilityIdentifier("task.undo")
                     .fontWeight(.bold)
                     .foregroundStyle(Surface.paper)
             }
@@ -126,6 +159,7 @@ struct UndoTaskAccessory: View {
                         .foregroundStyle(Surface.ink)
                 }
                 Button(String(localized: "Undo")) { undo.restore(into: store) }
+                    .accessibilityIdentifier("task.undo")
                     .fontWeight(.bold)
                     .foregroundStyle(Surface.tint)
             }
