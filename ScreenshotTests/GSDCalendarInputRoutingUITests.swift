@@ -121,6 +121,96 @@ final class GSDCalendarInputRoutingUITests: XCTestCase {
         }
     }
 
+
+    func testOriginalDateSwitchInputRoutingDiagnostic() throws {
+        continueAfterFailure = false
+        try configureRouting()
+        let app = XCUIApplication(bundleIdentifier: "com.itorah.gsd")
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        defer { app.terminate() }
+        do {
+            app.launch()
+            try openWorkspace(app)
+            try tapMode("table", in: app)
+            let action = app.buttons["task-workspace.date.\(taskID)"]
+            try reveal(action, in: app)
+            action.tap()
+            let row = app.switches["task-workspace.date.toggle"]
+            try require(row.waitForExistence(timeout: 10), "The original date editor must appear.")
+            let native = row.switches.firstMatch
+            try require(native.waitForExistence(timeout: 10) && native.value as? String == "0",
+                        "The actual original switch must begin off.")
+            func state(_ name: String) throws -> [String: Any] {
+                let frame = native.frame
+                let result: [String: Any] = [
+                    "appForeground": app.state == .runningForeground,
+                    "appFrame": rect(app.frame),
+                    "rowFrame": rect(row.frame),
+                    "rowValue": row.value as? String ?? "<missing>",
+                    "nativeValue": native.value as? String ?? "<missing>",
+                    "nativeCount": row.switches.count,
+                    "rowCount": app.switches.matching(identifier: "task-workspace.date.toggle").count,
+                    "controls": [[
+                        "role": "date-switch", "globalCount": 1, "scopedCount": 1,
+                        "global": [controlState(native, viewport: app.frame, inspector: row.frame)]
+                    ]]
+                ]
+                try require(row.switches.count == 1 &&
+                            app.switches.matching(identifier: "task-workspace.date.toggle").count == 1 &&
+                            native.exists && native.isEnabled && !frame.isEmpty &&
+                            row.frame.contains(frame) && app.frame.contains(frame) &&
+                            app.state == .runningForeground,
+                            "The original unique switch must be enabled and visibly contained.")
+                receipt[name] = result
+                try persist()
+                try capture(app, name)
+                return result
+            }
+            let before = try state("date-routing-before-debugger")
+            let routing = try routingCheckpoint("routing-ready", controls: before)
+            try require(routing["debuggerAttempted"] as? Bool == true &&
+                        routing["debuggerDetached"] as? Bool == true &&
+                        routing["ownedAppResumed"] as? Bool == true,
+                        "The bounded read-only debugger must detach and resume.")
+            let current = try state("date-routing-after-debugger")
+            let unchanged = try routingCheckpoint("routing-before-probe", controls: current)
+            try require(unchanged["canonicalStateUnchanged"] as? Bool == true,
+                        "Read-only inspection cannot change the original task database.")
+            if routing["physicalProbeAuthorized"] as? Bool == true {
+                try require(routing["routingOutcome"] as? String == "opaque" &&
+                            ProcessInfo.processInfo.environment["GSD_INPUT_ROUTING_ALLOW_ONE_PROBE"] == "1" &&
+                            native.value as? String == "0",
+                            "One measured physical probe requires explicit allocation and an unchanged off state.")
+                let frame = native.frame
+                receipt["physicalProbe"] = [
+                    "kind": "single_original_date_switch_center_probe",
+                    "taskID": taskID, "frame": rect(frame),
+                    "nativeHittableBefore": native.isHittable, "at": Date().timeIntervalSince1970
+                ]
+                try persist()
+                app.coordinate(withNormalizedOffset: .zero)
+                    .withOffset(CGVector(dx: frame.midX - app.frame.minX,
+                                         dy: frame.midY - app.frame.minY)).tap()
+                let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '1'"), object: native)
+                receipt["nativeDateSwitchChanged"] = XCTWaiter.wait(for: [changed], timeout: 5) == .completed
+                _ = try state("date-routing-after-physical-probe")
+            }
+            let final = try routingCheckpoint("routing-final")
+            try require(final["canonicalOutcome"] as? String == "unchanged",
+                        "The unsaved date editor probe cannot write canonical task or outbox data.")
+            receipt["collectionComplete"] = true
+            receipt["calendarAcceptanceEstablished"] = false
+            receipt["strictDiagnosticAcceptance"] = false
+            receipt["passed"] = true
+            try persist()
+        } catch {
+            try? capture(app, "failure-date-input-routing")
+            receipt["failure"] = String(describing: error)
+            try persist()
+            XCTFail("Date input-routing collection failed: \(error)")
+        }
+    }
+
     private func configureRouting() throws {
         let env = ProcessInfo.processInfo.environment
         guard env["GSD_INPUT_ROUTING_OWNED_CLONE"] == "1",

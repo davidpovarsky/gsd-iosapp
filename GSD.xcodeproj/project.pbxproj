@@ -60,6 +60,7 @@
 		3D69E0E0F8BE9569BE845572 /* QuadrantCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58879367B58AD6DB9D3F3B6D /* QuadrantCell.swift */; };
 		3D894BCD16FA6378155C21B1 /* ThirdPartyNoticesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E8ADA695D257BA81FC26EF2 /* ThirdPartyNoticesView.swift */; };
 		3DC0C165B470D5129E6C2021 /* HanlinRichUI in Frameworks */ = {isa = PBXBuildFile; productRef = 969E6FC04A23A89F82C16A0F /* HanlinRichUI */; };
+		3E291CB0466CC4930FFD67E7 /* GSDCalendarInputRoutingUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14ACECA81237B6A7676CBBEA /* GSDCalendarInputRoutingUITests.swift */; };
 		3F9F8462DB5CAC8623063838 /* GSDWire in Frameworks */ = {isa = PBXBuildFile; productRef = E24393540B98A6395ECD91E2 /* GSDWire */; };
 		40B99BEF6587B666E4181DB4 /* DemoLaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74518A608B88BA73A9C96C80 /* DemoLaunch.swift */; };
 		4132C3E4E3012462A71F5C24 /* CommandPaletteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF808B59480FABFBDDCE413D /* CommandPaletteView.swift */; };
@@ -286,6 +287,7 @@
 		1226EAD759CBC2DA62A58442 /* DashboardSkeleton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardSkeleton.swift; sourceTree = "<group>"; };
 		1453BDC2D91332EB87100A1D /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		1485B29EF7AB6F568ED25F01 /* GSDWatch.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GSDWatch.entitlements; sourceTree = "<group>"; };
+		14ACECA81237B6A7676CBBEA /* GSDCalendarInputRoutingUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSDCalendarInputRoutingUITests.swift; sourceTree = "<group>"; };
 		1722C62916E4BD3A4B940F7C /* WatchModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchModel.swift; sourceTree = "<group>"; };
 		18D8BB8C39DEADCA05DC6DDE /* BackgroundRefresh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundRefresh.swift; sourceTree = "<group>"; };
 		19D26EFEBE9C0792638FBAFE /* GSDChatGPTCopy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSDChatGPTCopy.swift; sourceTree = "<group>"; };
@@ -916,6 +918,7 @@
 				D986295B486E3122D21BC4C2 /* EditorSaveShortcutTests.swift */,
 				263862633905FD14A543830B /* EscalationFlowTests.swift */,
 				79DBE02C7478A306C40B7B29 /* GlassSetting.swift */,
+				14ACECA81237B6A7676CBBEA /* GSDCalendarInputRoutingUITests.swift */,
 				34E5116BA0BB9B3C2B31042D /* GSDCalendarPersistenceUITests.swift */,
 				79A46924E42E6DA40A62F4D4 /* GSDChatGPTPreConsentUITests.swift */,
 				A3CD41483C583795D056DD22 /* GSDCloudReleaseUITests.swift */,
@@ -1452,6 +1455,7 @@
 				485687599CEB0F40E2CC2AB0 /* EditorDiscardTests.swift in Sources */,
 				76545B52D43B79FA49C3523A /* EditorSaveShortcutTests.swift in Sources */,
 				E543A615D7278FC47442DC50 /* EscalationFlowTests.swift in Sources */,
+				3E291CB0466CC4930FFD67E7 /* GSDCalendarInputRoutingUITests.swift in Sources */,
 				9B27245D226FBFF08A228CEB /* GSDCalendarPersistenceUITests.swift in Sources */,
 				9B9419E6CA8EDF837A566BDA /* GSDChatGPTPreConsentUITests.swift in Sources */,
 				1762F6D6F5F8ADCDB643B21D /* GSDCloudReleaseUITests.swift in Sources */,
