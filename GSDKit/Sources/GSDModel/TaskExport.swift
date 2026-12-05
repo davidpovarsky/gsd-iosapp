@@ -272,7 +272,18 @@ extension TaskExport {
         let encoded = formatter.string(from: date)
         guard encoded.utf8.count == 24,
               encoded.utf8.prefix(4).allSatisfy({ (48...57).contains($0) }),
+              encoded != "0001-01-01T00:00:00.000Z",
               let decoded = formatter.date(from: encoded) else { return false }
+        // PocketBase represents Go's zero instant as an empty date. The original wire
+        // codec sends ISO text; library payloads use JSON milliseconds instead. Foundation's
+        // historical calendar makes those representations distinct near year one.
+        // Check raw JSON milliseconds and the existing storage normalization without
+        // changing either codec or the accepted millisecond precision below.
+        let emptyLibraryMillis: Double = -62_135_596_800_000
+        guard (date.timeIntervalSince1970 * 1000).rounded(.towardZero) != emptyLibraryMillis,
+              (decoded.timeIntervalSince1970 * 1000).rounded(.towardZero) != emptyLibraryMillis else {
+            return false
+        }
         // The original codec intentionally normalizes fractional time to milliseconds.
         return abs(decoded.timeIntervalSince(date)) < 0.001
     }
