@@ -37,6 +37,8 @@ public struct GSDHanlinArguments: Decodable, Sendable {
     public var important: Bool?
     public var dueAt: String?
     public var clearDue: Bool?
+    public var plannedAt: String?
+    public var clearPlanned: Bool?
     public var tags: [String]?
     public var estimateMinutes: Int?
     public var completed: Bool?
@@ -155,6 +157,7 @@ public actor GSDHanlinHost: HanlinHostIntegration {
 
         do {
             try Self.validateRichArguments(args, tool: spec.alias)
+            try Self.validatePlanningArguments(args, tool: spec.alias)
             try await validateRichState(args, tool: spec.alias)
             try requireLocalAdmission(admission)
         }
@@ -231,6 +234,7 @@ public actor GSDHanlinHost: HanlinHostIntegration {
 
     do {
       try Self.validateRichArguments(args, tool: name)
+      try Self.validatePlanningArguments(args, tool: name)
       try await validateRichState(args, tool: name)
     }
     catch { return .init(text: error.localizedDescription, isError: true) }
@@ -342,6 +346,7 @@ public actor GSDHanlinHost: HanlinHostIntegration {
                 createdAt: now, updatedAt: now,
                 dueDate: try Self.date(a.dueAt),
                 tags: a.tags ?? [], estimatedMinutes: a.estimateMinutes)
+            if let planned = a.plannedAt { task.plannedDate = try Self.plannedDate(planned) }
             task = try Self.applyingRichArguments(a, to: task)
             try requireLocalAdmission(localAdmission)
             try await store.create(task)
@@ -359,6 +364,8 @@ public actor GSDHanlinHost: HanlinHostIntegration {
             if let important = a.important { task.important = important }
             if a.clearDue == true { task.dueDate = nil }
             else if let due = a.dueAt { task.dueDate = try Self.date(due) }
+            if a.clearPlanned == true { task.plannedDate = nil }
+            else if let planned = a.plannedAt { task.plannedDate = try Self.plannedDate(planned) }
             if let tags = a.tags { task.tags = tags }
             if let estimate = a.estimateMinutes { task.estimatedMinutes = estimate }
             task = try Self.applyingRichArguments(a, to: task)
@@ -515,6 +522,46 @@ public actor GSDHanlinHost: HanlinHostIntegration {
         }
     }
 
+    private static func validatePlanningArguments(_ args: GSDHanlinArguments, tool: String) throws {
+        guard tool == "create_task" || tool == "update_task" else { return }
+        guard !(args.clearPlanned == true && args.plannedAt != nil) else {
+            throw HanlinHostError.invalidArguments
+        }
+        if let raw = args.plannedAt { _ = try plannedDate(raw) }
+    }
+
+    /// Planning uses the original TaskExport storage codec. Civil components are checked
+    /// before Foundation parsing, which otherwise normalizes impossible dates silently.
+    private static func plannedDate(_ raw: String) throws -> Date {
+        let pattern = #"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,9})?(?:Z|[+-][0-9]{2}:[0-9]{2})$"#
+        guard let match = raw.range(of: pattern, options: .regularExpression),
+              match == raw.startIndex..<raw.endIndex else {
+            throw HanlinHostError.invalidArguments
+        }
+        let bytes = Array(raw.utf8)
+        func number(_ range: Range<Int>) -> Int {
+            range.reduce(0) { $0 * 10 + Int(bytes[$1] - 48) }
+        }
+        let year = number(0..<4), month = number(5..<7), day = number(8..<10)
+        let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)
+        let days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+        guard (1...12).contains(month), (1...days[month - 1]).contains(day),
+              number(11..<13) < 24, number(14..<16) < 60, number(17..<19) < 60 else {
+            throw HanlinHostError.invalidArguments
+        }
+        if bytes.last != 90 {
+            let start = bytes.count - 6
+            guard number((start + 1)..<(start + 3)) < 24,
+                  number((start + 4)..<(start + 6)) < 60 else {
+                throw HanlinHostError.invalidArguments
+            }
+        }
+        guard let value = try date(raw), TaskExport.isRepresentablePlannedDate(value) else {
+            throw HanlinHostError.invalidArguments
+        }
+        return value
+    }
+
     private static func date(_ raw: String?) throws -> Date? {
         guard let raw else { return nil }
         let iso = ISO8601DateFormatter()
@@ -530,7 +577,15 @@ public actor GSDHanlinHost: HanlinHostIntegration {
     private static func encode<T: Encodable>(_ value: T) throws -> String {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
-        encoder.dateEncodingStrategy = .iso8601
+        encoder.dateEncodingStrategy = .custom { date, encoder in
+            let formatter = ISO8601DateFormatter()
+            // Keep existing tool fields byte-compatible while exposing the original
+            // millisecond planning value without the old .iso8601 truncation.
+            formatter.formatOptions = encoder.codingPath.last?.stringValue == "plannedDate"
+                ? [.withInternetDateTime, .withFractionalSeconds] : [.withInternetDateTime]
+            var container = encoder.singleValueContainer()
+            try container.encode(formatter.string(from: date))
+        }
         let data = try encoder.encode(value)
         guard data.count <= 1_048_576, let text = String(data: data, encoding: .utf8) else {
             throw HanlinHostError.outputLimitExceeded
