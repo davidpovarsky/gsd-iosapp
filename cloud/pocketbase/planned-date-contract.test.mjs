@@ -590,7 +590,7 @@ if(mode==='mcp'){
     assert.equal(JSON.parse(row.rich_content).source,'# Plan\nKeep authored Hebrew שלום');
     const list=resultValue(await call('list_tasks',{}));
     const found=list.tasks.find(t=>t.task_id===created.taskId);assert.ok(found);assertPlan(found);
-    assert.equal(found.hasRichContent,true);assert.equal(found.rich_content,undefined);
+    assert.equal(found.has_rich_content,true);assert.equal(found.rich_content,undefined);
   });
   test('MCP planning edit and unrelated updates retain canonical data and exact rich document',async()=>{
     const created=await create({planned_at:mcpPlan,due_at:'2026-12-08T17:00:00Z',
