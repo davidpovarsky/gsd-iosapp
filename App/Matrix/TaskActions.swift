@@ -56,11 +56,11 @@ struct TaskActions {
         } onSuccess: { then() }
     }
 
-    /// Escalation uses the same transaction-current move and conditional inverse.
+    /// Escalation changes only urgency, preserving transaction-current importance.
     func markUrgent(_ task: Task, target: Escalation.Target, then: @escaping () -> Void = {}) {
         let admission = undo?.admissionID
         run(String(localized: "Couldn’t mark that task urgent")) {
-            if let receipt = try await store.performUndoable(.quadrant(target.quadrant), taskID: task.id) {
+            if let receipt = try await store.performUndoable(.urgent(true), taskID: task.id) {
                 undo?.noteCommitted(receipt, admitted: admission)
             }
         } onSuccess: { then() }

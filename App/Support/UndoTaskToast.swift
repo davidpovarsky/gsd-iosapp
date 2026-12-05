@@ -90,6 +90,8 @@ final class UndoTaskController {
 
     func restore(into store: TaskStore) {
         guard let action else { return }
+        let attemptedOfferID = offerID
+        let attemptedAdmissionID = admissionID
         expiry?.cancel()
         expiry = nil
         withAnimation { self.action = nil }
@@ -99,7 +101,9 @@ final class UndoTaskController {
                 case .deleted(let task): try await store.restoreFromTrash(id: task.id)
                 case .saved(let task): try await store.undoMoveToSaved(task)
                 case .committed(let receipt):
-                    guard try await store.undo(receipt) else {
+                    let restored = try await store.undo(receipt)
+                    guard admissionID == attemptedAdmissionID, offerID == attemptedOfferID else { return }
+                    guard restored else {
                         let message = String(localized: "That action can no longer be undone because the task changed.")
                         failure = TaskActionFailure(message)
                         UIAccessibility.post(notification: .announcement, argument: message)
@@ -107,6 +111,8 @@ final class UndoTaskController {
                     }
                 }
             } catch {
+                // A completed old attempt must not replace a new window/account's feedback.
+                guard admissionID == attemptedAdmissionID, offerID == attemptedOfferID else { return }
                 failure = TaskActionFailure(String(localized: "Couldn’t undo that action: \(error.localizedDescription)"))
             }
         }
