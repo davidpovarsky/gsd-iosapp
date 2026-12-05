@@ -266,7 +266,7 @@ extension TaskExport {
 
     /// New planned dates must survive the existing four-digit, millisecond ISO codec.
     /// This adds no ordering or planning-horizon restriction and changes no old date field.
-    static func isRepresentablePlannedDate(_ date: Date) -> Bool {
+    package static func isRepresentablePlannedDate(_ date: Date) -> Bool {
         guard date.timeIntervalSinceReferenceDate.isFinite else { return false }
         let formatter = makeFormatter()
         let encoded = formatter.string(from: date)

@@ -50,6 +50,10 @@ public final class GRDBTombstoneRepository: TombstoneRepository {
     public func resurrect(_ task: Task) async throws {
         let record = try TaskRecord(task)
         try await dbWriter.write { db in
+            var record = record
+            let resolved = try PlannedDatePreservation.resolve(task, from: [.live, .trash, .archive], in: db)
+            record.plannedDate = resolved.plannedDate
+            record.plannedDateKnown = resolved.hasReadPlannedDate
             _ = try ArchivedTaskRecord.deleteOne(db, key: task.id)
             _ = try DeletedTaskRecord.deleteOne(db, key: task.id)
             try record.save(db)
@@ -65,6 +69,20 @@ public final class GRDBTombstoneRepository: TombstoneRepository {
             guard let trashed = try DeletedTaskRecord.fetchOne(db, key: task.id),
                   trashed.updatedAt == task.updatedAt,
                   try SyncQueueRecord.deletes(of: task.id).fetchCount(db) == 0 else { return false }
+            let resolved = try PlannedDatePreservation.resolve(task, from: [.trash, .live], in: db)
+            var record = record
+            record.plannedDate = resolved.plannedDate
+            record.plannedDateKnown = resolved.hasReadPlannedDate
+            var queued = queued
+            if resolved.hasReadPlannedDate,
+               item.taskId.utf8.elementsEqual(task.id.utf8),
+               var payload = item.payload, payload.id.utf8.elementsEqual(task.id.utf8),
+               !payload.hasReadPlannedDate {
+                payload.plannedDate = resolved.plannedDate
+                var repaired = item
+                repaired.payload = payload
+                queued = try SyncQueueRecord(repaired)
+            }
             _ = try DeletedTaskRecord.deleteOne(db, key: task.id)
             try record.save(db)
             try queued.save(db)

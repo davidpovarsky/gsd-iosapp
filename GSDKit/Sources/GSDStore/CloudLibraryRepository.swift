@@ -9,6 +9,16 @@ public protocol CloudLibraryRepository: Sendable {
     /// Repair an unread field and its pending payload atomically, preserving placement/version.
     /// Nil means the row or sync metadata changed since capture; the caller must read again.
     func backfillRichContent(_ content: String, expected: CloudLibraryChange, owner: String) async throws -> CloudLibraryChange?
+    /// Invocation conveys known planning, including nil clear. Repair only the exact
+    /// unread captured/current row and pending payload; return its storage-normalized snapshot.
+    func backfillPlannedDate(_ value: Date?, expected: CloudLibraryChange, owner: String) async throws -> CloudLibraryChange?
+}
+
+public extension CloudLibraryRepository {
+    /// Custom repositories must supply the complete repair transaction to acknowledge it.
+    func backfillPlannedDate(_ value: Date?, expected: CloudLibraryChange, owner: String) async throws -> CloudLibraryChange? {
+        nil
+    }
 }
 
 private struct LibraryState: Codable, FetchableRecord, PersistableRecord {
@@ -124,6 +134,49 @@ public final class GRDBCloudLibraryRepository: CloudLibraryRepository {
         }
     }
 
+    public func backfillPlannedDate(_ value: Date?, expected: CloudLibraryChange, owner: String) async throws -> CloudLibraryChange? {
+        let item = expected.item
+        guard !item.deleted, ["archive", "trash"].contains(item.kind) else { return nil }
+        return try await writer.write { db in
+            guard var state = try LibraryState.filter(Column("owner") == owner && Column("kind") == item.kind
+                                                       && Column("entityId") == item.entityId).fetchOne(db),
+                  state.item == item, state.pending == expected.pending,
+                  state.version.utf8.elementsEqual(item.clientUpdatedAt.utf8),
+                  state.payload.utf8.elementsEqual(item.payload.utf8) else { return nil }
+            var task = try Self.decode(GSDModel.Task.self, item.payload)
+            guard task.id.utf8.elementsEqual(item.entityId.utf8), !task.hasReadPlannedDate else { return nil }
+            let stored: GSDModel.Task?
+            let source: PlannedDatePreservation.Source
+            if item.kind == "archive" {
+                stored = try ArchivedTaskRecord.fetchOne(db, key: item.entityId)?.toDomain()
+                source = .archive
+            } else {
+                stored = try DeletedTaskRecord.fetchOne(db, key: item.entityId)?.toDomain()
+                source = .trash
+            }
+            guard let stored, stored == task, !stored.hasReadPlannedDate else { return nil }
+            let comparisonEncoder = JSONEncoder()
+            comparisonEncoder.outputFormatting = [.sortedKeys]
+            guard try comparisonEncoder.encode(stored) == comparisonEncoder.encode(task) else { return nil }
+            if let value, !TaskExport.isRepresentablePlannedDate(value) {
+                throw LibraryError.invalidPlannedDate
+            }
+
+            try db.execute(sql: """
+                UPDATE \(source.rawValue) SET plannedDate = ?, plannedDateKnown = 1
+                WHERE id = ? AND plannedDate IS NULL AND plannedDateKnown = 0
+                """, arguments: [value, item.entityId])
+            guard db.changesCount == 1 else { throw LibraryError.identityMismatch }
+            // Re-read only the two columns so the pending payload uses SQLite's
+            // normalized Date, with every other captured value/byte unchanged.
+            task = try PlannedDatePreservation.resolve(task, from: [source], in: db)
+            guard task.hasReadPlannedDate else { throw LibraryError.identityMismatch }
+            state.payload = try Self.encode(task)
+            try state.update(db, columns: ["payload"])
+            return CloudLibraryChange(item: state.item, pending: state.pending)
+        }
+    }
+
     public func apply(_ item: CloudLibraryItem, owner: String, stampedAt: Date) async throws {
         try await writer.write { db in
             var normalized = item.payload
@@ -143,7 +196,7 @@ public final class GRDBCloudLibraryRepository: CloudLibraryRepository {
                 try SmartViewRecord(view, createdAt: wire.createdAt, updatedAt: wire.updatedAt).save(db)
                 normalized = try Self.encode(wire)
             } else {
-                let task = try Self.decode(GSDModel.Task.self, item.payload)
+                var task = try Self.decode(GSDModel.Task.self, item.payload)
                 guard task.id == item.entityId else { throw LibraryError.identityMismatch }
                 if let live = try TaskRecord.fetchOne(db, key: item.entityId), live.updatedAt > stampedAt {
                     // A newer local edit will clear the older cloud tombstone on the next pass.
@@ -151,6 +204,13 @@ public final class GRDBCloudLibraryRepository: CloudLibraryRepository {
                                      version: Self.stamp(live.updatedAt), deleted: true, pending: true).save(db)
                     return
                 }
+                let sources: [PlannedDatePreservation.Source]
+                switch item.kind {
+                case "archive": sources = [.live, .archive, .trash]
+                case "trash": sources = [.live, .trash, .archive]
+                default: return
+                }
+                task = try PlannedDatePreservation.resolve(task, from: sources, in: db)
                 if item.kind == "archive" {
                     try ArchivedTaskRecord(task, archivedAt: stampedAt).save(db)
                     _ = try DeletedTaskRecord.deleteOne(db, key: item.entityId)
@@ -166,5 +226,5 @@ public final class GRDBCloudLibraryRepository: CloudLibraryRepository {
                              version: item.clientUpdatedAt, deleted: item.deleted, pending: false).save(db)
         }
     }
-    private enum LibraryError: Error { case identityMismatch }
+    private enum LibraryError: Error { case identityMismatch, invalidPlannedDate }
 }

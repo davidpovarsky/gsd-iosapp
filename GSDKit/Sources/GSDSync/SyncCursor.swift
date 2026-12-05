@@ -27,7 +27,8 @@ public struct SyncCursor: @unchecked Sendable {
     /// pulled and stored without it (docs/2026-10-27-synced-field-backfill.md). 3: `saved_at`.
     /// 4: `focus_date` and `focus_rank` (top three). `TopThree` holds each field's first contract.
     /// 5: opaque rich task content, including the archive and trash payloads.
-    static let contractVersion = 5
+    /// 6: represented planned dates, including explicit clears and buried task payloads.
+    static let contractVersion = 6
 
     // public so the App can construct it (C3) and pass it to the public SyncEngine.init;
     // load/advance/clear stay internal — only the same-module engine calls them.
