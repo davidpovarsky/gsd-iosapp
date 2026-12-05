@@ -49,6 +49,9 @@ function representableMillis(value) {
   if(!Number.isFinite(date.getTime()))throw Error('Invalid planned date');
   const text=date.toISOString();
   if(text.length!==24||!/^\d{4}-/.test(text))throw Error('Invalid planned date');
+  // PocketBase serializes Go's zero instant as an empty optional DateField.
+  // Reject its encoded value before a write can lose the represented date.
+  if(text==='0001-01-01T00:00:00.000Z')throw Error('Invalid planned date');
   return value;
 }
 function plannedMillisFromWire(value) {
