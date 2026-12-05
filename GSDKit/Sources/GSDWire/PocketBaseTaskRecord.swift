@@ -18,10 +18,11 @@ package struct WireTimeEntry: Codable, Equatable {
 }
 
 /// Faithful §7.1 PocketBase `tasks` record (snake_case wire model). Date fields are raw `String`s —
-/// leniency lives in `WireDate`, not here. System `created` is omitted; `updated` is DECODE-ONLY —
+/// legacy leniency lives in `WireDate`. Planned-date presence is strict: invalid nonempty input
+/// must not become a clear. System `created` is omitted; `updated` is DECODE-ONLY —
 /// it is the pull cursor (§7.1 cursor exception, design 2026-06-10 Fix B), never a conflict input
 /// and never encoded. Decoding is DEFENSIVE: only `task_id` (the join key) is required;
-/// every other field defaults so empty-string, JSON-null, and key-absent all decode without
+/// other legacy fields default so empty-string, JSON-null, and key-absent all decode without
 /// throwing (mirrors the `Task.init(from:)` lenient-decode precedent). `Subtask` is reused from
 /// `GSDModel` because it already matches the §7.1 `{id,title,completed}` shape.
 package struct PocketBaseTaskRecord: Codable, Equatable {
@@ -63,6 +64,8 @@ package struct PocketBaseTaskRecord: Codable, Equatable {
     package var focusRank: Double? = 0
     /// Absent preserves an unread document; empty explicitly clears it.
     package var richContent: String? = nil
+    /// Absent is unread; JSON null and empty are a known clear; a nonempty value must parse.
+    package var plannedDate: String? = nil
 
     enum CodingKeys: String, CodingKey {
         case id
@@ -87,11 +90,12 @@ package struct PocketBaseTaskRecord: Codable, Equatable {
         case focusDate = "focus_date"
         case focusRank = "focus_rank"
         case richContent = "rich_content"
+        case plannedDate = "planned_date"
     }
 
     private enum SystemKeys: String, CodingKey { case updated }
 
-    /// Defensive decode (§7.1): `task_id` required; everything else defaults. `encode(to:)` stays
+    /// Defensive legacy decode (§7.1), plus strict represented planned-date values. `encode(to:)` stays
     /// synthesized (uses the snake_case `CodingKeys`; nil optionals are omitted via `encodeIfPresent`).
     package init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -128,6 +132,16 @@ package struct PocketBaseTaskRecord: Codable, Equatable {
         focusRank = (try? c.decodeIfPresent(Double.self, forKey: .focusRank)) ?? nil
         let system = try decoder.container(keyedBy: SystemKeys.self)
         updated = try system.decodeIfPresent(String.self, forKey: .updated) ?? ""
+        if c.contains(.plannedDate) {
+            let raw = try c.decodeIfPresent(String.self, forKey: .plannedDate) ?? ""
+            if !raw.isEmpty {
+                guard let date = WireDate.parse(raw), TaskExport.isRepresentablePlannedDate(date) else {
+                    throw DecodingError.dataCorruptedError(forKey: .plannedDate, in: c,
+                        debugDescription: "Invalid planned_date value")
+                }
+            }
+            plannedDate = raw
+        }
     }
 
     /// Memberwise init (the synthesized one is suppressed by the custom `init(from:)`); used by
@@ -139,7 +153,8 @@ package struct PocketBaseTaskRecord: Codable, Equatable {
          notifyBefore: Int, lastNotificationAt: String, estimatedMinutes: Int?, timeSpent: Int,
          timeEntries: [WireTimeEntry], snoozedUntil: String, clientUpdatedAt: String,
          clientCreatedAt: String, deviceId: String, updated: String = "", savedAt: String? = "",
-         focusDate: String? = "", focusRank: Double? = 0, richContent: String? = nil) {
+         focusDate: String? = "", focusRank: Double? = 0, richContent: String? = nil,
+         plannedDate: String? = nil) {
         self.id = id; self.taskId = taskId; self.owner = owner; self.title = title
         self.description = description; self.urgent = urgent; self.important = important
         self.quadrant = quadrant; self.dueDate = dueDate; self.completed = completed
@@ -154,6 +169,7 @@ package struct PocketBaseTaskRecord: Codable, Equatable {
         self.savedAt = savedAt
         self.focusDate = focusDate; self.focusRank = focusRank
         self.richContent = richContent
+        self.plannedDate = plannedDate
     }
 }
 

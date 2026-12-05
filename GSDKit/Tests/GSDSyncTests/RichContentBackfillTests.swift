@@ -175,7 +175,7 @@ struct RichContentBackfillTests {
         let first = await stack.engine.sync(trigger: .launch)
         #expect(first.error == nil && first.pulled == 1)
         #expect(try await stack.repo.fetch(id: "rich")?.richContent == opaque)
-        #expect(stack.cursor.storedVersion() == 5)
+        #expect(stack.cursor.storedVersion() == SyncCursor.contractVersion)
         #expect(try await stack.queue.all().isEmpty)
         let second = await stack.engine.sync(trigger: .periodic)
         #expect(second.error == nil && second.pulled == 0)
@@ -241,7 +241,8 @@ struct RichContentBackfillTests {
 
     @Test func unreadImportAfterContractFiveGetsRemoteBodyBeforePush() async throws {
         let server = try RichBackfillServer(task: task(content: opaque))
-        let stack = try makeStack(server, version: 5)
+        // This is an import after the current contract, not the legacy-5 upgrade.
+        let stack = try makeStack(server, version: SyncCursor.contractVersion)
         let local = task(newer: true)
         try await stack.repo.upsert(local); try await enqueue(local, in: stack)
         let result = await stack.engine.sync(trigger: .manual)
@@ -263,7 +264,7 @@ struct RichContentBackfillTests {
         #expect(try await stack.repo.fetchAll().isEmpty)
         #expect(try await stack.queue.all().isEmpty)
         #expect(await server.libraryWrites == 0)
-        #expect(stack.cursor.storedVersion() == 5)
+        #expect(stack.cursor.storedVersion() == SyncCursor.contractVersion)
         if kind == "archive" {
             try await stack.archive.restore(id: "rich")
             #expect(try await stack.repo.fetch(id: "rich")?.richContent == opaque)
@@ -294,7 +295,7 @@ struct RichContentBackfillTests {
 
     @Test(arguments: ["archive", "trash"])
     func unreadBuriedRowKeepsTheActiveRemoteBodyBeforePublication(_ kind: String) async throws {
-        for version in [4, 5] {
+        for version in [4, SyncCursor.contractVersion] {
             let server = try RichBackfillServer(task: task(content: opaque))
             let stack = try makeStack(server, version: version, withLibrary: true)
             let local = task(), buriedAt = stamp.addingTimeInterval(60)
@@ -308,7 +309,7 @@ struct RichContentBackfillTests {
             #expect(rows.first?.richContent == opaque)
             #expect(try await server.libraryContent() == opaque)
             #expect(try await stack.queue.all().isEmpty)
-            if version == 5 { #expect(await server.detailReads == 1) }
+            if version == SyncCursor.contractVersion { #expect(await server.detailReads == 1) }
         }
     }
 

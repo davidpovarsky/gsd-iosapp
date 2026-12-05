@@ -60,6 +60,17 @@ public protocol TaskRepository: Sendable {
         transform: @Sendable (Task) throws -> (task: Task, successor: Task?),
         makeQueueItem: @Sendable (Task, SyncQueueItem.Operation, [SyncQueueItem]) throws -> SyncQueueItem
     ) async throws -> (task: Task, enqueued: Bool, successor: Task?, successorEnqueued: Bool)?
+    /// Receipt-bearing mutation on the original task/queue writer. The transform reads
+    /// current rows; both snapshots are returned only after all task and outbox writes
+    /// commit. Unlike legacy best-effort saves, this contract never swallows queue failure.
+    /// An optional removed successor is retained in original Trash and its pending writes
+    /// are replaced with a delete. Custom repositories must explicitly support isolation.
+    func mutateTaskWithReceipt(
+        id: String, includingTaskGraph: Bool, queue: any SyncQueueRepository,
+        transform: @Sendable (Task, [Task]) throws -> TaskMutationPlan?,
+        isMeaningfulChange: @Sendable (Task, Task) -> Bool,
+        makeQueueItem: @Sendable (Task, SyncQueueItem.Operation, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> TaskMutationCommit?
     func observeAll() -> AsyncThrowingStream<[Task], Error>
 }
 
@@ -72,6 +83,15 @@ public enum AtomicTaskMutationError: Error, Equatable, Sendable {
 }
 
 public extension TaskRepository {
+    func mutateTaskWithReceipt(
+        id: String, includingTaskGraph: Bool, queue: any SyncQueueRepository,
+        transform: @Sendable (Task, [Task]) throws -> TaskMutationPlan?,
+        isMeaningfulChange: @Sendable (Task, Task) -> Bool,
+        makeQueueItem: @Sendable (Task, SyncQueueItem.Operation, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> TaskMutationCommit? {
+        throw AtomicTaskMutationError.unsupportedRepository
+    }
+
     /// Existing custom repositories must explicitly provide transaction isolation before
     /// supporting this operation; a sequence of separate writes is not a safe fallback.
     func mutateTaskAndEnqueue(
@@ -92,19 +112,29 @@ public extension TaskRepository {
 
 }
 
+private enum TaskReceiptTransactionNoop: Error { case unchanged }
+
 public final class GRDBTaskRepository: TaskRepository {
     private let dbWriter: any DatabaseWriter
     private let now: @Sendable () -> Date
+    private let taskWriteAdmissionKey: TaskWriteAdmission.Key
     private let observerQueue = DispatchQueue(label: "com.itorah.gsd.task-observer")
 
     public init(_ database: AppDatabase, now: @escaping @Sendable () -> Date = { Date() }) {
         self.dbWriter = database.writer
         self.now = now
+        self.taskWriteAdmissionKey = TaskWriteAdmission.Key(database.writer)
     }
 
     public func upsert(_ task: Task) async throws {
         let record = try TaskRecord(task)
-        try await dbWriter.write { db in try record.save(db) }
+        try await dbWriter.write { db in
+            var record = record
+            let resolved = try PlannedDatePreservation.resolve(task, from: [.live], in: db)
+            record.plannedDate = resolved.plannedDate
+            record.plannedDateKnown = resolved.hasReadPlannedDate
+            try record.save(db)
+        }
     }
 
     public func fetchAll() async throws -> [Task] {
@@ -129,7 +159,8 @@ public final class GRDBTaskRepository: TaskRepository {
                   current.richContent.map({ Array($0.utf8) }) == expected.richContent.map({ Array($0.utf8) }) else {
                 return false
             }
-            try TaskRecord(replacement).update(db)
+            let resolved = PlannedDatePreservation.resolve(replacement, current: current)
+            try TaskRecord(resolved).update(db)
             return true
         }
     }
@@ -216,15 +247,16 @@ public final class GRDBTaskRepository: TaskRepository {
 
         // GRDB's write uses an IMMEDIATE transaction. Another connection cannot change
         // a prerequisite after validation but before this row and its outbox commit.
-        return try await Self.retryDependencyTransaction {
+        return try await withAtomicTaskTransaction {
             try await self.dbWriter.write { db in
                 guard let record = try TaskRecord.fetchOne(db, key: id) else { return nil }
                 let current = try record.toDomain()
                 let snapshot = includingTaskGraph
                     ? try TaskRecord.fetchAll(db).map { try $0.toDomain() }
                     : [current]
-                guard let updated = try transform(current, snapshot) else { return nil }
-                guard updated.id == id else { throw AtomicTaskMutationError.invalidMutation }
+                guard let proposed = try transform(current, snapshot) else { return nil }
+                guard proposed.id == id else { throw AtomicTaskMutationError.invalidMutation }
+                let updated = PlannedDatePreservation.resolve(proposed, current: current)
 
                 let queued = usesNoopQueue ? [] : try SyncQueueRecord
                     .filter(Column("taskId") == id)
@@ -276,13 +308,15 @@ public final class GRDBTaskRepository: TaskRepository {
             }
         }
 
-        return try await Self.retryDependencyTransaction {
+        return try await withAtomicTaskTransaction {
             try await self.dbWriter.write { db in
                 guard let record = try TaskRecord.fetchOne(db, key: id) else { return nil }
-                let mutation = try transform(record.toDomain())
+                let current = try record.toDomain()
+                var mutation = try transform(current)
                 guard mutation.task.id == id, mutation.successor?.id != id else {
                     throw AtomicTaskMutationError.invalidMutation
                 }
+                mutation.task = PlannedDatePreservation.resolve(mutation.task, current: current)
 
                 func enqueue(_ task: Task, operation: SyncQueueItem.Operation) throws -> Bool {
                     let queued = usesNoopQueue ? [] : try SyncQueueRecord
@@ -330,6 +364,126 @@ public final class GRDBTaskRepository: TaskRepository {
                 return (task: try parent.toDomain(), enqueued: enqueued,
                         successor: successor, successorEnqueued: successorEnqueued)
             }
+        }
+    }
+
+    public func mutateTaskWithReceipt(
+        id: String, includingTaskGraph: Bool, queue: any SyncQueueRepository,
+        transform: @Sendable (Task, [Task]) throws -> TaskMutationPlan?,
+        isMeaningfulChange: @Sendable (Task, Task) -> Bool,
+        makeQueueItem: @Sendable (Task, SyncQueueItem.Operation, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> TaskMutationCommit? {
+        let usesNoopQueue = queue is NoopSyncQueueRepository
+        if !usesNoopQueue {
+            guard let persistedQueue = queue as? GRDBSyncQueueRepository else {
+                throw AtomicTaskMutationError.unsupportedQueue
+            }
+            guard persistedQueue.usesSameWriter(as: dbWriter) else {
+                throw AtomicTaskMutationError.mismatchedQueue
+            }
+        }
+        do {
+            return try await withAtomicTaskTransaction {
+                try await self.dbWriter.write { db in
+                    guard let record = try TaskRecord.fetchOne(db, key: id) else { return nil }
+                    let before = try record.toDomain()
+                    let snapshot = includingTaskGraph
+                        ? try TaskRecord.fetchAll(db).map { try $0.toDomain() } : [before]
+                    guard let plan = try transform(before, snapshot) else { return nil }
+                    guard TaskMutationIdentity.sameID(plan.task.id, id),
+                          plan.successor == nil || plan.removingSuccessor == nil else {
+                        throw AtomicTaskMutationError.invalidMutation
+                    }
+                    let proposed = PlannedDatePreservation.resolve(plan.task, current: before)
+                    // Update never resurrects a missing row. Reading back here captures the
+                    // original storage normalization, before another writer can intervene.
+                    try TaskRecord(proposed).update(db)
+                    guard let persisted = try TaskRecord.fetchOne(db, key: id) else {
+                        throw AtomicTaskMutationError.invalidMutation
+                    }
+                    let after = try persisted.toDomain()
+                    guard isMeaningfulChange(before, after) else {
+                        // Roll back even the stamp when a fractional date normalizes to the
+                        // same stored value. No outbox or observation escapes this write.
+                        throw TaskReceiptTransactionNoop.unchanged
+                    }
+
+                    func enqueue(_ task: Task, operation: SyncQueueItem.Operation) throws {
+                        let queued = usesNoopQueue ? [] : try SyncQueueRecord
+                            .filter(Column("taskId") == task.id)
+                            .order(Column("timestamp"))
+                            .fetchAll(db).map { try $0.toDomain() }
+                        let item = try makeQueueItem(task, operation, queued)
+                        guard TaskMutationIdentity.sameID(item.taskId, task.id),
+                              item.operation == operation else {
+                            throw AtomicTaskMutationError.invalidMutation
+                        }
+                        if operation == .delete {
+                            guard item.payload == nil else { throw AtomicTaskMutationError.invalidMutation }
+                        } else {
+                            guard let payload = item.payload,
+                                  try TaskMutationIdentity.sameTask(payload, task) else {
+                                throw AtomicTaskMutationError.invalidMutation
+                            }
+                        }
+                        if !usesNoopQueue { try SyncQueueRecord(item).save(db) }
+                    }
+
+                    try enqueue(after, operation: .update)
+                    var successor: Task?
+                    if let next = plan.successor {
+                        guard !TaskMutationIdentity.sameID(next.id, id),
+                              try !TaskRecord.exists(db, key: next.id),
+                              try !ArchivedTaskRecord.exists(db, key: next.id),
+                              try !DeletedTaskRecord.exists(db, key: next.id) else {
+                            throw AtomicTaskMutationError.invalidMutation
+                        }
+                        try TaskRecord(next).insert(db)
+                        guard let created = try TaskRecord.fetchOne(db, key: next.id) else {
+                            throw AtomicTaskMutationError.invalidMutation
+                        }
+                        successor = try created.toDomain()
+                        try enqueue(created.toDomain(), operation: .create)
+                    }
+                    var removed: Task?
+                    if let expected = plan.removingSuccessor {
+                        guard includingTaskGraph,
+                              !TaskMutationIdentity.sameID(expected.id, id),
+                              let live = try TaskRecord.fetchOne(db, key: expected.id),
+                              try !DeletedTaskRecord.exists(db, key: expected.id),
+                              try !ArchivedTaskRecord.exists(db, key: expected.id) else {
+                            throw AtomicTaskMutationError.invalidMutation
+                        }
+                        let current = try live.toDomain()
+                        guard try TaskMutationIdentity.sameTask(current, expected) else {
+                            throw AtomicTaskMutationError.invalidMutation
+                        }
+                        // Use the original recovery row and queue semantics: retain all
+                        // successor data, queue deletion, remove creates/updates that could
+                        // resurrect it, and commit this together with the parent's inverse.
+                        let retained = try PlannedDatePreservation.resolve(current, from: [.trash], in: db)
+                        try DeletedTaskRecord(retained, deletedAt: after.updatedAt).save(db)
+                        _ = try TaskRecord.deleteOne(db, key: expected.id)
+                        try enqueue(current, operation: .delete)
+                        if !usesNoopQueue {
+                            _ = try SyncQueueRecord.writes(of: [expected.id]).deleteAll(db)
+                        }
+                        removed = current
+                    }
+                    return TaskMutationCommit(before: before, after: after,
+                                              successor: successor, removedSuccessor: removed)
+                }
+            }
+        } catch TaskReceiptTransactionNoop.unchanged {
+            return nil
+        }
+    }
+
+    private func withAtomicTaskTransaction<Value: Sendable>(
+        _ operation: @Sendable () async throws -> Value
+    ) async throws -> Value {
+        try await TaskWriteAdmission.shared.withPermit(for: taskWriteAdmissionKey) {
+            try await Self.retryDependencyTransaction(operation)
         }
     }
 

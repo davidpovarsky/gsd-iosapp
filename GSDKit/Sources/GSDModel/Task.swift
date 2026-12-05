@@ -17,6 +17,30 @@ public struct Task: Codable, Sendable, Identifiable, Equatable {
     public var createdAt: Date
     public var updatedAt: Date
     public var dueDate: Date?
+    /// The intended planning/start instant, independent of due dates, timers and reminders.
+    /// Setting nil explicitly clears the field. A legacy task that has not read it stays unread.
+    public var plannedDate: Date? {
+        get {
+            if case let .some(.date(date)) = plannedDateValue { return date }
+            return nil
+        }
+        set { plannedDateValue = newValue.map(PlannedDateValue.date) ?? .cleared }
+    }
+    public var hasReadPlannedDate: Bool { plannedDateValue != nil }
+
+    enum PlannedDateValue: Encodable, Sendable, Equatable {
+        case cleared
+        case date(Date)
+
+        func encode(to encoder: Encoder) throws {
+            var container = encoder.singleValueContainer()
+            switch self {
+            case .cleared: try container.encodeNil()
+            case .date(let date): try container.encode(date)
+            }
+        }
+    }
+    private var plannedDateValue: PlannedDateValue?
     public var recurrence: RecurrenceType
     public var tags: [String]
     public var subtasks: [Subtask]
@@ -69,7 +93,8 @@ public struct Task: Codable, Sendable, Identifiable, Equatable {
         savedAt: Date? = nil,
         focusDate: String? = nil,
         focusRank: Int? = nil,
-        richContent: String? = nil
+        richContent: String? = nil,
+        plannedDate: Date? = nil
     ) {
         self.id = id
         self.title = title
@@ -82,6 +107,7 @@ public struct Task: Codable, Sendable, Identifiable, Equatable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.dueDate = dueDate
+        self.plannedDateValue = plannedDate.map(PlannedDateValue.date)
         self.recurrence = recurrence
         self.tags = tags
         self.subtasks = subtasks
@@ -108,6 +134,7 @@ public struct Task: Codable, Sendable, Identifiable, Equatable {
         case parentTaskId, notifyBefore, notificationEnabled, notificationSent
         case lastNotificationAt, snoozedUntil, estimatedMinutes, timeSpent, timeEntries
         case savedAt, focusDate, focusRank
+        case plannedDateValue = "plannedDate"
     }
 
     /// Lenient decode (import tolerance — design-spec §3): require only the fields that
@@ -127,6 +154,14 @@ public struct Task: Codable, Sendable, Identifiable, Equatable {
         completed = try c.decodeIfPresent(Bool.self, forKey: .completed) ?? false
         completedAt = try c.decodeIfPresent(Date.self, forKey: .completedAt)
         dueDate = try c.decodeIfPresent(Date.self, forKey: .dueDate)
+        // Check at the outer boundary: decodeIfPresent would erase explicit JSON null.
+        if !c.contains(.plannedDateValue) {
+            plannedDateValue = nil
+        } else if try c.decodeNil(forKey: .plannedDateValue) {
+            plannedDateValue = .cleared
+        } else {
+            plannedDateValue = .date(try c.decode(Date.self, forKey: .plannedDateValue))
+        }
         recurrence = try c.decodeIfPresent(RecurrenceType.self, forKey: .recurrence) ?? .none
         tags = try c.decodeIfPresent([String].self, forKey: .tags) ?? []
         subtasks = try c.decodeIfPresent([Subtask].self, forKey: .subtasks) ?? []
