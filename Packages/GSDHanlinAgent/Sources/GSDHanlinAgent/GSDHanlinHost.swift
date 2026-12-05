@@ -210,6 +210,8 @@ public actor GSDHanlinHost: HanlinHostIntegration {
   public func invokeRemoteTool(
     name: String, argumentsJSON: Data, remoteRequestID: String
   ) async -> GSDHanlinRemoteToolResult {
+    let admission = LocalInvocationAdmission(epoch: localContextEpoch,
+        context: activeContext, invocationID: remoteRequestID)
     if let previous = remoteReceipts[remoteRequestID] { return previous }
     guard remoteRequestID.utf8.count >= 12, remoteRequestID.utf8.count <= 128,
           argumentsJSON.count <= HanlinRichDocument.maximumDocumentBytes * 2,
@@ -236,8 +238,10 @@ public actor GSDHanlinHost: HanlinHostIntegration {
       try Self.validateRichArguments(args, tool: name)
       try Self.validatePlanningArguments(args, tool: name)
       try await validateRichState(args, tool: name)
-    }
-    catch { return .init(text: error.localizedDescription, isError: true) }
+      try requireLocalAdmission(admission)
+    } catch LocalAdmissionError.revoked {
+      return .init(text: "The tool or context is no longer valid", isError: true)
+    } catch { return .init(text: error.localizedDescription, isError: true) }
 
     if spec.writes {
       let request = GSDHanlinWriteRequest(
@@ -245,18 +249,25 @@ public actor GSDHanlinHost: HanlinHostIntegration {
         taskIDs: args.ids ?? args.id.map { [$0] } ?? [],
         description: spec.summary + ": " +
           (args.title ?? args.id ?? String(localized: "current selection")) + Self.richStateSummary(args, tool: name))
-      guard await writeAuthorizer(request), !_Concurrency.Task<Never, Never>.isCancelled else {
+      guard await writeAuthorizer(request) else {
         return .init(text: "Change declined or cancelled on the iPad", isError: true)
       }
     }
     do {
-      try _Concurrency.Task<Never, Never>.checkCancellation()
-      let value = try await perform(name, args)
+      try requireLocalAdmission(admission)
+      let value = try await perform(name, args, localAdmission: admission)
+      // A revoked read must not escape into a later account. A committed write remains
+      // truthful, but its receipt must never refill a cache cleared by setContext.
+      if !spec.writes { try requireLocalAdmission(admission) }
       let result = GSDHanlinRemoteToolResult(text: value, isError: false)
-      if remoteReceipts.count >= 250 { remoteReceipts.removeAll() }
-      remoteReceipts[remoteRequestID] = result
+      if admission.epoch == localContextEpoch {
+        if remoteReceipts.count >= 250 { remoteReceipts.removeAll() }
+        remoteReceipts[remoteRequestID] = result
+      }
       // Canonical TaskStore hooks update the original UI and sync.
       return result
+    } catch LocalAdmissionError.revoked {
+      return .init(text: "The tool or context is no longer valid", isError: true)
     } catch {
       // A native write can commit before a later error: do not silently retry.
       let result = GSDHanlinRemoteToolResult(
@@ -264,7 +275,7 @@ public actor GSDHanlinHost: HanlinHostIntegration {
           ? "Write outcome uncertain. Read the task in GSD before attempting it again."
           : "Task read failed: " + error.localizedDescription,
         isError: true)
-      remoteReceipts[remoteRequestID] = result
+      if admission.epoch == localContextEpoch { remoteReceipts[remoteRequestID] = result }
       return result
     }
   }
@@ -285,7 +296,7 @@ public actor GSDHanlinHost: HanlinHostIntegration {
     }
 
     private func requireLocalAdmission(_ admission: LocalInvocationAdmission?) throws {
-        // The remote entry keeps its original contract; this lease belongs only to local execute.
+        // The original admission lease is shared by local and authenticated remote entry points.
         guard let admission else { return }
         guard localAdmissionIsCurrent(admission) else { throw LocalAdmissionError.revoked }
     }
