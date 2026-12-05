@@ -79,6 +79,13 @@ struct TaskStoreDataTests {
         func replaceAll(_ tasks: [Task], queueing items: [SyncQueueItem], deletingLeftOut makeDelete: @Sendable (String) -> SyncQueueItem) async throws {
             throw Refused()
         }
+        func importDataset(
+            replacing: Bool, stores: TaskDatasetStores,
+            prepare: @Sendable (Set<String>) throws -> TaskDatasetImportPlan,
+            makeQueueItem: @Sendable (String, SyncQueueItem.Operation, GSDModel.Task?, [SyncQueueItem]) throws -> SyncQueueItem
+        ) async throws -> ImportResult {
+            throw Refused()
+        }
         func observeAll() -> AsyncThrowingStream<[Task], Error> { base.observeAll() }
     }
 
@@ -100,6 +107,15 @@ struct TaskStoreDataTests {
         func replaceAll(_ tasks: [Task], queueing items: [SyncQueueItem], deletingLeftOut makeDelete: @Sendable (String) -> SyncQueueItem) async throws {
             try await base.upsert(pulled)
             try await base.replaceAll(tasks, queueing: items, deletingLeftOut: makeDelete)
+        }
+        func importDataset(
+            replacing: Bool, stores: TaskDatasetStores,
+            prepare: @Sendable (Set<String>) throws -> TaskDatasetImportPlan,
+            makeQueueItem: @Sendable (String, SyncQueueItem.Operation, GSDModel.Task?, [SyncQueueItem]) throws -> SyncQueueItem
+        ) async throws -> ImportResult {
+            try await base.upsert(pulled)
+            return try await base.importDataset(replacing: replacing, stores: stores,
+                                                prepare: prepare, makeQueueItem: makeQueueItem)
         }
         func observeAll() -> AsyncThrowingStream<[Task], Error> { base.observeAll() }
     }

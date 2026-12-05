@@ -87,11 +87,11 @@ struct TaskStoreEnqueueTests {
         #expect(counter.n >= 1)
     }
 
-    /// Replace queues its rows in the task repository's write, so they are read from the database. The
-    /// creates went to the injected queue, so the database holds only the import's rows.
+    /// Replace uses the original shared task/outbox writer. Seed real creates too:
+    /// the removed task loses them, while the kept task retains its prior create.
     @Test func replaceEnqueuesDeletesForClearedTasks() async throws {
         let db = try AppDatabase.inMemory()
-        let store = try makeStore(RecordingQueue(), db: db)
+        let store = try makeStore(GRDBSyncQueueRepository(db), db: db)
         try await store.create(sample("A"))
         try await store.create(sample("B"))
         // import-replace with only B and a new C → A is cleared
@@ -103,6 +103,8 @@ struct TaskStoreEnqueueTests {
         #expect(rows.contains { $0.operation == .update && $0.taskId == "B" })
         #expect(rows.contains { $0.operation == .update && $0.taskId == "C" })
         #expect(!rows.contains { $0.operation == .delete && $0.taskId == "B" })
+        #expect(!rows.contains { $0.taskId == "A" && $0.operation != .delete })
+        #expect(rows.contains { $0.taskId == "B" && $0.operation == .create })
     }
 
     @Test func createEnqueuesCreate() async throws {

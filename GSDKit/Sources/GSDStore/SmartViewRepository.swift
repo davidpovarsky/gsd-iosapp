@@ -21,6 +21,10 @@ public final class GRDBSmartViewRepository: SmartViewRepository {
 
     public init(_ database: AppDatabase) { self.dbWriter = database.writer }
 
+    func usesSameWriter(as writer: any DatabaseWriter) -> Bool {
+        ObjectIdentifier(dbWriter) == ObjectIdentifier(writer)
+    }
+
     public func upsert(_ view: SmartView, createdAt: Date, updatedAt: Date) async throws {
         let record = try SmartViewRecord(view, createdAt: createdAt, updatedAt: updatedAt)
         try await dbWriter.write { db in try record.save(db) }

@@ -68,29 +68,43 @@ public enum TaskImporter {
     /// references through the complete map (forward references handled).
     public static func merge(from data: Data, existingIDs: Set<String>,
                              newID: () -> String) throws -> ImportResult {
-        let parsed = try parse(data)
+        merge(try parse(data), existingIDs: existingIDs, newID: newID)
+    }
 
-        // Phase 1: assign new ids to colliding imported tasks; a new id must collide with
-        // neither existing ids, other imported ids, nor already-assigned new ids.
-        var reserved = existingIDs.union(parsed.tasks.map(\.id))
+    /// Apply the same original collision/reference policy to an already parsed
+    /// backup. The Store supplies IDs read inside its whole-dataset transaction;
+    /// archive and Trash identities share the original task identity namespace.
+    public static func merge(_ parsed: ImportResult, existingIDs: Set<String>,
+                             newID: () -> String) -> ImportResult {
+        let incoming = parsed.tasks
+            + (parsed.archivedTasks ?? []).map(\.task)
+            + (parsed.deletedTasks ?? []).map(\.task)
+        var reserved = existingIDs.union(incoming.map(\.id))
         var remap: [String: String] = [:]
-        for task in parsed.tasks where existingIDs.contains(task.id) {
+        for task in incoming where existingIDs.contains(task.id) && remap[task.id] == nil {
             var candidate = newID()
             while reserved.contains(candidate) { candidate = newID() }
             remap[task.id] = candidate
             reserved.insert(candidate)
         }
 
-        // Phase 2: rewrite ids + internal references through the complete map.
-        let remapped = parsed.tasks.map { task -> Task in
-            var t = task
-            t.id = remap[task.id] ?? task.id
-            t.dependencies = task.dependencies.map { remap[$0] ?? $0 }
-            if let p = task.parentTaskId { t.parentTaskId = remap[p] ?? p }
-            return t
+        func rewrite(_ task: Task) -> Task {
+            var task = task
+            task.id = remap[task.id] ?? task.id
+            task.dependencies = task.dependencies.map { remap[$0] ?? $0 }
+            if let parent = task.parentTaskId { task.parentTaskId = remap[parent] ?? parent }
+            return task
         }
-        return ImportResult(tasks: remapped, skipped: parsed.skipped,
-                            archivedTasks: parsed.archivedTasks, deletedTasks: parsed.deletedTasks,
+        func rewriteRecovery(_ rows: [ArchivedTask]?) -> [ArchivedTask]? {
+            rows?.map { row in
+                var row = row
+                row.task = rewrite(row.task)
+                return row
+            }
+        }
+        return ImportResult(tasks: parsed.tasks.map(rewrite), skipped: parsed.skipped,
+                            archivedTasks: rewriteRecovery(parsed.archivedTasks),
+                            deletedTasks: rewriteRecovery(parsed.deletedTasks),
                             smartViews: parsed.smartViews,
                             notificationSettings: parsed.notificationSettings,
                             archiveSettings: parsed.archiveSettings,

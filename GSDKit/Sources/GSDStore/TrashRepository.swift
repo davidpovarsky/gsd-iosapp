@@ -49,6 +49,10 @@ public final class GRDBTrashRepository: TrashRepository {
         self.now = now
     }
 
+    func usesSameWriter(as writer: any DatabaseWriter) -> Bool {
+        ObjectIdentifier(dbWriter) == ObjectIdentifier(writer)
+    }
+
     public func trash(_ task: Task) async throws {
         try await trash(task, at: now())
     }
