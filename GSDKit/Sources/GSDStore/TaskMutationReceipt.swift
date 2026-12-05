@@ -5,6 +5,8 @@ import GSDModel
 /// User intent applied by the original TaskStore against a transaction-current task.
 public enum UndoableTaskAction: Sendable {
     case quadrant(Quadrant)
+    /// Change urgency alone; importance comes from the transaction-current row.
+    case urgent(Bool)
     case dueDate(Date?)
     case plannedDate(Date?)
     case addDependency(String)

@@ -553,3 +553,110 @@ extension TaskMutationUndoTests {
         #expect(try await F.snapshot(f.app) == before)
     }
 }
+
+extension TaskMutationUndoTests {
+    @Test(arguments: [false, true], [false, true])
+    func urgentIntentPreservesTransactionCurrentImportance(
+        _ desired: Bool, _ renderedImportance: Bool
+    ) async throws {
+        var rendered = F.task(.value)
+        rendered.urgent = !desired
+        rendered.important = renderedImportance
+        let f = try await fixture(rendered)
+        // A different original Store changes importance after the action was rendered.
+        var current = rendered
+        current.important = !renderedImportance
+        current.description = "Keep current notes before urgency"
+        try await GRDBTaskRepository(f.app).upsert(current)
+        let receipt = try await apply(f, .urgent(desired))
+        #expect(receipt.before == current)
+        #expect(receipt.after.urgent == desired)
+        #expect(receipt.after.important == current.important)
+        #expect(receipt.changedFields == [.urgent])
+        #expect(receipt.successor == nil)
+        var concurrent = try await row(f)
+        concurrent.important = renderedImportance
+        concurrent.description = "Keep current notes before Undo"
+        concurrent.richContent = #"{"future":101,"text":"שלום العربية é"}"#
+        try await GRDBTaskRepository(f.app).upsert(concurrent)
+        #expect(try await f.store.undo(receipt))
+        let restored = try await row(f)
+        var expected = concurrent
+        expected.urgent = rendered.urgent
+        expected.updatedAt = F.moveStamp
+        #expect(try TaskMutationIdentity.sameTask(restored, expected))
+        let queued = try await f.queue.all()
+        #expect(queued.count == 2)
+        #expect(queued.last?.payload == restored)
+        #expect(f.factories.identities.withLock { $0 } == 0)
+    }
+}
+
+extension TaskMutationUndoTests {
+    @Test(arguments: [false, true], [false, true])
+    func urgentNoOpDoesNotOfferUndoOrTouchOriginalState(
+        _ desired: Bool, _ importance: Bool
+    ) async throws {
+        var task = F.task(.value)
+        task.urgent = desired
+        task.important = importance
+        let f = try await fixture(task)
+        let before = try await F.snapshot(f.app)
+        #expect(try await f.store.performUndoable(.urgent(desired), taskID: task.id) == nil)
+        #expect(try await F.snapshot(f.app) == before)
+        #expect(f.calls.mutations == 0)
+        #expect(f.factories.clocks.withLock { $0 } == 0)
+        #expect(f.factories.identities.withLock { $0 } == 0)
+        #expect(await f.reminders.events.isEmpty)
+    }
+
+    @Test(arguments: [false, true])
+    func urgentStaleRelevantStateRefusesInverse(_ desired: Bool) async throws {
+        var task = F.task(.value)
+        task.urgent = !desired
+        let f = try await fixture(task)
+        let receipt = try await apply(f, .urgent(desired))
+        var current = try await row(f)
+        current.urgent = !desired
+        current.description = "Independent decision after urgency"
+        try await GRDBTaskRepository(f.app).upsert(current)
+        let before = try await F.snapshot(f.app), callbacks = f.calls.mutations
+        #expect(try await !f.store.undo(receipt))
+        #expect(try await F.snapshot(f.app) == before)
+        #expect(f.calls.mutations == callbacks)
+    }
+
+    @Test(arguments: [false, true])
+    func urgentSavedTargetIsRejectedInsideOriginalTransaction(_ desired: Bool) async throws {
+        var task = F.task(.value)
+        task.urgent = !desired
+        let f = try await fixture(task)
+        var saved = task
+        saved.savedAt = F.moveStamp
+        try await GRDBTaskRepository(f.app).upsert(saved)
+        let before = try await F.snapshot(f.app)
+        await #expect(throws: TaskStoreError.savedItemRequiresReturn) {
+            _ = try await f.store.performUndoable(.urgent(desired), taskID: task.id)
+        }
+        #expect(try await F.snapshot(f.app) == before)
+        #expect(f.calls.mutations == 0)
+        #expect(f.factories.clocks.withLock { $0 } == 0)
+        #expect(await f.reminders.events.isEmpty)
+    }
+
+    @Test func urgentOutboxFailureRollsBackWithoutAReceiptOrEffects() async throws {
+        var task = F.task(.value)
+        task.urgent = false
+        let f = try await fixture(task)
+        try await f.app.writer.write { db in
+            try db.execute(sql: "CREATE TRIGGER fail_urgent BEFORE INSERT ON syncQueue BEGIN SELECT RAISE(ABORT, 'urgent rollback'); END")
+        }
+        let before = try await F.snapshot(f.app)
+        await #expect(throws: DatabaseError.self) {
+            _ = try await f.store.performUndoable(.urgent(true), taskID: task.id)
+        }
+        #expect(try await F.snapshot(f.app) == before)
+        #expect(f.calls.mutations == 0)
+        #expect(await f.reminders.events.isEmpty)
+    }
+}
