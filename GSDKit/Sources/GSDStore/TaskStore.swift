@@ -479,13 +479,43 @@ public final class TaskStore {
         await refreshReminder(t)
     }
 
-    /// Writes (or clears) a top three pick on the row as it is now, not on a copy the caller read
-    /// earlier, so an edit that landed in between survives. Does nothing for a row that is gone.
+    /// Writes (or clears) a top three pick on the transaction-current row, preserving edits
+    /// by another writer. A missing row stays missing. The row and its sync intent commit
+    /// together under the original bound/unbound queue policy before effects are delivered.
     public func setFocus(id: String, date: String?, rank: Int?) async throws {
-        guard var current = try await repository.fetch(id: id) else { return }
-        current.focusDate = date
-        current.focusRank = rank
-        try await save(current)
+        let result: (task: Task, enqueued: Bool)?
+        do {
+            await beginQueuedMutation()
+            defer { finishQueuedMutation() }
+            try _Concurrency.Task<Never, Never>.checkCancellation()
+            let mutationClock = clock
+            let defaultReminder = notificationSettings.defaultReminder
+            result = try await repository.mutateTaskAndEnqueue(
+                id: id, includingTaskGraph: false, queue: syncQueue,
+                transform: { current, _ in
+                    guard !(current.isSaved && current.completed) else {
+                        throw TaskStoreError.savedItemRequiresReturn
+                    }
+                    var updated = current
+                    updated.focusDate = date
+                    updated.focusRank = rank
+                    updated.tags = Self.canonicalTags(updated.tags)
+                    updated.notifyBefore = updated.notifyBefore ?? defaultReminder
+                    updated.updatedAt = mutationClock()
+                    try TaskValidator.validate(updated)
+                    return updated
+                },
+                makeQueueItem: { updated, queued in
+                    let generation = try SyncQueueItem.resolvedServerDatasetGeneration(for: id, in: queued)
+                    return Self.makeQueueItem(
+                        id, .update, payload: updated, at: mutationClock(),
+                        serverDatasetGeneration: generation)
+                }
+            )
+        }
+        guard let result else { return }
+        if result.enqueued { onMutation?() }
+        await refreshReminder(result.task)
     }
 
     /// The editor's Save for an existing task (parity C10). Merges the fields the user changed onto
