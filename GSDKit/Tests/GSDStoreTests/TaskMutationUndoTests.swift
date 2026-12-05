@@ -433,3 +433,123 @@ extension TaskMutationUndoTests {
         #expect(try await f.store.undo(receipt))
     }
 }
+
+extension TaskMutationUndoTests {
+    @Test(arguments: [false, true])
+    func clearDueDateDisablesNotificationAndUndoRestoresIt(_ enabled: Bool) async throws {
+        var task = F.task(.value)
+        task.notificationEnabled = enabled
+        let f = try await fixture(task)
+        let receipt = try await apply(f, .dueDate(nil))
+        #expect(receipt.after.dueDate == nil)
+        #expect(!receipt.after.notificationEnabled)
+        #expect(receipt.changedFields.map(\.rawValue).contains("notificationEnabled") == enabled)
+        let firstQueue = try await f.queue.all()
+        #expect(firstQueue.count == 1 && firstQueue[0].payload == receipt.after)
+        var concurrent = try await row(f)
+        concurrent.notifyBefore = 75
+        concurrent.description = "Keep independent reminder preference"
+        try await f.repo.upsert(concurrent)
+        #expect(try await f.store.undo(receipt))
+        let restored = try await row(f)
+        #expect(restored.dueDate == task.dueDate && restored.notificationEnabled == enabled)
+        #expect(restored.notifyBefore == 75 && restored.description == concurrent.description)
+        #expect(try await f.queue.all().count == 2)
+        #expect(await f.reminders.events.count == 2)
+    }
+
+    @Test func clearingInconsistentUndatedReminderIsOneMeaningfulChange() async throws {
+        var task = F.task(.value)
+        task.dueDate = nil
+        task.notificationEnabled = true
+        let f = try await fixture(task)
+        let receipt = try await apply(f, .dueDate(nil))
+        #expect(receipt.before.dueDate == nil && receipt.after.dueDate == nil)
+        #expect(receipt.changedFields.map(\.rawValue) == ["notificationEnabled"])
+        #expect(!receipt.after.notificationEnabled)
+        #expect(await f.reminders.events.count == 1)
+        let beforeNoOp = try await F.snapshot(f.app)
+        #expect(try await f.store.performUndoable(.dueDate(nil), taskID: task.id) == nil)
+        #expect(try await F.snapshot(f.app) == beforeNoOp)
+        #expect(try await f.store.undo(receipt))
+        #expect(try await row(f).notificationEnabled)
+        #expect(await f.reminders.events.count == 2)
+    }
+
+    @Test func notificationChangeRefusesStaleInverse() async throws {
+        var task = F.task(.value)
+        task.notificationEnabled = true
+        let f = try await fixture(task)
+        let receipt = try await apply(f, .dueDate(nil))
+        var concurrent = try await row(f)
+        concurrent.notificationEnabled = true
+        try await f.repo.upsert(concurrent)
+        let before = try await F.snapshot(f.app), callbacks = f.calls.mutations
+        #expect(try await !f.store.undo(receipt))
+        #expect(try await F.snapshot(f.app) == before)
+        #expect(f.calls.mutations == callbacks)
+    }
+
+    @Test(arguments: Edit.allCases)
+    func savedTargetRejectedInsideReceiptTransaction(_ edit: Edit) async throws {
+        let f = try await fixture()
+        // The UI held an active snapshot before another original repository saved it.
+        let prefetched = try await row(f)
+        var saved = prefetched
+        saved.savedAt = F.moveStamp
+        try await GRDBTaskRepository(f.app).upsert(saved)
+        let before = try await F.snapshot(f.app)
+        await #expect(throws: TaskStoreError.savedItemRequiresReturn) {
+            _ = try await f.store.performUndoable(action(edit, from: prefetched), taskID: prefetched.id)
+        }
+        #expect(try await F.snapshot(f.app) == before)
+        #expect(f.calls.mutations == 0)
+        #expect(f.factories.clocks.withLock { $0 } == 0)
+        #expect(f.factories.identities.withLock { $0 } == 0)
+        #expect(await f.reminders.events.isEmpty)
+    }
+}
+
+extension TaskMutationUndoTests {
+    final class AdmissionClock: Sendable {
+        let first = Mutex(true)
+        let entered = AsyncStream<Void>.makeStream()
+        let release = DispatchSemaphore(value: 0)
+        func now() -> Date {
+            let wait = first.withLock { value in defer { value = false }; return value }
+            if wait { entered.continuation.yield(()); release.wait() }
+            return F.moveStamp
+        }
+    }
+
+    @Test func queuedIntentCannotAdoptTheReplacementAccountScope() async throws {
+        let f = try await fixture()
+        let gate = AdmissionClock()
+        let defaults = try #require(UserDefaults(suiteName: "undo-admission-\(UUID().uuidString)"))
+        let store = TaskStore(repository: f.repo,
+                              smartViewRepository: GRDBSmartViewRepository(f.app),
+                              archiveRepository: GRDBArchiveRepository(f.app),
+                              trashRepository: GRDBTrashRepository(f.app),
+                              defaults: defaults, clock: { gate.now() }, syncQueue: f.queue)
+        let before = try await F.snapshot(f.app)
+        let active = _Concurrency.Task { @MainActor in
+            try await store.performUndoable(.quadrant(.urgentImportant), taskID: "planning-row")
+        }
+        defer { gate.release.signal() }
+        var entered = gate.entered.stream.makeAsyncIterator()
+        await entered.next()
+        let waiting = AsyncStream<Void>.makeStream()
+        let queued = _Concurrency.Task { @MainActor in
+            waiting.continuation.yield(())
+            return try await store.performUndoable(.dueDate(nil), taskID: "planning-row")
+        }
+        var started = waiting.stream.makeAsyncIterator()
+        await started.next()
+        // MainActor execution reached the Store's queued admission before this invalidation.
+        store.invalidateUndoReceipts()
+        gate.release.signal()
+        #expect(try await active.value == nil)
+        #expect(try await queued.value == nil)
+        #expect(try await F.snapshot(f.app) == before)
+    }
+}

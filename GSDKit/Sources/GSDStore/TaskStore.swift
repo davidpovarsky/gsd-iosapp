@@ -617,15 +617,21 @@ public final class TaskStore {
         let ids = CompletionMutationIDs()
         let scope = taskUndoScope
         let result: TaskMutationCommit?
-        await beginQueuedMutation()
+        // Capture the issuing account before queue admission can suspend. A waiting
+        // action must not adopt a replacement account's epoch when it resumes.
         let scopeID = scope.current
+        await beginQueuedMutation()
         do {
             defer { finishQueuedMutation() }
             try _Concurrency.Task<Never, Never>.checkCancellation()
+            guard scope.matches(scopeID) else { return nil }
             result = try await repository.mutateTaskWithReceipt(
                 id: taskID, includingTaskGraph: action.requiresTaskGraph, queue: syncQueue,
                 transform: { current, snapshot in
                     guard scope.matches(scopeID) else { return nil }
+                    // A visual action admitted against an active snapshot cannot
+                    // edit a row moved to Saved while it awaited this transaction.
+                    guard !current.isSaved else { throw TaskStoreError.savedItemRequiresReturn }
                     var updated = current
                     switch action {
                     case .quadrant(let quadrant):
@@ -633,8 +639,10 @@ public final class TaskStore {
                         updated.urgent = quadrant.isUrgent
                         updated.important = quadrant.isImportant
                     case .dueDate(let date):
-                        guard current.dueDate != date else { return nil }
+                        guard current.dueDate != date ||
+                                (date == nil && current.notificationEnabled) else { return nil }
                         updated.dueDate = date
+                        if date == nil { updated.notificationEnabled = false }
                     case .plannedDate(let date):
                         guard current.plannedDate != date else { return nil }
                         updated.plannedDate = date
@@ -655,7 +663,6 @@ public final class TaskStore {
                     let now = mutationClock()
                     updated.updatedAt = now
                     if case .completed = action {
-                        guard !current.isSaved else { throw TaskStoreError.savedItemRequiresReturn }
                         updated.completedAt = updated.completed ? now : nil
                     }
                     try TaskValidator.validate(updated)
@@ -778,7 +785,8 @@ public final class TaskStore {
         onMutation?()
         if fields.contains(.completion), result.after.completed {
             await reminders.cancel(taskID: result.after.id)
-        } else if fields.contains(.completion) || fields.contains(.dueDate) {
+        } else if fields.contains(.completion) || fields.contains(.dueDate) ||
+                    fields.contains(.notificationEnabled) {
             await refreshReminder(result.after)
         }
         if let successor = result.successor {
