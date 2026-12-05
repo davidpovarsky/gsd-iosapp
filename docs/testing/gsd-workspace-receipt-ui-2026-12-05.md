@@ -29,14 +29,31 @@ preserved.
 
 Source and catalog integrity checks passed. Two new real-GRDB adapter integration cases
 cover planned-date receipt/conditional inverse with an unrelated edit and notification
-clearing through the same due-date transaction. These new cases and the actual UI
-acceptance have NOT run at this source checkpoint.
+clearing through the same due-date transaction. Root ran both original-GRDB cases on
+86173cf52a9dcd317d06ab79ee429593e2458dfe with original SDKf94: 2/2 PASS in0.104s,
+finished2026-12-05 22:14:18 UTC,426 input files unchanged. Raw log SHA256:
+59ebb08d50684d57ca880c5c819176a0a1fe64744a6db40a9146ff66e5b1fd11.
+This qualifies adapter semantics only; actual App behavior remains a separate gate.
 
 Required canonical Core: e62d96d plus 80ff518 (notification field, transaction-current Saved
 guard, issuing account scope before FIFO admission). The Core owner's existing native
 19 functions/40 cases and follow-up7 functions/13 cases are inherited evidence, not
 new UI acceptance. Do not rerun accepted Core suites merely to duplicate those counts.
 
-Required next gates: native adapter cases; probe-free App compile; actual plan/Undo,
+Required next gates: probe-free App compile; actual plan/Undo,
 window ownership and account-transition behavior; original unchanged Calendar strict
 case and focused visual acceptance. No TestFlight or complete21/28 gate is claimed.
+
+## Transaction-current urgent intent
+
+The ordinary mark-urgent action now consumes qualified original Core
+b06fdbde79510fc567bad090161bc3f5b9057117 through `.urgent(true)`. The displayed
+Escalation target continues to label the existing UI, but its possibly stale quadrant
+never overwrites current importance. Existing per-window receipt admission, expiry and
+conditional inverse are unchanged. Core13/13 focused native cases passed, including
+concurrent importance before action and before Undo, no-op, Saved, stale refusal and
+outbox rollback. These are inherited Core evidence, not proof of a native UI tap.
+
+Original candidate52 integration9ee033c is included via root0d0a1a0. This source-only
+checkout does not mutate root's running build or the separately frozen Mac2 Calendar
+75d59a2/Kit0aa native test. No release or full21/28 acceptance is claimed.
