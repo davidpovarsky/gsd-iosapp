@@ -634,6 +634,9 @@ public final class TaskStore {
                     guard !current.isSaved else { throw TaskStoreError.savedItemRequiresReturn }
                     var updated = current
                     switch action {
+                    case .urgent(let urgent):
+                        guard current.urgent != urgent else { return nil }
+                        updated.urgent = urgent
                     case .quadrant(let quadrant):
                         guard current.quadrant != quadrant else { return nil }
                         updated.urgent = quadrant.isUrgent
