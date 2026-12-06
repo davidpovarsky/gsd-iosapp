@@ -3,48 +3,128 @@ import Charts
 import enum GSDModel.Quadrant
 import GSDStore
 import GSDHanlinAgent
+import UIKit
+import Observation
+import HanlinChatUI
+import HanlinChatPresentation
+import HanlinPresentationKit
+
+/// One owner for conversation, draft, admissions and pending send across SDK surfaces.
+@MainActor @Observable
+final class GSDHanlinPanelState {
+    let presentation = HanlinChatPresentationController()
+    let draft = HanlinComposerDraft()
+    var prepared = false
+    var quickDraft = ""
+    struct QuickPrompt {
+        let text: String
+        let localAccountID: String?
+        let provider: String
+        let expectedScope: GSDHanlinConversationScope?
+    }
+    var pendingQuickPrompt: QuickPrompt?
+    var chatGPT = GSDChatGPTAccountState.shared
+    var showChatGPTSettings = false
+    var isPreparingRequest = false
+    var sendTask: _Concurrency.Task<Void, Never>?
+    var requestID: UUID?
+    var assistant: GSDHanlinAssistantState
+    var admission = GSDHanlinConversationAdmission()
+    var loadedAdmission: GSDHanlinConversationAdmission.Lease?
+    var cancellationDrain: _Concurrency.Task<Void, Never>?
+    var restorationFailed = false
+    var showRemoteBridgeSettings = false
+    var chartBreakdown = "quadrant"
+    var expandedWorkspace: GSDHanlinWorkspacePresentation?
+    var showModelSettings = false
+    var apiToken = ""
+    var providerCredential: GSDHanlinProviderCredential?
+    var providerCredentialLoaded = false
+    var draftProvider = "OpenRouter"
+    var draftModelID = ""
+    var draftEndpoint = ""
+    var followsConversation = true
+    var conversationNearBottom = true
+    var userScrollingConversation = false
+    var configurationError: String?
+
+    init(store: TaskStore) {
+        assistant = GSDHanlinAssistantState(store: store)
+    }
+
+    @discardableResult
+    func cancelRequest() -> _Concurrency.Task<Void, Never> {
+        // Revoke credential preparation before a delayed lookup can start an old request.
+        requestID = nil
+        sendTask?.cancel()
+        sendTask = nil
+        isPreparingRequest = false
+        let previous = cancellationDrain
+        let current = assistant.cancelCurrentRequest()
+        let drain = _Concurrency.Task { @MainActor in
+            await previous?.value
+            await current.value
+        }
+        cancellationDrain = drain
+        return drain
+    }
+
+    func close() {
+        admission.disconnect()
+        loadedAdmission = nil
+        cancelRequest()
+        chatGPT.cancelSignIn()
+        prepared = false
+        pendingQuickPrompt = nil
+        showModelSettings = false
+        showChatGPTSettings = false
+        showRemoteBridgeSettings = false
+    }
+}
 
 /// In-app Hanlin assistant for tasks. The model endpoint and model are user-configured.
 /// API tokens stay in the device Keychain (not UserDefaults, project files or conversation logs).
 struct GSDHanlinAssistantView: View {
-    @Environment(\.dismiss) private var dismiss
     @Environment(SessionStore.self) private var cloudSession
-    @State private var chatGPT = GSDChatGPTAccountState.shared
-    @State private var showChatGPTSettings = false
-    @State private var isPreparingRequest = false
-    @State private var sendTask: _Concurrency.Task<Void, Never>?
-    @State private var requestID: UUID?
-    @State private var assistant: GSDHanlinAssistantState
-    @State private var admission = GSDHanlinConversationAdmission()
-    @State private var loadedAdmission: GSDHanlinConversationAdmission.Lease?
-    @State private var cancellationDrain: _Concurrency.Task<Void, Never>?
-    @State private var restorationFailed = false
+    @Bindable var panel: GSDHanlinPanelState
+    private var chatGPT: GSDChatGPTAccountState { get { panel.chatGPT } nonmutating set { panel.chatGPT = newValue } }
+    private var showChatGPTSettings: Bool { get { panel.showChatGPTSettings } nonmutating set { panel.showChatGPTSettings = newValue } }
+    private var isPreparingRequest: Bool { get { panel.isPreparingRequest } nonmutating set { panel.isPreparingRequest = newValue } }
+    private var sendTask: _Concurrency.Task<Void, Never>? { get { panel.sendTask } nonmutating set { panel.sendTask = newValue } }
+    private var requestID: UUID? { get { panel.requestID } nonmutating set { panel.requestID = newValue } }
+    private var assistant: GSDHanlinAssistantState { get { panel.assistant } nonmutating set { panel.assistant = newValue } }
+    private var admission: GSDHanlinConversationAdmission { get { panel.admission } nonmutating set { panel.admission = newValue } }
+    private var loadedAdmission: GSDHanlinConversationAdmission.Lease? { get { panel.loadedAdmission } nonmutating set { panel.loadedAdmission = newValue } }
+    private var cancellationDrain: _Concurrency.Task<Void, Never>? { get { panel.cancellationDrain } nonmutating set { panel.cancellationDrain = newValue } }
+    private var restorationFailed: Bool { get { panel.restorationFailed } nonmutating set { panel.restorationFailed = newValue } }
+    private var showRemoteBridgeSettings: Bool { get { panel.showRemoteBridgeSettings } nonmutating set { panel.showRemoteBridgeSettings = newValue } }
+    private var prompt: String { get { panel.draft.text } nonmutating set { panel.draft.text = newValue } }
+    private var chartBreakdown: String { get { panel.chartBreakdown } nonmutating set { panel.chartBreakdown = newValue } }
+    private var expandedWorkspace: GSDHanlinWorkspacePresentation? { get { panel.expandedWorkspace } nonmutating set { panel.expandedWorkspace = newValue } }
+    private var showModelSettings: Bool { get { panel.showModelSettings } nonmutating set { panel.showModelSettings = newValue } }
+    private var apiToken: String { get { panel.apiToken } nonmutating set { panel.apiToken = newValue } }
+    private var providerCredential: GSDHanlinProviderCredential? { get { panel.providerCredential } nonmutating set { panel.providerCredential = newValue } }
+    private var providerCredentialLoaded: Bool { get { panel.providerCredentialLoaded } nonmutating set { panel.providerCredentialLoaded = newValue } }
+    private var draftProvider: String { get { panel.draftProvider } nonmutating set { panel.draftProvider = newValue } }
+    private var draftModelID: String { get { panel.draftModelID } nonmutating set { panel.draftModelID = newValue } }
+    private var draftEndpoint: String { get { panel.draftEndpoint } nonmutating set { panel.draftEndpoint = newValue } }
+    private var followsConversation: Bool { get { panel.followsConversation } nonmutating set { panel.followsConversation = newValue } }
+    private var conversationNearBottom: Bool { get { panel.conversationNearBottom } nonmutating set { panel.conversationNearBottom = newValue } }
+    private var userScrollingConversation: Bool { get { panel.userScrollingConversation } nonmutating set { panel.userScrollingConversation = newValue } }
+    private var configurationError: String? { get { panel.configurationError } nonmutating set { panel.configurationError = newValue } }
+
+    @State private var composerHeight: CGFloat = 110
     private let taskStore: TaskStore
     let remoteBridge: GSDRemoteBridgeState?
-    @State private var showRemoteBridgeSettings = false
-    @State private var prompt = ""
-    @FocusState private var promptFocused: Bool
-    @State private var chartBreakdown = "quadrant"
-    @State private var expandedWorkspace: GSDHanlinWorkspacePresentation?
-    @State private var showModelSettings = false
-    @State private var apiToken = ""
-    @State private var providerCredential: GSDHanlinProviderCredential?
-    @State private var providerCredentialLoaded = false
-    @State private var draftProvider = "OpenRouter"
-    @State private var draftModelID = ""
-    @State private var draftEndpoint = ""
-    @State private var followsConversation = true
-    @State private var conversationNearBottom = true
-    @State private var userScrollingConversation = false
-    @State private var configurationError: String?
+
     @AppStorage("gsd.hanlin.provider") private var provider = "OpenRouter"
     @AppStorage("gsd.hanlin.model") private var modelID = ""
     @AppStorage("gsd.hanlin.endpoint") private var endpoint = "https://openrouter.ai/api/v1"
 
-    init(store: TaskStore, remoteBridge: GSDRemoteBridgeState?) {
+    init(store: TaskStore, remoteBridge: GSDRemoteBridgeState?, panel: GSDHanlinPanelState) {
         taskStore = store
         self.remoteBridge = remoteBridge
-        _assistant = State(initialValue: GSDHanlinAssistantState(store: store))
+        self.panel = panel
     }
 
     private var configuredToken: String { providerCredential?.credential ?? "" }
@@ -74,30 +154,41 @@ struct GSDHanlinAssistantView: View {
         let approvalOwner = assistant
         let approvalID = isCurrentConversation ? approvalOwner.pendingApprovalID : nil
         let approvalRequest = approvalOwner.pendingApproval
-        NavigationStack {
-            VStack(spacing: 0) {
-                if visibleMessages.isEmpty {
+        GeometryReader { geometry in
+            HanlinChatView(shell: .init(id: "gsd.agent", title: "Hanlin AI")) {
+                VStack(spacing: 0) {
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        LazyVStack(alignment: .leading, spacing: 12) {
+                            if visibleMessages.isEmpty {
                     ContentUnavailableView {
                         Label("Task AI assistant", systemImage: "sparkles")
                     } description: {
                         Text("Ask for task summaries, planning, priority changes, or a dashboard. Writes require your approval.")
                     }
                 }
-                ScrollViewReader { proxy in
-                    ScrollView {
-                        LazyVStack(alignment: .leading, spacing: 12) {
                             ForEach(visibleMessages) { entry in
-                                HStack {
-                                    if entry.role == .user { Spacer(minLength: 36) }
-                                    Text(AssistantCopy.message(entry))
-                                        .font(entry.role == .status ? .caption : .body)
-                                        .foregroundStyle(entry.role == .status ? .secondary : .primary)
-                                        .padding(11)
-                                        .background(
-                                            entry.role == .user ? Color.accentColor.opacity(0.12) :
-                                            Color.secondary.opacity(0.08),
-                                            in: RoundedRectangle(cornerRadius: 15))
-                                    if entry.role != .user { Spacer(minLength: 36) }
+                                Group {
+                                    switch entry.role {
+                                    case .user:
+                                        HStack {
+                                            Spacer(minLength: 36)
+                                            HanlinUserMessageBubble(text: entry.text,
+                                                containerWidth: max(160, geometry.size.width - 30)) {
+                                                Button("Copy", systemImage: "doc.on.doc") {
+                                                    UIPasteboard.general.string = entry.text
+                                                }
+                                            }
+                                        }
+                                    case .assistant:
+                                        HanlinAssistantMessageBubble(isResponding: assistant.isRunning) {
+                                            HanlinMarkdownView(text: entry.text)
+                                        }
+                                    case .status:
+                                        Text(AssistantCopy.message(entry))
+                                            .font(HanlinTypography.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
                                 }
                                 .id(entry.id)
                             }
@@ -122,9 +213,8 @@ struct GSDHanlinAssistantView: View {
                                     .accessibilityIdentifier("gsd.assistant.expand-workspace")
                                 }
                             }
-                            if assistant.isRunning {
-                                ProgressView("Working…")
-                                    .font(.caption)
+                            if isCurrentConversation, assistant.isRunning {
+                                HanlinActivityTitle(String(localized: "Working…"), font: HanlinTypography.body, isActive: true)
                                     .id("progress")
                             }
                         }.padding(15)
@@ -176,59 +266,31 @@ struct GSDHanlinAssistantView: View {
                         Link("Manage usage", destination: URL(string: "https://chatgpt.com/settings/usage")!)
                     }.font(.caption).padding(.horizontal)
                 }
-                HStack(spacing: 10) {
-                    TextField("Ask about your tasks…", text: $prompt, axis: .vertical)
-                        .lineLimit(1...4)
-                        .textFieldStyle(.roundedBorder)
-                        .submitLabel(.send)
-                        .onSubmit(send)
-                        .focused($promptFocused)
-                        .accessibilityIdentifier("gsd.assistant.prompt")
-                    if assistant.isRunning ||
-                        (isPreparingRequest && isCurrentConversation && assistant.isConversationReady) {
-                        Button {
-                            guard assistant.isRunning ||
-                                (isPreparingRequest && loadedAdmission == conversationAdmission &&
-                                 assistant.isConversationReady) else { return }
-                            cancelAssistantRequest()
-                        } label: { Image(systemName: "stop.circle") }
-                            .accessibilityLabel("Stop AI")
-                    } else {
-                        Button(action: send) {
-                            Image(systemName: "arrow.up.circle.fill").font(.title2)
-                        }
-                        .disabled(!isCurrentConversation || !assistant.isConversationReady ||
-                                  prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                        .accessibilityLabel("Send to AI")
-                        .accessibilityIdentifier("gsd.assistant.send")
+                }
+                .padding(.bottom, composerHeight + 12)
+            } composer: {
+                GSDHanlinComposer(
+                    draft: panel.draft, availableHeight: geometry.size.height,
+                    modelName: modelID, isRunning: assistant.isRunning ||
+                        (isPreparingRequest && isCurrentConversation && assistant.isConversationReady),
+                    canSend: isCurrentConversation && assistant.isConversationReady && !isPreparingRequest,
+                    openModel: openModelSettings, openMCP: { showRemoteBridgeSettings = true },
+                    send: send, stop: { cancelAssistantRequest() })
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
+                    if height.isFinite, height > 0, abs(height - composerHeight) > 1 {
+                        composerHeight = height
                     }
                 }
-                .padding()
-                .background(.regularMaterial)
             }
-            .navigationTitle("Hanlin AI")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) { Button("Close") { dismiss() } }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Task workspace", systemImage: "point.3.connected.trianglepath.dotted") {
-                        openWorkspace(admission: renderedAdmission)
-                    }
-                    .disabled(renderedAdmission == nil)
-                    .accessibilityIdentifier("gsd.assistant.workspace")
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("MCP", systemImage: "network") { showRemoteBridgeSettings = true }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Model", systemImage: "gearshape") { openModelSettings() }
-                }
-            }
+        }
             .onAppear {
                 admission.connect(session: cloudSession) { invalidateAssistantConversation() }
-                loadProviderCredential()
-                if provider == "ChatGPT" ? !chatGPT.canUsePlan : modelID.isEmpty {
-                    openModelSettings()
+                if !panel.prepared {
+                    loadProviderCredential()
+                    panel.prepared = true
+                    if provider == "ChatGPT" ? !chatGPT.canUsePlan : modelID.isEmpty {
+                        openModelSettings()
+                    }
                 }
             }
             .onChange(of: provider) { _, selected in
@@ -239,18 +301,13 @@ struct GSDHanlinAssistantView: View {
             }
             .task(id: conversationAdmission) {
                 await resetAssistantConversation()
-            }
-            .onDisappear {
-                // The expanded workspace continues to own this same live admission.
-                if expandedWorkspace == nil { admission.disconnect() }
-                cancelAssistantRequest()
-                chatGPT.cancelSignIn()
+                if !Task.isCancelled { consumeQuickPrompt() }
             }
             .onChange(of: cloudSession.currentUserID) { _, _ in
                 cancelAssistantRequest()
-                dismiss()
+                panel.presentation.dismiss()
             }
-            .fullScreenCover(item: $expandedWorkspace) { sheet in
+            .fullScreenCover(item: $panel.expandedWorkspace) { sheet in
                 if conversationAdmission == sheet.admission {
                     GSDTaskWorkspaceSheet(store: taskStore, request: sheet.request, isActive: {
                         conversationAdmission == sheet.admission
@@ -259,8 +316,8 @@ struct GSDHanlinAssistantView: View {
                     ProgressView(String(localized: "Loading tasks…"))
                 }
             }
-            .sheet(isPresented: $showModelSettings) { settings }
-            .sheet(isPresented: $showRemoteBridgeSettings) {
+            .sheet(isPresented: $panel.showModelSettings) { settings }
+            .sheet(isPresented: $panel.showRemoteBridgeSettings) {
                 GSDCloudConnectionView().environment(cloudSession)
             }
             .confirmationDialog(
@@ -298,7 +355,6 @@ struct GSDHanlinAssistantView: View {
             .gsdRemoteWriteApproval(bridge: remoteBridge, isActive: {
                 !showModelSettings && !showRemoteBridgeSettings && assistant.pendingApproval == nil
             })
-        }
     }
 
     @ViewBuilder
@@ -311,7 +367,7 @@ struct GSDHanlinAssistantView: View {
                 Spacer()
                 Label("\(summary.completed) done", systemImage: "checkmark.circle")
             }.font(.caption)
-            Picker("Chart breakdown", selection: $chartBreakdown) {
+            Picker("Chart breakdown", selection: $panel.chartBreakdown) {
                 Text("Priority matrix").tag("quadrant")
                 Text("Status").tag("status")
             }
@@ -358,7 +414,7 @@ struct GSDHanlinAssistantView: View {
         NavigationStack {
             Form {
                 Section("AI provider") {
-                    Picker("Provider", selection: $draftProvider) {
+                    Picker("Provider", selection: $panel.draftProvider) {
                         Text("ChatGPT plan").tag("ChatGPT")
                         Text("OpenRouter").tag("OpenRouter")
                         Text("OpenAI").tag("OpenAI")
@@ -374,14 +430,14 @@ struct GSDHanlinAssistantView: View {
                             LabeledContent("Model", value: chatGPT.selectedModelID)
                         }
                     } else {
-                        TextField("Model identifier", text: $draftModelID)
+                        TextField("Model identifier", text: $panel.draftModelID)
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
-                        TextField("HTTPS API base URL", text: $draftEndpoint)
+                        TextField("HTTPS API base URL", text: $panel.draftEndpoint)
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
                             .keyboardType(.URL)
-                        SecureField("API key", text: $apiToken)
+                        SecureField("API key", text: $panel.apiToken)
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
                         Text("The API key is saved only in your device Keychain. An API provider may charge for usage. This is not ChatGPT account sign-in.")
@@ -401,7 +457,7 @@ struct GSDHanlinAssistantView: View {
                 }
             }
             .navigationTitle("Hanlin model settings")
-            .sheet(isPresented: $showChatGPTSettings) {
+            .sheet(isPresented: $panel.showChatGPTSettings) {
                 GSDChatGPTSettingsView(account: chatGPT) {
                     await cancelAssistantRequest().value
                     await resetAssistantConversation()
@@ -507,19 +563,7 @@ struct GSDHanlinAssistantView: View {
     @MainActor
     @discardableResult
     private func cancelAssistantRequest() -> _Concurrency.Task<Void, Never> {
-        // Revoke credential preparation before a delayed lookup can start an old request.
-        requestID = nil
-        sendTask?.cancel()
-        sendTask = nil
-        isPreparingRequest = false
-        let previous = cancellationDrain
-        let current = assistant.cancelCurrentRequest()
-        let drain = _Concurrency.Task { @MainActor in
-            await previous?.value
-            await current.value
-        }
-        cancellationDrain = drain
-        return drain
+        panel.cancelRequest()
     }
 
     @MainActor
@@ -563,6 +607,20 @@ struct GSDHanlinAssistantView: View {
         }
     }
 
+    private func consumeQuickPrompt() {
+        guard let pending = panel.pendingQuickPrompt else { return }
+        panel.pendingQuickPrompt = nil
+        guard pending.localAccountID == cloudSession.currentUserID,
+              pending.provider == provider else { return }
+        prompt = pending.text
+        if let expected = pending.expectedScope,
+           let admission = conversationAdmission, admission.scope == expected,
+           loadedAdmission == admission, assistant.isConversationReady,
+           (provider == "ChatGPT" ? chatGPT.canUsePlan : !configuredToken.isEmpty && !modelID.isEmpty) {
+            send()
+        }
+    }
+
     private func send() {
         let text = prompt.trimmingCharacters(in: .whitespacesAndNewlines)
         let scope = conversationAdmission
@@ -575,7 +633,6 @@ struct GSDHanlinAssistantView: View {
         userScrollingConversation = false
         configurationError = nil
         prompt = ""
-        promptFocused = false
         let sendingAssistant = assistant
         let nativeFixture = isNativeProviderFixture
         // The explicit simulator fixture never reads a real provider credential

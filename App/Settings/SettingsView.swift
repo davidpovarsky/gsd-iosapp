@@ -1,4 +1,5 @@
 import SwiftUI
+import HanlinChatPresentation
 import UserNotifications
 import GSDModel
 import GSDStore
@@ -37,10 +38,19 @@ struct SettingsView: View {
     /// Palette "Send feedback" pushes the Feedback screen via `.gsdShowFeedback`.
     @State private var showFeedback = false
 
+    @AppStorage("gsd.hanlin.launcherStyle") private var hanlinLauncherStyle = HanlinLauncherStyle.floatingCapsule.rawValue
+
     var body: some View {
         NavigationStack {
             Form {
                 appearanceSection
+                Section("Hanlin AI") {
+                    Picker("AI entry", selection: $hanlinLauncherStyle) {
+                        Text("Toolbar").tag(HanlinLauncherStyle.toolbarCapsule.rawValue)
+                        Text("Floating capsule").tag(HanlinLauncherStyle.floatingCapsule.rawValue)
+                        Text("Quick composer").tag(HanlinLauncherStyle.quickComposer.rawValue)
+                    }
+                }
                 sharingSection
                 accountSection
                 archiveSection
@@ -55,6 +65,7 @@ struct SettingsView: View {
             .background(Surface.paper)
             .tint(Surface.tint)   // baseline calm action tint (never system blue); values → ink3 and navigation → ink are overridden by role below
             .navigationTitle(String(localized: "Settings"))
+            .gsdHanlinToolbar()
             .navigationBarTitleDisplayMode(.inline)
             .toolbarTitleDisplayMode(.inline)
             .brandedNavigationTitle(String(localized: "Settings"))

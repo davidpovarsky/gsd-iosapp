@@ -62,6 +62,7 @@ struct ArchiveListView: View {
         }
         .background(Surface.paper)
         .navigationTitle(String(localized: "Archive"))
+        .gsdHanlinToolbar()
         .navigationBarTitleDisplayMode(.inline)
         .toolbarTitleDisplayMode(.inline)
         .searchable(text: $searchText, prompt: String(localized: "Search archive"))

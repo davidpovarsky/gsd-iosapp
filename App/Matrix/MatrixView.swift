@@ -85,6 +85,7 @@ private struct MatrixListContent: View {
         }
         .background(Surface.paper)
         .navigationTitle("Matrix")
+        .gsdHanlinToolbar()
         .navigationBarTitleDisplayMode(.inline)
         .toolbarTitleDisplayMode(.inline)
         .brandedNavigationTitle(String(localized: "Matrix"))

@@ -32,6 +32,7 @@ struct SmartViewListView: View {
             .background(Surface.paper)
             .searchable(text: $searchText, prompt: String(localized: "Search all tasks"))
             .navigationTitle(String(localized: "Browse"))
+            .gsdHanlinToolbar()
             .navigationBarTitleDisplayMode(.inline)
             .toolbarTitleDisplayMode(.inline)
             .navigationDestination(for: BrowseRoute.self) { route in

@@ -8,7 +8,8 @@
     "HanlinChatCore",
     "HanlinPresentationKit",
     "HanlinRichUI",
-    "HanlinChatUI"
+    "HanlinChatUI",
+    "HanlinChatPresentation"
   ],
   "installerSHA256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463"
 }
