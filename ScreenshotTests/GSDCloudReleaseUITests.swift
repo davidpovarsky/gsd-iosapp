@@ -295,7 +295,10 @@ final class GSDCloudReleaseUITests: XCTestCase {
         try requireAcceptance(abs(actionPoint.x - windowPoint.x) < 1
                               && abs(actionPoint.y - windowPoint.y) < 1,
                               "Native action and owning window disagree on the backdrop target")
-        coordinate.tap()
+        // The tap is a backdrop action, not an action on the menu item.
+        // Use the independently measured owning window so XCTest never
+        // synthesizes an out-of-bounds gesture relative to the menu button.
+        windowCoordinate.tap()
     }
 
     func test01LocalizedNavigationEditorChartsAndRTL() throws {
@@ -628,13 +631,14 @@ final class GSDCloudReleaseUITests: XCTestCase {
         app.terminate()
     }
 
-    private func pasteCloudPassword(_ value: String, into field: XCUIElement) throws {
+    private func pasteCloudPassword(_ value: String, into field: XCUIElement,
+                                    after previousField: XCUIElement? = nil) throws {
         // A fresh simulator's pasteboard service can reject its first write.
         // Verify delivery on both sides of the standard paste gesture before
         // proceeding; do not mistake a secure field's placeholder for input.
         let pasteboard = UIPasteboard.general
         defer { pasteboard.items = [] }
-        for _ in 0..<3 {
+        for attempt in 0..<3 {
             pasteboard.setItems([["public.utf8-plain-text": value]], options: [
                 .localOnly: true, .expirationDate: Date().addingTimeInterval(300)
             ])
@@ -647,8 +651,20 @@ final class GSDCloudReleaseUITests: XCTestCase {
                                   "Native secure input disappeared before paste")
             try requireAcceptance(field.wait(for: \.isHittable, toEqual: true, timeout: 5),
                                   "Native secure input is obscured before paste")
-            field.tap()
-            field.typeKey("a", modifierFlags: .command)
+            // Native Tab transfers focus from the password to its confirmation
+            // without an additional out-of-process AutoFill overlay tap.
+            // If keyboard traversal does not deliver input, the next attempt
+            // uses the original physical tap. Never select-all an empty field:
+            // it can summon the text-edit overlay and stall XCTest animations.
+            if attempt == 0, let previousField {
+                previousField.typeKey(XCUIKeyboardKey.tab.rawValue, modifierFlags: [])
+            } else {
+                field.tap()
+            }
+            if let entered = field.value as? String,
+               !entered.isEmpty, entered != field.placeholderValue {
+                field.typeKey("a", modifierFlags: .command)
+            }
             field.typeKey("v", modifierFlags: .command)
             let inputReady = XCTNSPredicateExpectation(
                 predicate: NSPredicate { object, _ in
@@ -691,7 +707,7 @@ final class GSDCloudReleaseUITests: XCTestCase {
         try pasteCloudPassword(fixture.password, into: password)
         let confirmation = app.secureTextFields["gsd.cloud.confirmation"]
         try requireAcceptance(confirmation.waitForExistence(timeout: 5), "Native signup confirmation is missing")
-        try pasteCloudPassword(fixture.password, into: confirmation)
+        try pasteCloudPassword(fixture.password, into: confirmation, after: password)
         let submit = app.buttons["gsd.cloud.submit"]
         try requireAcceptance(submit.label == label("Create GSD account", "יצירת חשבון GSD"), "Native signup action label is not localized")
         if !submit.wait(for: \.isEnabled, toEqual: true, timeout: 8) {
@@ -830,7 +846,8 @@ final class GSDCloudReleaseUITests: XCTestCase {
         try requireAcceptance(email.waitForExistence(timeout: 5), "Native account email is unavailable")
         email.tap(); email.typeText(fixture.email)
         try pasteCloudPassword(fixture.password, into: app.secureTextFields["gsd.cloud.password"])
-        try pasteCloudPassword(fixture.password, into: app.secureTextFields["gsd.cloud.confirmation"])
+        try pasteCloudPassword(fixture.password, into: app.secureTextFields["gsd.cloud.confirmation"],
+                               after: app.secureTextFields["gsd.cloud.password"])
         let submit = app.buttons["gsd.cloud.submit"]
         try requireAcceptance(submit.wait(for: \.isEnabled, toEqual: true, timeout: 8), "Native signup cannot submit")
         for _ in 0..<3 where !submit.isHittable { app.swipeUp() }
