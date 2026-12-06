@@ -323,7 +323,9 @@ struct TaskStoreTimerMutationTests {
         try await fixture.databases[0].writer.writeWithoutTransaction { db in
             db.trace { event in
                 if case .statement(let statement) = event, statement.sql == "BEGIN IMMEDIATE TRANSACTION" {
-                    events.continuation.yield(.attempt(attempts.next()))
+                    let attempt = attempts.next()
+                    if attempt == 2 { release.signal() }
+                    events.continuation.yield(.attempt(attempt))
                 }
             }
         }
@@ -333,11 +335,20 @@ struct TaskStoreTimerMutationTests {
         let lockRow = latest
         let lockDatabase = fixture.databases[1]
         let holder = _Concurrency.Task.detached {
-            try await lockDatabase.writer.write { db in
-                try TaskRecord(lockRow).update(db)
-                events.continuation.yield(.held)
-                guard release.wait(timeout: .now() + 2) == .success else {
-                    throw HeldWriterError.releaseNotObserved
+            try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
+                DispatchQueue(label: "test.busy.timer.holder.\(UUID().uuidString)").async {
+                    do {
+                        try lockDatabase.writer.write { db in
+                            try TaskRecord(lockRow).update(db)
+                            events.continuation.yield(.held)
+                            guard release.wait(timeout: .now() + 10) == .success else {
+                                throw HeldWriterError.releaseNotObserved
+                            }
+                        }
+                        cont.resume()
+                    } catch {
+                        cont.resume(throwing: error)
+                    }
                 }
             }
         }

@@ -19,16 +19,17 @@ enum GSDJSON {
         return f
     }
 
-    static let encoder: JSONEncoder = {
+    static var encoder: JSONEncoder {
         let e = JSONEncoder()
+        e.outputFormatting = [.sortedKeys]
         e.dateEncodingStrategy = .custom { date, encoder in
             var container = encoder.singleValueContainer()
             try container.encode(makeFormatter().string(from: date))
         }
         return e
-    }()
+    }
 
-    static let decoder: JSONDecoder = {
+    static var decoder: JSONDecoder {
         let d = JSONDecoder()
         d.dateDecodingStrategy = .custom { decoder in
             let container = try decoder.singleValueContainer()
@@ -42,7 +43,7 @@ enum GSDJSON {
             return date
         }
         return d
-    }()
+    }
 
     static func string<T: Encodable>(_ value: T) throws -> String {
         String(decoding: try encoder.encode(value), as: UTF8.self)

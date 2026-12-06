@@ -49,7 +49,9 @@ struct TaskStoreDependencyBusyRetryTests {
 
     private func fixture(
         queueItems: [SyncQueueItem] = [],
-        lockedUpdate: @escaping @Sendable (Database) throws -> Void = { _ in }
+        releaseOnAttempt: Int? = nil,
+        lockedUpdate: @escaping @Sendable (Database) throws -> Void = { _ in },
+        onAttempt: @escaping @Sendable (Int) -> Void = { _ in }
     ) async throws -> Fixture {
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("gsd-dependency-busy-\(UUID().uuidString)")
@@ -63,22 +65,34 @@ struct TaskStoreDependencyBusyRetryTests {
         for item in queueItems { try await queue.enqueue(item) }
         let events = AsyncStream<Event>.makeStream()
         let counter = AttemptCounter()
+        let release = DispatchSemaphore(value: 0)
         try await database.writer.writeWithoutTransaction { db in
             db.trace { event in
                 if case .statement(let statement) = event,
                    statement.sql == "BEGIN IMMEDIATE TRANSACTION" {
-                    events.continuation.yield(.attempt(counter.next()))
+                    let attempt = counter.next()
+                    onAttempt(attempt)
+                    if releaseOnAttempt == attempt { release.signal() }
+                    events.continuation.yield(.attempt(attempt))
                 }
             }
         }
-        let release = DispatchSemaphore(value: 0)
         let holder = _Concurrency.Task.detached {
-            try await lockDatabase.writer.write { db in
-                try lockedUpdate(db)
-                events.continuation.yield(.held)
-                // A bounded harness guard only; normal release is driven by traced attempts.
-                guard release.wait(timeout: .now() + 2) == .success else {
-                    throw HeldWriterError.releaseNotObserved
+            try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
+                DispatchQueue(label: "test.busy.dep.holder.\(UUID().uuidString)").async {
+                    do {
+                        try lockDatabase.writer.write { db in
+                            try lockedUpdate(db)
+                            events.continuation.yield(.held)
+                            // Dedicated OS thread avoids starving Swift's cooperative pool during parallel tests.
+                            guard release.wait(timeout: .now() + 10) == .success else {
+                                throw HeldWriterError.releaseNotObserved
+                            }
+                        }
+                        cont.resume()
+                    } catch {
+                        cont.resume(throwing: error)
+                    }
                 }
             }
         }
@@ -117,7 +131,7 @@ struct TaskStoreDependencyBusyRetryTests {
         current.description = "Latest notes"
         current.richContent = "{\"document\":\"latest\"}"
         let expected = current
-        let fixture = try await fixture { db in try TaskRecord(expected).update(db) }
+        let fixture = try await fixture(releaseOnAttempt: 2) { db in try TaskRecord(expected).update(db) }
         defer { fixture.close() }
         var events = fixture.events.makeAsyncIterator()
         #expect(await events.next() == .held)
@@ -171,18 +185,21 @@ struct TaskStoreDependencyBusyRetryTests {
     }
 
     @Test func cancellationStopsRetriesAndDelayedWrites() async throws {
-        let fixture = try await fixture()
+        let cancelTarget = Mutex<_Concurrency.Task<Void, Error>?>(nil)
+        let fixture = try await fixture(
+            releaseOnAttempt: 2,
+            onAttempt: { attempt in
+                if attempt == 2 { cancelTarget.withLock { $0?.cancel() } }
+            }
+        )
         defer { fixture.close() }
         var events = fixture.events.makeAsyncIterator()
         #expect(await events.next() == .held)
         var callbacks = 0
         fixture.store.onMutation = { callbacks += 1 }
         let operation = start(fixture)
+        cancelTarget.withLock { $0 = operation }
         while let event = await events.next() {
-            if event == .attempt(2) {
-                operation.cancel()
-                fixture.release.signal()
-            }
             if event == .finished { break }
         }
         fixture.release.signal()
@@ -202,7 +219,7 @@ struct TaskStoreDependencyBusyRetryTests {
         var blocker = Self.task("B")
         blocker.dependencies = ["A"]
         let updated = blocker
-        let fixture = try await fixture { db in try TaskRecord(updated).update(db) }
+        let fixture = try await fixture(releaseOnAttempt: 2) { db in try TaskRecord(updated).update(db) }
         defer { fixture.close() }
         var events = fixture.events.makeAsyncIterator()
         #expect(await events.next() == .held)
@@ -229,7 +246,7 @@ struct TaskStoreDependencyBusyRetryTests {
         let second = SyncQueueItem(id: "second", taskId: "A", operation: .update, timestamp: 2,
                                    payload: Self.task("A"), status: .failed,
                                    serverDatasetGeneration: "second-generation")
-        let fixture = try await fixture(queueItems: [first]) { db in
+        let fixture = try await fixture(queueItems: [first], releaseOnAttempt: 2) { db in
             try SyncQueueRecord(second).save(db)
         }
         defer { fixture.close() }

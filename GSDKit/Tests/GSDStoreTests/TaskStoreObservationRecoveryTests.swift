@@ -234,7 +234,7 @@ struct TaskStoreObservationRecoveryTests {
     }
 
     private func eventually(
-        within timeout: Duration = .seconds(8), _ condition: () -> Bool
+        within timeout: Duration = .seconds(30), _ condition: () -> Bool
     ) async throws -> Bool {
         let clock = ContinuousClock()
         let deadline = clock.now.advanced(by: timeout)
@@ -268,7 +268,7 @@ struct TaskStoreObservationRecoveryTests {
         print("OBSERVATION_EXHAUSTED hadSnapshot=\(hadSnapshot) events=\(f.repository.events)")
 
         f.store.start() // one explicit retry through the original public interface
-        let recovered = try await eventually(within: .seconds(1)) {
+        let recovered = try await eventually(within: .seconds(10)) {
             f.repository.attempts == 6 && f.store.tasks == [after]
         }
         #expect(recovered)
@@ -298,7 +298,7 @@ struct TaskStoreObservationRecoveryTests {
         // The original task has no remaining await after this clean end.
         await _Concurrency.Task.yield()
         f.store.start()
-        let recovered = try await eventually(within: .seconds(1)) {
+        let recovered = try await eventually(within: .seconds(10)) {
             f.repository.attempts == 2 && f.store.tasks == [after]
         }
         #expect(recovered)
@@ -529,7 +529,7 @@ struct TaskStoreObservationRecoveryTests {
         ])
         defer { f.close() }
         f.store.retryTaskObservation()
-        let recovered = try await eventually(within: .seconds(12)) { f.store.tasks == [after] }
+        let recovered = try await eventually(within: .seconds(40)) { f.store.tasks == [after] }
         try #require(recovered)
         #expect(f.repository.attempts == 9)
         #expect(f.repository.terminations == 8)

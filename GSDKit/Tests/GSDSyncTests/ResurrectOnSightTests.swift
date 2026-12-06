@@ -61,7 +61,21 @@ actor AccountServer: RequestExecuting {
             return (Data(#"{"message":"The request requires valid record authorization token."}"#.utf8), response(url, 401))
         }
         switch method {
-        case "GET": return try list(request, url: url)
+        case "GET":
+            let prefix = "/api/collections/tasks/records/"
+            if let range = url.path.range(of: prefix) {
+                let recordId = String(url.path[range.upperBound...])
+                if !recordId.isEmpty {
+                    if sessionDead {
+                        return (Data(#"{"message":"The request requires valid record authorization token."}"#.utf8), response(url, 401))
+                    }
+                    if let match = records.values.first(where: { ($0["id"] as? String) == recordId }) {
+                        return (try JSONSerialization.data(withJSONObject: match), response(url, 200))
+                    }
+                    return (Data(#"{"message":"The requested resource wasn't found."}"#.utf8), response(url, 404))
+                }
+            }
+            return try list(request, url: url)
         case "DELETE":
             if let taskId = records.first(where: { $0.value["id"] as? String == url.lastPathComponent })?.key {
                 records[taskId] = nil

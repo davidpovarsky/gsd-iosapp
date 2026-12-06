@@ -265,7 +265,7 @@ struct SyncEnginePushTests {
         let store = TaskStore(repository: tasks, smartViewRepository: GRDBSmartViewRepository(db),
                               archiveRepository: GRDBArchiveRepository(db), trashRepository: GRDBTrashRepository(db),
                               defaults: UserDefaults(suiteName: "seed.\(UUID().uuidString)")!,
-                              clock: { clock.date }, syncQueue: queue)
+                              clock: { clock.date }, syncQueue: base)
         let created = WireDate.parse("2026-11-01T00:00:00.000Z")!
         // `a` is newer, so the seed reads it first and writes it first.
         let x = Task(id: "x", title: "x", urgent: false, important: false, createdAt: created, updatedAt: WireDate.parse(listed)!)

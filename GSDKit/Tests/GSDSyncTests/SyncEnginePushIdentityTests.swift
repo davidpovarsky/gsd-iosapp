@@ -29,7 +29,24 @@ struct SyncEnginePushIdentityTests {
                 let confirmed = #"{"token":"fresh","record":{"id":"\#(refreshRecordId)","email":"e@x"}}"#
                 return response(refreshStatus == 200 ? confirmed : #"{"message":"nope"}"#, refreshStatus)
             }
-            if method == "GET" { return response(listJSON) }
+            if method == "GET" {
+                let prefix = "/api/collections/tasks/records/"
+                if let range = request.url!.path.range(of: prefix) {
+                    let recordId = String(request.url!.path[range.upperBound...])
+                    if !recordId.isEmpty {
+                        if let data = listJSON.data(using: .utf8),
+                           let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                           let items = obj["items"] as? [[String: Any]],
+                           let match = items.first(where: { ($0["id"] as? String) == recordId }),
+                           let matchData = try? JSONSerialization.data(withJSONObject: match),
+                           let matchStr = String(data: matchData, encoding: .utf8) {
+                            return response(matchStr)
+                        }
+                        return response(#"{"message":"not found"}"#, 404)
+                    }
+                }
+                return response(listJSON)
+            }
             writes.append(Self.guarded(request) ? method : "unguarded \(method)")
             if writeStatus != 200 { return response(#"{"message":"nope"}"#, writeStatus) }
             if method == "DELETE" { return response("", 204) }
@@ -149,5 +166,43 @@ struct SyncEnginePushIdentityTests {
         let pending = try await queue.pending()
         #expect(pending.map(\.id) == ["u1", "u2"] && pending.allSatisfy { $0.retryCount == 0 })
         #expect(exec.writes.count == 1)
+    }
+
+    @Test("a refused unread-content record fetch ends the push without charging the row", arguments: [401, 403])
+    func refusedUnreadFetchEndsPush(status: Int) async throws {
+        let db = try AppDatabase.inMemory(); let queue = GRDBSyncQueueRepository(db)
+        try await seeded(db, ids: ["a", "b"])
+        try await queue.enqueue(row("u1", "a", .update, at: 1))
+        try await queue.enqueue(row("u2", "b", .update, at: 2))
+        final class RefusingRecordFetchExecutor: RequestExecuting, @unchecked Sendable {
+            let listJSON: String
+            let recordStatus: Int
+            private(set) var writes = 0
+            init(listJSON: String, recordStatus: Int) { self.listJSON = listJSON; self.recordStatus = recordStatus }
+            func execute(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+                let method = request.httpMethod ?? "GET"
+                let url = request.url!
+                if method == "GET", url.path.contains("/api/collections/tasks/records/") {
+                    return (Data(#"{"message":"refused"}"#.utf8), HTTPURLResponse(url: url, statusCode: recordStatus, httpVersion: nil, headerFields: nil)!)
+                }
+                if method == "GET" {
+                    return (Data(listJSON.utf8), HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+                }
+                writes += 1
+                return (Data(#"{"message":"unexpected"}"#.utf8), HTTPURLResponse(url: url, statusCode: 500, httpVersion: nil, headerFields: nil)!)
+            }
+        }
+        let exec = RefusingRecordFetchExecutor(listJSON: listing(["a", "b"]), recordStatus: status)
+        let cursor = SyncCursor(defaults: UserDefaults(suiteName: "t.\(UUID().uuidString)")!)
+        cursor.advance(maxApplied: Date(timeIntervalSince1970: 1_000))
+        let sut = SyncEngine(client: PocketBaseClient(baseURL: "https://api.vinny.io", executor: exec),
+                             tasks: GRDBTaskRepository(db), queue: queue,
+                             tombstones: GRDBTombstoneRepository(db), cursor: cursor,
+                             deviceId: "dev-A", tokenProvider: { Self.jwt }, rawToken: { Self.jwt },
+                             now: { Date(timeIntervalSince1970: 2_000_000_000) }, throttleMs: 0)
+        await #expect(throws: (any Error).self) { _ = try await sut.push(token: Self.jwt, owner: "u1") }
+        let pending = try await queue.pending()
+        #expect(pending.map(\.id) == ["u1", "u2"] && pending.allSatisfy { $0.retryCount == 0 })
+        #expect(exec.writes == 0)
     }
 }
