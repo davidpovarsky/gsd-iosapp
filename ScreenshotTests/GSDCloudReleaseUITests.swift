@@ -378,7 +378,7 @@ final class GSDCloudReleaseUITests: XCTestCase {
                              "urgent-not-important", "not-urgent-not-important"]
             let values = quadrants.map { app.staticTexts["dashboard.quadrant.value." + $0].firstMatch }
             for _ in 0..<3 where !values.allSatisfy({ $0.isHittable }) { dashboardScroll.swipeUp() }
-            let assistant = app.buttons["hanlin.assistant.open"].firstMatch
+            let assistant = app.buttons["hanlin-launcher-floating"].firstMatch
             try capture(app, "04-quadrant-values-diagnostic-before-assertion")
             XCTAssertTrue(assistant.waitForExistence(timeout: 5), "Dashboard assistant is missing")
             XCTAssertTrue(assistant.isHittable, "Dashboard assistant is obscured")
@@ -402,7 +402,7 @@ final class GSDCloudReleaseUITests: XCTestCase {
             // Locate the actual link independently from localized interpolation controls.
             let recurring = app.buttons["browse-view-recurring"].firstMatch
             for _ in 0..<3 where !recurring.isHittable { app.swipeUp() }
-            let assistant = app.buttons["hanlin.assistant.open"].firstMatch
+            let assistant = app.buttons["hanlin-launcher-floating"].firstMatch
             try capture(app, "05-browse-diagnostic-before-assertion")
             XCTAssertTrue(recurring.waitForExistence(timeout: 5), "Recurring Tasks row is missing")
             let rawRecurringLabel = recurring.label
@@ -452,7 +452,7 @@ final class GSDCloudReleaseUITests: XCTestCase {
         app.launchArguments.append("--gsd-native-hanlin-fixture")
         app.launch()
         try navigate(app, label("Matrix", "מטריצה"))
-        let assistant = app.buttons[label("Open Hanlin task AI assistant", "פתיחת עוזר המשימות של Hanlin")].firstMatch
+        let assistant = app.buttons["hanlin-launcher-floating"].firstMatch
         XCTAssertTrue(assistant.waitForExistence(timeout: 15))
         assistant.tap()
 
@@ -460,7 +460,7 @@ final class GSDCloudReleaseUITests: XCTestCase {
         let settings = app.navigationBars[modelTitle]
         // A fresh provider configuration opens this sheet automatically.
         if !settings.waitForExistence(timeout: 5) {
-            let model = app.buttons[label("Model", "מודל")].firstMatch
+            let model = app.buttons["gsd.assistant.model"].firstMatch
             XCTAssertTrue(model.waitForExistence(timeout: 5))
             model.tap()
         }
@@ -507,7 +507,12 @@ final class GSDCloudReleaseUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts[label("Task AI assistant", "עוזר המשימות")].waitForExistence(timeout: 5))
         try capture(app, "15-hanlin-assistant")
-        app.buttons["MCP"].firstMatch.tap()
+        let menu = app.buttons["hanlin-composer-general-menu"]
+        XCTAssertTrue(menu.waitForExistence(timeout: 5))
+        menu.tap()
+        let mcp = app.buttons["gsd.assistant.mcp"]
+        XCTAssertTrue(mcp.waitForExistence(timeout: 5))
+        mcp.tap()
         XCTAssertTrue(app.navigationBars[label("ChatGPT and GSD Cloud", "ChatGPT ו־GSD Cloud")].waitForExistence(timeout: 5))
         let plugin = app.links[label("Open GSD Tasks in ChatGPT", "פתיחת GSD Tasks ב־ChatGPT")].firstMatch
         let pluginButton = app.buttons[label("Open GSD Tasks in ChatGPT", "פתיחת GSD Tasks ב־ChatGPT")].firstMatch
@@ -515,18 +520,11 @@ final class GSDCloudReleaseUITests: XCTestCase {
         try capture(app, "16-cloud-plugin-connection")
         app.buttons[label("Done", "סיום")].firstMatch.tap()
 
-        let workspaceEntry = app.buttons["gsd.assistant.workspace"]
-        XCTAssertTrue(workspaceEntry.waitForExistence(timeout: 10))
-        workspaceEntry.tap()
+        // The user's requested chat-only surface must not expose a duplicate
+        // task-manager toolbar. The real tool result below is the entry point.
+        XCTAssertFalse(app.buttons["gsd.assistant.workspace"].exists)
         let workspace = app.descendants(matching: .any).matching(identifier: "task-workspace").firstMatch
-        XCTAssertTrue(workspace.waitForExistence(timeout: 10))
-        try capture(app, "17-hanlin-live-workspace")
-        app.buttons["task-workspace.create"].tap()
-        XCTAssertTrue(app.textFields["editor-title"].waitForExistence(timeout: 10))
-        app.buttons["editor-cancel"].tap()
-        XCTAssertTrue(workspace.waitForExistence(timeout: 10))
-        app.buttons[label("Close", "סגירה")].firstMatch.tap()
-        XCTAssertTrue(workspaceEntry.waitForExistence(timeout: 10))
+        XCTAssertFalse(workspace.exists, "A task workspace must not appear before a tool result")
 
         // Send through the real composer. The provider fixture requests create_task,
         // consumes its actual result ID, then requests show_task_workspace. It cannot
@@ -608,9 +606,15 @@ final class GSDCloudReleaseUITests: XCTestCase {
         try capture(app, "21-hanlin-created-task-canonical-editor")
         app.buttons["editor-cancel"].tap()
         XCTAssertTrue(workspace.waitForExistence(timeout: 10))
+        // Keep the original create/cancel check, now inside the tool-requested expanded workspace.
+        app.buttons["task-workspace.create"].tap()
+        XCTAssertTrue(app.textFields["editor-title"].waitForExistence(timeout: 10))
+        app.buttons["editor-cancel"].tap()
+        XCTAssertTrue(workspace.waitForExistence(timeout: 10))
         app.buttons[label("Close", "סגירה")].firstMatch.tap()
-        XCTAssertTrue(workspaceEntry.waitForExistence(timeout: 10))
-        app.buttons[label("Close", "סגירה")].firstMatch.tap()
+        XCTAssertFalse(app.buttons["gsd.assistant.workspace"].exists)
+        app.buttons["hanlin-presentation-close"].tap()
+        XCTAssertTrue(assistant.waitForExistence(timeout: 10))
         app.terminate()
     }
 
@@ -629,6 +633,68 @@ final class GSDCloudReleaseUITests: XCTestCase {
         XCTAssertTrue(overdue.exists, "Widget due-state accessibility text was not localized")
         try capture(app, "11-widget-view")
         app.terminate()
+    }
+
+    @MainActor
+    func testOriginalHanlinLauncherModesAndDraftHandoff() throws {
+        continueAfterFailure = false
+        for (style, identifier) in [
+            ("toolbarCapsule", "hanlin-launcher-toolbar"),
+            ("floatingCapsule", "hanlin-launcher-floating"),
+            ("quickComposer", "hanlin-launcher-quick")
+        ] {
+            let app = application(demo: true)
+            app.launchArguments += ["--gsd-native-hanlin-fixture", "-gsd.hanlin.launcherStyle", style]
+            app.launch()
+            let launch = app.buttons[identifier].firstMatch
+            XCTAssertTrue(launch.waitForExistence(timeout: 20), style)
+            XCTAssertTrue(launch.isHittable)
+            XCTAssertEqual(app.buttons.matching(identifier: identifier).count, 1)
+            launch.tap()
+            if style == "quickComposer" {
+                let quick = app.textFields["hanlin-quick-field"]
+                XCTAssertTrue(quick.waitForExistence(timeout: 5))
+                XCTAssertTrue(app.buttons["hanlin-quick-send"].exists)
+                // Open the chat from the actual SDK quick field; never send to a paid provider.
+                let ask = app.buttons[label("Ask Hanlin", "שאל את Hanlin")].firstMatch
+                XCTAssertTrue(ask.isHittable)
+                ask.tap()
+            }
+            let settings = app.navigationBars[label("Hanlin model settings", "הגדרות המודל של Hanlin")]
+            if settings.waitForExistence(timeout: 5) {
+                app.buttons[label("Cancel", "ביטול")].firstMatch.tap()
+            }
+            let close = app.buttons["hanlin-presentation-close"]
+            XCTAssertTrue(close.waitForExistence(timeout: 10))
+            XCTAssertFalse(app.buttons["gsd.assistant.workspace"].exists)
+            XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "hanlin.dashboard").firstMatch.exists)
+            let draft = app.descendants(matching: .any).matching(identifier: "gsd.assistant.prompt").firstMatch
+            XCTAssertTrue(draft.waitForExistence(timeout: 10))
+            draft.tap()
+            draft.typeText("Draft preserved 123")
+            XCTAssertTrue((draft.value as? String)?.contains("Draft preserved 123") == true)
+            let switcher = app.buttons["hanlin-presentation-switch"]
+            if UIDevice.current.userInterfaceIdiom == .pad {
+                XCTAssertTrue(switcher.waitForExistence(timeout: 5), "Regular iPad must offer the original inspector switch")
+                switcher.tap()
+                let inspector = app.descendants(matching: .any).matching(identifier: "hanlin-native-inspector").firstMatch
+                XCTAssertTrue(inspector.waitForExistence(timeout: 10))
+                XCTAssertTrue((draft.value as? String)?.contains("Draft preserved 123") == true)
+                XCTAssertTrue(switcher.waitForExistence(timeout: 5))
+                switcher.tap()
+                XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "hanlin-native-sheet").firstMatch.waitForExistence(timeout: 10))
+                XCTAssertTrue((draft.value as? String)?.contains("Draft preserved 123") == true)
+            } else {
+                XCTAssertFalse(switcher.exists, "Compact phone must remain in the native sheet")
+            }
+            let evidence = XCTAttachment(screenshot: app.screenshot())
+            evidence.name = "Original Hanlin " + style
+            evidence.lifetime = .keepAlways
+            add(evidence)
+            close.tap()
+            XCTAssertTrue(launch.waitForExistence(timeout: 10))
+            app.terminate()
+        }
     }
 
     private func pasteCloudPassword(_ value: String, into field: XCUIElement,

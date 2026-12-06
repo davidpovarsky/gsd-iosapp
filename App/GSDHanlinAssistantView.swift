@@ -609,9 +609,19 @@ struct GSDHanlinAssistantView: View {
 
     private func consumeQuickPrompt() {
         guard let pending = panel.pendingQuickPrompt else { return }
-        panel.pendingQuickPrompt = nil
         guard pending.localAccountID == cloudSession.currentUserID,
-              pending.provider == provider else { return }
+              pending.provider == provider else {
+            panel.pendingQuickPrompt = nil
+            return
+        }
+        if let expected = pending.expectedScope {
+            guard let actual = conversationAdmission?.scope else { return }
+            guard expected == actual else {
+                panel.pendingQuickPrompt = nil
+                return
+            }
+        }
+        panel.pendingQuickPrompt = nil
         prompt = pending.text
         if let expected = pending.expectedScope,
            let admission = conversationAdmission, admission.scope == expected,

@@ -32,7 +32,7 @@ struct GSDHanlinRootHost<Content: View>: View {
                     HanlinLauncher(style: launcherStyle, controller: panel.presentation,
                         draft: Binding(get: { panel.quickDraft }, set: { panel.quickDraft = $0 }),
                         labels: gsdHanlinLabels, onQuickSubmit: queueQuickPrompt)
-                        .accessibilityIdentifier("hanlin.assistant.open")
+
                         .padding(.horizontal, 18)
                         .padding(.bottom, sizeClass == .compact ? 100 : 24)
                 }
@@ -87,7 +87,7 @@ private struct GSDHanlinToolbarModifier: ViewModifier {
             if style == HanlinLauncherStyle.toolbarCapsule.rawValue, let panel {
                 ToolbarItem(placement: .topBarTrailing) {
                     HanlinLauncher(style: .toolbarCapsule, controller: panel.presentation, labels: gsdHanlinLabels)
-                        .accessibilityIdentifier("hanlin.assistant.open")
+
                 }
                 .sharedBackgroundVisibility(panel.presentation.showsLauncher ? .automatic : .hidden)
             }

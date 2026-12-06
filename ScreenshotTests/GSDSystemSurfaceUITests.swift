@@ -446,7 +446,7 @@ final class GSDSystemSurfaceUITests: XCTestCase {
         let anchors = matrixScrollAnchors(list, viewport: viewport).sorted {
             swipingUp ? $0.frame.midY > $1.frame.midY : $0.frame.midY < $1.frame.midY
         }
-        let assistant = app.buttons["hanlin.assistant.open"]
+        let assistant = app.buttons["hanlin-launcher-floating"]
         let overlay = assistant.exists ? assistant.frame.insetBy(dx: -2, dy: -2) : .null
         for anchor in anchors {
             let start = CGPoint(x: anchor.frame.midX, y: anchor.frame.midY)

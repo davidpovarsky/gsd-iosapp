@@ -47,6 +47,7 @@ struct GSDHanlinComposer: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Button("Model settings", systemImage: "gearshape", action: openModel)
                     Button("MCP", systemImage: "network", action: openMCP)
+                        .accessibilityIdentifier("gsd.assistant.mcp")
                 }
                 .buttonStyle(.plain).font(HanlinTypography.body)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -76,6 +77,7 @@ struct GSDHanlinComposer: View {
                                 .font(HanlinTypography.caption).lineLimit(1).foregroundStyle(.secondary)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityIdentifier("gsd.assistant.model")
                         Spacer(minLength: 4)
                         Button(action: isRunning ? stop : submit) {
                             Image(systemName: isRunning ? "stop.fill" : "arrow.up")
