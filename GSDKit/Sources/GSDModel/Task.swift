@@ -28,10 +28,13 @@ public struct Task: Codable, Sendable, Identifiable, Equatable {
     }
     public var hasReadPlannedDate: Bool { plannedDateValue != nil }
 
+    // Cross-module reflection of Task in optimized builds needs this type descriptor.
+    @usableFromInline
     enum PlannedDateValue: Encodable, Sendable, Equatable {
         case cleared
         case date(Date)
 
+        @usableFromInline
         func encode(to encoder: Encoder) throws {
             var container = encoder.singleValueContainer()
             switch self {
