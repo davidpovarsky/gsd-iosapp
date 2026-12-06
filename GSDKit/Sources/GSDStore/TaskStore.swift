@@ -1509,30 +1509,70 @@ public final class TaskStore {
     }
     @discardableResult
     public func bulkAddTags(ids: Set<String>, tags newTags: [String]) async throws -> BulkActionResult {
-        await bulkApply(ids: ids) { task in
-            var t = task
-            let canonicalNewTags = Self.canonicalTags(newTags)
-            let merged = t.tags + canonicalNewTags.filter { !t.tags.contains($0) }
-            t.tags = merged
-            try await save(t)             // save validates (tag count/length) + stamps updatedAt
+        let canonicalNewTags = Self.canonicalTags(newTags)
+        return await bulkApply(ids: ids) { task in
+            try await saveCurrentBulkTask(id: task.id) { current in
+                let additions = canonicalNewTags.filter { !current.tags.contains($0) }
+                current.tags.append(contentsOf: additions)
+            }
         }
     }
     @discardableResult
     public func bulkRemoveTags(ids: Set<String>, tags removeTags: [String]) async throws -> BulkActionResult {
         let toRemove = Set(Self.canonicalTags(removeTags))
         return await bulkApply(ids: ids) { task in
-            var t = task
-            t.tags.removeAll { toRemove.contains($0) }
-            try await save(t)
+            try await saveCurrentBulkTask(id: task.id) { current in
+                current.tags.removeAll { toRemove.contains($0) }
+            }
         }
     }
     @discardableResult
     public func bulkSetDue(ids: Set<String>, to dueDate: Date?) async throws -> BulkActionResult {
         await bulkApply(ids: ids) { task in
-            var t = task
-            t.dueDate = dueDate
-            try await save(t)
+            try await saveCurrentBulkTask(id: task.id) { current in
+                current.dueDate = dueDate
+            }
         }
+    }
+
+    /// Apply a bulk field intent to the current row with the original save validation
+    /// and normalization. Each task retains the batch's independent failure contract;
+    /// its row/outbox transaction commits before callbacks or reminder effects.
+    private func saveCurrentBulkTask(
+        id: String, edit: @Sendable (inout Task) -> Void
+    ) async throws {
+        let result: (task: Task, enqueued: Bool)?
+        do {
+            await beginQueuedMutation()
+            defer { finishQueuedMutation() }
+            try _Concurrency.Task<Never, Never>.checkCancellation()
+            let mutationClock = clock
+            let defaultReminder = notificationSettings.defaultReminder
+            result = try await repository.mutateTaskAndEnqueue(
+                id: id, includingTaskGraph: false, queue: syncQueue,
+                transform: { current, _ in
+                    var updated = current
+                    edit(&updated)
+                    guard !(updated.isSaved && updated.completed) else {
+                        throw TaskStoreError.savedItemRequiresReturn
+                    }
+                    updated.tags = Self.canonicalTags(updated.tags)
+                    updated.notifyBefore = updated.notifyBefore ?? defaultReminder
+                    updated.updatedAt = mutationClock()
+                    try TaskValidator.validate(updated)
+                    return updated
+                },
+                makeQueueItem: { updated, queued in
+                    let generation = try SyncQueueItem.resolvedServerDatasetGeneration(for: id, in: queued)
+                    return Self.makeQueueItem(
+                        id, .update, payload: updated, at: mutationClock(),
+                        serverDatasetGeneration: generation)
+                }
+            )
+        }
+        guard let result else { return }
+        if result.enqueued { onMutation?() }
+        await refreshReminder(result.task)
     }
     @discardableResult
     public func bulkDelete(ids: Set<String>) async throws -> BulkActionResult {
