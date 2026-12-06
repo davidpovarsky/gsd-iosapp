@@ -9,6 +9,7 @@ struct TaskEditorView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.demoClock) private var demoClock
+    @FocusState private var isTitleFocused: Bool
 
     /// iPhone-only: which detent the sheet is at. Drives the "Show all details"
     /// affordance — 10 of the editor's 12 sections live below the medium fold.
@@ -158,6 +159,7 @@ struct TaskEditorView: View {
                     Group {
                         Section {
                             TextField(String(localized: "Title"), text: $title)
+                                .focused($isTitleFocused)
                                 .accessibilityIdentifier("editor-title")
                                 .onChange(of: title) { _, _ in saveError = nil }
                         }
@@ -261,6 +263,7 @@ struct TaskEditorView: View {
     /// more live below the fold, and the grabber alone doesn't say so.
     private var showAllDetailsButton: some View {
         Button {
+            isTitleFocused = false
             withAnimation { detent = .large }
         } label: {
             HStack(spacing: 6) {
