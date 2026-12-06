@@ -114,6 +114,8 @@ targets:
         product: HanlinRichUI
       - package: HanlinSDK
         product: HanlinChatUI
+      - package: HanlinSDK
+        product: HanlinChatPresentation
       - package: GSDHanlinAgent
         product: GSDHanlinAgent
       - package: GSDKit

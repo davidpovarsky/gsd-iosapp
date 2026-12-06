@@ -36,6 +36,7 @@ struct SavedListView: View {
         }
         .background(Surface.paper)
         .navigationTitle(String(localized: "Saved"))
+        .gsdHanlinToolbar()
         .navigationBarTitleDisplayMode(.inline)
         .brandedNavigationTitle(String(localized: "Saved"))
         .searchable(text: $searchText, isPresented: $searchPresented,

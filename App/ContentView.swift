@@ -33,7 +33,6 @@ struct ContentView: View {
     @State private var pendingWhatsNew = false
     @State private var showWhatsNew = false
     /// Mac "About GSD" panel (app menu), posted by GSDMenuCommands on Catalyst.
-    @State private var showHanlinAssistant = false
     @State private var showAbout = false
     /// "Field Guide" help sheet, posted by Settings ▸ About (all platforms) and the Mac Help menu.
     @State private var showHelp = false
@@ -76,41 +75,7 @@ struct ContentView: View {
     // Opaque return boundaries keep the root modifier chain tractable for Swift's
     // type checker while preserving modifier order and state ownership.
     private var assistantContent: some View {
-        rootContent
-            .sheet(isPresented: $showHanlinAssistant) {
-                GSDHanlinAssistantView(store: store, remoteBridge: nil)
-                    .environment(session)
-            }
-            .overlay(alignment: .bottomTrailing) {
-                if (sizeClass == .compact && palette.compactTab != 1 && palette.compactTab != 3
-                    && palette.compactTab != 4)
-                    || (sizeClass != .compact && palette.regularSelection != .dashboard
-                        && palette.regularSelection != .workspace) {
-                    hanlinAssistantButton
-                        .padding(.trailing, 18)
-                        .padding(.bottom, sizeClass == .compact ? 100 : 24)
-                }
-            }
-    }
-
-    private var hanlinAssistantButton: some View {
-        Button {
-            showHanlinAssistant = true
-        } label: {
-            Label("AI", systemImage: "sparkles")
-                .labelStyle(.titleAndIcon)
-        }
-        .buttonStyle(.borderedProminent)
-        .accessibilityLabel("Open Hanlin task AI assistant")
-        .accessibilityIdentifier("hanlin.assistant.open")
-    }
-
-    private var assistantInset: some View {
-        hanlinAssistantButton
-            .padding(.horizontal, 18)
-            .padding(.vertical, 8)
-            .frame(maxWidth: .infinity, alignment: .trailing)
-            .background(Surface.paper)
+        GSDHanlinRootHost(store: store, session: session) { rootContent }
     }
 
     private var actionContent: some View {
@@ -312,10 +277,7 @@ struct ContentView: View {
                     .overlay(alignment: .bottom) { UndoTaskToast(undo: undo).padding(.bottom, 72) }
             }
         } else {
-            RegularRootView(
-                dashboardAssistant: { assistantInset },
-                workspaceAssistant: { hanlinAssistantButton }
-            )
+            RegularRootView()
         }
     }
 
@@ -325,10 +287,6 @@ struct ContentView: View {
                 .tabItem { Label(String(localized: "Matrix"), systemImage: "square.grid.2x2") }
                 .tag(0)
             SmartViewListView()
-                // Reserve space in Browse so the assistant cannot cover a list row.
-                .safeAreaInset(edge: .bottom, alignment: .trailing, spacing: 0) {
-                    assistantInset
-                }
                 .tabItem { Label(String(localized: "Browse"), systemImage: "line.3.horizontal.decrease.circle") }
                 .tag(1)
             DashboardView()
@@ -338,19 +296,11 @@ struct ContentView: View {
                 GSDTaskWorkspaceView(store: store)
                     .navigationTitle(String(localized: "Task workspace"))
                     .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            hanlinAssistantButton
-                        }
-                    }
+                    .gsdHanlinToolbar()
             }
             .tabItem { Label(String(localized: "Workspace"), systemImage: "point.3.connected.trianglepath.dotted") }
             .tag(4)
             SettingsView()
-                // Keep account explanations and settings rows clear of the assistant.
-                .safeAreaInset(edge: .bottom, alignment: .trailing, spacing: 0) {
-                    assistantInset
-                }
                 .tabItem { Label(String(localized: "Settings"), systemImage: "gearshape") }
                 .tag(3)
         }
@@ -441,9 +391,7 @@ struct ContentView: View {
 }
 
 /// iPad split view. Sidebar selection drives the detail column.
-private struct RegularRootView<DashboardAssistant: View, WorkspaceAssistant: View>: View {
-    let dashboardAssistant: () -> DashboardAssistant
-    let workspaceAssistant: () -> WorkspaceAssistant
+private struct RegularRootView: View {
     @Environment(TaskStore.self) private var store
     @Environment(PaletteController.self) private var palette
     @Environment(SyncCoordinator.self) private var sync
@@ -521,20 +469,12 @@ private struct RegularRootView<DashboardAssistant: View, WorkspaceAssistant: Vie
                 NavigationStack { SavedListView() }
             case .dashboard:
                 DashboardView()
-                    // Reserve the button's own area so chart values remain reachable.
-                    .safeAreaInset(edge: .bottom, alignment: .trailing, spacing: 0) {
-                        dashboardAssistant()
-                    }
             case .workspace:
                 NavigationStack {
                     GSDTaskWorkspaceView(store: store)
                         .navigationTitle(String(localized: "Task workspace"))
                         .navigationBarTitleDisplayMode(.inline)
-                        .toolbar {
-                            ToolbarItem(placement: .topBarTrailing) {
-                                workspaceAssistant()
-                            }
-                        }
+                        .gsdHanlinToolbar()
                 }
             case .settings:
                 SettingsView()

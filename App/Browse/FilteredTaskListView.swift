@@ -85,6 +85,7 @@ struct FilteredTaskListView: View {
             ConfettiView(trigger: confettiTrigger)
         }
         .navigationTitle(view.name)
+        .gsdHanlinToolbar()
         .navigationBarTitleDisplayMode(.inline)
         .toolbarTitleDisplayMode(.inline)
         .searchable(text: $searchText, prompt: String(localized: "Search \(view.name)"))
