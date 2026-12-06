@@ -2000,7 +2000,7 @@
 			repositoryURL = "https://github.com/davidpovarsky/task-visualization-kit.git";
 			requirement = {
 				kind = revision;
-				revision = adaf2796c40172f37f2dbf789562e29f7192c4df;
+				revision = 086ab8a11a446b5db8f0515c0a54a4fc77119fa8;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
