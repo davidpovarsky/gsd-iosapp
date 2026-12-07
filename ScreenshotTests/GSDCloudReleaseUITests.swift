@@ -706,10 +706,17 @@ final class GSDCloudReleaseUITests: XCTestCase {
             let app = application(demo: true)
             app.launchArguments += ["--gsd-native-hanlin-fixture", "-gsd.hanlin.launcherStyle", style]
             app.launch()
+            let settings = app.navigationBars[label("Hanlin model settings", "הגדרות המודל של Hanlin")]
+            let closedPrompt = app.descendants(matching: .any)
+                .matching(identifier: "gsd.assistant.prompt").firstMatch
             let launch = app.buttons[identifier].firstMatch
             XCTAssertTrue(launch.waitForExistence(timeout: 20), style)
             XCTAssertTrue(launch.isHittable)
             XCTAssertEqual(app.buttons.matching(identifier: identifier).count, 1)
+            XCTAssertFalse(settings.exists,
+                           "A closed original Hanlin host must not open model setup")
+            XCTAssertFalse(closedPrompt.exists,
+                           "A closed original Hanlin host must not mount its chat")
             launch.tap()
             if style == "quickComposer" {
                 let quick = app.textFields["hanlin-quick-field"]
@@ -720,7 +727,6 @@ final class GSDCloudReleaseUITests: XCTestCase {
                 XCTAssertTrue(ask.isHittable)
                 ask.tap()
             }
-            let settings = app.navigationBars[label("Hanlin model settings", "הגדרות המודל של Hanlin")]
             if settings.waitForExistence(timeout: 5) {
                 app.buttons[label("Cancel", "ביטול")].firstMatch.tap()
             }
@@ -753,6 +759,11 @@ final class GSDCloudReleaseUITests: XCTestCase {
             add(evidence)
             close.tap()
             XCTAssertTrue(launch.waitForExistence(timeout: 10))
+            XCTAssertTrue(launch.isHittable)
+            XCTAssertTrue(closedPrompt.waitForNonExistence(timeout: 5),
+                          "Closing the original host must unmount its chat")
+            XCTAssertFalse(settings.exists,
+                           "Closing the original host must not reopen model setup")
             if UIDevice.current.userInterfaceIdiom == .phone {
                 try navigate(app, label("Browse", "עיון"))
                 let browseList = app.descendants(matching: .any).matching(identifier: "browse-list").firstMatch
@@ -778,9 +789,9 @@ final class GSDCloudReleaseUITests: XCTestCase {
         }
     }
 
-    /// A paired real-UI regression: compare the same card-center action with the
-    /// original floating overlay and toolbar placement. Every failed mode remains
-    /// an XCTest failure; continuing only lets the independent second mode report.
+    /// A real-UI regression: compare the same card-center action in all three
+    /// original launcher placements. Every failed mode remains an XCTest failure;
+    /// continuing only lets each independent placement report its actual outcome.
     func testMatrixCardCenterOpensEditorWithOriginalLauncherStyles() throws {
         continueAfterFailure = true
         var observations: [[String: Any]] = []

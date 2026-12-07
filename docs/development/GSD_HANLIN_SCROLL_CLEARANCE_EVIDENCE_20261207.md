@@ -70,3 +70,33 @@ candidate can be accepted.
 API reference: Apple's contentMargins documentation states that a matching
 placement lower in the view hierarchy overrides a margin higher in that hierarchy:
 https://developer.apple.com/documentation/swiftui/view/contentmargins(_:_:for:)-1lt8b
+
+### Bounded matrix candidate accepted on the affected English iPad path
+
+Exact source f9708fe37d8c62dfeaa677f47b0bac1375fba3e5 with canonical SDK
+53492f1a3bdc837e8d507968326e5e803566cf4b passed both selected native tests in
+job job_159f65326bec: 2/2 PASS, zero skipped, 461.05 seconds total.
+The original navigation/editor/charts/RTL case passed in 298.279 seconds;
+the three-placement real card-center and bottom-card regression passed in
+129.998 seconds. Log SHA-256:
+8f1b0e8586930ccac94d68a7152ba1b80b2ad6dbdc9f8386a4afcfb4b5d4c2b2.
+Receipt: .native-validation/matrix-margin-ipad-en-f9708fe.json.
+
+The failing 422ef7d floating result remains preserved. The only production
+difference for this correction is the bounded QuadrantCell's automatic bottom
+content margin. The original outer Matrix and Browse clearance, real card
+gesture, canonical editor, SDK launcher, and strict assertions remain intact.
+
+The next runner adds explicit checks to the already-required launcher/draft
+case: before any activation, model setup and chat content are absent; after
+closing, the original launcher is hittable, chat content is unmounted, and model
+setup remains absent. These are additional assertions, not an assertion
+retroactively attributed to an older receipt. No application source changes are
+included in this follow-up.
+
+Current original gate coverage is three of nine with scoped reuse: two English
+compact iPhone cases at 8c (the changed QuadrantCell is only constructed by the
+regular root) and the fresh English iPad navigation case at f970. The old English
+iPad provider receipt is excluded pending a fresh run. The twelve qualified
+historical cases remain conditional on completing the current host/navigation
+gates; this is not yet a 21/21 claim.
