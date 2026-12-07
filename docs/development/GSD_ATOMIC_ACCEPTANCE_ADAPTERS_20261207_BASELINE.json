@@ -1,0 +1,316 @@
+{
+  "source": "8fd762be928dbf6cc565b15c0de23395c9bb2d1a",
+  "phase": "unchanged-current-adapters-before-fix",
+  "results": [
+    {
+      "name": "notification",
+      "start": "2026-12-07T17:08:33.740616+00:00",
+      "end": "2026-12-07T17:09:46.631809+00:00",
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "/Users/m1/builds/gsd-lorvex-root-evidence-c301f032/atomic-acceptance-adapters/check_notification_scopes.original-contract-c301f032.py",
+        "--source-root",
+        "/Users/m1/builds/gsd-atomic-acceptance-adapters-c301f032",
+        "--output",
+        "/Users/m1/builds/gsd-lorvex-root-evidence-c301f032/atomic-acceptance-adapters/baseline-8fd762be-r2/notification",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/c6fb3887721ff7d7920188e2/swiftpm",
+        "--jobs",
+        "1"
+      ],
+      "driverReturnCode": 1,
+      "driverLogSHA256": "ed8cdd9ce11e71a94faaf0077a4217792fe46cbdcc5c20f33eb1795098f37191",
+      "receiptSHA256": "2a177389e9def69f60b8557b94006fb06112245196d0446e0f44ee52b5bb4752",
+      "receipt": {
+        "passed": false,
+        "returncode": 1,
+        "timedOut": false,
+        "command": [
+          "swift",
+          "run",
+          "--package-path",
+          "/Users/m1/builds/gsd-lorvex-root-evidence-c301f032/atomic-acceptance-adapters/baseline-8fd762be-r2/notification/package",
+          "--scratch-path",
+          "/Users/m1/caches/managed/derived/c6fb3887721ff7d7920188e2/swiftpm",
+          "-j",
+          "1",
+          "NotificationScopeAcceptance"
+        ],
+        "checks": [
+          {
+            "id": "cold_action_retains_original_scope_until_attach",
+            "passed": true
+          },
+          {
+            "id": "cross_account_action_cannot_mutate_same_id_task",
+            "passed": true
+          },
+          {
+            "error": "Matching Complete must reach the canonical repository.",
+            "id": "matching_scope_actions_reach_canonical_store",
+            "passed": false
+          },
+          {
+            "id": "legacy_invalid_and_paused_actions_complete_without_writes",
+            "passed": true
+          },
+          {
+            "error": "Timed out waiting for the real TaskStore internal fetch.",
+            "id": "queued_action_cannot_cross_account_dataset_replacement",
+            "passed": false
+          },
+          {
+            "id": "missing_task_and_read_error_complete_once",
+            "passed": true
+          },
+          {
+            "error": "unsupportedRepository",
+            "id": "persisted_open_refuses_cross_account_and_legacy_payloads",
+            "passed": false
+          },
+          {
+            "error": "unsupportedRepository",
+            "id": "scoped_open_revalidates_after_suspended_fetch",
+            "passed": false
+          },
+          {
+            "id": "valid_open_reads_canonical_task_without_mutation",
+            "passed": true
+          }
+        ],
+        "expected": [
+          "cold_action_retains_original_scope_until_attach",
+          "cross_account_action_cannot_mutate_same_id_task",
+          "matching_scope_actions_reach_canonical_store",
+          "legacy_invalid_and_paused_actions_complete_without_writes",
+          "queued_action_cannot_cross_account_dataset_replacement",
+          "missing_task_and_read_error_complete_once",
+          "persisted_open_refuses_cross_account_and_legacy_payloads",
+          "scoped_open_revalidates_after_suspended_fetch",
+          "valid_open_reads_canonical_task_without_mutation"
+        ],
+        "dependencyExactAndClean": true,
+        "actualGRDBRevision": "92a554cd0d5e8d67cb18993c6054e73fe42c066c",
+        "changedInputs": [],
+        "inputManifestSHA256": "59722267d444a55df4e38072c94e8f61dae2ebc18f431ae507f951690c765d16",
+        "stdoutSHA256": "a7cc32e3e842ddaab29b508bd87b631fa632883503fef42fed79efb3a363a1cf",
+        "stderrSHA256": "b745e94a561ac055f52b423f00bdec2f5b830351af4107cf6d317a561e8048a8",
+        "binarySHA256": "e5292ee1cf8c3ed73108baf7307a26ea4e1e32d1143ef4f04a157f13f51360eb",
+        "physicalDeviceAcceptance": false,
+        "systemNotificationDeliveryAcceptance": false
+      },
+      "files": {
+        "stderr.log": {
+          "sha256": "b745e94a561ac055f52b423f00bdec2f5b830351af4107cf6d317a561e8048a8",
+          "bytes": 3410
+        },
+        "input-manifest.json": {
+          "sha256": "59722267d444a55df4e38072c94e8f61dae2ebc18f431ae507f951690c765d16",
+          "bytes": 17913
+        },
+        "stdout.log": {
+          "sha256": "a7cc32e3e842ddaab29b508bd87b631fa632883503fef42fed79efb3a363a1cf",
+          "bytes": 1773
+        },
+        "receipt.json": {
+          "sha256": "2a177389e9def69f60b8557b94006fb06112245196d0446e0f44ee52b5bb4752",
+          "bytes": 2636
+        }
+      }
+    },
+    {
+      "name": "intent",
+      "start": "2026-12-07T17:09:46.632198+00:00",
+      "end": "2026-12-07T17:10:20.413394+00:00",
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "/Users/m1/builds/gsd-atomic-acceptance-adapters-c301f032/scripts/check_app_intent_scopes.py",
+        "--source-root",
+        "/Users/m1/builds/gsd-atomic-acceptance-adapters-c301f032",
+        "--output",
+        "/Users/m1/builds/gsd-lorvex-root-evidence-c301f032/atomic-acceptance-adapters/baseline-8fd762be-r2/intent",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/c6fb3887721ff7d7920188e2/swiftpm",
+        "--jobs",
+        "1"
+      ],
+      "driverReturnCode": 1,
+      "driverLogSHA256": "4cf2e7a95a45d428d42a01f5a4a30932012880d72b6ac02e331dcbf9a99ec00b",
+      "receiptSHA256": "47e4807069a00e61a434ed11dea5b1752ad61aa0e9050853ab5eb77386952537",
+      "receipt": {
+        "passed": false,
+        "returncode": 2,
+        "checks": [
+          {
+            "name": "legacy_raw_shortcut_requires_reselection",
+            "passed": true
+          }
+        ],
+        "expected": [
+          "account_a_selection_cannot_complete_account_b",
+          "canonical_query_revalidates_scope_after_suspended_read",
+          "completion_internal_write_drains_before_reset",
+          "completion_revalidates_scope_after_suspended_read",
+          "create_internal_write_drains_before_reset",
+          "legacy_raw_shortcut_requires_reselection",
+          "previous_dataset_selection_requires_reselection",
+          "unresolved_identity_refuses_queries_and_mutations"
+        ],
+        "realAppIntentMethodsWithTaskStoreAcceptance": false,
+        "systemSiriShortcutsHostAcceptance": false,
+        "systemDependencyResolutionAcceptance": false,
+        "appIntentsFrameworkCompiled": false,
+        "physicalWatchAcceptance": false,
+        "nativeFrameworkCompilation": false,
+        "dependencyExactAndClean": true,
+        "actualGRDBRevision": "92a554cd0d5e8d67cb18993c6054e73fe42c066c",
+        "changedInputs": [],
+        "inputManifestSHA256": "a80befd501ae39579eb0b9f7e98423484b80527e2d3d844595cfc705b5664fce"
+      },
+      "files": {
+        "stderr.log": {
+          "sha256": "f7e9ccfedd91d031ba409c564cd72c78f8c0940043a75bbeb249f85204e6b140",
+          "bytes": 4692
+        },
+        "input-manifest.json": {
+          "sha256": "a80befd501ae39579eb0b9f7e98423484b80527e2d3d844595cfc705b5664fce",
+          "bytes": 18277
+        },
+        "stdout.log": {
+          "sha256": "198e5349ae821db5b43065216261edd89aa0e9da5675b8e4b9fb471f94db6298",
+          "bytes": 134
+        },
+        "receipt.json": {
+          "sha256": "47e4807069a00e61a434ed11dea5b1752ad61aa0e9050853ab5eb77386952537",
+          "bytes": 1090
+        }
+      },
+      "stdout": "APP_INTENT_SCOPE_CHECK {\"name\":\"legacy_raw_shortcut_requires_reselection\",\"passed\":true}\nAPP_INTENT_SCOPE_ERROR unsupportedRepository\n"
+    },
+    {
+      "name": "watch",
+      "start": "2026-12-07T17:10:20.413765+00:00",
+      "end": "2026-12-07T17:10:59.252348+00:00",
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "/Users/m1/builds/gsd-atomic-acceptance-adapters-c301f032/scripts/check_watch_gate.py",
+        "--source-root",
+        "/Users/m1/builds/gsd-atomic-acceptance-adapters-c301f032",
+        "--output",
+        "/Users/m1/builds/gsd-lorvex-root-evidence-c301f032/atomic-acceptance-adapters/baseline-8fd762be-r2/watch",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/c6fb3887721ff7d7920188e2/swiftpm",
+        "--jobs",
+        "1"
+      ],
+      "driverReturnCode": 1,
+      "driverLogSHA256": "43d65385b00d1ac6e3dc214f4e0f9138ba251a6cf0d8decb77364d08470df456",
+      "receiptSHA256": "4ec551058f696da69301c5913e650eb93830cac9e1d23fd2b4976181a4d36bc0",
+      "receipt": {
+        "passed": false,
+        "returncode": 2,
+        "checks": [
+          {
+            "name": "pause_closes_admission_before_drain",
+            "passed": true
+          },
+          {
+            "name": "nested_and_overlapping_pauses_keep_admission_closed",
+            "passed": true
+          },
+          {
+            "name": "cancelled_pause_waits_for_admitted_write",
+            "passed": true
+          },
+          {
+            "name": "dataset_rotation_is_durable_before_body",
+            "passed": true
+          },
+          {
+            "name": "identity_failure_prevents_destructive_body",
+            "passed": true
+          },
+          {
+            "name": "reset_waits_for_internal_taskstore_write",
+            "passed": false
+          }
+        ],
+        "expected": [
+          "cancelled_pause_waits_for_admitted_write",
+          "dataset_rotation_is_durable_before_body",
+          "identity_failure_prevents_destructive_body",
+          "nested_and_overlapping_pauses_keep_admission_closed",
+          "pause_closes_admission_before_drain",
+          "queued_capture_before_reset_is_not_admitted_afterward",
+          "reset_leaves_no_late_task_or_outbox_write",
+          "reset_waits_for_internal_taskstore_write"
+        ],
+        "realTaskStoreWriteDrainAcceptance": false,
+        "physicalWatchAcceptance": false,
+        "nativeFrameworkCompilation": false,
+        "dependencyExactAndClean": true,
+        "actualGRDBRevision": "92a554cd0d5e8d67cb18993c6054e73fe42c066c",
+        "changedInputs": [],
+        "inputManifestSHA256": "b824d3a56e02c0688c20f93df600ae91f05e792cd0d09e264c6b8e8d8645a7e9"
+      },
+      "files": {
+        "stderr.log": {
+          "sha256": "377e469cf87c12cfe8f55d402c95de13e3af65c1025175be0b67b2680aa57e4f",
+          "bytes": 2404
+        },
+        "input-manifest.json": {
+          "sha256": "b824d3a56e02c0688c20f93df600ae91f05e792cd0d09e264c6b8e8d8645a7e9",
+          "bytes": 17777
+        },
+        "stdout.log": {
+          "sha256": "b12d283d4782d3d19dc5dcaaf00ba216b71c6a1556ef264dda2d1ea2294059e3",
+          "bytes": 877
+        },
+        "receipt.json": {
+          "sha256": "4ec551058f696da69301c5913e650eb93830cac9e1d23fd2b4976181a4d36bc0",
+          "bytes": 1384
+        }
+      },
+      "stdout": "WATCH_GATE_CHECK {\"name\":\"pause_closes_admission_before_drain\",\"passed\":true}\nWATCH_GATE_CHECK {\"name\":\"nested_and_overlapping_pauses_keep_admission_closed\",\"passed\":true}\nWATCH_GATE_CHECK {\"name\":\"cancelled_pause_waits_for_admitted_write\",\"passed\":true}\nWATCH_GATE_CHECK {\"name\":\"dataset_rotation_is_durable_before_body\",\"passed\":true}\nWATCH_GATE_DIAGNOSTIC {\"destructiveBodyRan\":false,\"identityUnchanged\":true,\"originalCreatedAt\":1796663451.8690848,\"originalUpdatedAt\":1796663451.8690848,\"paused\":false,\"persistedCreatedAt\":1796663451.869,\"persistedUpdatedAt\":1796663451.869,\"queueEmpty\":true,\"refused\":true,\"rowsEqualOriginal\":false,\"rowsEqualPersistedBefore\":true}\nWATCH_GATE_CHECK {\"name\":\"identity_failure_prevents_destructive_body\",\"passed\":true}\nWATCH_GATE_CHECK {\"name\":\"reset_waits_for_internal_taskstore_write\",\"passed\":false}\nWATCH_GATE_ERROR unsupportedRepository\n"
+    }
+  ],
+  "resultSHA256": "68cbf3ac9780d671908efb92982942be848af5f013a39dd79b06ca682bf60d58",
+  "managedReceipt": {
+    "workspace": "/Users/m1/builds/gsd-atomic-acceptance-adapters-c301f032",
+    "workspace_lock_key": "6dde7afabca5bf173b2f717f.workspace.lock",
+    "project": "GSD",
+    "profile": "macos-atomic-adapters-c301f032",
+    "job_key": "c6fb3887721ff7d7920188e2",
+    "package_key": "0b145f2eac565f4bd985f37f",
+    "derived": "/Users/m1/caches/managed/derived/c6fb3887721ff7d7920188e2",
+    "sources": "/Users/m1/caches/managed/sources/c6fb3887721ff7d7920188e2",
+    "packages": "/Users/m1/caches/managed/packages/0b145f2eac565f4bd985f37f",
+    "state": "finished",
+    "pid": 22218,
+    "started": "2026-12-07T17:08:33.710196+00:00",
+    "estimate_incremental_bytes": 3221225472,
+    "before_bytes": 74735906816,
+    "ephemeral": false,
+    "command_kind": "swiftpm-acceptance",
+    "command": [
+      "/opt/homebrew/bin/python3.12",
+      "/Users/m1/builds/gsd-lorvex-root-evidence-c301f032/atomic-acceptance-adapters/run-baseline-8fd762be-r2.py"
+    ],
+    "scope": "job-local adapter; original workspace lock, lease, disk admission and exact keyed cache",
+    "child_pid": 22232,
+    "finished": "2026-12-07T17:10:59.256843+00:00",
+    "exit_code": 1,
+    "after_bytes": 74030088192
+  },
+  "task": "https://app.asana.com/0/0/1221246507449042",
+  "classification": "CURRENT_ACCEPTANCE_DECORATORS_UNSUPPORTED; NO_PRODUCTION_REPOSITORY_FAILURE_CLAIM",
+  "candidateStatus": "SOURCE_REVIEWED_NATIVE_NOT_RUN",
+  "candidateInputs": {
+    "Acceptance/NotificationScope/NotificationScopeAcceptance.swift": "095bf6b4d27287ba30d9df5368d9abc683ecccfa3bf26cffb04c517969381985",
+    "scripts/app_intent_scope_probe.swift": "8b13f3356427ca85aff4c544224264ac8ee7dea120c7849d70677697642b8c3a",
+    "scripts/watch_gate_probe.swift": "bd7956fc0004468effd1ea96bb7cab68addc9be5d27bd569ee9b2085e7854a37",
+    "scripts/check_app_intent_scopes.py": "38277a2a818e4c3f2c35366b0ed772186068bc76a3f20496485eeee7e462a1af",
+    "scripts/check_watch_gate.py": "ab87b2e8420d52d44dcaf6aea566ef611ab4eb5a3bb9de4e9817c8c6add5b7dc",
+    "scripts/check_notification_scopes.py": "1f47cac472560837b53ee86fb326243f12d5694c6f2c64d1c8b4b2c12711ecdc"
+  }
+}

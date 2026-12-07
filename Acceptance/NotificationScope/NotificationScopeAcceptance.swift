@@ -33,6 +33,7 @@ enum NotificationScopeAcceptance {
     /// A controlled suspension around the real GRDB repository, never a replacement store.
     private actor FetchControl {
         private var holdID: String?
+        private var mutationID: String?
         private var holdAt = 0
         private var fetches = 0
         private var suspended: CheckedContinuation<Void, Never>?
@@ -44,6 +45,18 @@ enum NotificationScopeAcceptance {
             holdAt = fetch
             fetches = 0
             isHeld = false
+        }
+
+        func holdMutation(_ id: String) {
+            mutationID = id
+            isHeld = false
+        }
+
+        func beforeMutation(_ id: String) async {
+            guard mutationID == id else { return }
+            mutationID = nil
+            isHeld = true
+            await withCheckedContinuation { suspended = $0 }
         }
 
         func failNext(_ id: String) { failingID = id }
@@ -92,6 +105,49 @@ enum NotificationScopeAcceptance {
         func replaceAll(_ tasks: [GSDModel.Task], queueing items: [SyncQueueItem],
                         deletingLeftOut makeDelete: @Sendable (String) -> SyncQueueItem) async throws {
             try await base.replaceAll(tasks, queueing: items, deletingLeftOut: makeDelete)
+        }
+        // Forward each complete original transaction; never reconstruct it from separate writes.
+        func mutateTaskAndEnqueue(
+            id: String, includingTaskGraph: Bool, queue: any SyncQueueRepository,
+            transform: @Sendable (GSDModel.Task, [GSDModel.Task]) throws -> GSDModel.Task?,
+            makeQueueItem: @Sendable (GSDModel.Task, [SyncQueueItem]) throws -> SyncQueueItem
+        ) async throws -> (task: GSDModel.Task, enqueued: Bool)? {
+            await control.beforeMutation(id)
+            return try await base.mutateTaskAndEnqueue(
+                id: id, includingTaskGraph: includingTaskGraph, queue: queue,
+                transform: transform, makeQueueItem: makeQueueItem)
+        }
+        func mutateTaskAndInsertSuccessor(
+            id: String, queue: any SyncQueueRepository,
+            transform: @Sendable (GSDModel.Task) throws -> (task: GSDModel.Task, successor: GSDModel.Task?),
+            makeQueueItem: @Sendable (GSDModel.Task, SyncQueueItem.Operation, [SyncQueueItem]) throws -> SyncQueueItem
+        ) async throws -> (task: GSDModel.Task, enqueued: Bool, successor: GSDModel.Task?, successorEnqueued: Bool)? {
+            await control.beforeMutation(id)
+            return try await base.mutateTaskAndInsertSuccessor(
+                id: id, queue: queue, transform: transform, makeQueueItem: makeQueueItem)
+        }
+        func mutateTaskWithReceipt(
+            id: String, includingTaskGraph: Bool, queue: any SyncQueueRepository,
+            transform: @Sendable (GSDModel.Task, [GSDModel.Task]) throws -> TaskMutationPlan?,
+            isMeaningfulChange: @Sendable (GSDModel.Task, GSDModel.Task) -> Bool,
+            makeQueueItem: @Sendable (GSDModel.Task, SyncQueueItem.Operation, [SyncQueueItem]) throws -> SyncQueueItem
+        ) async throws -> TaskMutationCommit? {
+            try await base.mutateTaskWithReceipt(
+                id: id, includingTaskGraph: includingTaskGraph, queue: queue,
+                transform: transform, isMeaningfulChange: isMeaningfulChange, makeQueueItem: makeQueueItem)
+        }
+        func readDataset(stores: TaskDatasetStores, isCurrent: @Sendable () -> Bool) async throws -> TaskDatasetSnapshot {
+            try await base.readDataset(stores: stores, isCurrent: isCurrent)
+        }
+        func importDataset(
+            replacing: Bool, stores: TaskDatasetStores,
+            prepare: @Sendable (Set<String>) throws -> TaskDatasetImportPlan,
+            makeQueueItem: @Sendable (String, SyncQueueItem.Operation, GSDModel.Task?, [SyncQueueItem]) throws -> SyncQueueItem
+        ) async throws -> ImportResult {
+            try await base.importDataset(replacing: replacing, stores: stores, prepare: prepare, makeQueueItem: makeQueueItem)
+        }
+        func eraseDataset(stores: TaskDatasetStores) async throws {
+            try await base.eraseDataset(stores: stores)
         }
         func observeAll() -> AsyncThrowingStream<[GSDModel.Task], Error> { base.observeAll() }
     }
@@ -283,11 +339,12 @@ enum NotificationScopeAcceptance {
         try await f.seed("first", title: "A admitted action")
         try await f.seed(title: "A original")
         f.attach()
-        // Fetch one is ReminderActionHandler; fetch two is inside the real toggleComplete.
-        await f.repository.control.hold("first", at: 2)
+        // Pause the admitted Store operation before its entire original GRDB transaction.
+        // The handler's canonical fetch already ran; no database transaction is held open.
+        await f.repository.control.holdMutation("first")
         let first = Completion()
         deliver(taskID: "first", scope: origin, completion: first)
-        try await wait("the real TaskStore internal fetch") { await f.repository.control.isHeld }
+        try await wait("the real TaskStore atomic mutation boundary") { await f.repository.control.isHeld }
         let queued = Completion()
         deliver(scope: origin, completion: queued)
         f.identity.scope = nil

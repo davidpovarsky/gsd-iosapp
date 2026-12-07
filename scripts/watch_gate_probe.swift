@@ -29,16 +29,15 @@ final class WCSession: @unchecked Sendable {
     var applicationState = State.active
 }
 
-actor ReadSuspension {
-    private var reads = 0
+actor MutationSuspension {
+    private var entered = false
     private var blocked = false
     private var continuation: CheckedContinuation<Void, Never>?
-    func beforeRead() async {
-        reads += 1
-        if reads == 2 {
-            blocked = true
-            await withCheckedContinuation { continuation = $0 }
-        }
+    func beforeMutation() async {
+        guard !entered else { return }
+        entered = true
+        blocked = true
+        await withCheckedContinuation { continuation = $0 }
     }
     func isBlocked() -> Bool { blocked }
     func release() {
@@ -48,18 +47,17 @@ actor ReadSuspension {
     }
 }
 
-/// Only the second read is delayed. Every read and mutation still executes against actual GRDB.
+/// Delay the first complete mutation before entering GRDB. No database transaction is held open.
 final class SuspendedRepository: TaskRepository, Sendable {
     let base: GRDBTaskRepository
-    let suspension: ReadSuspension
-    init(base: GRDBTaskRepository, suspension: ReadSuspension) {
+    let suspension: MutationSuspension
+    init(base: GRDBTaskRepository, suspension: MutationSuspension) {
         self.base = base; self.suspension = suspension
     }
     func upsert(_ task: GSDModel.Task) async throws { try await base.upsert(task) }
     func fetchAll() async throws -> [GSDModel.Task] { try await base.fetchAll() }
     func fetch(id: String) async throws -> GSDModel.Task? {
-        await suspension.beforeRead()
-        return try await base.fetch(id: id)
+        try await base.fetch(id: id)
     }
     func setNotifyBeforeIfNull(id: String, value: Int) async throws {
         try await base.setNotifyBeforeIfNull(id: id, value: value)
@@ -73,6 +71,49 @@ final class SuspendedRepository: TaskRepository, Sendable {
     func replaceAll(_ tasks: [GSDModel.Task], queueing items: [SyncQueueItem],
                     deletingLeftOut makeDelete: @Sendable (String) -> SyncQueueItem) async throws {
         try await base.replaceAll(tasks, queueing: items, deletingLeftOut: makeDelete)
+    }
+    // Forward each complete original transaction; never reconstruct it from separate writes.
+    func mutateTaskAndEnqueue(
+        id: String, includingTaskGraph: Bool, queue: any SyncQueueRepository,
+        transform: @Sendable (GSDModel.Task, [GSDModel.Task]) throws -> GSDModel.Task?,
+        makeQueueItem: @Sendable (GSDModel.Task, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> (task: GSDModel.Task, enqueued: Bool)? {
+        await suspension.beforeMutation()
+        return try await base.mutateTaskAndEnqueue(
+            id: id, includingTaskGraph: includingTaskGraph, queue: queue,
+            transform: transform, makeQueueItem: makeQueueItem)
+    }
+    func mutateTaskAndInsertSuccessor(
+        id: String, queue: any SyncQueueRepository,
+        transform: @Sendable (GSDModel.Task) throws -> (task: GSDModel.Task, successor: GSDModel.Task?),
+        makeQueueItem: @Sendable (GSDModel.Task, SyncQueueItem.Operation, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> (task: GSDModel.Task, enqueued: Bool, successor: GSDModel.Task?, successorEnqueued: Bool)? {
+        await suspension.beforeMutation()
+        return try await base.mutateTaskAndInsertSuccessor(
+            id: id, queue: queue, transform: transform, makeQueueItem: makeQueueItem)
+    }
+    func mutateTaskWithReceipt(
+        id: String, includingTaskGraph: Bool, queue: any SyncQueueRepository,
+        transform: @Sendable (GSDModel.Task, [GSDModel.Task]) throws -> TaskMutationPlan?,
+        isMeaningfulChange: @Sendable (GSDModel.Task, GSDModel.Task) -> Bool,
+        makeQueueItem: @Sendable (GSDModel.Task, SyncQueueItem.Operation, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> TaskMutationCommit? {
+        try await base.mutateTaskWithReceipt(
+            id: id, includingTaskGraph: includingTaskGraph, queue: queue,
+            transform: transform, isMeaningfulChange: isMeaningfulChange, makeQueueItem: makeQueueItem)
+    }
+    func readDataset(stores: TaskDatasetStores, isCurrent: @Sendable () -> Bool) async throws -> TaskDatasetSnapshot {
+        try await base.readDataset(stores: stores, isCurrent: isCurrent)
+    }
+    func importDataset(
+        replacing: Bool, stores: TaskDatasetStores,
+        prepare: @Sendable (Set<String>) throws -> TaskDatasetImportPlan,
+        makeQueueItem: @Sendable (String, SyncQueueItem.Operation, GSDModel.Task?, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> ImportResult {
+        try await base.importDataset(replacing: replacing, stores: stores, prepare: prepare, makeQueueItem: makeQueueItem)
+    }
+    func eraseDataset(stores: TaskDatasetStores) async throws {
+        try await base.eraseDataset(stores: stores)
     }
     func observeAll() -> AsyncThrowingStream<[GSDModel.Task], Error> { base.observeAll() }
 }
@@ -97,7 +138,7 @@ final class SuspendedRepository: TaskRepository, Sendable {
     let defaults: UserDefaults
     let suite = "GSDWatchGate-" + UUID().uuidString
 
-    init(directory: URL, suspension: ReadSuspension? = nil) throws {
+    init(directory: URL, suspension: MutationSuspension? = nil) throws {
         database = try AppDatabase.inMemory()
         tasks = GRDBTaskRepository(database)
         queue = GRDBSyncQueueRepository(database)
@@ -271,7 +312,7 @@ final class SuspendedRepository: TaskRepository, Sendable {
     }
 
     @MainActor static func actualWriteChecks(root: URL) async throws {
-        let suspension = ReadSuspension()
+        let suspension = MutationSuspension()
         let rig = try StoreRig(directory: root.appendingPathComponent("actual-internal-write"), suspension: suspension)
         defer { rig.close() }
         let original = task("actual-internal-fetch-task")

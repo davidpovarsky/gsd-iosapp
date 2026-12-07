@@ -72,7 +72,7 @@ let package = Package(
         "platformDoubles": ["WatchConnectivity", "UIKit applicationState"],
         "realImplementations": ["TaskStore", "GRDBTaskRepository", "GRDBSyncQueueRepository",
                                 "BackgroundDatabaseWindow", "WatchSessionCoordinator", "WatchMutationGate"],
-        "suspendedRead": "TaskRepository decorator delays only read2; all reads/writes execute real GRDB",
+        "suspendedOperation": "TaskRepository decorator delays entry into the first whole completion transaction; all reads/writes execute real GRDB and no DB transaction is held open",
         "scopedCoordinatorWired": scoped,
         "database": "AppDatabase.inMemory; isolated suite and feedback defaults; no live credentials or network",
         "expectedGRDBRevision": grdb["state"]["revision"],

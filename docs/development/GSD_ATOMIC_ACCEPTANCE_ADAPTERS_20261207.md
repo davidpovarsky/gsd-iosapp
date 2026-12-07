@@ -1,0 +1,44 @@
+# Original atomic repository acceptance adapters
+
+Task: https://app.asana.com/0/0/1221246507449042
+Owner: root conv-c301f03200624144b2dfbfffdd80bc58.
+Base: 8fd762be928dbf6cc565b15c0de23395c9bb2d1a.
+Branch: fix/gsd-atomic-acceptance-adapters-c301f032-20261207.
+
+## Actual baseline
+
+The three standalone acceptance decorators still matched their November 29 versions. They inherited the deliberately refusing defaults for original atomic mutation and dataset operations. The production application constructs the real GRDB repository directly; this is an acceptance-adapter gap, not evidence of the same failure in that constructor.
+
+The unchanged current source ran on Mac1, macOS27 / Xcode27 / Swift6.4, from17:08:33 to17:10:59 UTC on December7. Sentinel job_80ac38286384 exited1. Exact original GRDB92a554cd0d5e8d67cb18993c6054e73fe42c066c was clean and all source inputs stayed unchanged.
+
+| Original program | Actual baseline result |
+| --- | --- |
+| Notification scope | All9 cases executed:5PASS/4FAIL. Matching Complete did not persist; the obsolete second fetch was never reached; two dataset cases threw unsupportedRepository. |
+| App Intent scope | First case passed; valid completion then threw unsupportedRepository and program exited2 before completing the other7 case results. |
+| Watch mutation gate | Five passed, the internal Store drain assertion failed, then unsupportedRepository ended execution before the remaining2 case results. |
+
+Uncompleted cases are neither assertion failures nor passes/skips. Raw stdout/stderr, input manifests and receipts remain under /Users/m1/builds/gsd-lorvex-root-evidence-c301f032/atomic-acceptance-adapters/baseline-8fd762be-r2. Adjacent baseline JSON binds their exact hashes and events. It is a historical baseline receipt; later candidate results require a separate exact-source receipt.
+
+The preceding job_768977f499ef exited64 before compilation, with zero cases: the installed mac-storage build command always invokes xcodebuild despite argparse naming its remainder command. That routing failure is retained in baseline-8fd762be-r1. R2 used a job-local SwiftPM adapter through the same original managed plan, workspace flock, lease registry, disk admission, audit and dependency-keyed cache. No shared supervisor source, permission or policy changed. Supervisor SHA256612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9.
+
+## Candidate source
+
+All6 current atomic/dataset requirements delegate as complete calls to the same real GRDB base: single-row mutation, completion/successor, receipt-bearing mutation, dataset read/import/erase. Original closures, queue identity, results and errors pass through. No fetch/upsert/outbox reconstruction or GSDKit/application source edits.
+
+The actual TaskStore completion calls mutateTaskAndInsertSuccessor. Completion drain fixtures now suspend at that method's entry after real handler/intent and Store admission but before acquiring GRDB or the Store write-admission lock. No transaction is held while waiting. App Intent account-switch checks retain their original post-read barrier; create retains the original upsert barrier. Notification open/read-error barriers are unchanged. Reset delegates the real eraseDataset transaction.
+
+All9 notification,8 App Intent and8 Watch identities and original wait budgets remain. The only assertion spelling change is internalRead to internalMutation at the relocated completion hold. Closed admission, no premature erase, account/dataset refusal, exactly-once notification completion and no late task/outbox write remain asserted. Existing tolerated operation errors in the original probes were not introduced by this patch.
+
+Watch capture-replay composes declarations from the Watch gate prefix but constructs StoreRig with default nil suspension, selecting original GRDB directly. Its replay persistence path/assertions are unchanged; no new replay run is claimed.
+
+## Notification runner
+
+scripts/check_notification_scopes.py implements the existing documented9-case native contract. It compiles the complete exact fixture in two targets: explicitly flagged foreground UIApplication surface and original executable. Production Inbox/WatchMutationGate copies are byte-identical, GSDKit/resolved dependency original. This documented platform surface does not replace persistence, handlers or admission logic.
+
+The runner enforces the exact ordered9 identities, all successful assertions, clean locked GRDB and unchanged source. It clears inherited case selection, sets only the documented fixture-admission flag, keeps raw timeout output and refuses evidence overwrite.
+
+## Acceptance status at candidate publication
+
+Candidate native25 gate NOT_RUN. Independent read-only review of the five modified original files found no blocking issue. Source review and baseline execution are not candidate acceptance. The new runner already correctly reported all9 original baseline outcomes; its independent review and candidate receipt are recorded separately.
+
+Next: coordinated sequential9+8+8 using --jobs1 in the owned original SwiftPM cache; preserve first attempt and source/dependency receipts. Only terminal25 passes qualify this scoped task. Physical notification delivery, Siri/Shortcuts system host, physical WatchConnectivity and broad app/QL11 acceptance remain separate.

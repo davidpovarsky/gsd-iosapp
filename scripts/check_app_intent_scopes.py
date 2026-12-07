@@ -91,7 +91,7 @@ let package = Package(
         "realImplementations": ["AppIntents framework", "GSDTaskQuery", "CreateTaskIntent", "CompleteTaskIntent",
                                 "TaskStore", "GRDBTaskRepository", "GRDBSyncQueueRepository",
                                 "BackgroundDatabaseWindow", "WatchMutationGate"],
-        "suspendedOperations": "TaskRepository decorator holds actual read results/internal upsert; all persistence is actual GRDB",
+        "suspendedOperations": "TaskRepository decorator holds actual read results, create upsert or entry into whole completion transaction; all persistence is actual GRDB and no DB transaction is held open",
         "scopedIntentsAvailable": scoped,
         "database": "AppDatabase.inMemory; isolated suite and feedback defaults; no live credentials or network",
         "expectedGRDBRevision": grdb["state"]["revision"],

@@ -13,7 +13,7 @@ import GSDSnapshot
     var applicationState = State.active
 }
 actor IntentSuspension {
-    enum Operation: Sendable, Equatable { case fetchAll, fetch, upsert }
+    enum Operation: Sendable, Equatable { case fetchAll, fetch, upsert, atomicMutation }
     private var operation: Operation?
     private var remaining = 0
     private var blocked = false
@@ -61,6 +61,49 @@ final class IntentRepository: TaskRepository, Sendable {
     func replaceAll(_ tasks: [GSDModel.Task], queueing items: [SyncQueueItem],
                     deletingLeftOut makeDelete: @Sendable (String) -> SyncQueueItem) async throws {
         try await base.replaceAll(tasks, queueing: items, deletingLeftOut: makeDelete)
+    }
+    // Forward each complete original transaction; never reconstruct it from separate writes.
+    func mutateTaskAndEnqueue(
+        id: String, includingTaskGraph: Bool, queue: any SyncQueueRepository,
+        transform: @Sendable (GSDModel.Task, [GSDModel.Task]) throws -> GSDModel.Task?,
+        makeQueueItem: @Sendable (GSDModel.Task, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> (task: GSDModel.Task, enqueued: Bool)? {
+        await suspension.reach(.atomicMutation)
+        return try await base.mutateTaskAndEnqueue(
+            id: id, includingTaskGraph: includingTaskGraph, queue: queue,
+            transform: transform, makeQueueItem: makeQueueItem)
+    }
+    func mutateTaskAndInsertSuccessor(
+        id: String, queue: any SyncQueueRepository,
+        transform: @Sendable (GSDModel.Task) throws -> (task: GSDModel.Task, successor: GSDModel.Task?),
+        makeQueueItem: @Sendable (GSDModel.Task, SyncQueueItem.Operation, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> (task: GSDModel.Task, enqueued: Bool, successor: GSDModel.Task?, successorEnqueued: Bool)? {
+        await suspension.reach(.atomicMutation)
+        return try await base.mutateTaskAndInsertSuccessor(
+            id: id, queue: queue, transform: transform, makeQueueItem: makeQueueItem)
+    }
+    func mutateTaskWithReceipt(
+        id: String, includingTaskGraph: Bool, queue: any SyncQueueRepository,
+        transform: @Sendable (GSDModel.Task, [GSDModel.Task]) throws -> TaskMutationPlan?,
+        isMeaningfulChange: @Sendable (GSDModel.Task, GSDModel.Task) -> Bool,
+        makeQueueItem: @Sendable (GSDModel.Task, SyncQueueItem.Operation, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> TaskMutationCommit? {
+        try await base.mutateTaskWithReceipt(
+            id: id, includingTaskGraph: includingTaskGraph, queue: queue,
+            transform: transform, isMeaningfulChange: isMeaningfulChange, makeQueueItem: makeQueueItem)
+    }
+    func readDataset(stores: TaskDatasetStores, isCurrent: @Sendable () -> Bool) async throws -> TaskDatasetSnapshot {
+        try await base.readDataset(stores: stores, isCurrent: isCurrent)
+    }
+    func importDataset(
+        replacing: Bool, stores: TaskDatasetStores,
+        prepare: @Sendable (Set<String>) throws -> TaskDatasetImportPlan,
+        makeQueueItem: @Sendable (String, SyncQueueItem.Operation, GSDModel.Task?, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> ImportResult {
+        try await base.importDataset(replacing: replacing, stores: stores, prepare: prepare, makeQueueItem: makeQueueItem)
+    }
+    func eraseDataset(stores: TaskDatasetStores) async throws {
+        try await base.eraseDataset(stores: stores)
     }
     func observeAll() -> AsyncThrowingStream<[GSDModel.Task], Error> { base.observeAll() }
 }
@@ -239,9 +282,10 @@ final class IntentRepository: TaskRepository, Sendable {
         let original = row("Completion before reset")
         try await completion.rows.upsert(original)
         let selected = try await select(original.title)
-        await completion.suspension.arm(.fetch, hit: 2)
+        // The admitted Store operation pauses before its whole GRDB transaction; no DB write is held.
+        await completion.suspension.arm(.atomicMutation)
         let operation = _Concurrency.Task { try await complete(selected) }
-        let internalRead = await waitFor { await completion.suspension.isBlocked() }
+        let internalMutation = await waitFor { await completion.suspension.isBlocked() }
         var erased = false
         let reset = _Concurrency.Task {
             try await completion.gate.replacingDataset {
@@ -255,7 +299,7 @@ final class IntentRepository: TaskRepository, Sendable {
         _ = try? await operation.value
         try await reset.value
         let completionRows = try await completion.rows.fetchAll(), completionQueue = try await completion.queue.all()
-        check("completion_internal_write_drains_before_reset", internalRead && waited && erased
+        check("completion_internal_write_drains_before_reset", internalMutation && waited && erased
               && completionRows.isEmpty && completionQueue.isEmpty && !completion.gate.isPaused)
 
         let capture = try IntentRig(directory: root.appendingPathComponent("create-internal"))
