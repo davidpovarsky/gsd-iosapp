@@ -734,9 +734,9 @@ final class GSDCloudReleaseUITests: XCTestCase {
                     XCTAssertTrue(plus.waitForExistence(timeout: 5) && plus.isHittable)
                     plus.tap()
                     XCTAssertTrue(panel.waitForExistence(timeout: 5))
+                    XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5),
+                                  "The original panel-opening action must leave the editor unfocused.")
                 }
-                XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5),
-                              "The original panel-opening action must leave the editor unfocused.")
                 let matches = app.buttons.matching(identifier: "gsd.assistant.model")
                 XCTAssertEqual(matches.count, 1, "Only the original Model control may satisfy this gate.")
                 let model = matches.element(boundBy: 0)
@@ -772,6 +772,7 @@ final class GSDCloudReleaseUITests: XCTestCase {
         }
     }
 
+    @MainActor
     func testOriginalHanlinLauncherModesAndDraftHandoff() throws {
         continueAfterFailure = false
         for (style, identifier) in [
