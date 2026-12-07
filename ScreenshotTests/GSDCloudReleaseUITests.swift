@@ -696,6 +696,82 @@ final class GSDCloudReleaseUITests: XCTestCase {
     }
 
     @MainActor
+    /// Fresh-provider setup can open automatically. This gate closes it first
+    /// and then requires the original bottom Model button itself to open settings.
+    func testOriginalModelControlOpensSettingsManuallyAcrossLauncherStyles() throws {
+        continueAfterFailure = false
+        for (style, launcherID) in [
+            ("toolbarCapsule", "hanlin-launcher-toolbar"),
+            ("floatingCapsule", "hanlin-launcher-floating"),
+            ("quickComposer", "hanlin-launcher-quick")
+        ] {
+            let app = application(demo: true)
+            app.launchArguments += ["--gsd-native-hanlin-fixture", "-gsd.hanlin.launcherStyle", style]
+            app.launch()
+            defer { app.terminate() }
+            let launcher = app.buttons[launcherID].firstMatch
+            XCTAssertTrue(launcher.waitForExistence(timeout: 20) && launcher.isHittable)
+            launcher.tap()
+            if style == "quickComposer" {
+                let ask = app.buttons[label("Ask Hanlin", "שאל את Hanlin")].firstMatch
+                XCTAssertTrue(ask.waitForExistence(timeout: 5) && ask.isHittable)
+                ask.tap()
+            }
+            let settings = app.navigationBars[label("Hanlin model settings", "הגדרות המודל של Hanlin")]
+            if settings.waitForExistence(timeout: 5) {
+                settings.buttons[label("Cancel", "ביטול")].tap()
+            }
+            XCTAssertTrue(settings.waitForNonExistence(timeout: 5),
+                          "Automatic provider setup must be closed before testing manual input.")
+            let draft = app.descendants(matching: .any).matching(identifier: "gsd.assistant.prompt").firstMatch
+            XCTAssertTrue(draft.waitForExistence(timeout: 10))
+            let panel = app.descendants(matching: .any).matching(identifier: "morphing-action-panel").firstMatch
+            XCTAssertFalse(panel.exists, "The first manual opening must start with the original action panel closed.")
+
+            for expanded in [false, true] {
+                if expanded {
+                    let plus = app.buttons["hanlin-composer-general-menu"].firstMatch
+                    XCTAssertTrue(plus.waitForExistence(timeout: 5) && plus.isHittable)
+                    plus.tap()
+                    XCTAssertTrue(panel.waitForExistence(timeout: 5))
+                }
+                XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5),
+                              "The original panel-opening action must leave the editor unfocused.")
+                let matches = app.buttons.matching(identifier: "gsd.assistant.model")
+                XCTAssertEqual(matches.count, 1, "Only the original Model control may satisfy this gate.")
+                let model = matches.element(boundBy: 0)
+                XCTAssertTrue(model.waitForExistence(timeout: 5) && model.isEnabled && model.isHittable)
+                XCTAssertGreaterThanOrEqual(model.frame.width, 44)
+                XCTAssertGreaterThanOrEqual(model.frame.height, 44)
+                XCTAssertTrue(app.frame.contains(model.frame))
+                let state = expanded ? "expanded" : "collapsed"
+                let observation: [String: Any] = [
+                    "style": style, "panelState": state, "modelFrame": captureFrame(model.frame),
+                    "windowFrame": captureFrame(app.frame), "keyboardVisibleBeforeTap": app.keyboards.firstMatch.exists,
+                    "modelControlCount": matches.count, "settingsAbsentBeforeTap": !settings.exists
+                ]
+                let data = try JSONSerialization.data(withJSONObject: observation, options: [.sortedKeys])
+                let attachment = XCTAttachment(data: data, uniformTypeIdentifier: "public.json")
+                attachment.name = "original-model-target-" + style + "-" + state
+                attachment.lifetime = .keepAlways
+                add(attachment)
+                try capture(app, "manual-model-before-" + style + "-" + state)
+                XCTAssertFalse(settings.exists)
+                model.tap()
+                XCTAssertTrue(settings.waitForExistence(timeout: 5),
+                              "The real Model button must open the original settings; focusing the editor cannot pass.")
+                try capture(app, "manual-model-settings-" + style + "-" + state)
+                settings.buttons[label("Cancel", "ביטול")].tap()
+                XCTAssertTrue(settings.waitForNonExistence(timeout: 5))
+                XCTAssertTrue(draft.waitForExistence(timeout: 5))
+            }
+            let close = app.buttons["hanlin-presentation-close"]
+            XCTAssertTrue(close.waitForExistence(timeout: 5) && close.isHittable)
+            close.tap()
+            XCTAssertTrue(draft.waitForNonExistence(timeout: 5))
+        }
+    }
+
     func testOriginalHanlinLauncherModesAndDraftHandoff() throws {
         continueAfterFailure = false
         for (style, identifier) in [
