@@ -148,3 +148,12 @@ Managed job job_881440f1a2ee ended exit65: original main Workspace test passed24
 All three Matrix modes had real card frame[346,503.5,397,116.5] and decoded genuine display-center tap(544.5,561.75). Floating and quick opened real editors and passed final-card/full-viewport assertions; toolbar stayed on Matrix. No acceptance claim, assertion relaxation or generic touch-routing diagnosis. LogSHA25673cf0fa8e03eba84e5d25dd585932246f4d6478f6360ed356e68be8ab41e34b5; receiptSHA25636af06a39ec1e44b1fc8dfc83b53de88b1c603aebf3509f299c89b8d77d6e1c3.
 
 A temporary opt-in DEBUG-only native window hitTest trace samples that proven center and records only native classes, geometry, scroll insets and presentation ownership. It changes no input handler/layout, injects no actions, and does not alter any assertion/deadline. Compare zero outer safe-area padding and removal of the f970 inner content-margin reset as independent source differences. Remove the diagnostic before final acceptance.
+
+
+### Temporary native ownership trace — no production correction inferred
+
+Diagnostic914f0f550012b95a3214d91165eed7ea3b99d4d8 signed build passed (job_424ee67d6722). The first trace runner job_8a4ab55a897e stopped before XCTest because get_app_container cannot query a Shutdown simulator; no test ran. Ownership-checked boot then job_8fda4d9c8bb0 passed the unchanged strict three-mode Matrix test144.145s,0skip. LogSHA256ef19ffb38e11599ef62c7eb45d5fc9ac9de80686536bddd18366ac48b5302ed0.
+
+All modes injected the same real center(544.5,561.75). Immediately before each tap, native hitTest reached PlatformGroupContainer then the bounded HostingScrollView; adjustedContentInset[0,0,0,0], identical geometry, no drag/deceleration and no presented controller. After each event the original editor presentation began. Native trace files were matched to the exact three XCTest event PIDs and copied with hash readback; the original collection attempt used the old app-data container and its empty receipt is retained beside the recovery receipt.
+
+This diagnostic pass does not explain away the original73 toolbar failure. The read-only probe may affect timing, and the two source changes remain independent. Remove all trace code and the test launch flag, restore App/GSDHanlinRootHost.swift and GSDCloudReleaseUITests.swift byte-for-byte from73, then perform a bounded uninstrumented reproducibility gate. All original assertions remain unchanged; no tap retry, alternate handler, delay or layout workaround is introduced.

@@ -810,9 +810,6 @@ final class GSDCloudReleaseUITests: XCTestCase {
         ] {
             let app = application(demo: true)
             app.launchArguments += ["-gsd.hanlin.launcherStyle", style]
-            if ProcessInfo.processInfo.environment["GSD_NATIVE_HIT_TRACE"] == "1" {
-                app.launchArguments.append("--gsd-native-hit-trace")
-            }
             app.launch()
             defer { app.terminate() }
             try navigate(app, label("Matrix", "מטריצה"))
