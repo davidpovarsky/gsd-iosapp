@@ -936,3 +936,12 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - [ ] Expose planned_at and clear_planned through the original MCP and native Hanlin surfaces.
 - [ ] Preserve omission, explicit clear, independent deadline, rich content, task identity, receipts and authorization.
 - [ ] Verify the original gateway with real private PocketBase; verify native TaskStore on Apple.
+
+
+## GSD native scroll clearance — c301f032, 2026-12-07
+- [x] Preserve exact 57fb652 fresh English failure and both Hebrew provider successes.
+- [x] Add measured original launcher scroll-content clearance; toolbar uses native nil margins.
+- [x] Retain exact recurring label/no-overlap/action and add final-row reachability for all original launcher modes.
+- [ ] Signed build and fresh affected iPhone/iPad English/Hebrew native gates on the new candidate.
+- [ ] Existing official browser Continue/cancel/retry/relaunch supplemental acceptance.
+- [ ] Archive closed results with verified readback/restore and hand exact-source receipts to root integration owner.

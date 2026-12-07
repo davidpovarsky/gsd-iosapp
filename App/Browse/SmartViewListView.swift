@@ -110,6 +110,7 @@ struct SmartViewListView: View {
                 }
             }
         }
+        .accessibilityIdentifier("browse-list")
     }
 
     /// Custom views not already shown in the Pinned section.
