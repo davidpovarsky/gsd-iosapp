@@ -70,6 +70,28 @@ final class GSDCloudReleaseUITests: XCTestCase {
         // SwiftUI propagates a row identifier to its decorative children. Resolve
         // the owning native Cell; the first matching descendant can be an Image.
         let rows = app.cells.containing(.any, identifier: identifier)
+        if !rows.firstMatch.exists || !rows.firstMatch.isHittable {
+            // The original 13-inch profile exposed Library at launch. On an
+            // 11-inch window its native Sidebar List must actually be scrolled.
+            // NavigationSplitView's first CollectionView is that original List.
+            let sidebar = app.collectionViews.firstMatch
+            try requireAcceptance(sidebar.waitForExistence(timeout: 15),
+                                  "Native sidebar collection is unavailable")
+            let startsAboveLibrary = identifier == "gsd.sidebar.matrix"
+                || identifier == "gsd.sidebar.dashboard"
+            for _ in 0..<4 {
+                let row = rows.firstMatch
+                if row.exists && row.isHittable { break }
+                if row.exists {
+                    if row.frame.minY < sidebar.frame.minY { sidebar.swipeDown() }
+                    else { sidebar.swipeUp() }
+                } else if startsAboveLibrary {
+                    sidebar.swipeDown()
+                } else {
+                    sidebar.swipeUp()
+                }
+            }
+        }
         try requireAcceptance(rows.firstMatch.waitForExistence(timeout: 15),
                               "Missing sidebar row: \(title)")
         try requireAcceptance(rows.count == 1, "Ambiguous sidebar row: \(title)")
@@ -311,21 +333,27 @@ final class GSDCloudReleaseUITests: XCTestCase {
         XCTAssertTrue(card.waitForExistence(timeout: 20), "Seeded Matrix content missing")
         XCTAssertTrue(app.textFields["capture-field"].exists)
         let matrixItem = try navigation(app, matrix)
+        let matrixFrame = matrixItem.frame
         let settingsItem = try navigation(app, settings)
         XCTAssertTrue(settingsItem.exists)
         try capture(app, "01-matrix-diagnostic-before-assertion")
         if app.tabBars.firstMatch.exists {
             if hebrew {
-                XCTAssertGreaterThan(matrixItem.frame.midX, settingsItem.frame.midX, "Hebrew tab order must mirror")
+                XCTAssertGreaterThan(matrixFrame.midX, settingsItem.frame.midX, "Hebrew tab order must mirror")
             } else {
-                XCTAssertLessThan(matrixItem.frame.midX, settingsItem.frame.midX, "English tab order must remain LTR")
+                XCTAssertLessThan(matrixFrame.midX, settingsItem.frame.midX, "English tab order must remain LTR")
             }
         } else {
             if hebrew {
-                XCTAssertGreaterThan(matrixItem.frame.midX, app.frame.midX, "Hebrew sidebar must be at the right")
+                XCTAssertGreaterThan(matrixFrame.midX, app.frame.midX, "Hebrew sidebar must be at the right")
             } else {
-                XCTAssertLessThan(matrixItem.frame.midX, app.frame.midX, "English sidebar must be at the left")
+                XCTAssertLessThan(matrixFrame.midX, app.frame.midX, "English sidebar must be at the left")
             }
+        }
+        if !app.tabBars.firstMatch.exists {
+            // Inspect Settings without changing the selected detail, then restore
+            // the same visible Matrix sidebar before the original element audit.
+            _ = try navigation(app, matrix)
         }
         try capture(app, "01-matrix")
         try app.performAccessibilityAudit(for: [.sufficientElementDescription])
