@@ -80,7 +80,15 @@ private struct MatrixGridContent: View {
                                             undo: undo,
                                             onCompleted: onCompleted,
                                             onError: { actionFailure = TaskActionFailure($0) }),
-                                        onEdit: { palette.editor = .edit($0) })
+                                        onEdit: {
+                                            #if DEBUG
+                                            GSDMatrixEventTrace.record("grid.palette.before", taskID: $0.id)
+                                            #endif
+                                            palette.editor = .edit($0)
+                                            #if DEBUG
+                                            GSDMatrixEventTrace.record("grid.palette.after", taskID: palette.editor?.id ?? "<nil>")
+                                            #endif
+                                        })
                             .padding(.horizontal, Self.gridInset)
                             .padding(.top, Self.gridInset)
                         LazyVGrid(columns: columns, spacing: Self.gridSpacing) {
@@ -98,7 +106,15 @@ private struct MatrixGridContent: View {
                                     layout: matrixLayout,
                                     contentWidth: $quadrantContentWidth,
                                     pinnedHeight: pinnedHeight,
-                                    onEdit: { palette.editor = .edit($0) },
+                                    onEdit: {
+                                            #if DEBUG
+                                            GSDMatrixEventTrace.record("grid.palette.before", taskID: $0.id)
+                                            #endif
+                                            palette.editor = .edit($0)
+                                            #if DEBUG
+                                            GSDMatrixEventTrace.record("grid.palette.after", taskID: palette.editor?.id ?? "<nil>")
+                                            #endif
+                                        },
                                     onAdd: { palette.editor = .new(q, prefill: nil) }
                                 )
                                 .id(q)
@@ -109,7 +125,12 @@ private struct MatrixGridContent: View {
                     .swipeActionsContainerIfAvailable()
                     .refreshable { await sync.syncNow() }
                     .onChange(of: palette.focusedQuadrant) { _, _ in consumeQuadrantFocus(proxy) }
-                    .onAppear { consumeQuadrantFocus(proxy) }
+                    .onAppear {
+                        #if DEBUG
+                        GSDMatrixEventTrace.record("matrix.onAppear", taskID: "<matrix>")
+                        #endif
+                        consumeQuadrantFocus(proxy)
+                    }
                 }
             }
             .overlay {

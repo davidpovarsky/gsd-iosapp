@@ -226,7 +226,12 @@ struct TaskEditorView: View {
                 }
             }
             .editorBarNeverMinimizes()
-            .onAppear { if baseline == nil { baseline = currentDraft } }
+            .onAppear {
+                #if DEBUG
+                GSDMatrixEventTrace.record("editor.onAppear", taskID: original?.id ?? "<new>")
+                #endif
+                if baseline == nil { baseline = currentDraft }
+            }
             // A swipe-down would drop the draft with no prompt (SwiftUI has no hook for the
             // attempt), so while there are edits the sheet closes only through Cancel or Save.
             .interactiveDismissDisabled(isSaving || richController.isCommitting || hasUnsavedChanges)

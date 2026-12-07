@@ -1,6 +1,9 @@
 import SwiftUI
 import GSDModel
 import GSDStore
+#if DEBUG
+import OSLog
+#endif
 
 struct QuadrantCell: View {
     @Environment(TaskStore.self) private var store
@@ -170,7 +173,15 @@ struct QuadrantCell: View {
         }
         .background(Surface.surface)   // opaque, so the sliding card covers the revealed actions
         .contentShape(Rectangle())
-        .onTapGesture { onEdit(task) }
+        .onTapGesture {
+            #if DEBUG
+            GSDMatrixEventTrace.record("card.onTap.enter", taskID: task.id)
+            #endif
+            onEdit(task)
+            #if DEBUG
+            GSDMatrixEventTrace.record("card.onTap.return", taskID: task.id)
+            #endif
+        }
         .draggable(task.id)
         .contextMenu { TaskRowMenu(task: task, actions: actions, onEdit: onEdit) }
         .swipeActions(edge: .leading) {
@@ -266,3 +277,19 @@ extension MatrixLayout {
                            accessibilityTextSize: typeSize.isAccessibilitySize)
     }
 }
+
+#if DEBUG
+/// Temporary opt-in diagnostic. Logs existing callbacks without adding a view
+/// modifier, gesture recognizer, timer, layout change, or alternate action.
+enum GSDMatrixEventTrace {
+    private static let logger = Logger(subsystem: "com.itorah.gsd", category: "MatrixEventTrace")
+
+    static func record(_ stage: String, taskID: String) {
+        guard ProcessInfo.processInfo.arguments.contains("--gsd-matrix-event-trace") else { return }
+        let uptime = ProcessInfo.processInfo.systemUptime
+        let pid = ProcessInfo.processInfo.processIdentifier
+        let source = ProcessInfo.processInfo.environment["GSD_MATRIX_EVENT_TRACE_SOURCE"] ?? "<missing>"
+        logger.notice("stage=\(stage, privacy: .public) task=\(taskID, privacy: .public) uptime=\(uptime, privacy: .public) pid=\(pid, privacy: .public) enabled=1 source=\(source, privacy: .public)")
+    }
+}
+#endif

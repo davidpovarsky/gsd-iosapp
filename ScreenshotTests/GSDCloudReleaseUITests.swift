@@ -846,6 +846,11 @@ final class GSDCloudReleaseUITests: XCTestCase {
         ] {
             let app = application(demo: true)
             app.launchArguments += ["-gsd.hanlin.launcherStyle", style]
+            if ProcessInfo.processInfo.environment["GSD_MATRIX_EVENT_TRACE"] == "1" {
+                app.launchArguments.append("--gsd-matrix-event-trace")
+                app.launchEnvironment["GSD_MATRIX_EVENT_TRACE_SOURCE"] =
+                    ProcessInfo.processInfo.environment["GSD_MATRIX_EVENT_TRACE_SOURCE"] ?? "<missing>"
+            }
             app.launch()
             defer { app.terminate() }
             try navigate(app, label("Matrix", "מטריצה"))
