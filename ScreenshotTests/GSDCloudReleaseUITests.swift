@@ -778,6 +778,121 @@ final class GSDCloudReleaseUITests: XCTestCase {
         }
     }
 
+    /// A paired real-UI regression: compare the same card-center action with the
+    /// original floating overlay and toolbar placement. Every failed mode remains
+    /// an XCTest failure; continuing only lets the independent second mode report.
+    func testMatrixCardCenterOpensEditorWithOriginalLauncherStyles() throws {
+        continueAfterFailure = true
+        var observations: [[String: Any]] = []
+        defer {
+            if let data = try? JSONSerialization.data(withJSONObject: observations, options: [.sortedKeys]) {
+                let attachment = XCTAttachment(data: data, uniformTypeIdentifier: "public.json")
+                attachment.name = "matrix-card-launcher-style-observations"
+                attachment.lifetime = .keepAlways
+                add(attachment)
+            }
+        }
+        for (style, launcherID) in [
+            ("floatingCapsule", "hanlin-launcher-floating"),
+            ("toolbarCapsule", "hanlin-launcher-toolbar"),
+            ("quickComposer", "hanlin-launcher-quick")
+        ] {
+            let app = application(demo: true)
+            app.launchArguments += ["-gsd.hanlin.launcherStyle", style]
+            app.launch()
+            defer { app.terminate() }
+            try navigate(app, label("Matrix", "מטריצה"))
+            let card = app.buttons["task-card-demo-deck"].firstMatch
+            try requireAcceptance(card.waitForExistence(timeout: 15), "The real Matrix fixture card is absent")
+            if UIDevice.current.userInterfaceIdiom == .pad {
+                _ = try navigation(app, label("Settings", "הגדרות"))
+                _ = try navigation(app, label("Matrix", "מטריצה"))
+            }
+            try app.performAccessibilityAudit(for: [.sufficientElementDescription])
+            XCTAssertTrue(app.buttons[launcherID].firstMatch.waitForExistence(timeout: 5))
+            let frame = card.frame
+            let hittable = card.isHittable
+            try capture(app, "matrix-center-" + style + "-before")
+            XCTAssertTrue(hittable, "The actual card must be hittable before the ordinary tap")
+            card.tap()
+            let cancel = app.buttons["editor-cancel"]
+            let opened = cancel.waitForExistence(timeout: 8)
+            observations.append([
+                "style": style, "canonicalTaskID": "demo-deck",
+                "cardFrame": [frame.minX, frame.minY, frame.width, frame.height],
+                "cardHittableBeforeTap": hittable, "ordinaryCardTapOpenedEditor": opened
+            ])
+            try capture(app, "matrix-center-" + style + "-after")
+            XCTAssertTrue(opened, style + " must open the original editor from the actual task card")
+            if opened {
+                XCTAssertEqual(app.textFields["editor-title"].value as? String, "Finish the Q3 board deck")
+                cancel.tap()
+                XCTAssertTrue(cancel.waitForNonExistence(timeout: 8))
+                if UIDevice.current.userInterfaceIdiom == .pad {
+                    try verifyBottomMatrixCardReachable(app, launcherID: launcherID, style: style)
+                }
+            }
+        }
+    }
+
+    /// Scroll the actual outer matrix through its inter-column gap, leaving each
+    /// bounded quadrant's independent scroll position intact. The final card must
+    /// be fully visible, clear of the original launcher, and open its real editor.
+    private func verifyBottomMatrixCardReachable(_ app: XCUIApplication,
+                                                 launcherID: String, style: String) throws {
+        let identifier = "task-card-demo-downloads"
+        let card = app.buttons[identifier].firstMatch
+        try requireAcceptance(card.waitForExistence(timeout: 10),
+                              "The last canonical card in the bottom quadrant is absent")
+        let ancestors = app.scrollViews.containing(.button, identifier: identifier)
+            .allElementsBoundByIndex
+        guard let outer = ancestors.max(by: { $0.frame.height < $1.frame.height }) else {
+            try requireAcceptance(false, "The original matrix scroll container is absent")
+            return
+        }
+        let launcher = app.buttons[launcherID].firstMatch
+        for _ in 0..<4 {
+            let viewport = outer.frame.intersection(app.frame).insetBy(dx: 0, dy: 4)
+            if viewport.contains(card.frame) && card.isHittable
+                && !card.frame.intersects(launcher.frame) { break }
+            let columns = outer.scrollViews.allElementsBoundByIndex.map(\.frame)
+                .filter { $0.width > 0 && $0.width < outer.frame.width / 2 }
+            guard let left = columns.min(by: { $0.minX < $1.minX }),
+                  let right = columns.max(by: { $0.minX < $1.minX }),
+                  right.minX > left.maxX else {
+                try requireAcceptance(false, "Both original matrix columns are required for scrolling")
+                return
+            }
+            let x = (left.maxX + right.minX) / 2
+            let startY = viewport.maxY - 48
+            let endY = max(viewport.minY + 48, startY - 300)
+            let origin = outer.coordinate(withNormalizedOffset: .zero)
+            let start = origin.withOffset(CGVector(dx: x - outer.frame.minX,
+                                                   dy: startY - outer.frame.minY))
+            let end = origin.withOffset(CGVector(dx: x - outer.frame.minX,
+                                                 dy: endY - outer.frame.minY))
+            start.press(forDuration: 0.05, thenDragTo: end)
+        }
+        XCTAssertEqual(app.buttons.matching(identifier: identifier).count, 1)
+        XCTAssertTrue(outer.frame.intersection(app.frame).contains(card.frame),
+                      "The complete last card must be visible after native scrolling")
+        XCTAssertFalse(card.frame.intersects(launcher.frame),
+                       "The original launcher must not cover the final task card")
+        XCTAssertTrue(card.isHittable)
+        if style != "toolbarCapsule" {
+            XCTAssertGreaterThanOrEqual(outer.frame.maxY, launcher.frame.maxY,
+                "The original scroll viewport must extend behind the floating launcher")
+        }
+        try capture(app, "matrix-last-card-" + style)
+        card.tap()
+        let cancel = app.buttons["editor-cancel"]
+        try requireAcceptance(cancel.waitForExistence(timeout: 8),
+                              "The last Matrix card did not open its canonical editor")
+        XCTAssertEqual(app.textFields["editor-title"].value as? String, "Sort the downloads folder")
+        cancel.tap()
+        XCTAssertTrue(cancel.waitForNonExistence(timeout: 8))
+    }
+
     private func revealBrowseRow(_ row: XCUIElement, in list: XCUIElement,
                                  clearOf launcher: XCUIElement) {
         for _ in 0..<4 {

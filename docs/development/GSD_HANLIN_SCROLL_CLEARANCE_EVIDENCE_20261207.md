@@ -34,3 +34,39 @@ Review added a defensive direction choice to the bounded test-only scrolling hel
 The original 13-inch iPad receipt native-r5-ipad-en-base-r1 records iPad Pro 13-inch (M5), iOS27.0/24A434. The current 11-inch iPad has the same runtime but a shorter landscape viewport. On 0684c96, job_6ca2c9da0e5e passed the complete real-provider test (87.272 seconds), while navigation failed before the editor because the initial Sidebar Settings cell was below the viewport. Its original video and full hierarchy show the normal native Sidebar and Matrix, with Library after the nine Smart Views. This is not an inactive Hanlin panel or keyboard failure.
 
 The test navigation helper now performs bounded gestures in the actual native Sidebar CollectionView to reveal the same canonical Cell identifier, preserving uniqueness, existence, hittability and the real tap. Matrix geometry is captured before revealing Settings and the Matrix row is restored before the original accessibility audit. No product input changed; no assertion was removed or weakened. These additional smaller-window gestures are also used for the real cloud account path.
+
+
+## Matrix card-center investigation
+The b531186 EN iPad navigation rerun (job_0a295268d4c3) passed genuine Sidebar reveal/restore and the original element-description audit, then failed because an ordinary tap of task-card-demo-deck did not open the editor. The exact task remained active and the before/after video showed no modal overlay. The log SHA-256 is dd7649fb321325dfcfe0c17d0cd9476bcd1a5c839b449a552a235dcb21732c35.
+
+The recorded event targeted the app PID. Its portrait coordinates (272.25, 544.5) match the landscape-left transform of the card center (544.5, 561.75) in an 834-point-high window. This alone does not prove dispatch to the intended gesture handler.
+
+An additional paired regression now performs that same real card-center/editor assertion with original floatingCapsule and toolbarCapsule placements. Both modes retain strict assertions; collecting the second mode does not suppress any first-mode failure. No production implementation changed for this experiment. Its purpose is to separate host scroll-clearance geometry from other native presentation/touch effects before choosing a product fix.
+
+## Bounded matrix scroll-margin follow-up
+
+The paired actual card-center test on 422ef7d ran the same canonical demo-deck
+card at frame [346,503.5,397,116.5] on the same 11-inch iPad, using the same
+product binary. Floating mode failed the unchanged editor-open assertion; toolbar
+mode opened the genuine editor, asserted its exact title and dismissed it. The
+overall test remains failed (job job_3896d9dbac33, log SHA-256
+df6c2f124311cc18f0bd348c5e92763f0daee2282dc9ce0631a407b3ab655c6f).
+The raw result and both-mode observations are retained in
+.native-validation/matrix-card-placements-ipad-en-422ef7d.*.
+
+The candidate restores the native automatic bottom content margin on the bounded
+original QuadrantCell scroll view. The outer matrix and Browse retain the
+measured floating/quick launcher clearance. This is a scoped hypothesis under
+native validation, not a declared acceptance pass. No gesture, task engine,
+editor presentation, SDK component, or original failing assertion was replaced.
+
+The regression additionally covers quick-composer mode and the actual last
+demo-downloads card in the bottom quadrant. It scrolls through the measured
+gap between the original columns, then requires full card visibility, no launcher
+intersection, a viewport extending behind the floating launcher, and the real
+canonical editor/title/Cancel flow. Native results must be attached before this
+candidate can be accepted.
+
+API reference: Apple's contentMargins documentation states that a matching
+placement lower in the view hierarchy overrides a margin higher in that hierarchy:
+https://developer.apple.com/documentation/swiftui/view/contentmargins(_:_:for:)-1lt8b
