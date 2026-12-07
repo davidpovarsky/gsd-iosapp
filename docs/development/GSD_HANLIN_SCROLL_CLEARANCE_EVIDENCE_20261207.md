@@ -42,3 +42,31 @@ The b531186 EN iPad navigation rerun (job_0a295268d4c3) passed genuine Sidebar r
 The recorded event targeted the app PID. Its portrait coordinates (272.25, 544.5) match the landscape-left transform of the card center (544.5, 561.75) in an 834-point-high window. This alone does not prove dispatch to the intended gesture handler.
 
 An additional paired regression now performs that same real card-center/editor assertion with original floatingCapsule and toolbarCapsule placements. Both modes retain strict assertions; collecting the second mode does not suppress any first-mode failure. No production implementation changed for this experiment. Its purpose is to separate host scroll-clearance geometry from other native presentation/touch effects before choosing a product fix.
+
+## Bounded matrix scroll-margin follow-up
+
+The paired actual card-center test on 422ef7d ran the same canonical demo-deck
+card at frame [346,503.5,397,116.5] on the same 11-inch iPad, using the same
+product binary. Floating mode failed the unchanged editor-open assertion; toolbar
+mode opened the genuine editor, asserted its exact title and dismissed it. The
+overall test remains failed (job job_3896d9dbac33, log SHA-256
+df6c2f124311cc18f0bd348c5e92763f0daee2282dc9ce0631a407b3ab655c6f).
+The raw result and both-mode observations are retained in
+.native-validation/matrix-card-placements-ipad-en-422ef7d.*.
+
+The candidate restores the native automatic bottom content margin on the bounded
+original QuadrantCell scroll view. The outer matrix and Browse retain the
+measured floating/quick launcher clearance. This is a scoped hypothesis under
+native validation, not a declared acceptance pass. No gesture, task engine,
+editor presentation, SDK component, or original failing assertion was replaced.
+
+The regression additionally covers quick-composer mode and the actual last
+demo-downloads card in the bottom quadrant. It scrolls through the measured
+gap between the original columns, then requires full card visibility, no launcher
+intersection, a viewport extending behind the floating launcher, and the real
+canonical editor/title/Cancel flow. Native results must be attached before this
+candidate can be accepted.
+
+API reference: Apple's contentMargins documentation states that a matching
+placement lower in the view hierarchy overrides a margin higher in that hierarchy:
+https://developer.apple.com/documentation/swiftui/view/contentmargins(_:_:for:)-1lt8b

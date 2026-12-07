@@ -52,6 +52,10 @@ struct QuadrantCell: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 10) { rows }
                 }
+                // The outer matrix owns clearance for a floating launcher. A bounded
+                // quadrant must retain its own native content inset; inheriting the
+                // root margin can leave visible card centers outside its hit region.
+                .contentMargins(.bottom, nil, for: .scrollContent)
                 // Scrollable views bounce by default even when the content fits, and a bouncing
                 // cell would take the pull that the page's refresh needs. A short list stays put.
                 .scrollBounceBehavior(.basedOnSize)
