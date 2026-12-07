@@ -74,12 +74,28 @@ struct GSDHanlinRootHost<Content: View>: View {
             .onChange(of: panel.presentation.isPresented) { _, presented in
                 if !presented { panel.close() }
             }
+            .onAppear { traceFlowGeometry("root-appear") }
+            .onChange(of: launcherGlobalFrame) { _, _ in traceFlowGeometry("launcher-global") }
+            .onChange(of: style) { _, _ in traceFlowGeometry("launcher-style") }
+            .onChange(of: panel.presentation.showsLauncher) { _, _ in traceFlowGeometry("launcher-visible") }
             .onChange(of: session.currentUserID) { _, _ in
                 panel.pendingQuickPrompt = nil
                 panel.quickDraft = ""
                 panel.cancelRequest()
                 panel.presentation.dismiss()
             }
+    }
+
+    private func traceFlowGeometry(_ event: String) {
+        guard ProcessInfo.processInfo.environment["TASK_WORKSPACE_FLOW_GEOMETRY_TRACE"] == "1" else { return }
+        GSDFlowGeometryTrace.record(event, fields: [
+            "style": style,
+            "showsLauncher": String(panel.presentation.showsLauncher),
+            "launcherGlobal": String(describing: launcherGlobalFrame),
+            "exclusion": String(describing: launcherOverlayExclusionFrame),
+            "height": String(describing: launcherHeight),
+            "bottomPadding": String(describing: launcherBottomPadding)
+        ])
     }
 
     private func queueQuickPrompt(_ text: String) {
@@ -135,4 +151,25 @@ extension EnvironmentValues {
     @Entry var gsdHanlinListBottomClearance: CGFloat? = nil
     // Passed to original canvas controls; never reserves space in the canvas.
     @Entry var gsdHanlinBottomOverlayExclusionFrame: CGRect? = nil
+}
+
+@MainActor
+enum GSDFlowGeometryTrace {
+    #if DEBUG
+    private static var remaining = 200
+    #endif
+
+    static func record(_ event: String, fields: [String: String]) {
+        #if DEBUG
+        guard ProcessInfo.processInfo.environment["TASK_WORKSPACE_FLOW_GEOMETRY_TRACE"] == "1",
+              remaining > 0 else { return }
+        remaining -= 1
+        var record = fields
+        record["event"] = event
+        record["pid"] = String(ProcessInfo.processInfo.processIdentifier)
+        record["uptime"] = String(ProcessInfo.processInfo.systemUptime)
+        guard let data = try? JSONSerialization.data(withJSONObject: record, options: .sortedKeys) else { return }
+        print("GSDFlowGeometryTrace " + String(decoding: data, as: UTF8.self))
+        #endif
+    }
 }

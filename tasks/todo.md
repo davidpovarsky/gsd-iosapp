@@ -1,3 +1,13 @@
+## Flow geometry propagation diagnostic (2026-12-08)
+
+Coordinated private diagnostic under the continuous completion authorization. Root owns isolated App/Kit branches; original ee202ce and all native artifacts remain frozen. Source plan: docs/development/GSD_FLOW_GEOMETRY_DIAGNOSTIC_20261208.md. No product fix or native pass claimed.
+
+### Resuming From Here
+
+- Actual clean Flow overlap is preserved as cf2ca844; original predicates and actions remain unchanged.
+- Added bounded opt-in DEBUG observations for launcher frame/exclusion, Workspace environment and Kit geometry. Diagnostic test enables only the flag.
+- Pending: exact Kit pin, generated project, peer review, signed BFT, original owned-device diagnostic and closed trace analysis.
+
 ## Original Hanlin native tool acceptance (2026-12-07)
 
 Standard tier: host presentation bindings, native accessibility queries and coordinated canonical SDK pin; task engine, provider fixture, schemas and persistence remain unchanged. Authorized continuation GSD-LORVEX-FINAL-CONTINUOUS-COMPLETION-PRO, conversation conv-c301f03200624144b2dfbfffdd80bc58, owner root/gsd_native.

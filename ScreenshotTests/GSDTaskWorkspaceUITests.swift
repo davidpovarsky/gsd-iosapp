@@ -131,6 +131,7 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
                 "-AppleLocale", hebrew ? "he_IL" : "en_US",
                 "-gsd.hanlin.launcherStyle", style
             ]
+            app.launchEnvironment["TASK_WORKSPACE_FLOW_GEOMETRY_TRACE"] = "1"
             app.launch()
             defer { app.terminate() }
             let entry = UIDevice.current.userInterfaceIdiom == .pad

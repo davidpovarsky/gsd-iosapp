@@ -80,7 +80,16 @@ struct GSDTaskWorkspaceView: View {
                     hasPendingAccountSwitch: observedSession.pendingAccountSwitch != nil)
             }
         }
+        .onAppear { traceFlowExclusion("workspace-appear") }
+        .onChange(of: hanlinOverlayExclusionFrame) { _, _ in traceFlowExclusion("workspace-exclusion") }
         .onDisappear { presentationSession.disconnect() }
+    }
+
+    private func traceFlowExclusion(_ event: String) {
+        guard ProcessInfo.processInfo.environment["TASK_WORKSPACE_FLOW_GEOMETRY_TRACE"] == "1" else { return }
+        GSDFlowGeometryTrace.record(event, fields: [
+            "exclusion": String(describing: hanlinOverlayExclusionFrame)
+        ])
     }
 
     private var taskObservationNeedsRetry: Bool {
