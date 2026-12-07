@@ -520,6 +520,10 @@ final class GSDCloudReleaseUITests: XCTestCase {
         try capture(app, "16-cloud-plugin-connection")
         app.buttons[label("Done", "סיום")].firstMatch.tap()
 
+        let actionPanel = app.descendants(matching: .any).matching(identifier: "morphing-action-panel").firstMatch
+        XCTAssertTrue(actionPanel.waitForNonExistence(timeout: 5),
+                      "Choosing MCP must dismiss the original composer action panel")
+
         // The user's requested chat-only surface must not expose a duplicate
         // task-manager toolbar. The real tool result below is the entry point.
         XCTAssertFalse(app.buttons["gsd.assistant.workspace"].exists)
@@ -577,8 +581,9 @@ final class GSDCloudReleaseUITests: XCTestCase {
         XCTAssertTrue(approval.waitForExistence(timeout: 20), "The real host write must request consent")
         try capture(app, "18-hanlin-create-approval")
         approval.tap()
-        let ready = app.staticTexts["Hanlin native workspace ready."].firstMatch
+        let ready = app.textViews["Hanlin native workspace ready."].firstMatch
         XCTAssertTrue(ready.waitForExistence(timeout: 30), "The original SDK did not consume both real tool results")
+        XCTAssertFalse(actionPanel.exists, "Sending must keep the original composer action panel collapsed")
         let expand = app.buttons["gsd.assistant.expand-workspace"].firstMatch
         XCTAssertTrue(expand.waitForExistence(timeout: 10), "The real show_task_workspace result did not render its card")
         let conversation = app.scrollViews["gsd.assistant.conversation"].firstMatch

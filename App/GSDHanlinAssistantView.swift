@@ -205,7 +205,7 @@ struct GSDHanlinAssistantView: View {
                                         renderedAdmission != nil && conversationAdmission == renderedAdmission
                                     })
                                         .id(request)
-                                        .frame(height: 580)
+                                        .frame(height: min(580, max(320, geometry.size.height - composerHeight - 72)))
                                         .clipShape(RoundedRectangle(cornerRadius: 16))
                                     Button("Expand task workspace", systemImage: "arrow.up.left.and.arrow.down.right") {
                                         openWorkspace(request, admission: renderedAdmission)
@@ -302,6 +302,11 @@ struct GSDHanlinAssistantView: View {
             .task(id: conversationAdmission) {
                 await resetAssistantConversation()
                 if !Task.isCancelled { consumeQuickPrompt() }
+            }
+            .onChange(of: assistant.workspace) { _, request in
+                if request != nil, panel.presentation.mode == .sheet {
+                    panel.presentation.detent = .large
+                }
             }
             .onChange(of: cloudSession.currentUserID) { _, _ in
                 cancelAssistantRequest()

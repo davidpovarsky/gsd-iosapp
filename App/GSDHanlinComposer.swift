@@ -45,8 +45,16 @@ struct GSDHanlinComposer: View {
             onBackgroundTap: { editorHandle.editor?.becomeFirstResponder() },
             onToolbarHeightChange: { toolbarHeight = $0 }) {
                 VStack(alignment: .leading, spacing: 12) {
-                    Button("Model settings", systemImage: "gearshape", action: openModel)
-                    Button("MCP", systemImage: "network", action: openMCP)
+                    Button("Model settings", systemImage: "gearshape") {
+                        expanded = false
+                        page = nil
+                        openModel()
+                    }
+                    Button("MCP", systemImage: "network") {
+                        expanded = false
+                        page = nil
+                        openMCP()
+                    }
                         .accessibilityIdentifier("gsd.assistant.mcp")
                 }
                 .buttonStyle(.plain).font(HanlinTypography.body)
@@ -105,6 +113,8 @@ struct GSDHanlinComposer: View {
     private func submit() {
         guard !isRunning, maySend else { return }
         editorHandle.editor?.resignFirstResponder()
+        expanded = false
+        page = nil
         send()
     }
 }

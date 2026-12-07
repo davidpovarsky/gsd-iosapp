@@ -1,3 +1,15 @@
+## Original Hanlin native tool acceptance (2026-12-07)
+
+Standard tier: host presentation bindings and native accessibility queries only; original SDK, task engine, provider fixture, schemas and persistence remain unchanged. Authorized continuation GSD-LORVEX-FINAL-CONTINUOUS-COMPLETION-PRO, conversation conv-c301f03200624144b2dfbfffdd80bc58, owner root/gsd_native.
+
+### Resuming From Here
+
+- Recorded e6b54327 Hebrew iPhone failure is a stale StaticText query: the xcresult hierarchy contains the exact final provider response as the original Markdown TextView, both completed tool labels, and the real created task ID h6kn9Eo_493NSM1OYKbqk. Do not relax the two-tool provider contract or manufacture results.
+- Real host defect: selecting MCP leaves HanlinMorphComposer expanded, with only 85.5 points for the transcript in the medium sheet. Its fixed 580-point workspace cannot keep the task and Expand usable together.
+- Plan: query the original TextView with the exact final response; assert the action panel closes after MCP and send; collapse the original composer bindings on selections/send; enlarge the original SDK sheet only for an actual tool-requested workspace and size that workspace to available transcript space.
+- Verification: exact signed simulator build; the full original provider/tool/consent/card/editor test on Hebrew iPhone and iPad, plus impacted launcher/draft/presentation test. Reuse prior unchanged core and cloud evidence. Build/test receipts remain in .native-validation; release/integration belongs to root.
+- State: implementation prepared; new native verification not run yet.
+
 ## Rich content backfill (2026-11-29)
 
 ### Resuming From Here
