@@ -696,6 +696,83 @@ final class GSDCloudReleaseUITests: XCTestCase {
     }
 
     @MainActor
+    /// Fresh-provider setup can open automatically. This gate closes it first
+    /// and then requires the original bottom Model button itself to open settings.
+    func testOriginalModelControlOpensSettingsManuallyAcrossLauncherStyles() throws {
+        continueAfterFailure = false
+        for (style, launcherID) in [
+            ("toolbarCapsule", "hanlin-launcher-toolbar"),
+            ("floatingCapsule", "hanlin-launcher-floating"),
+            ("quickComposer", "hanlin-launcher-quick")
+        ] {
+            let app = application(demo: true)
+            app.launchArguments += ["--gsd-native-hanlin-fixture", "-gsd.hanlin.launcherStyle", style]
+            app.launch()
+            defer { app.terminate() }
+            let launcher = app.buttons[launcherID].firstMatch
+            XCTAssertTrue(launcher.waitForExistence(timeout: 20) && launcher.isHittable)
+            launcher.tap()
+            if style == "quickComposer" {
+                let ask = app.buttons[label("Ask Hanlin", "שאל את Hanlin")].firstMatch
+                XCTAssertTrue(ask.waitForExistence(timeout: 5) && ask.isHittable)
+                ask.tap()
+            }
+            let settings = app.navigationBars[label("Hanlin model settings", "הגדרות המודל של Hanlin")]
+            if settings.waitForExistence(timeout: 5) {
+                settings.buttons[label("Cancel", "ביטול")].tap()
+            }
+            XCTAssertTrue(settings.waitForNonExistence(timeout: 5),
+                          "Automatic provider setup must be closed before testing manual input.")
+            let draft = app.descendants(matching: .any).matching(identifier: "gsd.assistant.prompt").firstMatch
+            XCTAssertTrue(draft.waitForExistence(timeout: 10))
+            let panel = app.descendants(matching: .any).matching(identifier: "morphing-action-panel").firstMatch
+            XCTAssertFalse(panel.exists, "The first manual opening must start with the original action panel closed.")
+
+            for expanded in [false, true] {
+                if expanded {
+                    let plus = app.buttons["hanlin-composer-general-menu"].firstMatch
+                    XCTAssertTrue(plus.waitForExistence(timeout: 5) && plus.isHittable)
+                    plus.tap()
+                    XCTAssertTrue(panel.waitForExistence(timeout: 5))
+                    XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5),
+                                  "The original panel-opening action must leave the editor unfocused.")
+                }
+                let matches = app.buttons.matching(identifier: "gsd.assistant.model")
+                XCTAssertEqual(matches.count, 1, "Only the original Model control may satisfy this gate.")
+                let model = matches.element(boundBy: 0)
+                XCTAssertTrue(model.waitForExistence(timeout: 5) && model.isEnabled && model.isHittable)
+                XCTAssertGreaterThanOrEqual(model.frame.width, 44)
+                XCTAssertGreaterThanOrEqual(model.frame.height, 44)
+                XCTAssertTrue(app.frame.contains(model.frame))
+                let state = expanded ? "expanded" : "collapsed"
+                let observation: [String: Any] = [
+                    "style": style, "panelState": state, "modelFrame": captureFrame(model.frame),
+                    "windowFrame": captureFrame(app.frame), "keyboardVisibleBeforeTap": app.keyboards.firstMatch.exists,
+                    "modelControlCount": matches.count, "settingsAbsentBeforeTap": !settings.exists
+                ]
+                let data = try JSONSerialization.data(withJSONObject: observation, options: [.sortedKeys])
+                let attachment = XCTAttachment(data: data, uniformTypeIdentifier: "public.json")
+                attachment.name = "original-model-target-" + style + "-" + state
+                attachment.lifetime = .keepAlways
+                add(attachment)
+                try capture(app, "manual-model-before-" + style + "-" + state)
+                XCTAssertFalse(settings.exists)
+                model.tap()
+                XCTAssertTrue(settings.waitForExistence(timeout: 5),
+                              "The real Model button must open the original settings; focusing the editor cannot pass.")
+                try capture(app, "manual-model-settings-" + style + "-" + state)
+                settings.buttons[label("Cancel", "ביטול")].tap()
+                XCTAssertTrue(settings.waitForNonExistence(timeout: 5))
+                XCTAssertTrue(draft.waitForExistence(timeout: 5))
+            }
+            let close = app.buttons["hanlin-presentation-close"]
+            XCTAssertTrue(close.waitForExistence(timeout: 5) && close.isHittable)
+            close.tap()
+            XCTAssertTrue(draft.waitForNonExistence(timeout: 5))
+        }
+    }
+
+    @MainActor
     func testOriginalHanlinLauncherModesAndDraftHandoff() throws {
         continueAfterFailure = false
         for (style, identifier) in [
@@ -770,14 +847,50 @@ final class GSDCloudReleaseUITests: XCTestCase {
                 let lastRow = app.buttons["browse-view-ready-to-work"].firstMatch
                 XCTAssertTrue(browseList.waitForExistence(timeout: 5))
                 XCTAssertTrue(launch.waitForExistence(timeout: 5))
+                let recurring = app.buttons["browse-view-recurring"].firstMatch
+                revealBrowseRow(recurring, in: browseList, clearOf: launch)
+                let recurringFrame = recurring.frame
+                let launcherFrame = launch.frame
+                let clearance: [String: Any] = [
+                    "style": style, "canonicalViewID": "recurring",
+                    "recurringFrame": captureFrame(recurringFrame),
+                    "launcherFrame": captureFrame(launcherFrame),
+                    "nativeListFrame": captureFrame(browseList.frame)
+                ]
+                let clearanceData = try JSONSerialization.data(withJSONObject: clearance,
+                                                               options: [.sortedKeys])
+                let clearanceEvidence = XCTAttachment(data: clearanceData, uniformTypeIdentifier: "public.json")
+                clearanceEvidence.name = "original-" + style + "-browse-recurring-clearance"
+                clearanceEvidence.lifetime = .keepAlways
+                add(clearanceEvidence)
+                XCTAssertTrue(recurring.exists && recurring.isHittable,
+                              style + " must keep Recurring Tasks reachable")
+                XCTAssertFalse(recurringFrame.intersects(launcherFrame),
+                               style + " must not cover Recurring Tasks")
+                XCTAssertEqual(accessibilityTextWithoutBidiControls(recurring.label),
+                               label("Recurring Tasks, 1 tasks", "משימות חוזרות, מספר המשימות: 1"))
                 revealBrowseRow(lastRow, in: browseList, clearOf: launch)
+                let finalRowFrame = lastRow.frame
+                let finalLauncherFrame = launch.frame
+                let finalListFrame = browseList.frame
+                let finalClearance: [String: Any] = [
+                    "style": style, "canonicalViewID": "ready-to-work",
+                    "rowFrame": captureFrame(finalRowFrame),
+                    "launcherFrame": captureFrame(finalLauncherFrame),
+                    "nativeListFrame": captureFrame(finalListFrame)
+                ]
+                let finalData = try JSONSerialization.data(withJSONObject: finalClearance, options: [.sortedKeys])
+                let finalEvidence = XCTAttachment(data: finalData, uniformTypeIdentifier: "public.json")
+                finalEvidence.name = "original-" + style + "-browse-final-row-clearance"
+                finalEvidence.lifetime = .keepAlways
+                add(finalEvidence)
                 XCTAssertTrue(lastRow.exists && lastRow.isHittable, style + " must keep the last row reachable")
-                XCTAssertFalse(lastRow.frame.intersects(launch.frame), style + " must not cover the last row")
+                XCTAssertFalse(finalRowFrame.intersects(finalLauncherFrame), style + " must not cover the last row")
                 if style == "toolbarCapsule" {
                     XCTAssertFalse(app.buttons["hanlin-launcher-floating"].exists)
                     XCTAssertFalse(app.buttons["hanlin-launcher-quick"].exists)
                 } else {
-                    XCTAssertGreaterThan(browseList.frame.maxY, launch.frame.maxY,
+                    XCTAssertGreaterThan(finalListFrame.maxY, finalLauncherFrame.maxY,
                                          "Floating launchers must not reserve a fixed viewport strip")
                 }
                 try capture(app, "original-" + style + "-browse-last-row")

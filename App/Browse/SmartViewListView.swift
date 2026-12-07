@@ -10,6 +10,7 @@ struct SmartViewListView: View {
     @Environment(TaskStore.self) private var store
     @Environment(PaletteController.self) private var palette
     @Environment(SyncCoordinator.self) private var sync
+    @Environment(\.gsdHanlinListBottomClearance) private var hanlinListBottomClearance
     @State private var editorTarget: SmartViewEditorTarget?
     @State private var actionFailure: TaskActionFailure?
     @State private var searchText = ""
@@ -110,6 +111,9 @@ struct SmartViewListView: View {
                 }
             }
         }
+        // This List sits inside its own NavigationStack. Extend its scroll
+        // content, keeping the native viewport full and the toolbar mode unchanged.
+        .contentMargins(.bottom, hanlinListBottomClearance, for: .scrollContent)
         .accessibilityIdentifier("browse-list")
     }
 

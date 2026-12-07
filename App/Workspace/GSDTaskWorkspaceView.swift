@@ -11,6 +11,7 @@ struct GSDTaskWorkspaceView: View {
     var request = GSDTaskWorkspaceRequest()
     var isActive: @MainActor () -> Bool = { true }
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.gsdHanlinBottomOverlayExclusionFrame) private var hanlinOverlayExclusionFrame
     @Environment(SessionStore.self) private var session
     @Environment(UndoTaskController.self) private var undo: UndoTaskController?
     @State private var editor: WorkspaceEditor?
@@ -29,6 +30,7 @@ struct GSDTaskWorkspaceView: View {
                 snapshot: snapshot,
                 initialPresentation: TaskWorkspacePresentation(rawValue: request.presentation.rawValue) ?? .graph,
                 presentationState: presentationSession.binding,
+                graphBottomOverlayExclusionFrame: hanlinOverlayExclusionFrame,
                 onAction: { action in try await perform(action, isActive: actionAdmission) }
             )
             .id(presentationSession.presentationIdentity)

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "createdUTC": "2026-12-07T19:58:34.002575+00:00",
+  "owner": "/root/gsd_native",
+  "conversationID": "conv-c301f03200624144b2dfbfffdd80bc58",
+  "scope": "Retained native geometry and source audit; new product candidate is not native accepted",
+  "observedNativeSource": "73b24e28fba6c4fd5698e389d3c72a679a5b5f53",
+  "currentProductBase": "c1f22f0d49011a009e05d97b2137f29ee5c638bb",
+  "sdk": "53492f1a3bdc837e8d507968326e5e803566cf4b",
+  "observedKit": "086ab8a11a446b5db8f0515c0a54a4fc77119fa8",
+  "candidateKit": "3059eb394d5c24594a203bd8fd09d61d34796fcf",
+  "candidateKitBranch": "integration/taskvisualization-final-c301f032-20261207",
+  "kitAncestryObservedOnGCP": {
+    "path": "/mnt/development/projects/gsd-lorvex-final-c301f032/task-visualization-integration-c301f032",
+    "head": "3059eb394d5c24594a203bd8fd09d61d34796fcf",
+    "trackedClean": true,
+    "previous086IsAncestor": true,
+    "publicAPI": "TaskWorkspaceView(graphBottomOverlayExclusionFrame: CGRect? = nil)",
+    "runtimeChanges": [
+      "TaskGraphOverlayGeometry.swift",
+      "TaskGraphView.swift",
+      "TaskWorkspaceView.swift"
+    ]
+  },
+  "evidence": [
+    {
+      "originalPath": "/Users/m1/builds/gsd-original-hanlin-ui-20261206/.native-validation/host-layout-ipad-en-73b24e2-attachments/414D98AA-39F5-470C-A80C-500036EEAA01.png",
+      "retainedCopy": "/Users/m1/builds/gsd-flow-overlay-c301f032/.native-validation/flow-overlay-source-review/flow-minimap-overlap.png",
+      "sha256": "7e67c840c57d5fa13c0ee494d2059cc4475fd3f17c3f5d5c396a6f57af5fe9f6",
+      "bytes": 476845
+    },
+    {
+      "originalPath": "/Users/m1/builds/gsd-original-hanlin-ui-20261206/.native-validation/host-layout-ipad-en-73b24e2-attachments/0BC324F4-E605-4A9E-9912-290DAB577C06.png",
+      "retainedCopy": "/Users/m1/builds/gsd-flow-overlay-c301f032/.native-validation/flow-overlay-source-review/network-original-footer.png",
+      "sha256": "00471ec9fe8f792f6ffc05715fd8d664d21870104cf8663dbf804fd746203c5d",
+      "bytes": 525069
+    },
+    {
+      "originalPath": "/Users/m1/builds/gsd-original-hanlin-ui-20261206/.native-validation/host-layout-ipad-en-73b24e2-attachments/55DB63FE-6A0A-4296-9807-C6E2E446F912.txt",
+      "retainedCopy": "/Users/m1/builds/gsd-flow-overlay-c301f032/.native-validation/flow-overlay-source-review/network-original-footer-hierarchy.txt",
+      "sha256": "7724c063483a865d1d6567736d97d700c5ce0f148e21f0ddf31de1605f1a64a0",
+      "bytes": 34132
+    }
+  ],
+  "sourceBindings": [
+    {
+      "path": "App/ContentView.swift",
+      "observedGitBlob": "af2e0cbce653884d48330c0c00429ff929ef27ed",
+      "baseGitBlob": "af2e0cbce653884d48330c0c00429ff929ef27ed",
+      "identical": true
+    },
+    {
+      "path": "App/GSDHanlinRootHost.swift",
+      "observedGitBlob": "ace57f11d6699ff99ab192a32cbec9d690036e5a",
+      "baseGitBlob": "2185c260b09b9a54e8489e5c109fdba4ab5bd0c3",
+      "identical": false
+    },
+    {
+      "path": "App/Workspace/GSDTaskWorkspaceView.swift",
+      "observedGitBlob": "cd4daf000c042d73bb956d942def95b7936975e0",
+      "baseGitBlob": "cd4daf000c042d73bb956d942def95b7936975e0",
+      "identical": true
+    },
+    {
+      "path": "ScreenshotTests/GSDNetworkGestureAcceptanceUITests.swift",
+      "observedGitBlob": "aeee4838801b4e61b2b1e479f2cc2ea41718d2f1",
+      "baseGitBlob": "aeee4838801b4e61b2b1e479f2cc2ea41718d2f1",
+      "identical": true
+    }
+  ],
+  "flowFinding": "Original MiniMap visibly overlapped by the original floating Hanlin launcher in the retained native screenshot.",
+  "opaqueAIStripEstablished": false,
+  "networkEnabledActionFailureEstablished": false,
+  "networkGeometry": {
+    "window": [
+      0,
+      0,
+      1210,
+      834
+    ],
+    "canvas": [
+      320,
+      249,
+      890,
+      468.5
+    ],
+    "selectedTitle": [
+      330,
+      735.5,
+      780,
+      42
+    ],
+    "originalOpenTask": [
+      1118,
+      727.5,
+      82,
+      58
+    ],
+    "originalOpenTaskEnabled": false,
+    "launcher": [
+      1047,
+      742,
+      145,
+      48
+    ],
+    "intersection": [
+      1118,
+      742,
+      74,
+      43.5
+    ]
+  },
+  "sourceQualification": "ContentView, Workspace adapter and original Network acceptance source match between observed73 and c1. Root host only adds compact Browse clearance propagation across that interval; no whole-source/binary equality claimed.",
+  "candidatePolicy": {
+    "measureOriginalVisibleLauncherGlobalFrame": true,
+    "nilForToolbarOrControllerHidden": true,
+    "preserveGlobalSafeAreaPadding": true,
+    "preserveCompactBrowseListClearance": true,
+    "preserveCanonicalMutationCallbacks": true,
+    "editSharedKitOrSDK": false,
+    "editNetworkFooter": false
+  },
+  "newNativeAcceptanceExecuted": false,
+  "limits": [
+    "Retained73 screenshot does not become a new c1/native pass.",
+    "Kit3059 also contains the original compact graph and selected-presentation binding work; whole UI input equivalence is not claimed.",
+    "Network enabled canonical selected-footer behavior remains to be observed.",
+    "No change to existing Matrix, Browse, Workspace, core or 21-case acceptance assertions."
+  ]
+}

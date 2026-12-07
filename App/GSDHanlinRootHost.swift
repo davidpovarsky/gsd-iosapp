@@ -11,6 +11,7 @@ struct GSDHanlinRootHost<Content: View>: View {
     let content: Content
     @State private var panel: GSDHanlinPanelState
     @State private var launcherHeight: CGFloat = 0
+    @State private var launcherGlobalFrame: CGRect = .zero
     @Environment(\.horizontalSizeClass) private var sizeClass
     @AppStorage("gsd.hanlin.launcherStyle") private var style = HanlinLauncherStyle.floatingCapsule.rawValue
 
@@ -27,16 +28,29 @@ struct GSDHanlinRootHost<Content: View>: View {
 
     private var launcherBottomPadding: CGFloat { sizeClass == .compact ? 100 : 24 }
 
-    /// Only the scrollable content receives clearance. Its viewport and background
-    /// still extend beneath the original floating launcher, without a fixed AI strip.
-    /// A toolbar launcher leaves the system's content margins unchanged.
-    private var launcherScrollClearance: CGFloat? {
-        launcherStyle == .toolbarCapsule ? nil : launcherHeight + launcherBottomPadding + 16
+    /// Native containers may consume the safe area at a navigation boundary.
+    /// Original Lists that need overlay clearance also receive this measured
+    /// value explicitly, without passing content margins into nested scrolls.
+    /// A toolbar launcher adds no safe-area clearance.
+    private var launcherScrollClearance: CGFloat {
+        launcherStyle == .toolbarCapsule ? 0 : launcherHeight + launcherBottomPadding + 16
+    }
+
+    /// The original Kit consumes physical global geometry only while this
+    /// original launcher is visible. Toolbar and hidden launchers exclude nothing.
+    private var launcherOverlayExclusionFrame: CGRect? {
+        guard launcherStyle != .toolbarCapsule, panel.presentation.showsLauncher,
+              !launcherGlobalFrame.isEmpty, !launcherGlobalFrame.isNull,
+              !launcherGlobalFrame.isInfinite else { return nil }
+        return launcherGlobalFrame
     }
 
     var body: some View {
         content
-            .contentMargins(.bottom, launcherScrollClearance, for: .scrollContent)
+            .safeAreaPadding(.bottom, launcherScrollClearance)
+            .environment(\.gsdHanlinListBottomClearance,
+                         launcherStyle == .toolbarCapsule ? nil : launcherScrollClearance)
+            .environment(\.gsdHanlinBottomOverlayExclusionFrame, launcherOverlayExclusionFrame)
             .environment(panel)
             .overlay(alignment: .bottomTrailing) {
                 if launcherStyle != .toolbarCapsule {
@@ -46,6 +60,9 @@ struct GSDHanlinRootHost<Content: View>: View {
                         .onGeometryChange(for: CGFloat.self) { geometry in
                             geometry.size.height
                         } action: { launcherHeight = $0 }
+                        .onGeometryChange(for: CGRect.self) { geometry in
+                            geometry.frame(in: .global)
+                        } action: { launcherGlobalFrame = $0 }
                         .padding(.horizontal, 18)
                         .padding(.bottom, launcherBottomPadding)
                 }
@@ -110,4 +127,12 @@ private struct GSDHanlinToolbarModifier: ViewModifier {
 
 extension View {
     func gsdHanlinToolbar() -> some View { modifier(GSDHanlinToolbarModifier()) }
+}
+
+// Only explicit original app Lists consume this value. Applying contentMargins
+// at the navigation root also changes horizontal pickers and bounded scrolls.
+extension EnvironmentValues {
+    @Entry var gsdHanlinListBottomClearance: CGFloat? = nil
+    // Passed to original canvas controls; never reserves space in the canvas.
+    @Entry var gsdHanlinBottomOverlayExclusionFrame: CGRect? = nil
 }

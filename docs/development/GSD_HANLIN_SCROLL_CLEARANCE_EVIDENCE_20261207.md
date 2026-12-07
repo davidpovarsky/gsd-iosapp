@@ -100,3 +100,74 @@ regular root) and the fresh English iPad navigation case at f970. The old Englis
 iPad provider receipt is excluded pending a fresh run. The twelve qualified
 historical cases remain conditional on completing the current host/navigation
 gates; this is not yet a 21/21 claim.
+
+## Native safe-area host candidate after the main Workspace regression
+
+Asana child: https://app.asana.com/0/0/1221243606458071
+The original main Workspace case at exact40263a7 failed in job job_53aac22dcd88:
+116.777 seconds for the test,151.08 seconds total, exit65. The failing original
+guard requires a whole visible native Board card before ordinary scrolling.
+Graph/editor and real table completion worked before this failure; the entire
+Workspace case did not pass. Raw log SHA-256:
+571bff5b9bf45dbb9aa716ffc3465dc6cad72a9ea3f95bbfb5718ebf7589f84c.
+Receipt SHA-256:
+33bf9d3602add9c9d4b20a52d205edfa6789b720a960ad59ff7cab22c238b1d9.
+
+Measured original horizontal picker: y152, height124, selected button height36.
+The extra88 points exactly match the floating clearance and appear as an empty
+band before the search row at y295. The Board column measured303.5pt high, with
+a279.5pt test viewport; after a real76pt swipe, no whole card was visible for
+the next original scroll step. Full xcresult, original failure recording,
+frame115, and AX/coordinate observations remain under
+.native-validation/main-workspace-ipad-en-40263a7*.
+
+The new host candidate replaces the global scroll-content margin with the
+native measured safeAreaPadding. Toolbar adds0; floating and quick modes retain
+their actual measured height plus existing placement padding and16pt clearance.
+QuadrantCell is restored byte-for-byte to its original8c source: no compensating
+child margin remains. SDK534 and TaskVisualizationKit086 remain unchanged.
+
+This is a pending candidate, not an accepted fix. The unchanged main Workspace
+test, Matrix three-mode center/last-card/full-viewport assertions, and compact
+Browse original three-mode clearance must pass before wider source acceptance.
+All previous402 passes remain historical evidence and are not blindly relabeled
+as passes on this new product source.
+
+Native API references:
+https://developer.apple.com/documentation/swiftui/view/safeareapadding(_:_:)
+https://developer.apple.com/videos/play/wwdc2023/10159/
+Apple describes safe-area padding as preserving the scroll viewport while its
+content resolves the safe area into margins. Actual viewport assertions decide
+whether this host composition meets that behavior.
+
+
+### 73b24e2 first strict host gate — partial result, source not accepted
+
+Managed job job_881440f1a2ee ended exit65: original main Workspace test passed248.875s, strict three-mode Matrix test failed only the toolbar editor-open assertion. The horizontal Workspace picker measured36pt rather than124pt, exactly eliminating the inherited88pt band. Main Workspace preserved original canonical completion/drag/readback, Timeline date clear, Network pan/fit/editor, dependencies and ordinary-scroll/no-reorder assertions.
+
+All three Matrix modes had real card frame[346,503.5,397,116.5] and decoded genuine display-center tap(544.5,561.75). Floating and quick opened real editors and passed final-card/full-viewport assertions; toolbar stayed on Matrix. No acceptance claim, assertion relaxation or generic touch-routing diagnosis. LogSHA25673cf0fa8e03eba84e5d25dd585932246f4d6478f6360ed356e68be8ab41e34b5; receiptSHA25636af06a39ec1e44b1fc8dfc83b53de88b1c603aebf3509f299c89b8d77d6e1c3.
+
+A temporary opt-in DEBUG-only native window hitTest trace samples that proven center and records only native classes, geometry, scroll insets and presentation ownership. It changes no input handler/layout, injects no actions, and does not alter any assertion/deadline. Compare zero outer safe-area padding and removal of the f970 inner content-margin reset as independent source differences. Remove the diagnostic before final acceptance.
+
+
+### Temporary native ownership trace — no production correction inferred
+
+Diagnostic914f0f550012b95a3214d91165eed7ea3b99d4d8 signed build passed (job_424ee67d6722). The first trace runner job_8a4ab55a897e stopped before XCTest because get_app_container cannot query a Shutdown simulator; no test ran. Ownership-checked boot then job_8fda4d9c8bb0 passed the unchanged strict three-mode Matrix test144.145s,0skip. LogSHA256ef19ffb38e11599ef62c7eb45d5fc9ac9de80686536bddd18366ac48b5302ed0.
+
+All modes injected the same real center(544.5,561.75). Immediately before each tap, native hitTest reached PlatformGroupContainer then the bounded HostingScrollView; adjustedContentInset[0,0,0,0], identical geometry, no drag/deceleration and no presented controller. After each event the original editor presentation began. Native trace files were matched to the exact three XCTest event PIDs and copied with hash readback; the original collection attempt used the old app-data container and its empty receipt is retained beside the recovery receipt.
+
+This diagnostic pass does not explain away the original73 toolbar failure. The read-only probe may affect timing, and the two source changes remain independent. Remove all trace code and the test launch flag, restore App/GSDHanlinRootHost.swift and GSDCloudReleaseUITests.swift byte-for-byte from73, then perform a bounded uninstrumented reproducibility gate. All original assertions remain unchanged; no tap retry, alternate handler, delay or layout workaround is introduced.
+
+
+### Compact Browse requires clearance inside its original navigation boundary
+
+Current04844ccd1b9f3a02618eb6cedcd1f35b14adf570 signed build restores exact73 application/test source; generated binary/AppIntents/signature bytes differ after recompilation, so no binary identity was claimed. Source/compile/locked SDK and Kit verification is recorded in source-equivalence-73b24e2-04844cc.json, SHA25627f90eade3ecc9b71fd586bcaa6962de8d28f5f0fa9919dabe1c018e2f484b91. The original canonical SDK installer --check passes, including its two intentionally generated profile manifests; no original SDK source changes.
+
+Fixed two-iteration Matrix reproducibility job_30f556d4b5bb failed overall: iteration1 failed in quickComposer, iteration2 passed all3 modes. No retry-on-failure or run-until-success was enabled. LogSHA2560547284373b167dd9fe458ad79986b39556f9e08ede279846a5e529a520cd5d5. The mode varies, so no toolbar-zero-padding correction is inferred. The tracked2026-11-15 lesson records undiagnosed startup-dependent deaf Matrix cards on both original main and branch; it is historical context, not proof of the same cause.
+
+Fresh HEiPhone job_8a68e5405829 finished2 PASS/1 FAIL: original provider04 passed75.453s with both real tools, and original launcher/draft/all3 final-row checks passed97.874s. Original nav01 failed after four real Browse swipes: the Recurring row still intersects the floating launcher. Its localized count and hittability assertions passed. LogSHA25684964ca6ef00b62434870bc44957ba8cba285132859d3d100624b8eab4775010. Failure screenshot753622E5-C97E-4971-9321-9FF4E1CD52D0.png and the full raw bundle are preserved. Exact numeric row bounds were not attached by this old failure; no values are invented. The final Ready row can be below the overlay while Recurring intersects its upper edge, so last-row-only acceptance is insufficient.
+
+The narrow followup leaves native root safe-area behavior and original Workspace/Matrix code unchanged. It forwards the already measured launcher clearance as an optional environment value, consumed only by SmartViewListView\'s original List inside its NavigationStack. Native contentMargins extends scroll content without shrinking the viewport. Toolbar uses nil and retains system defaults. No global content margin or shared SDK/Kit patch is added. Existing all3 launcher acceptance is strengthened with real Recurring-row label/hittability/non-intersection assertions and exact native-frame attachments; all final-row/real-route/full-viewport assertions remain. Candidate acceptance is pending.
+
+
+The scoped consumer is SmartViewListView, constructed only by the compact root Browse tab. The regular sidebar constructs SmartViewRow separately and never reads gsdHanlinListBottomClearance, so it gains no duplicate inset. A resized iPad entering compact layout follows the same original Browse navigation path and the root\'s measured compact clearance. All3 launcher tests retain exact native rectangles for both Recurring and final Ready rows, and use those same captured rectangles for non-intersection/full-viewport assertions. No swipe bound, expected label, real-route assertion or timeout is relaxed.

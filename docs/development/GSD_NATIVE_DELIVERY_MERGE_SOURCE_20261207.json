@@ -1,0 +1,98 @@
+{
+  "recordedUTC": "2026-12-07T20:43:13.113044+00:00",
+  "owner": "agent-0a4c9cd75a24461a93dfcc444ea6f39f",
+  "conversation": "conv-c301f03200624144b2dfbfffdd80bc58",
+  "parents": [
+    "5efd0f39df1ebaa858127243aaf22a3a7ca9395e",
+    "ee202cebb21f7307bd33507ac2e260d76af9b082"
+  ],
+  "preEvidenceMergedTree": "cc7d9799cd9ed2d1cc32a1142eeb56399d70d04f",
+  "conflicts": [],
+  "differingPathsVersusCleanEE": [
+    "Acceptance/NotificationScope/NotificationScopeAcceptance.swift",
+    "docs/ai-agent/GSD_PLANNED_DATE_SERVER_20261204.md",
+    "docs/development/GSD_ATOMIC_ACCEPTANCE_ADAPTERS_20261207.md",
+    "docs/development/GSD_ATOMIC_ACCEPTANCE_ADAPTERS_20261207_ACCEPTANCE.json",
+    "docs/development/GSD_ATOMIC_ACCEPTANCE_ADAPTERS_20261207_BASELINE.json",
+    "docs/development/GSD_ATOMIC_ACCEPTANCE_ADAPTERS_ARCHIVE_20261207.json",
+    "docs/development/GSD_PLANNED_DATE_SERVER_REVIEW_20261207.json",
+    "scripts/app_intent_scope_probe.swift",
+    "scripts/check_app_intent_scopes.py",
+    "scripts/check_notification_scopes.py",
+    "scripts/check_watch_gate.py",
+    "scripts/watch_gate_probe.swift"
+  ],
+  "allOtherTrackedEntriesByteIdentical": true,
+  "unchangedTrackedEntryCount": 1666,
+  "trackedNativeSourceScopes": [
+    {
+      "path": "App",
+      "tracked": true,
+      "gitObject": "040000 tree 5d0c08c0ce73a4402c983650301ff135f233452b",
+      "same": true
+    },
+    {
+      "path": "GSDKit",
+      "tracked": true,
+      "gitObject": "040000 tree 4ce793d1cf2723a8386756e99a424e80b35938c8",
+      "same": true
+    },
+    {
+      "path": "Packages",
+      "tracked": true,
+      "gitObject": "040000 tree fd5651b03ac50c147136098e93ccc5d87491bcec",
+      "same": true
+    },
+    {
+      "path": "Vendor",
+      "tracked": false,
+      "gitObject": null,
+      "same": true
+    },
+    {
+      "path": "Widgets",
+      "tracked": true,
+      "gitObject": "040000 tree 76feae5a99f4336e078e80524712da2c2921425b",
+      "same": true
+    },
+    {
+      "path": "Watch",
+      "tracked": true,
+      "gitObject": "040000 tree 0c4a907c53a947f198ada4991ee0004d0a25a21b",
+      "same": true
+    },
+    {
+      "path": "WatchWidgets",
+      "tracked": true,
+      "gitObject": "040000 tree 4322ec25356997b7efaa77de400b61c37fb97b0e",
+      "same": true
+    },
+    {
+      "path": "ShareExtension",
+      "tracked": true,
+      "gitObject": "040000 tree bd8fbee2ea19a156d2548f0f00d0bea75d7566fb",
+      "same": true
+    },
+    {
+      "path": "ScreenshotTests",
+      "tracked": true,
+      "gitObject": "040000 tree 1cfbd560b7acb6234428f76d3efa344b5dceaccf",
+      "same": true
+    },
+    {
+      "path": "GSD.xcodeproj",
+      "tracked": true,
+      "gitObject": "040000 tree 01d72581bb7f75f51f6e608b05b088bb3a06736b",
+      "same": true
+    },
+    {
+      "path": "project.yml",
+      "tracked": true,
+      "gitObject": "100644 blob 38459b491f2038598293acf791e0ffdddc2ca75a",
+      "same": true
+    }
+  ],
+  "differingPathsReferencedByBuildProject": [],
+  "e6b54327IsAncestor": true,
+  "qualification": "Exact tracked-source equivalence to ee outside listed standalone acceptance scripts and documentation. Local SDK and resolved inputs are separately bound by the actual ee BFT/runtime manifests. ee native UI acceptance and integrated release acceptance remain pending; no new test run is claimed."
+}

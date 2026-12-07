@@ -107,6 +107,87 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
         try exerciseOrdinaryBoardScrollWithoutReordering(in: app)
     }
 
+    /// Original Flow overlays must remain usable under every original Hanlin
+    /// launcher. The full canvas and canonical editor route remain unchanged.
+    func testOriginalFlowControlsAvoidHanlinLauncherAcrossStyles() throws {
+        var observations: [[String: Any]] = []
+        defer {
+            if let data = try? JSONSerialization.data(withJSONObject: observations, options: [.prettyPrinted, .sortedKeys]),
+               let text = String(data: data, encoding: .utf8) {
+                let attachment = XCTAttachment(string: text)
+                attachment.name = "flow-original-launcher-overlay-geometry"
+                attachment.lifetime = .keepAlways
+                add(attachment)
+            }
+        }
+        for (style, launcherID) in [
+            ("floatingCapsule", "hanlin-launcher-floating"),
+            ("toolbarCapsule", "hanlin-launcher-toolbar"),
+            ("quickComposer", "hanlin-launcher-quick")
+        ] {
+            let app = XCUIApplication()
+            app.launchArguments = [
+                "--demo-seed", "-AppleLanguages", hebrew ? "(he)" : "(en)",
+                "-AppleLocale", hebrew ? "he_IL" : "en_US",
+                "-gsd.hanlin.launcherStyle", style
+            ]
+            app.launch()
+            defer { app.terminate() }
+            let entry = UIDevice.current.userInterfaceIdiom == .pad
+                ? app.descendants(matching: .any).matching(identifier: "gsd.sidebar.workspace").firstMatch
+                : app.tabBars.buttons[hebrew ? "מרחב משימות" : "Workspace"]
+            XCTAssertTrue(entry.waitForExistence(timeout: 20) && entry.isHittable,
+                          "The original Workspace navigation must be usable.")
+            entry.tap()
+            tapMode("graph", in: app)
+            let canvas = app.descendants(matching: .any).matching(identifier: "task-workspace.graph.canvas").firstMatch
+            let launcher = app.descendants(matching: .any).matching(identifier: launcherID).firstMatch
+            let controls = app.descendants(matching: .any).matching(identifier: "task-workspace.graph.controls").firstMatch
+            let minimap = app.descendants(matching: .any).matching(identifier: "task-workspace.graph.minimap").firstMatch
+            for element in [canvas, launcher, controls, minimap] {
+                XCTAssertTrue(element.waitForExistence(timeout: 10), "The original visible component is required.")
+            }
+            let clear = XCTNSPredicateExpectation(
+                predicate: NSPredicate { _, _ in
+                    let viewport = canvas.frame.intersection(app.frame)
+                    return !controls.frame.isEmpty && !minimap.frame.isEmpty
+                        && viewport.contains(controls.frame) && viewport.contains(minimap.frame)
+                        && !controls.frame.intersects(launcher.frame)
+                        && !minimap.frame.intersects(launcher.frame)
+                }, object: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [clear], timeout: 10), .completed,
+                           "Actual original Flow controls and MiniMap must fit inside the canvas and avoid the visible launcher.")
+            XCTAssertTrue(launcher.isHittable, "The original AI control must remain usable.")
+            let canvasFrame = canvas.frame
+            if style != "toolbarCapsule" {
+                XCTAssertGreaterThanOrEqual(canvasFrame.maxY, launcher.frame.maxY - 1,
+                    "Flow must extend behind the floating launcher; avoiding it must not reserve a footer in the canvas.")
+            }
+            func frame(_ value: CGRect) -> [Double] {
+                [Double(value.minX), Double(value.minY), Double(value.width), Double(value.height)]
+            }
+            observations.append(["style": style, "canvas": frame(canvasFrame),
+                                 "launcher": frame(launcher.frame), "controls": frame(controls.frame),
+                                 "minimap": frame(minimap.frame), "window": frame(app.frame)])
+            capture("flow-clearance-" + style)
+            let fit = app.buttons["task-workspace.graph.fit"].firstMatch
+            XCTAssertTrue(fit.waitForExistence(timeout: 10) && fit.isHittable)
+            fit.tap()
+            let canonical = app.buttons["task-workspace.open.demo-finance"].firstMatch
+            XCTAssertTrue(canonical.waitForExistence(timeout: 10) && canonical.isHittable,
+                          "The original Flow action must still address the real fixture task.")
+            canonical.tap()
+            let title = app.textFields["editor-title"]
+            XCTAssertTrue(title.waitForExistence(timeout: 10))
+            XCTAssertEqual(title.value as? String,
+                           hebrew ? "לקבל אישור ממחלקת הכספים" : "Get finance sign-off")
+            app.buttons["editor-cancel"].tap()
+            XCTAssertTrue(title.waitForNonExistence(timeout: 10))
+            XCTAssertEqual(canvas.frame, canvasFrame,
+                           "Opening and cancelling the canonical editor must preserve the Flow canvas.")
+        }
+    }
+
     private struct BoardCardObservation {
         let identifier: String
         let frame: CGRect
