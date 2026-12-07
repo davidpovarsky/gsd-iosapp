@@ -10,6 +10,7 @@ struct GSDHanlinRootHost<Content: View>: View {
     let store: TaskStore
     let content: Content
     @State private var panel: GSDHanlinPanelState
+    @State private var launcherHeight: CGFloat = 0
     @Environment(\.horizontalSizeClass) private var sizeClass
     @AppStorage("gsd.hanlin.launcherStyle") private var style = HanlinLauncherStyle.floatingCapsule.rawValue
 
@@ -24,17 +25,29 @@ struct GSDHanlinRootHost<Content: View>: View {
         HanlinLauncherStyle(rawValue: style) ?? .floatingCapsule
     }
 
+    private var launcherBottomPadding: CGFloat { sizeClass == .compact ? 100 : 24 }
+
+    /// Only the scrollable content receives clearance. Its viewport and background
+    /// still extend beneath the original floating launcher, without a fixed AI strip.
+    /// A toolbar launcher leaves the system's content margins unchanged.
+    private var launcherScrollClearance: CGFloat? {
+        launcherStyle == .toolbarCapsule ? nil : launcherHeight + launcherBottomPadding + 16
+    }
+
     var body: some View {
         content
+            .contentMargins(.bottom, launcherScrollClearance, for: .scrollContent)
             .environment(panel)
             .overlay(alignment: .bottomTrailing) {
                 if launcherStyle != .toolbarCapsule {
                     HanlinLauncher(style: launcherStyle, controller: panel.presentation,
                         draft: Binding(get: { panel.quickDraft }, set: { panel.quickDraft = $0 }),
                         labels: gsdHanlinLabels, onQuickSubmit: queueQuickPrompt)
-
+                        .onGeometryChange(for: CGFloat.self) { geometry in
+                            geometry.size.height
+                        } action: { launcherHeight = $0 }
                         .padding(.horizontal, 18)
-                        .padding(.bottom, sizeClass == .compact ? 100 : 24)
+                        .padding(.bottom, launcherBottomPadding)
                 }
             }
             .hanlinChatPresentation(controller: panel.presentation, labels: gsdHanlinLabels) { _ in

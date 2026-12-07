@@ -401,8 +401,13 @@ final class GSDCloudReleaseUITests: XCTestCase {
             XCTAssertTrue(savedLink.isHittable, "Browse content is obscured")
             // Locate the actual link independently from localized interpolation controls.
             let recurring = app.buttons["browse-view-recurring"].firstMatch
-            for _ in 0..<3 where !recurring.isHittable { app.swipeUp() }
             let assistant = app.buttons["hanlin-launcher-floating"].firstMatch
+            let browseList = app.descendants(matching: .any).matching(identifier: "browse-list").firstMatch
+            XCTAssertTrue(browseList.waitForExistence(timeout: 5))
+            XCTAssertTrue(assistant.waitForExistence(timeout: 5))
+            // A floating launcher can cover a partially hittable row. Scroll the
+            // original list until the complete target clears the actual overlay.
+            revealBrowseRow(recurring, in: browseList, clearOf: assistant)
             try capture(app, "05-browse-diagnostic-before-assertion")
             XCTAssertTrue(recurring.waitForExistence(timeout: 5), "Recurring Tasks row is missing")
             let rawRecurringLabel = recurring.label
@@ -415,6 +420,19 @@ final class GSDCloudReleaseUITests: XCTestCase {
             XCTAssertTrue(assistant.isHittable, "Browse assistant action is obscured")
             XCTAssertFalse(recurring.frame.intersects(assistant.frame),
                            "Browse assistant covers the Recurring Tasks row")
+            // The final built-in row must also scroll clear; otherwise an inset
+            // that only happens to expose Recurring still strands the end of the list.
+            let lastRow = app.buttons["browse-view-ready-to-work"].firstMatch
+            revealBrowseRow(lastRow, in: browseList, clearOf: assistant)
+            XCTAssertTrue(lastRow.exists && lastRow.isHittable, "The final Browse row must be reachable")
+            XCTAssertFalse(lastRow.frame.intersects(assistant.frame), "Assistant covers the final Browse row")
+            XCTAssertGreaterThan(browseList.frame.maxY, assistant.frame.maxY,
+                                 "The original list viewport must extend beneath the floating launcher")
+            try capture(app, "05-browse-last-row-clear")
+            revealBrowseRow(recurring, in: browseList, clearOf: assistant)
+            XCTAssertTrue(recurring.isHittable)
+            XCTAssertFalse(recurring.frame.intersects(assistant.frame),
+                           "Recurring Tasks must remain clear before opening its real destination")
             try capture(app, "05-browse")
             recurring.tap()
             XCTAssertTrue(app.navigationBars[label("Recurring Tasks", "משימות חוזרות")]
@@ -707,7 +725,36 @@ final class GSDCloudReleaseUITests: XCTestCase {
             add(evidence)
             close.tap()
             XCTAssertTrue(launch.waitForExistence(timeout: 10))
+            if UIDevice.current.userInterfaceIdiom == .phone {
+                try navigate(app, label("Browse", "עיון"))
+                let browseList = app.descendants(matching: .any).matching(identifier: "browse-list").firstMatch
+                let lastRow = app.buttons["browse-view-ready-to-work"].firstMatch
+                XCTAssertTrue(browseList.waitForExistence(timeout: 5))
+                XCTAssertTrue(launch.waitForExistence(timeout: 5))
+                revealBrowseRow(lastRow, in: browseList, clearOf: launch)
+                XCTAssertTrue(lastRow.exists && lastRow.isHittable, style + " must keep the last row reachable")
+                XCTAssertFalse(lastRow.frame.intersects(launch.frame), style + " must not cover the last row")
+                if style == "toolbarCapsule" {
+                    XCTAssertFalse(app.buttons["hanlin-launcher-floating"].exists)
+                    XCTAssertFalse(app.buttons["hanlin-launcher-quick"].exists)
+                } else {
+                    XCTAssertGreaterThan(browseList.frame.maxY, launch.frame.maxY,
+                                         "Floating launchers must not reserve a fixed viewport strip")
+                }
+                try capture(app, "original-" + style + "-browse-last-row")
+                lastRow.tap()
+                XCTAssertTrue(app.navigationBars[label("Ready to Work", "זמינות לביצוע")]
+                    .waitForExistence(timeout: 8), style + " must open the final row's real destination")
+            }
             app.terminate()
+        }
+    }
+
+    private func revealBrowseRow(_ row: XCUIElement, in list: XCUIElement,
+                                 clearOf launcher: XCUIElement) {
+        for _ in 0..<4 {
+            if row.isHittable && !row.frame.intersects(launcher.frame) { return }
+            list.swipeUp()
         }
     }
 
