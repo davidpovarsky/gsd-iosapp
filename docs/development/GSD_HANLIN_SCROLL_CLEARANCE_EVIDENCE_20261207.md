@@ -34,3 +34,11 @@ Review added a defensive direction choice to the bounded test-only scrolling hel
 The original 13-inch iPad receipt native-r5-ipad-en-base-r1 records iPad Pro 13-inch (M5), iOS27.0/24A434. The current 11-inch iPad has the same runtime but a shorter landscape viewport. On 0684c96, job_6ca2c9da0e5e passed the complete real-provider test (87.272 seconds), while navigation failed before the editor because the initial Sidebar Settings cell was below the viewport. Its original video and full hierarchy show the normal native Sidebar and Matrix, with Library after the nine Smart Views. This is not an inactive Hanlin panel or keyboard failure.
 
 The test navigation helper now performs bounded gestures in the actual native Sidebar CollectionView to reveal the same canonical Cell identifier, preserving uniqueness, existence, hittability and the real tap. Matrix geometry is captured before revealing Settings and the Matrix row is restored before the original accessibility audit. No product input changed; no assertion was removed or weakened. These additional smaller-window gestures are also used for the real cloud account path.
+
+
+## Matrix card-center investigation
+The b531186 EN iPad navigation rerun (job_0a295268d4c3) passed genuine Sidebar reveal/restore and the original element-description audit, then failed because an ordinary tap of task-card-demo-deck did not open the editor. The exact task remained active and the before/after video showed no modal overlay. The log SHA-256 is dd7649fb321325dfcfe0c17d0cd9476bcd1a5c839b449a552a235dcb21732c35.
+
+The recorded event targeted the app PID. Its portrait coordinates (272.25, 544.5) match the landscape-left transform of the card center (544.5, 561.75) in an 834-point-high window. This alone does not prove dispatch to the intended gesture handler.
+
+An additional paired regression now performs that same real card-center/editor assertion with original floatingCapsule and toolbarCapsule placements. Both modes retain strict assertions; collecting the second mode does not suppress any first-mode failure. No production implementation changed for this experiment. Its purpose is to separate host scroll-clearance geometry from other native presentation/touch effects before choosing a product fix.

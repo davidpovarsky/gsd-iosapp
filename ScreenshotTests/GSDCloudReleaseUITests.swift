@@ -778,6 +778,59 @@ final class GSDCloudReleaseUITests: XCTestCase {
         }
     }
 
+    /// A paired real-UI regression: compare the same card-center action with the
+    /// original floating overlay and toolbar placement. Every failed mode remains
+    /// an XCTest failure; continuing only lets the independent second mode report.
+    func testMatrixCardCenterOpensEditorWithOriginalLauncherStyles() throws {
+        continueAfterFailure = true
+        var observations: [[String: Any]] = []
+        defer {
+            if let data = try? JSONSerialization.data(withJSONObject: observations, options: [.sortedKeys]) {
+                let attachment = XCTAttachment(data: data, uniformTypeIdentifier: "public.json")
+                attachment.name = "matrix-card-launcher-style-observations"
+                attachment.lifetime = .keepAlways
+                add(attachment)
+            }
+        }
+        for (style, launcherID) in [
+            ("floatingCapsule", "hanlin-launcher-floating"),
+            ("toolbarCapsule", "hanlin-launcher-toolbar")
+        ] {
+            let app = application(demo: true)
+            app.launchArguments += ["-gsd.hanlin.launcherStyle", style]
+            app.launch()
+            defer { app.terminate() }
+            try navigate(app, label("Matrix", "מטריצה"))
+            let card = app.buttons["task-card-demo-deck"].firstMatch
+            try requireAcceptance(card.waitForExistence(timeout: 15), "The real Matrix fixture card is absent")
+            if UIDevice.current.userInterfaceIdiom == .pad {
+                _ = try navigation(app, label("Settings", "הגדרות"))
+                _ = try navigation(app, label("Matrix", "מטריצה"))
+            }
+            try app.performAccessibilityAudit(for: [.sufficientElementDescription])
+            XCTAssertTrue(app.buttons[launcherID].firstMatch.waitForExistence(timeout: 5))
+            let frame = card.frame
+            let hittable = card.isHittable
+            try capture(app, "matrix-center-" + style + "-before")
+            XCTAssertTrue(hittable, "The actual card must be hittable before the ordinary tap")
+            card.tap()
+            let cancel = app.buttons["editor-cancel"]
+            let opened = cancel.waitForExistence(timeout: 8)
+            observations.append([
+                "style": style, "canonicalTaskID": "demo-deck",
+                "cardFrame": [frame.minX, frame.minY, frame.width, frame.height],
+                "cardHittableBeforeTap": hittable, "ordinaryCardTapOpenedEditor": opened
+            ])
+            try capture(app, "matrix-center-" + style + "-after")
+            XCTAssertTrue(opened, style + " must open the original editor from the actual task card")
+            if opened {
+                XCTAssertEqual(app.textFields["editor-title"].value as? String, "Finish the Q3 board deck")
+                cancel.tap()
+                XCTAssertTrue(cancel.waitForNonExistence(timeout: 8))
+            }
+        }
+    }
+
     private func revealBrowseRow(_ row: XCUIElement, in list: XCUIElement,
                                  clearOf launcher: XCUIElement) {
         for _ in 0..<4 {
