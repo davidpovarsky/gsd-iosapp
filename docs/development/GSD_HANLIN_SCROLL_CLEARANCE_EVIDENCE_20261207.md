@@ -139,3 +139,12 @@ https://developer.apple.com/videos/play/wwdc2023/10159/
 Apple describes safe-area padding as preserving the scroll viewport while its
 content resolves the safe area into margins. Actual viewport assertions decide
 whether this host composition meets that behavior.
+
+
+### 73b24e2 first strict host gate — partial result, source not accepted
+
+Managed job job_881440f1a2ee ended exit65: original main Workspace test passed248.875s, strict three-mode Matrix test failed only the toolbar editor-open assertion. The horizontal Workspace picker measured36pt rather than124pt, exactly eliminating the inherited88pt band. Main Workspace preserved original canonical completion/drag/readback, Timeline date clear, Network pan/fit/editor, dependencies and ordinary-scroll/no-reorder assertions.
+
+All three Matrix modes had real card frame[346,503.5,397,116.5] and decoded genuine display-center tap(544.5,561.75). Floating and quick opened real editors and passed final-card/full-viewport assertions; toolbar stayed on Matrix. No acceptance claim, assertion relaxation or generic touch-routing diagnosis. LogSHA25673cf0fa8e03eba84e5d25dd585932246f4d6478f6360ed356e68be8ab41e34b5; receiptSHA25636af06a39ec1e44b1fc8dfc83b53de88b1c603aebf3509f299c89b8d77d6e1c3.
+
+A temporary opt-in DEBUG-only native window hitTest trace samples that proven center and records only native classes, geometry, scroll insets and presentation ownership. It changes no input handler/layout, injects no actions, and does not alter any assertion/deadline. Compare zero outer safe-area padding and removal of the f970 inner content-margin reset as independent source differences. Remove the diagnostic before final acceptance.
