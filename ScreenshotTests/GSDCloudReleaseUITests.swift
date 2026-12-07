@@ -793,13 +793,27 @@ final class GSDCloudReleaseUITests: XCTestCase {
                 XCTAssertEqual(accessibilityTextWithoutBidiControls(recurring.label),
                                label("Recurring Tasks, 1 tasks", "משימות חוזרות, מספר המשימות: 1"))
                 revealBrowseRow(lastRow, in: browseList, clearOf: launch)
+                let finalRowFrame = lastRow.frame
+                let finalLauncherFrame = launch.frame
+                let finalListFrame = browseList.frame
+                let finalClearance: [String: Any] = [
+                    "style": style, "canonicalViewID": "ready-to-work",
+                    "rowFrame": captureFrame(finalRowFrame),
+                    "launcherFrame": captureFrame(finalLauncherFrame),
+                    "nativeListFrame": captureFrame(finalListFrame)
+                ]
+                let finalData = try JSONSerialization.data(withJSONObject: finalClearance, options: [.sortedKeys])
+                let finalEvidence = XCTAttachment(data: finalData, uniformTypeIdentifier: "public.json")
+                finalEvidence.name = "original-" + style + "-browse-final-row-clearance"
+                finalEvidence.lifetime = .keepAlways
+                add(finalEvidence)
                 XCTAssertTrue(lastRow.exists && lastRow.isHittable, style + " must keep the last row reachable")
-                XCTAssertFalse(lastRow.frame.intersects(launch.frame), style + " must not cover the last row")
+                XCTAssertFalse(finalRowFrame.intersects(finalLauncherFrame), style + " must not cover the last row")
                 if style == "toolbarCapsule" {
                     XCTAssertFalse(app.buttons["hanlin-launcher-floating"].exists)
                     XCTAssertFalse(app.buttons["hanlin-launcher-quick"].exists)
                 } else {
-                    XCTAssertGreaterThan(browseList.frame.maxY, launch.frame.maxY,
+                    XCTAssertGreaterThan(finalListFrame.maxY, finalLauncherFrame.maxY,
                                          "Floating launchers must not reserve a fixed viewport strip")
                 }
                 try capture(app, "original-" + style + "-browse-last-row")
