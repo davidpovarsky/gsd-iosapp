@@ -27,16 +27,17 @@ struct GSDHanlinRootHost<Content: View>: View {
 
     private var launcherBottomPadding: CGFloat { sizeClass == .compact ? 100 : 24 }
 
-    /// Only the scrollable content receives clearance. Its viewport and background
-    /// still extend beneath the original floating launcher, without a fixed AI strip.
-    /// A toolbar launcher leaves the system's content margins unchanged.
-    private var launcherScrollClearance: CGFloat? {
-        launcherStyle == .toolbarCapsule ? nil : launcherHeight + launcherBottomPadding + 16
+    /// Extend the native safe area for the measured overlay. Scroll views resolve
+    /// this clearance at their viewport instead of inheriting a content margin
+    /// into every horizontal picker and bounded child scroll view.
+    /// A toolbar launcher adds no safe-area clearance.
+    private var launcherScrollClearance: CGFloat {
+        launcherStyle == .toolbarCapsule ? 0 : launcherHeight + launcherBottomPadding + 16
     }
 
     var body: some View {
         content
-            .contentMargins(.bottom, launcherScrollClearance, for: .scrollContent)
+            .safeAreaPadding(.bottom, launcherScrollClearance)
             .environment(panel)
             .overlay(alignment: .bottomTrailing) {
                 if launcherStyle != .toolbarCapsule {

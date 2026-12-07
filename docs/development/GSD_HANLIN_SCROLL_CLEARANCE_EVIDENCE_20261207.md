@@ -100,3 +100,42 @@ regular root) and the fresh English iPad navigation case at f970. The old Englis
 iPad provider receipt is excluded pending a fresh run. The twelve qualified
 historical cases remain conditional on completing the current host/navigation
 gates; this is not yet a 21/21 claim.
+
+## Native safe-area host candidate after the main Workspace regression
+
+Asana child: https://app.asana.com/0/0/1221243606458071
+The original main Workspace case at exact40263a7 failed in job job_53aac22dcd88:
+116.777 seconds for the test,151.08 seconds total, exit65. The failing original
+guard requires a whole visible native Board card before ordinary scrolling.
+Graph/editor and real table completion worked before this failure; the entire
+Workspace case did not pass. Raw log SHA-256:
+571bff5b9bf45dbb9aa716ffc3465dc6cad72a9ea3f95bbfb5718ebf7589f84c.
+Receipt SHA-256:
+33bf9d3602add9c9d4b20a52d205edfa6789b720a960ad59ff7cab22c238b1d9.
+
+Measured original horizontal picker: y152, height124, selected button height36.
+The extra88 points exactly match the floating clearance and appear as an empty
+band before the search row at y295. The Board column measured303.5pt high, with
+a279.5pt test viewport; after a real76pt swipe, no whole card was visible for
+the next original scroll step. Full xcresult, original failure recording,
+frame115, and AX/coordinate observations remain under
+.native-validation/main-workspace-ipad-en-40263a7*.
+
+The new host candidate replaces the global scroll-content margin with the
+native measured safeAreaPadding. Toolbar adds0; floating and quick modes retain
+their actual measured height plus existing placement padding and16pt clearance.
+QuadrantCell is restored byte-for-byte to its original8c source: no compensating
+child margin remains. SDK534 and TaskVisualizationKit086 remain unchanged.
+
+This is a pending candidate, not an accepted fix. The unchanged main Workspace
+test, Matrix three-mode center/last-card/full-viewport assertions, and compact
+Browse original three-mode clearance must pass before wider source acceptance.
+All previous402 passes remain historical evidence and are not blindly relabeled
+as passes on this new product source.
+
+Native API references:
+https://developer.apple.com/documentation/swiftui/view/safeareapadding(_:_:)
+https://developer.apple.com/videos/play/wwdc2023/10159/
+Apple describes safe-area padding as preserving the scroll viewport while its
+content resolves the safe area into margins. Actual viewport assertions decide
+whether this host composition meets that behavior.
