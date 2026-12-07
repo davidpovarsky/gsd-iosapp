@@ -753,8 +753,15 @@ final class GSDCloudReleaseUITests: XCTestCase {
     private func revealBrowseRow(_ row: XCUIElement, in list: XCUIElement,
                                  clearOf launcher: XCUIElement) {
         for _ in 0..<4 {
-            if row.isHittable && !row.frame.intersects(launcher.frame) { return }
-            list.swipeUp()
+            let frame = row.exists ? row.frame : CGRect.null
+            if row.isHittable && !frame.intersects(launcher.frame) { return }
+            // Returning from the last row can leave a prior row above the viewport.
+            // Use observed geometry to scroll back instead of pushing it farther away.
+            if !frame.isNull && frame.minY < list.frame.minY {
+                list.swipeDown()
+            } else {
+                list.swipeUp()
+            }
         }
     }
 

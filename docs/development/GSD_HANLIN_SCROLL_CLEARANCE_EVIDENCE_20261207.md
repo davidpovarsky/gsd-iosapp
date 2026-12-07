@@ -22,3 +22,9 @@ The existing three-mode launcher/draft case retains all original sheet/inspector
 ## Validation status
 
 Source reviewed and diff whitespace check passed. Signed warm-cache build and affected native acceptance are pending at this commit. No release or current 21/21 claim is made here. The prior 21 receipt/source qualification remains in GSD_NATIVE_ACCEPTANCE_REUSE_C301F032_20261207.md and its JSON manifest; prior 1,804-test core receipts remain historical at their recorded source.
+
+
+## First current-source result and review follow-up
+The signed 8c2bd0c build passed (job_57f557441ac2). Fresh English iPhone job_c4ae916be37f then passed all three selected tests with zero skips: original navigation, original real-provider tools/workspace/editor, and all three original launcher/draft modes plus final-row navigation. The log SHA-256 is f7a7e29c394e2bd0d2db4d2d56b9daa571c1a1238d5e85cd9ff4cc752a0ccdfe. The unchanged 10-second keyboard readiness predicate passed.
+
+Review added a defensive direction choice to the bounded test-only scrolling helper: an observed row above the viewport scrolls down; other obscured/below targets scroll up. All strict label, no-intersection, real-task and destination assertions remain. This follow-up changes no product, SDK, cloud, dependency, or asset input. Its successful 8c runtime receipts remain qualified by exact app-input equivalence; the remaining native profiles use the revised helper.
