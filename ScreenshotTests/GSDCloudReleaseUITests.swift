@@ -770,6 +770,28 @@ final class GSDCloudReleaseUITests: XCTestCase {
                 let lastRow = app.buttons["browse-view-ready-to-work"].firstMatch
                 XCTAssertTrue(browseList.waitForExistence(timeout: 5))
                 XCTAssertTrue(launch.waitForExistence(timeout: 5))
+                let recurring = app.buttons["browse-view-recurring"].firstMatch
+                revealBrowseRow(recurring, in: browseList, clearOf: launch)
+                let recurringFrame = recurring.frame
+                let launcherFrame = launch.frame
+                let clearance: [String: Any] = [
+                    "style": style, "canonicalViewID": "recurring",
+                    "recurringFrame": captureFrame(recurringFrame),
+                    "launcherFrame": captureFrame(launcherFrame),
+                    "nativeListFrame": captureFrame(browseList.frame)
+                ]
+                let clearanceData = try JSONSerialization.data(withJSONObject: clearance,
+                                                               options: [.sortedKeys])
+                let clearanceEvidence = XCTAttachment(data: clearanceData, uniformTypeIdentifier: "public.json")
+                clearanceEvidence.name = "original-" + style + "-browse-recurring-clearance"
+                clearanceEvidence.lifetime = .keepAlways
+                add(clearanceEvidence)
+                XCTAssertTrue(recurring.exists && recurring.isHittable,
+                              style + " must keep Recurring Tasks reachable")
+                XCTAssertFalse(recurringFrame.intersects(launcherFrame),
+                               style + " must not cover Recurring Tasks")
+                XCTAssertEqual(accessibilityTextWithoutBidiControls(recurring.label),
+                               label("Recurring Tasks, 1 tasks", "משימות חוזרות, מספר המשימות: 1"))
                 revealBrowseRow(lastRow, in: browseList, clearOf: launch)
                 XCTAssertTrue(lastRow.exists && lastRow.isHittable, style + " must keep the last row reachable")
                 XCTAssertFalse(lastRow.frame.intersects(launch.frame), style + " must not cover the last row")

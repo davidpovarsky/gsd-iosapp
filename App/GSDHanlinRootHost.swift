@@ -27,9 +27,9 @@ struct GSDHanlinRootHost<Content: View>: View {
 
     private var launcherBottomPadding: CGFloat { sizeClass == .compact ? 100 : 24 }
 
-    /// Extend the native safe area for the measured overlay. Scroll views resolve
-    /// this clearance at their viewport instead of inheriting a content margin
-    /// into every horizontal picker and bounded child scroll view.
+    /// Native containers may consume the safe area at a navigation boundary.
+    /// Original Lists that need overlay clearance also receive this measured
+    /// value explicitly, without passing content margins into nested scrolls.
     /// A toolbar launcher adds no safe-area clearance.
     private var launcherScrollClearance: CGFloat {
         launcherStyle == .toolbarCapsule ? 0 : launcherHeight + launcherBottomPadding + 16
@@ -38,6 +38,8 @@ struct GSDHanlinRootHost<Content: View>: View {
     var body: some View {
         content
             .safeAreaPadding(.bottom, launcherScrollClearance)
+            .environment(\.gsdHanlinListBottomClearance,
+                         launcherStyle == .toolbarCapsule ? nil : launcherScrollClearance)
             .environment(panel)
             .overlay(alignment: .bottomTrailing) {
                 if launcherStyle != .toolbarCapsule {
@@ -111,4 +113,10 @@ private struct GSDHanlinToolbarModifier: ViewModifier {
 
 extension View {
     func gsdHanlinToolbar() -> some View { modifier(GSDHanlinToolbarModifier()) }
+}
+
+// Only explicit original app Lists consume this value. Applying contentMargins
+// at the navigation root also changes horizontal pickers and bounded scrolls.
+extension EnvironmentValues {
+    @Entry var gsdHanlinListBottomClearance: CGFloat? = nil
 }
