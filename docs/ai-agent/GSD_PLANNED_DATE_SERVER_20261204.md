@@ -1,6 +1,6 @@
 # Canonical planned-date server boundary
 
-Status: candidate runtime evidence complete for this scoped contract; independent final source review is pending. This is not end-to-end App or production acceptance.
+Status: scoped server contract qualified by independent final source review on 2026-12-07. Retained phase evidence is source-qualified; this is not a fresh full-suite run or end-to-end App/production acceptance.
 
 Base: `8feda5f39f87fd705e81e32ac9bd8984dd846108`. This lane extends the existing PocketBase server and original gateway recurrence function. It does not deploy to Oracle or create another server, plugin, renderer or transaction engine.
 
@@ -121,3 +121,11 @@ Product commit 88c37fc64d9cca791dc92ef09fe56634cf7dfb15 adds a guard only to the
 The seven affected tests passed 7/7 with the original PocketBase 0.40.6 binary (SHA-256 8e9805c9d92c50a4ff2bce97579d13e2ddfa138cab10cf6f9e8f6db8016ffa30), Node v24.22.0, isolated synthetic databases, and no production writes. Raw result SHA-256 907f8ab5d46801b5d6d7cc4fea211fc35b8b7575662b60802c2919bddfff51e0. All 34 source inputs were identical before and after; each process session closed without remaining members. Prior failures remain preserved. This is a scoped acceptance, not a rerun of all earlier tests or evidence of a deployed release.
 
 Closed raw evidence and controllers are preserved at /Users/m1/builds/gsd-next-cloud-evidence-a81ecac4. Native formatter validation is being aligned separately using the original encoding contract. Next work is exposing canonical planning writes through the existing MCP/native AI tool surface.
+
+## 2026-12-07 independent final source review
+
+The root reviewer verified the actual retained per-case results, source bindings and process closure receipts, then compared the final server paths with integrated source 9dc12ce94a70815a692d596f1084e5ff35a1b882. All original21 cases are covered by nine unaffected passes plus the exact twelve targeted passes. Eight civil-boundary cases and seven later zero-instant cases retain their separate source-qualified results. No fresh36-case run is claimed.
+
+The create hook, guarded transaction, optional migration and final helper are byte-identical to88c37fc. The dataset hook and prior migrations remain unchanged. Later gateway changes add the original planning validator; the qualified recurrence body remains byte-identical. The fixture retains every original21 assertion.
+
+The earlier29 raw TAP files are not present in the historical GCP directory. This review rehashed their retained machine results and closure receipts, and read their per-case outcomes; it does not claim a fresh rehash of those missing TAP files. The later seven-case raw TAP and its containing archive were independently read and rehashed. Exact attribution and limitations are in [the review receipt](../development/GSD_PLANNED_DATE_SERVER_REVIEW_20261207.json). Server-contract task1221188352505634 can close; UI, device, deployment and distribution gates remain separate.

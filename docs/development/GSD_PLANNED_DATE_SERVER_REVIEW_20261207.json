@@ -1,0 +1,226 @@
+{
+  "reviewed_at": "2026-12-07T16:33:50.624092+00:00",
+  "conversation": "conv-c301f03200624144b2dfbfffdd80bc58",
+  "reviewer": "agent-0a4c9cd75a24461a93dfcc444ea6f39f",
+  "source_head": "9dc12ce94a70815a692d596f1084e5ff35a1b882",
+  "qualified_server_source": "88c37fc64d9cca791dc92ef09fe56634cf7dfb15",
+  "status": "QUALIFIED_RETAINED_PHASE_EVIDENCE_AND_INDEPENDENT_SOURCE_REVIEW",
+  "task": "1221188352505634",
+  "source_sha256": {
+    "cloud/pocketbase/pb_hooks/gsd_guarded.pb.js": "f28e58885226baa9b0c366d72505d8f18f6f6ebacf760a9105b9b43a2276e8b5",
+    "cloud/pocketbase/pb_hooks/gsd_library_helpers.js": "6fd0343a6b600a23a8f9e13054e3e3508d57f9773a9a28fdcc2e1b25c5797c3c",
+    "cloud/pocketbase/pb_hooks/gsd_planned_date.pb.js": "8c8e8b5fb32946e3952693554a428048a6a8f0958659350275227c4fe8a43118",
+    "cloud/pocketbase/pb_migrations/1796426400_planned_task_date.js": "ac9fa92d5d04e76ade47f15cf9c9dbd73126e57971bf143e745b51a0d2167d56",
+    "cloud/pocketbase/pb_hooks/gsd_dataset.pb.js": "c1bc9e733936c26718e1ce55db9082b289cc751e8bb8a5fe8c494027936c4fd9",
+    "cloud/gateway/task-domain.mjs": "206b49715546afcb8f3b7617cd65860cd101c2dd4e804a570f33070dafaedd04",
+    "cloud/pocketbase/planned-date-contract.test.mjs": "d68fb57124b6ad9cf7353eef4ccf0be7cafd0cb423a1c54d2c4c9929422d98b7"
+  },
+  "prior_migrations_byte_identical": [
+    "cloud/pocketbase/pb_migrations/1795456800_initial_gsd.js",
+    "cloud/pocketbase/pb_migrations/1795467600_cloud_library.js",
+    "cloud/pocketbase/pb_migrations/1795764000_dataset_generation.js",
+    "cloud/pocketbase/pb_migrations/1795971600_rich_task_content.js"
+  ],
+  "gateway_delta": "Only additive original planned-date validator import/export; the previously qualified recurrence body is byte-identical.",
+  "fixture_review": "No original21 test assertion or function removed; only additional imports, MCP mode/setup and added civil/sentinel/MCP cases. Five removed lines above are import/setup/mode declarations.",
+  "historical_machine_receipts": [
+    {
+      "label": "original-red-v1",
+      "counts": {
+        "tests": 21,
+        "pass": 1,
+        "fail": 20,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "status": "FAILED_RETAINED",
+      "result_sha256": "13ed5bc76d72b900f61a826cb0fcfe5a4159f5291c8f7595d128ab27c86ce675",
+      "closure_sha256": "13bee664e8eb4c8dfef16f23ba154b28263cd9b16741480679a69fa08d5b0188",
+      "recorded_raw_tap_sha256": "5ad58ccb7c5564ea93777b8d560819300f4da10698da091c8e74e5bf4d4e2170",
+      "raw_tap_rehashed_in_this_review": false,
+      "raw_tap_present_at_historical_evidence_path": false,
+      "per_case_events": [
+        "not ok 1 - domain conversion distinguishes unread, explicit clear and represented planning",
+        "not ok 2 - domain conversion refuses invalid represented planning without inventing a clear",
+        "not ok 3 - recurrence advances planning independently through the original calendar arithmetic",
+        "not ok 4 - recurrence retains unread and clear presence and refuses unrepresentable successors",
+        "not ok 5 - PocketBase create and omission-safe guarded updates preserve planning and exact unrelated fields",
+        "not ok 6 - PocketBase guarded null and empty clears are explicit and a later value can be set",
+        "not ok 7 - PocketBase invalid date and type refuse atomically in create and guarded update",
+        "not ok 8 - PocketBase stale and foreign writes preserve the original planning row",
+        "not ok 9 - PocketBase archive disposition preserves date, clear and authored content",
+        "not ok 10 - PocketBase archive legacy payload retains live planning before deletion",
+        "not ok 11 - PocketBase archive prior represented payload survives an unread same-kind update",
+        "not ok 12 - PocketBase trash disposition preserves date, clear and authored content",
+        "not ok 13 - PocketBase trash legacy payload retains live planning before deletion",
+        "not ok 14 - PocketBase trash prior represented payload survives an unread same-kind update",
+        "not ok 15 - PocketBase library move uses live then destination then other placement, with clear stopping fallback",
+        "not ok 16 - PocketBase explicit library planning wins; invalid values and stale CAS roll back live deletion",
+        "ok 17 - PocketBase ordinary unread payload remains unread with no known source and view payloads are untouched",
+        "not ok 18 - PocketBase legacy create restores planning from live recovery records; explicit input wins",
+        "not ok 19 - PocketBase legacy create ignores deleted and foreign recovery payloads",
+        "not ok 20 - PocketBase original dataset generation refusal prevents old-client restore and preserves recovery",
+        "not ok 21 - PocketBase invalid recurrence successor rolls back completion and valid successor retains planning"
+      ],
+      "sources_unchanged": true,
+      "owned_processes_closed": true
+    },
+    {
+      "label": "candidate-v1",
+      "counts": {
+        "tests": 21,
+        "pass": 9,
+        "fail": 12,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "status": "FAILED_RETAINED",
+      "result_sha256": "13da38babfea7a5e21025653a20fff4dcf53b4b805c62b556b9c8710cbab1b10",
+      "closure_sha256": "5ab67335a2dc5d81a74da36b4913ba90a7521e39f0d6074ca376d31c356e9124",
+      "recorded_raw_tap_sha256": "2312337d7a619f71db6c28d1b7d3bc590f268a7a0e9f907d82757325a11f1b51",
+      "raw_tap_rehashed_in_this_review": false,
+      "raw_tap_present_at_historical_evidence_path": false,
+      "per_case_events": [
+        "ok 1 - domain conversion distinguishes unread, explicit clear and represented planning",
+        "ok 2 - domain conversion refuses invalid represented planning without inventing a clear",
+        "ok 3 - recurrence advances planning independently through the original calendar arithmetic",
+        "ok 4 - recurrence retains unread and clear presence and refuses unrepresentable successors",
+        "not ok 5 - PocketBase create and omission-safe guarded updates preserve planning and exact unrelated fields",
+        "not ok 6 - PocketBase guarded null and empty clears are explicit and a later value can be set",
+        "not ok 7 - PocketBase invalid date and type refuse atomically in create and guarded update",
+        "not ok 8 - PocketBase stale and foreign writes preserve the original planning row",
+        "not ok 9 - PocketBase archive disposition preserves date, clear and authored content",
+        "not ok 10 - PocketBase archive legacy payload retains live planning before deletion",
+        "ok 11 - PocketBase archive prior represented payload survives an unread same-kind update",
+        "not ok 12 - PocketBase trash disposition preserves date, clear and authored content",
+        "not ok 13 - PocketBase trash legacy payload retains live planning before deletion",
+        "ok 14 - PocketBase trash prior represented payload survives an unread same-kind update",
+        "not ok 15 - PocketBase library move uses live then destination then other placement, with clear stopping fallback",
+        "not ok 16 - PocketBase explicit library planning wins; invalid values and stale CAS roll back live deletion",
+        "ok 17 - PocketBase ordinary unread payload remains unread with no known source and view payloads are untouched",
+        "not ok 18 - PocketBase legacy create restores planning from live recovery records; explicit input wins",
+        "ok 19 - PocketBase legacy create ignores deleted and foreign recovery payloads",
+        "ok 20 - PocketBase original dataset generation refusal prevents old-client restore and preserves recovery",
+        "not ok 21 - PocketBase invalid recurrence successor rolls back completion and valid successor retains planning"
+      ],
+      "sources_unchanged": true,
+      "owned_processes_closed": true
+    },
+    {
+      "label": "candidate-v2-targeted",
+      "counts": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "status": "PASS",
+      "result_sha256": "a0fc076fa3046f343a09994108c043e172b517f2b42266006c0ea92f551132d6",
+      "closure_sha256": "7b29540239602fe01bc6730b49556b30f8c244c7d7137b9103e6ff5aa4236c9d",
+      "recorded_raw_tap_sha256": "7798ff86c82820affe6983da094ac8e5aa03b583f9f975a8c764adbc9da5e6e8",
+      "raw_tap_rehashed_in_this_review": false,
+      "raw_tap_present_at_historical_evidence_path": false,
+      "per_case_events": [
+        "ok 1 - PocketBase create and omission-safe guarded updates preserve planning and exact unrelated fields",
+        "ok 2 - PocketBase guarded null and empty clears are explicit and a later value can be set",
+        "ok 3 - PocketBase invalid date and type refuse atomically in create and guarded update",
+        "ok 4 - PocketBase stale and foreign writes preserve the original planning row",
+        "ok 5 - PocketBase archive disposition preserves date, clear and authored content",
+        "ok 6 - PocketBase archive legacy payload retains live planning before deletion",
+        "ok 7 - PocketBase trash disposition preserves date, clear and authored content",
+        "ok 8 - PocketBase trash legacy payload retains live planning before deletion",
+        "ok 9 - PocketBase library move uses live then destination then other placement, with clear stopping fallback",
+        "ok 10 - PocketBase explicit library planning wins; invalid values and stale CAS roll back live deletion",
+        "ok 11 - PocketBase legacy create restores planning from live recovery records; explicit input wins",
+        "ok 12 - PocketBase invalid recurrence successor rolls back completion and valid successor retains planning"
+      ],
+      "sources_unchanged": true,
+      "owned_processes_closed": true
+    },
+    {
+      "label": "civil-boundary-original-v2",
+      "counts": {
+        "tests": 8,
+        "pass": 2,
+        "fail": 6,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "status": "FAILED_RETAINED",
+      "result_sha256": "fa1d48288e1093c151aea5e1dcc19c15ea1532da22cbe4957bca88b5d69b8fa4",
+      "closure_sha256": "b4c4540e37545ca3ac3f72425887dc11a6f69d560942fd9b060ad4f486fbaa7d",
+      "recorded_raw_tap_sha256": "78b5e050758d60336c2549e3d892728bd7351da701b4ce3bef43093cb776ac29",
+      "raw_tap_rehashed_in_this_review": false,
+      "raw_tap_present_at_historical_evidence_path": false,
+      "per_case_events": [
+        "not ok 1 - civil boundary module refuses impossible day",
+        "not ok 2 - civil boundary module refuses end-of-day hour",
+        "ok 3 - civil boundary module retains valid leap days and offsets",
+        "not ok 4 - civil boundary PocketBase create refuses impossible day without a row",
+        "not ok 5 - civil boundary PocketBase guarded update refuses impossible day atomically",
+        "not ok 6 - civil boundary PocketBase create refuses end-of-day hour without a row",
+        "not ok 7 - civil boundary PocketBase guarded update refuses end-of-day hour atomically",
+        "ok 8 - civil boundary PocketBase retains valid leap days and offsets"
+      ],
+      "sources_unchanged": true,
+      "owned_processes_closed": true
+    },
+    {
+      "label": "civil-boundary-candidate-v1",
+      "counts": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "status": "PASS",
+      "result_sha256": "bf6c05a0cfcc7f608af41df9670e02e49d1f396c286542d848b94ec08f128bd2",
+      "closure_sha256": "6e420db726382459384ced08c7b6edc11a65b3f7018133f6c55603ce373fb286",
+      "recorded_raw_tap_sha256": "075c51979a4a32caddfd7d051aa74d44562cda40452d488210b95d6a68e6fac5",
+      "raw_tap_rehashed_in_this_review": false,
+      "raw_tap_present_at_historical_evidence_path": false,
+      "per_case_events": [
+        "ok 1 - civil boundary module refuses impossible day",
+        "ok 2 - civil boundary module refuses end-of-day hour",
+        "ok 3 - civil boundary module retains valid leap days and offsets",
+        "ok 4 - civil boundary PocketBase create refuses impossible day without a row",
+        "ok 5 - civil boundary PocketBase guarded update refuses impossible day atomically",
+        "ok 6 - civil boundary PocketBase create refuses end-of-day hour without a row",
+        "ok 7 - civil boundary PocketBase guarded update refuses end-of-day hour atomically",
+        "ok 8 - civil boundary PocketBase retains valid leap days and offsets"
+      ],
+      "sources_unchanged": true,
+      "owned_processes_closed": true
+    }
+  ],
+  "later_sentinel": {
+    "source": "88c37fc64d9cca791dc92ef09fe56634cf7dfb15",
+    "cases": 7,
+    "pass": 7,
+    "fail": 0,
+    "skip": 0,
+    "raw_tap_rehashed_in_this_review": true,
+    "raw_tap_sha256": "907f8ab5d46801b5d6d7cc4fea211fc35b8b7575662b60802c2919bddfff51e0",
+    "archive": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/storage-sentinel-native-results.tar",
+    "archive_sha256": "40164d643877741ca947ed761105cb45ab4634c218fbd6005d4cdd6545319d5f",
+    "neighbor_control_raw_sha256": "5d2e899d7ef2658243662e23df679f95cc025dd3a6a1aa8889d18b85b04ccb0d",
+    "neighbor_control_pass": 1
+  },
+  "attribution": "9 earlier unaffected passes +12 targeted passes +8 civil-boundary passes +7 storage-sentinel passes. No fresh36-case run occurred.",
+  "review_conclusions": [
+    "Missing keys remain unread; null/empty are explicit clears and represented dates remain distinct.",
+    "Create uses original DynamicModel/bindBody before permissive DateField coercion.",
+    "Guarded patch and recurrence validation remain within the original transaction; failures roll back title/row/deletion changes.",
+    "Archive/trash preserve live/destination/other planning precedence; known clear stops fallback. Old-client restore preserves original trash-before-archive order and account boundaries.",
+    "Civil validity and exact Go-zero rejection are additive guards; original recurrence calendar arithmetic and unrelated due fields remain unchanged.",
+    "All released migrations and the dataset hook remain unchanged."
+  ],
+  "limitations": [
+    "Earlier29 raw TAP files are absent from the historical GCP folder; retained original machine process results with per-case events, source bindings and closure receipts were read and rehashed. Their recorded TAP hashes are not claimed as a new TAP rehash.",
+    "This closes only server contract/source review. Native UI, local/Wire qualification, production deployment status and TestFlight remain separate tasks."
+  ],
+  "new_test_execution": false,
+  "production_writes": false
+}
