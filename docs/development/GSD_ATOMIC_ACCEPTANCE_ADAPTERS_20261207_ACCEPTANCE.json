@@ -1,0 +1,461 @@
+{
+  "source": "a6af26fc7032101839847228e6214ebe676fc9cf",
+  "phase": "candidate-after-transparent-forwarding",
+  "results": [
+    {
+      "name": "notification",
+      "start": "2026-12-07T17:19:45.462790+00:00",
+      "end": "2026-12-07T17:20:20.080936+00:00",
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "/Users/m1/builds/gsd-atomic-acceptance-adapters-c301f032/scripts/check_notification_scopes.py",
+        "--source-root",
+        "/Users/m1/builds/gsd-atomic-acceptance-adapters-c301f032",
+        "--output",
+        "/Users/m1/builds/gsd-lorvex-root-evidence-c301f032/atomic-acceptance-adapters/candidate-a6af26fc-r1/notification",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/c6fb3887721ff7d7920188e2/swiftpm",
+        "--jobs",
+        "1"
+      ],
+      "driverReturnCode": 0,
+      "driverLogSHA256": "d49d368a34847bedb99981735cbc9f3dd448d8a2cfeb154a8a16a06ed14b81bf",
+      "receiptSHA256": "2e5992670ea1933456e94326f764c6d882ac7dab56bb41884dfd9f2c5a249f3f",
+      "receipt": {
+        "passed": true,
+        "returncode": 0,
+        "timedOut": false,
+        "command": [
+          "swift",
+          "run",
+          "--package-path",
+          "/Users/m1/builds/gsd-lorvex-root-evidence-c301f032/atomic-acceptance-adapters/candidate-a6af26fc-r1/notification/package",
+          "--scratch-path",
+          "/Users/m1/caches/managed/derived/c6fb3887721ff7d7920188e2/swiftpm",
+          "-j",
+          "1",
+          "NotificationScopeAcceptance"
+        ],
+        "checks": [
+          {
+            "id": "cold_action_retains_original_scope_until_attach",
+            "passed": true
+          },
+          {
+            "id": "cross_account_action_cannot_mutate_same_id_task",
+            "passed": true
+          },
+          {
+            "id": "matching_scope_actions_reach_canonical_store",
+            "passed": true
+          },
+          {
+            "id": "legacy_invalid_and_paused_actions_complete_without_writes",
+            "passed": true
+          },
+          {
+            "id": "queued_action_cannot_cross_account_dataset_replacement",
+            "passed": true
+          },
+          {
+            "id": "missing_task_and_read_error_complete_once",
+            "passed": true
+          },
+          {
+            "id": "persisted_open_refuses_cross_account_and_legacy_payloads",
+            "passed": true
+          },
+          {
+            "id": "scoped_open_revalidates_after_suspended_fetch",
+            "passed": true
+          },
+          {
+            "id": "valid_open_reads_canonical_task_without_mutation",
+            "passed": true
+          }
+        ],
+        "expected": [
+          "cold_action_retains_original_scope_until_attach",
+          "cross_account_action_cannot_mutate_same_id_task",
+          "matching_scope_actions_reach_canonical_store",
+          "legacy_invalid_and_paused_actions_complete_without_writes",
+          "queued_action_cannot_cross_account_dataset_replacement",
+          "missing_task_and_read_error_complete_once",
+          "persisted_open_refuses_cross_account_and_legacy_payloads",
+          "scoped_open_revalidates_after_suspended_fetch",
+          "valid_open_reads_canonical_task_without_mutation"
+        ],
+        "dependencyExactAndClean": true,
+        "actualGRDBRevision": "92a554cd0d5e8d67cb18993c6054e73fe42c066c",
+        "changedInputs": [],
+        "inputManifestSHA256": "ce47b11171ac91904df7821e23a35d215bb9eee58960363a5371768f1c040c3e",
+        "stdoutSHA256": "561118b4e20372754365d7a4c7d5772c824fe94c344d044b024878c69a382280",
+        "stderrSHA256": "c8d562b99308e049eed525b649d953305ab49b998620ec9a0fc5503024f6ea74",
+        "binarySHA256": "dcef03d46d8ca58b9f4c8891ac77a380e08de33786487b15cd9191a80c4fc0a0",
+        "physicalDeviceAcceptance": false,
+        "systemNotificationDeliveryAcceptance": false
+      },
+      "files": {
+        "stderr.log": {
+          "sha256": "c8d562b99308e049eed525b649d953305ab49b998620ec9a0fc5503024f6ea74",
+          "bytes": 2453
+        },
+        "input-manifest.json": {
+          "sha256": "ce47b11171ac91904df7821e23a35d215bb9eee58960363a5371768f1c040c3e",
+          "bytes": 17913
+        },
+        "stdout.log": {
+          "sha256": "561118b4e20372754365d7a4c7d5772c824fe94c344d044b024878c69a382280",
+          "bytes": 1573
+        },
+        "receipt.json": {
+          "sha256": "2e5992670ea1933456e94326f764c6d882ac7dab56bb41884dfd9f2c5a249f3f",
+          "bytes": 2404
+        }
+      },
+      "stdout": "NOTIFICATION_SCOPE_CHECK {\"id\":\"cold_action_retains_original_scope_until_attach\",\"passed\":true}\nNOTIFICATION_SCOPE_CHECK {\"id\":\"cross_account_action_cannot_mutate_same_id_task\",\"passed\":true}\nNOTIFICATION_SCOPE_CHECK {\"id\":\"matching_scope_actions_reach_canonical_store\",\"passed\":true}\nNOTIFICATION_SCOPE_CHECK {\"id\":\"legacy_invalid_and_paused_actions_complete_without_writes\",\"passed\":true}\nNOTIFICATION_SCOPE_CHECK {\"id\":\"queued_action_cannot_cross_account_dataset_replacement\",\"passed\":true}\nNOTIFICATION_SCOPE_CHECK {\"id\":\"missing_task_and_read_error_complete_once\",\"passed\":true}\nNOTIFICATION_SCOPE_CHECK {\"id\":\"persisted_open_refuses_cross_account_and_legacy_payloads\",\"passed\":true}\nNOTIFICATION_SCOPE_CHECK {\"id\":\"scoped_open_revalidates_after_suspended_fetch\",\"passed\":true}\nNOTIFICATION_SCOPE_CHECK {\"id\":\"valid_open_reads_canonical_task_without_mutation\",\"passed\":true}\nNOTIFICATION_SCOPE_RESULT {\"checks\":[\"cold_action_retains_original_scope_until_attach\",\"cross_account_action_cannot_mutate_same_id_task\",\"matching_scope_actions_reach_canonical_store\",\"legacy_invalid_and_paused_actions_complete_without_writes\",\"queued_action_cannot_cross_account_dataset_replacement\",\"missing_task_and_read_error_complete_once\",\"persisted_open_refuses_cross_account_and_legacy_payloads\",\"scoped_open_revalidates_after_suspended_fetch\",\"valid_open_reads_canonical_task_without_mutation\"],\"externalNetwork\":false,\"failed\":0,\"passed\":9,\"personalAccounts\":false,\"realGRDB\":true,\"realOutbox\":true,\"realReminderHandler\":true,\"realTaskStore\":true,\"uiApplicationForegroundStub\":true}\n"
+    },
+    {
+      "name": "intent",
+      "start": "2026-12-07T17:20:20.081410+00:00",
+      "end": "2026-12-07T17:20:52.303668+00:00",
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "/Users/m1/builds/gsd-atomic-acceptance-adapters-c301f032/scripts/check_app_intent_scopes.py",
+        "--source-root",
+        "/Users/m1/builds/gsd-atomic-acceptance-adapters-c301f032",
+        "--output",
+        "/Users/m1/builds/gsd-lorvex-root-evidence-c301f032/atomic-acceptance-adapters/candidate-a6af26fc-r1/intent",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/c6fb3887721ff7d7920188e2/swiftpm",
+        "--jobs",
+        "1"
+      ],
+      "driverReturnCode": 0,
+      "driverLogSHA256": "1f65e2379d86de5a06a09e86e791dd667a2ea3e0784257e2315313c939a2f216",
+      "receiptSHA256": "87b2378736f548b84c43240dac4c15a66d93106814da59dedb46c3539a095527",
+      "receipt": {
+        "passed": true,
+        "returncode": 0,
+        "checks": [
+          {
+            "name": "legacy_raw_shortcut_requires_reselection",
+            "passed": true
+          },
+          {
+            "name": "account_a_selection_cannot_complete_account_b",
+            "passed": true
+          },
+          {
+            "name": "previous_dataset_selection_requires_reselection",
+            "passed": true
+          },
+          {
+            "name": "canonical_query_revalidates_scope_after_suspended_read",
+            "passed": true
+          },
+          {
+            "name": "completion_revalidates_scope_after_suspended_read",
+            "passed": true
+          },
+          {
+            "name": "completion_internal_write_drains_before_reset",
+            "passed": true
+          },
+          {
+            "name": "create_internal_write_drains_before_reset",
+            "passed": true
+          },
+          {
+            "name": "unresolved_identity_refuses_queries_and_mutations",
+            "passed": true
+          }
+        ],
+        "expected": [
+          "account_a_selection_cannot_complete_account_b",
+          "canonical_query_revalidates_scope_after_suspended_read",
+          "completion_internal_write_drains_before_reset",
+          "completion_revalidates_scope_after_suspended_read",
+          "create_internal_write_drains_before_reset",
+          "legacy_raw_shortcut_requires_reselection",
+          "previous_dataset_selection_requires_reselection",
+          "unresolved_identity_refuses_queries_and_mutations"
+        ],
+        "realAppIntentMethodsWithTaskStoreAcceptance": true,
+        "systemSiriShortcutsHostAcceptance": false,
+        "systemDependencyResolutionAcceptance": false,
+        "appIntentsFrameworkCompiled": true,
+        "physicalWatchAcceptance": false,
+        "nativeFrameworkCompilation": false,
+        "dependencyExactAndClean": true,
+        "actualGRDBRevision": "92a554cd0d5e8d67cb18993c6054e73fe42c066c",
+        "changedInputs": [],
+        "inputManifestSHA256": "e9582af1991d74790b148984e301f6ef90becbbf68d6609cce838dcfc4b8559a"
+      },
+      "files": {
+        "stderr.log": {
+          "sha256": "d3cfb2f5225eea21a8b08fdc07bc549f28f18d4fc510d19889fcd98f21dfc91a",
+          "bytes": 4545
+        },
+        "input-manifest.json": {
+          "sha256": "e9582af1991d74790b148984e301f6ef90becbbf68d6609cce838dcfc4b8559a",
+          "bytes": 18354
+        },
+        "stdout.log": {
+          "sha256": "98e4fbce6f7bd35f8fa0c2e5862a11c24c4b6893b390443049634ecc94192ad0",
+          "bytes": 762
+        },
+        "receipt.json": {
+          "sha256": "87b2378736f548b84c43240dac4c15a66d93106814da59dedb46c3539a095527",
+          "bytes": 1781
+        }
+      },
+      "stdout": "APP_INTENT_SCOPE_CHECK {\"name\":\"legacy_raw_shortcut_requires_reselection\",\"passed\":true}\nAPP_INTENT_SCOPE_CHECK {\"name\":\"account_a_selection_cannot_complete_account_b\",\"passed\":true}\nAPP_INTENT_SCOPE_CHECK {\"name\":\"previous_dataset_selection_requires_reselection\",\"passed\":true}\nAPP_INTENT_SCOPE_CHECK {\"name\":\"canonical_query_revalidates_scope_after_suspended_read\",\"passed\":true}\nAPP_INTENT_SCOPE_CHECK {\"name\":\"completion_revalidates_scope_after_suspended_read\",\"passed\":true}\nAPP_INTENT_SCOPE_CHECK {\"name\":\"completion_internal_write_drains_before_reset\",\"passed\":true}\nAPP_INTENT_SCOPE_CHECK {\"name\":\"create_internal_write_drains_before_reset\",\"passed\":true}\nAPP_INTENT_SCOPE_CHECK {\"name\":\"unresolved_identity_refuses_queries_and_mutations\",\"passed\":true}\n"
+    },
+    {
+      "name": "watch",
+      "start": "2026-12-07T17:20:52.304080+00:00",
+      "end": "2026-12-07T17:21:30.088423+00:00",
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "/Users/m1/builds/gsd-atomic-acceptance-adapters-c301f032/scripts/check_watch_gate.py",
+        "--source-root",
+        "/Users/m1/builds/gsd-atomic-acceptance-adapters-c301f032",
+        "--output",
+        "/Users/m1/builds/gsd-lorvex-root-evidence-c301f032/atomic-acceptance-adapters/candidate-a6af26fc-r1/watch",
+        "--scratch-path",
+        "/Users/m1/caches/managed/derived/c6fb3887721ff7d7920188e2/swiftpm",
+        "--jobs",
+        "1"
+      ],
+      "driverReturnCode": 0,
+      "driverLogSHA256": "73983279ee6d735618e22c2a1b4e42435fae9bf38d028a63c40943bef415bc9b",
+      "receiptSHA256": "75169f44da3815a1501d47745bddd066e18a5c491120fd34062feb9211b89a46",
+      "receipt": {
+        "passed": true,
+        "returncode": 0,
+        "checks": [
+          {
+            "name": "pause_closes_admission_before_drain",
+            "passed": true
+          },
+          {
+            "name": "nested_and_overlapping_pauses_keep_admission_closed",
+            "passed": true
+          },
+          {
+            "name": "cancelled_pause_waits_for_admitted_write",
+            "passed": true
+          },
+          {
+            "name": "dataset_rotation_is_durable_before_body",
+            "passed": true
+          },
+          {
+            "name": "identity_failure_prevents_destructive_body",
+            "passed": true
+          },
+          {
+            "name": "reset_waits_for_internal_taskstore_write",
+            "passed": true
+          },
+          {
+            "name": "reset_leaves_no_late_task_or_outbox_write",
+            "passed": true
+          },
+          {
+            "name": "queued_capture_before_reset_is_not_admitted_afterward",
+            "passed": true
+          }
+        ],
+        "expected": [
+          "cancelled_pause_waits_for_admitted_write",
+          "dataset_rotation_is_durable_before_body",
+          "identity_failure_prevents_destructive_body",
+          "nested_and_overlapping_pauses_keep_admission_closed",
+          "pause_closes_admission_before_drain",
+          "queued_capture_before_reset_is_not_admitted_afterward",
+          "reset_leaves_no_late_task_or_outbox_write",
+          "reset_waits_for_internal_taskstore_write"
+        ],
+        "realTaskStoreWriteDrainAcceptance": true,
+        "physicalWatchAcceptance": false,
+        "nativeFrameworkCompilation": false,
+        "dependencyExactAndClean": true,
+        "actualGRDBRevision": "92a554cd0d5e8d67cb18993c6054e73fe42c066c",
+        "changedInputs": [],
+        "inputManifestSHA256": "493ec7839f7ae8835f44d6a9ede743b5ad9ebac054d1464964089f33696e1d92"
+      },
+      "files": {
+        "stderr.log": {
+          "sha256": "3c9d3b782905ff6e832bde749da906dcd3f3f6eb4465ea347aff5ee44de9db94",
+          "bytes": 2320
+        },
+        "input-manifest.json": {
+          "sha256": "493ec7839f7ae8835f44d6a9ede743b5ad9ebac054d1464964089f33696e1d92",
+          "bytes": 17856
+        },
+        "stdout.log": {
+          "sha256": "a19ad2f53dd14ac8a5d2ef87891195dfacc4abaec8edf6b43decedd9a1bb125e",
+          "bytes": 1013
+        },
+        "receipt.json": {
+          "sha256": "75169f44da3815a1501d47745bddd066e18a5c491120fd34062feb9211b89a46",
+          "bytes": 1579
+        }
+      },
+      "stdout": "WATCH_GATE_CHECK {\"name\":\"pause_closes_admission_before_drain\",\"passed\":true}\nWATCH_GATE_CHECK {\"name\":\"nested_and_overlapping_pauses_keep_admission_closed\",\"passed\":true}\nWATCH_GATE_CHECK {\"name\":\"cancelled_pause_waits_for_admitted_write\",\"passed\":true}\nWATCH_GATE_CHECK {\"name\":\"dataset_rotation_is_durable_before_body\",\"passed\":true}\nWATCH_GATE_DIAGNOSTIC {\"destructiveBodyRan\":false,\"identityUnchanged\":true,\"originalCreatedAt\":1796664089.710412,\"originalUpdatedAt\":1796664089.710412,\"paused\":false,\"persistedCreatedAt\":1796664089.71,\"persistedUpdatedAt\":1796664089.71,\"queueEmpty\":true,\"refused\":true,\"rowsEqualOriginal\":false,\"rowsEqualPersistedBefore\":true}\nWATCH_GATE_CHECK {\"name\":\"identity_failure_prevents_destructive_body\",\"passed\":true}\nWATCH_GATE_CHECK {\"name\":\"reset_waits_for_internal_taskstore_write\",\"passed\":true}\nWATCH_GATE_CHECK {\"name\":\"reset_leaves_no_late_task_or_outbox_write\",\"passed\":true}\nWATCH_GATE_CHECK {\"name\":\"queued_capture_before_reset_is_not_admitted_afterward\",\"passed\":true}\n"
+    }
+  ],
+  "rootReadback": {
+    "source": "a6af26fc7032101839847228e6214ebe676fc9cf",
+    "caseCount": 25,
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "binaries": {
+      "NotificationScopeAcceptance": {
+        "sha256": "dcef03d46d8ca58b9f4c8891ac77a380e08de33786487b15cd9191a80c4fc0a0",
+        "bytes": 13236896,
+        "mode": "0o755"
+      },
+      "AppIntentScopeProbe": {
+        "sha256": "fbd43f977931b5a592a4bcc43e4c79771b099ec2ad775c7fed1113cc65d73de0",
+        "bytes": 13432384,
+        "mode": "0o755"
+      },
+      "WatchGateProbe": {
+        "sha256": "15291efcd4388e7174bfc7fdaed3b52f94adc6b8fda7a9ddb91113b6a579f4d3",
+        "bytes": 13170576,
+        "mode": "0o755"
+      }
+    },
+    "resultSHA256": "e6274e732cf6888a6dd8d7e622513892933c321c8a39c78e3c39d9fc0c87ceaf"
+  },
+  "managedReceipt": {
+    "workspace": "/Users/m1/builds/gsd-atomic-acceptance-adapters-c301f032",
+    "workspace_lock_key": "6dde7afabca5bf173b2f717f.workspace.lock",
+    "project": "GSD",
+    "profile": "macos-atomic-adapters-c301f032",
+    "job_key": "c6fb3887721ff7d7920188e2",
+    "package_key": "0b145f2eac565f4bd985f37f",
+    "derived": "/Users/m1/caches/managed/derived/c6fb3887721ff7d7920188e2",
+    "sources": "/Users/m1/caches/managed/sources/c6fb3887721ff7d7920188e2",
+    "packages": "/Users/m1/caches/managed/packages/0b145f2eac565f4bd985f37f",
+    "state": "finished",
+    "pid": 29693,
+    "started": "2026-12-07T17:19:45.431014+00:00",
+    "estimate_incremental_bytes": 3221225472,
+    "before_bytes": 69965000704,
+    "ephemeral": false,
+    "command_kind": "swiftpm-acceptance",
+    "command": [
+      "/opt/homebrew/bin/python3.12",
+      "/Users/m1/builds/gsd-lorvex-root-evidence-c301f032/atomic-acceptance-adapters/run-candidate-a6af26fc-r1.py"
+    ],
+    "scope": "job-local adapter; original workspace lock, lease, disk admission and exact keyed cache",
+    "child_pid": 29696,
+    "finished": "2026-12-07T17:21:30.094275+00:00",
+    "exit_code": 0,
+    "after_bytes": 70119026688
+  },
+  "sourceReviewSHA256": "ce9beb26c8feb00c4f7eacbb41049b00a8843de9ea110b197b750ef74fe81e16",
+  "sourceReview": {
+    "status": "SOURCE_REVIEW_APPROVED_NO_BLOCKING_FINDING",
+    "reviewed_utc": "2026-12-07T17:15:02.933132+00:00",
+    "reviewer": "agent-c4a76f68b06b4b41925203b8571c99aa",
+    "parent_conversation": "conv-c301f03200624144b2dfbfffdd80bc58",
+    "source_root": "/mnt/development/projects/gsd-lorvex-final-c301f032/gsd-atomic-acceptance-adapters",
+    "base": "8fd762be928dbf6cc565b15c0de23395c9bb2d1a",
+    "branch": "fix/gsd-atomic-acceptance-adapters-c301f032-20261207",
+    "reviewed_file_sha256": {
+      "Acceptance/NotificationScope/NotificationScopeAcceptance.swift": "095bf6b4d27287ba30d9df5368d9abc683ecccfa3bf26cffb04c517969381985",
+      "scripts/app_intent_scope_probe.swift": "8b13f3356427ca85aff4c544224264ac8ee7dea120c7849d70677697642b8c3a",
+      "scripts/watch_gate_probe.swift": "bd7956fc0004468effd1ea96bb7cab68addc9be5d27bd569ee9b2085e7854a37",
+      "scripts/check_app_intent_scopes.py": "38277a2a818e4c3f2c35366b0ed772186068bc76a3f20496485eeee7e462a1af",
+      "scripts/check_watch_gate.py": "ab87b2e8420d52d44dcaf6aea566ef611ab4eb5a3bb9de4e9817c8c6add5b7dc",
+      "scripts/check_notification_scopes.py": "1f47cac472560837b53ee86fb326243f12d5694c6f2c64d1c8b4b2c12711ecdc"
+    },
+    "case_and_assertion_comparison": {
+      "Acceptance/NotificationScope/NotificationScopeAcceptance.swift": {
+        "assertion_calls_preserved": 31,
+        "only_expression_rename": null,
+        "case_ids": [
+          "cold_action_retains_original_scope_until_attach",
+          "cross_account_action_cannot_mutate_same_id_task",
+          "matching_scope_actions_reach_canonical_store",
+          "legacy_invalid_and_paused_actions_complete_without_writes",
+          "queued_action_cannot_cross_account_dataset_replacement",
+          "missing_task_and_read_error_complete_once",
+          "persisted_open_refuses_cross_account_and_legacy_payloads",
+          "scoped_open_revalidates_after_suspended_fetch",
+          "valid_open_reads_canonical_task_without_mutation"
+        ],
+        "wait_expressions_unchanged": [
+          "for _ in 0..<500",
+          "sleep(for: .milliseconds(10)"
+        ]
+      },
+      "scripts/app_intent_scope_probe.swift": {
+        "assertion_calls_preserved": 8,
+        "only_expression_rename": "internalRead to internalMutation",
+        "case_ids": [
+          "legacy_raw_shortcut_requires_reselection",
+          "account_a_selection_cannot_complete_account_b",
+          "previous_dataset_selection_requires_reselection",
+          "canonical_query_revalidates_scope_after_suspended_read",
+          "completion_revalidates_scope_after_suspended_read",
+          "completion_internal_write_drains_before_reset",
+          "create_internal_write_drains_before_reset",
+          "unresolved_identity_refuses_queries_and_mutations"
+        ],
+        "wait_expressions_unchanged": [
+          "for _ in 0..<300",
+          "sleep(for: .milliseconds(5)"
+        ]
+      },
+      "scripts/watch_gate_probe.swift": {
+        "assertion_calls_preserved": 8,
+        "only_expression_rename": null,
+        "case_ids": [
+          "pause_closes_admission_before_drain",
+          "nested_and_overlapping_pauses_keep_admission_closed",
+          "cancelled_pause_waits_for_admitted_write",
+          "dataset_rotation_is_durable_before_body",
+          "identity_failure_prevents_destructive_body",
+          "reset_waits_for_internal_taskstore_write",
+          "reset_leaves_no_late_task_or_outbox_write",
+          "queued_capture_before_reset_is_not_admitted_afterward"
+        ],
+        "wait_expressions_unchanged": [
+          "for _ in 0..<300",
+          "sleep(for: .milliseconds(5)",
+          "sleep(for: .milliseconds(25)",
+          "sleep(for: .milliseconds(25)",
+          "sleep(for: .milliseconds(75)"
+        ]
+      }
+    },
+    "product_sources_changed": false,
+    "review_observations": [
+      "All six atomic/dataset protocol requirements are delegated whole to the same original GRDBTaskRepository, with every closure, queue, graph flag, result and thrown error retained.",
+      "Completion reaches TaskStore.mutateCompletion and repository.mutateTaskAndInsertSuccessor; relocated holds occur after gate/Store admission but before original repository write admission and database transaction. Actor continuations do not hold GRDB locks.",
+      "Dataset resets reach the original eraseDataset transaction covering tasks, archive, trash, views and outbox; fixtures supply original repositories sharing the same database.",
+      "Reset eraseStarted/replacementStarted assertions occur before TaskStore.eraseAllData, so the external admission barrier is still tested independently of the Store FIFO.",
+      "Original notification missing/error controls, query revalidation, identity rotation, replay refusal and positive canonical mutation controls remain unchanged. No new catch or try? is introduced by adapters.",
+      "WatchReplay composes the prefix, but its sole StoreRig construction uses the nil default and therefore the original GRDB repository directly; its fixture, case assertions and selected runtime path are unchanged. The compiled prefix changes and must be identified in provenance.",
+      "New Notification runner copies the complete original fixture twice, using the documented compile-only UIKit flag only in the separate UIKit target. Actual inbox, handler, gate, Store and repositories are retained. Exact nine ordered IDs, returncode0, every pass, original clean GRDB revision and unchanged inputs are all required. Case selection is explicitly removed from environment.",
+      "Runner accurately excludes physical-device/system-notification-delivery acceptance."
+    ],
+    "limits": [
+      "Read-only review only: no code edited, no compiler/test/acceptance execution performed by this reviewer.",
+      "Root reported original8fd RED results; this review does not substitute for candidate GREEN execution.",
+      "Historical baseline fixtures and current source must keep their separate source bindings.",
+      "OpenWiki quickstart referenced by AGENTS/CLAUDE is absent from this tracked checkout; source/API/probes and coding standards were read directly."
+    ]
+  },
+  "gateStatus": "PASS_25_ORIGINAL_NATIVE_CASES",
+  "originalBaselineResultSHA256": "68cbf3ac9780d671908efb92982942be848af5f013a39dd79b06ca682bf60d58",
+  "task": "https://app.asana.com/0/0/1221246507449042",
+  "archiveStatus": "PENDING_CLOSED_EVIDENCE_SEAL"
+}

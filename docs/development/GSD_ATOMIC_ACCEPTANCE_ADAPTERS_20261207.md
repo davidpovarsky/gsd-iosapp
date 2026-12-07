@@ -42,3 +42,25 @@ The runner enforces the exact ordered9 identities, all successful assertions, cl
 Candidate native25 gate NOT_RUN. Independent read-only review of the five modified original files found no blocking issue. Source review and baseline execution are not candidate acceptance. The new runner already correctly reported all9 original baseline outcomes; its independent review and candidate receipt are recorded separately.
 
 Next: coordinated sequential9+8+8 using --jobs1 in the owned original SwiftPM cache; preserve first attempt and source/dependency receipts. Only terminal25 passes qualify this scoped task. Physical notification delivery, Siri/Shortcuts system host, physical WatchConnectivity and broad app/QL11 acceptance remain separate.
+
+## Terminal candidate result — 2026-12-07 17:21:30 UTC
+
+Exact candidate a6af26fc7032101839847228e6214ebe676fc9cf passed the first
+complete native run: Notification9/9, AppIntent8/8, Watch8/8, zero failures,
+skips or incomplete case results. Sentinel job_c054d645a2dc ended exit0.
+Root independently reread all case events, raw logs, source hashes and exact
+clean GRDB; the adjacent ACCEPTANCE.json contains that source-bound readback.
+
+Candidate receipts: Notification2e5992670ea1933456e94326f764c6d882ac7dab56bb41884dfd9f2c5a249f3f,
+Intent87b2378736f548b84c43240dac4c15a66d93106814da59dedb46c3539a095527,
+Watch75169f44da3815a1501d47745bddd066e18a5c491120fd34062feb9211b89a46.
+Aggregate result SHA256e6274e732cf6888a6dd8d7e622513892933c321c8a39c78e3c39d9fc0c87ceaf.
+Independent complete six-file review SHA256ce9beb26c8feb00c4f7eacbb41049b00a8843de9ea110b197b750ef74fe81e16.
+
+All three baseline executables were APFS-cloned and SHA/mode-verified before
+the warm candidate replaced their cache products. Candidate executables were
+also independently copied and verified after success. Original failures remain
+separate. App and GSDKit source stayed byte-identical to8fd throughout this fix.
+Closed evidence sealing and encrypted archive readback are the next retention
+step; they are not claimed complete here. No additional rerun is needed for
+this test-only source; broad UI, physical-system and release gates remain open.
