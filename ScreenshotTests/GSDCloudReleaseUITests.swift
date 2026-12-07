@@ -595,14 +595,23 @@ final class GSDCloudReleaseUITests: XCTestCase {
             format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "task-workspace.open.", createdTitle)).firstMatch
         XCTAssertTrue(inlineCreated.waitForExistence(timeout: 10))
         XCTAssertTrue(inlineCreated.isHittable, "The embedded card must expose its real task together with Expand")
+        let canonicalTaskIdentifier = inlineCreated.identifier
         XCTAssertFalse(app.keyboards.firstMatch.exists, "Sending a task request must release the composer keyboard")
         try capture(app, "19-hanlin-real-tool-workspace-card")
         expand.tap()
-        XCTAssertTrue(workspace.waitForExistence(timeout: 10))
-        let created = app.buttons.matching(NSPredicate(
+        let expandedWorkspace = app.descendants(matching: .any)["gsd.task-workspace.expanded"].firstMatch
+        XCTAssertTrue(expandedWorkspace.waitForExistence(timeout: 10), "The actual expanded workspace must be presented")
+        // The inline card deliberately retains the same canonical task. Scope the
+        // lookup to the full-screen workspace instead of its obscured inline copy.
+        let created = expandedWorkspace.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "task-workspace.open.", createdTitle)).firstMatch
         XCTAssertTrue(created.waitForExistence(timeout: 10), "The expanded card lost the actual created task")
-        XCTAssertTrue(created.isHittable)
+        XCTAssertEqual(created.identifier, canonicalTaskIdentifier,
+                       "Expanding must retain the exact canonical task ID from the tool result")
+        let expandedTaskReady = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "hittable == true"), object: created)
+        XCTAssertEqual(XCTWaiter.wait(for: [expandedTaskReady], timeout: 10), .completed,
+                       "The expanded canonical task must become interactive after presentation")
         try capture(app, "20-hanlin-expanded-created-task")
         created.tap()
         let editor = app.textFields["editor-title"]
@@ -610,13 +619,13 @@ final class GSDCloudReleaseUITests: XCTestCase {
         XCTAssertEqual(editor.value as? String, createdTitle, "The card must open the canonical created task")
         try capture(app, "21-hanlin-created-task-canonical-editor")
         app.buttons["editor-cancel"].tap()
-        XCTAssertTrue(workspace.waitForExistence(timeout: 10))
+        XCTAssertTrue(expandedWorkspace.waitForExistence(timeout: 10))
         // Keep the original create/cancel check, now inside the tool-requested expanded workspace.
-        app.buttons["task-workspace.create"].tap()
+        expandedWorkspace.buttons["task-workspace.create"].tap()
         XCTAssertTrue(app.textFields["editor-title"].waitForExistence(timeout: 10))
         app.buttons["editor-cancel"].tap()
-        XCTAssertTrue(workspace.waitForExistence(timeout: 10))
-        app.buttons[label("Close", "סגירה")].firstMatch.tap()
+        XCTAssertTrue(expandedWorkspace.waitForExistence(timeout: 10))
+        expandedWorkspace.buttons[label("Close", "סגירה")].firstMatch.tap()
         XCTAssertFalse(app.buttons["gsd.assistant.workspace"].exists)
         app.buttons["hanlin-presentation-close"].tap()
         XCTAssertTrue(assistant.waitForExistence(timeout: 10))

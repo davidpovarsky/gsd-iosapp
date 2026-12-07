@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-07",
+  "currentSourceAtInspection": "90a86d1ec94ac12f71d9c2a880ac3d32c3560574",
+  "currentSDKAtInspection": "fe9941064395ae87d0946dfcf1211b076981f896",
+  "status": "historical_composite_21_preserved_not_current_source_acceptance",
+  "receipts": [
+    {
+      "path": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r5-ipad-en-base-r1/receipt.json",
+      "sha256": "563ddc1ace6359faa5a3d29decb9f023dd687ca6acbc71cd954164f32afefd10",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "sdk": "f94d954488fc541da238592d45ffdee00c8bd3ef",
+      "kit": "086ab8a11a446b5db8f0515c0a54a4fc77119fa8",
+      "language": "en",
+      "family": "iPad",
+      "tests": [
+        "test01LocalizedNavigationEditorChartsAndRTL",
+        "test03LocalizedWidgetView",
+        "test04LocalizedHanlinProvidersAndChatGPTAccount"
+      ],
+      "passed": true,
+      "passedTerminalCounts": {
+        "test01LocalizedNavigationEditorChartsAndRTL": 1,
+        "test03LocalizedWidgetView": 1,
+        "test04LocalizedHanlinProvidersAndChatGPTAccount": 1
+      },
+      "counts": {
+        "passedTests": 3,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "logSHA256": "dff30cd0c86ec19dd8c88930434af4d31d087928014b58f4044d3727d467087d",
+      "actualLogSHA256": "dff30cd0c86ec19dd8c88930434af4d31d087928014b58f4044d3727d467087d",
+      "host": "Mac1"
+    },
+    {
+      "path": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r5-ipad-he-base-r1/receipt.json",
+      "sha256": "4ae10b4fb136c7c0c98d0a0c81e45c686a0e643942f0c2b6afb5f61703ff580f",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "sdk": "f94d954488fc541da238592d45ffdee00c8bd3ef",
+      "kit": "086ab8a11a446b5db8f0515c0a54a4fc77119fa8",
+      "language": "he",
+      "family": "iPad",
+      "tests": [
+        "test01LocalizedNavigationEditorChartsAndRTL",
+        "test03LocalizedWidgetView",
+        "test04LocalizedHanlinProvidersAndChatGPTAccount",
+        "test02CloudChangesArriveAfterClosedAppAndLocalChangesUpload"
+      ],
+      "passed": false,
+      "passedTerminalCounts": {
+        "test01LocalizedNavigationEditorChartsAndRTL": 0,
+        "test02CloudChangesArriveAfterClosedAppAndLocalChangesUpload": 0,
+        "test03LocalizedWidgetView": 1,
+        "test04LocalizedHanlinProvidersAndChatGPTAccount": 1
+      },
+      "counts": {
+        "passedTests": 2,
+        "failedTests": 2,
+        "skippedTests": 0
+      },
+      "logSHA256": "3b658a6765ba4244dfec5c99787ecaf1b8d5524c205fbe600825e87a9a29efe0",
+      "actualLogSHA256": "3b658a6765ba4244dfec5c99787ecaf1b8d5524c205fbe600825e87a9a29efe0",
+      "host": "Mac1"
+    },
+    {
+      "path": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r5-iphone-en-base-r1/receipt.json",
+      "sha256": "60dc783a1c340e22853b5ea105d5c6dfeeaf3242f5c2a56f4f843c640778b9a4",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "sdk": "f94d954488fc541da238592d45ffdee00c8bd3ef",
+      "kit": "086ab8a11a446b5db8f0515c0a54a4fc77119fa8",
+      "language": "en",
+      "family": "iPhone",
+      "tests": [
+        "test01LocalizedNavigationEditorChartsAndRTL",
+        "test03LocalizedWidgetView",
+        "test04LocalizedHanlinProvidersAndChatGPTAccount"
+      ],
+      "passed": true,
+      "passedTerminalCounts": {
+        "test01LocalizedNavigationEditorChartsAndRTL": 1,
+        "test03LocalizedWidgetView": 1,
+        "test04LocalizedHanlinProvidersAndChatGPTAccount": 1
+      },
+      "counts": {
+        "passedTests": 3,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "logSHA256": "f3b0ffdb42ab7258fed166fdd357ef554b4464bc8d2c806a477c00052ed4a577",
+      "actualLogSHA256": "f3b0ffdb42ab7258fed166fdd357ef554b4464bc8d2c806a477c00052ed4a577",
+      "host": "Mac1"
+    },
+    {
+      "path": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r5-iphone-he-base-r1/receipt.json",
+      "sha256": "28863fcdd4378591f372d19795a86dc354d7d1a85e8bee3d79a138023cbba734",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "sdk": "f94d954488fc541da238592d45ffdee00c8bd3ef",
+      "kit": "086ab8a11a446b5db8f0515c0a54a4fc77119fa8",
+      "language": "he",
+      "family": "iPhone",
+      "tests": [
+        "test01LocalizedNavigationEditorChartsAndRTL",
+        "test03LocalizedWidgetView",
+        "test04LocalizedHanlinProvidersAndChatGPTAccount"
+      ],
+      "passed": true,
+      "passedTerminalCounts": {
+        "test01LocalizedNavigationEditorChartsAndRTL": 1,
+        "test03LocalizedWidgetView": 1,
+        "test04LocalizedHanlinProvidersAndChatGPTAccount": 1
+      },
+      "counts": {
+        "passedTests": 3,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "logSHA256": "890e3f4e11a4e8bafa27ddf434beb620306df7e474ded1c7721f7de3f99bdebf",
+      "actualLogSHA256": "890e3f4e11a4e8bafa27ddf434beb620306df7e474ded1c7721f7de3f99bdebf",
+      "host": "Mac1"
+    },
+    {
+      "path": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r6-ipad-he-base-final-r1/receipt.json",
+      "sha256": "e566e2d144398b8fbfb05e0346532ec9c43d810af03a8cbcceac3a38ad777348",
+      "source": "e9cb9af51d12cddc79e3a30688b649d123f56ba8",
+      "sdk": "f94d954488fc541da238592d45ffdee00c8bd3ef",
+      "kit": "086ab8a11a446b5db8f0515c0a54a4fc77119fa8",
+      "language": "he",
+      "family": "iPad",
+      "tests": [
+        "test01LocalizedNavigationEditorChartsAndRTL",
+        "test02CloudChangesArriveAfterClosedAppAndLocalChangesUpload"
+      ],
+      "passed": true,
+      "passedTerminalCounts": {
+        "test01LocalizedNavigationEditorChartsAndRTL": 1,
+        "test02CloudChangesArriveAfterClosedAppAndLocalChangesUpload": 1
+      },
+      "counts": {
+        "passedTests": 2,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "logSHA256": "9d9968a8b5748494ca276ccf15a3a7d1bc42489bbed07617eff0f2bd01f85ee9",
+      "actualLogSHA256": "9d9968a8b5748494ca276ccf15a3a7d1bc42489bbed07617eff0f2bd01f85ee9",
+      "host": "Mac1"
+    },
+    {
+      "path": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r7-iphone-en-mixed-final-r1/receipt.json",
+      "sha256": "3aec08d4c5facb986bf1d94cb42832771a97c878be6b8c34e3a378306813a601",
+      "source": "ad1ea4f4c066b168e437a38a8e0aca858bc62528",
+      "sdk": "f94d954488fc541da238592d45ffdee00c8bd3ef",
+      "kit": "086ab8a11a446b5db8f0515c0a54a4fc77119fa8",
+      "language": "en",
+      "family": "iPhone",
+      "tests": [
+        "testMixedContentAndInteractiveValuesSurviveSaveAndReopen"
+      ],
+      "passed": true,
+      "passedTerminalCounts": {
+        "testMixedContentAndInteractiveValuesSurviveSaveAndReopen": 1
+      },
+      "counts": {
+        "passedTests": 1,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "logSHA256": "420df1f341c5fac222451221fb8ec3c7e6db64007a8de82067cdb1619f933e2e",
+      "actualLogSHA256": "420df1f341c5fac222451221fb8ec3c7e6db64007a8de82067cdb1619f933e2e",
+      "host": "Mac1"
+    },
+    {
+      "path": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r8-iphone-he-mixed-final-r1/receipt.json",
+      "sha256": "49da5c70ab1148909e30c2f6a917e2c216a9084ee91d61700ec3d737c82cacfe",
+      "source": "3940ebf5906ee53a6359a40be32fed4b1492dc03",
+      "sdk": "f94d954488fc541da238592d45ffdee00c8bd3ef",
+      "kit": "086ab8a11a446b5db8f0515c0a54a4fc77119fa8",
+      "language": "he",
+      "family": "iPhone",
+      "tests": [
+        "testMixedContentAndInteractiveValuesSurviveSaveAndReopen"
+      ],
+      "passed": true,
+      "passedTerminalCounts": {
+        "testMixedContentAndInteractiveValuesSurviveSaveAndReopen": 1
+      },
+      "counts": {
+        "passedTests": 1,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "logSHA256": "c2a39d1edaa7ff1dfca094585e6232552bda62332fcaa5e086de6b2ca9e7a902",
+      "actualLogSHA256": "c2a39d1edaa7ff1dfca094585e6232552bda62332fcaa5e086de6b2ca9e7a902",
+      "host": "Mac1"
+    },
+    {
+      "path": "/Users/m1/builds/gsd-next-signed-r5-mac2-a81ecac4-evidence/native-r5-ipad-en-rich-action-r1/receipt.json",
+      "sha256": "0fa125251553f2e4a9c4a02dc52ef82a5b5f36d6952a1c681da4d5c5893f206b",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "sdk": "f94d954488fc541da238592d45ffdee00c8bd3ef",
+      "kit": "086ab8a11a446b5db8f0515c0a54a4fc77119fa8",
+      "language": "en",
+      "family": "iPad",
+      "tests": [
+        "testContentActionCompletesTheCanonicalTask"
+      ],
+      "passed": true,
+      "passedTerminalCounts": {
+        "testContentActionCompletesTheCanonicalTask": 1
+      },
+      "counts": {
+        "passedTests": 1,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "logSHA256": "52db81016d71bae58a82a9617febf52fedb52d2d95fa9c82394f81572c852f8e",
+      "actualLogSHA256": "52db81016d71bae58a82a9617febf52fedb52d2d95fa9c82394f81572c852f8e",
+      "host": "Mac2"
+    },
+    {
+      "path": "/Users/m1/builds/gsd-next-signed-r5-mac2-a81ecac4-evidence/native-r5-ipad-en-rich-mixed-r1/receipt.json",
+      "sha256": "49151cb01079de06e70ba148cae77d7934830e1ec1725f9e09110188db45f4ed",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "sdk": "f94d954488fc541da238592d45ffdee00c8bd3ef",
+      "kit": "086ab8a11a446b5db8f0515c0a54a4fc77119fa8",
+      "language": "en",
+      "family": "iPad",
+      "tests": [
+        "testMixedContentAndInteractiveValuesSurviveSaveAndReopen"
+      ],
+      "passed": true,
+      "passedTerminalCounts": {
+        "testMixedContentAndInteractiveValuesSurviveSaveAndReopen": 1
+      },
+      "counts": {
+        "passedTests": 1,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "logSHA256": "722c35f5f2f7874a2f334e96202e1de4c896ab3ccc4250543e14fff506d14bab",
+      "actualLogSHA256": "722c35f5f2f7874a2f334e96202e1de4c896ab3ccc4250543e14fff506d14bab",
+      "host": "Mac2"
+    },
+    {
+      "path": "/Users/m1/builds/gsd-next-signed-r5-mac2-a81ecac4-evidence/native-r5-ipad-he-rich-action-r1/receipt.json",
+      "sha256": "9f199871fbc191499bc3d1813c0b78ac2c0dc6561046af77ec12563445899bb2",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "sdk": "f94d954488fc541da238592d45ffdee00c8bd3ef",
+      "kit": "086ab8a11a446b5db8f0515c0a54a4fc77119fa8",
+      "language": "he",
+      "family": "iPad",
+      "tests": [
+        "testContentActionCompletesTheCanonicalTask"
+      ],
+      "passed": true,
+      "passedTerminalCounts": {
+        "testContentActionCompletesTheCanonicalTask": 1
+      },
+      "counts": {
+        "passedTests": 1,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "logSHA256": "6bc106ca31d7a4d86791cb36ff737d3f6f32e2359f3a23f5c790c48fe930d0cb",
+      "actualLogSHA256": "6bc106ca31d7a4d86791cb36ff737d3f6f32e2359f3a23f5c790c48fe930d0cb",
+      "host": "Mac2"
+    },
+    {
+      "path": "/Users/m1/builds/gsd-next-signed-r5-mac2-a81ecac4-evidence/native-r5-ipad-he-rich-mixed-r1/receipt.json",
+      "sha256": "5953685716a5128484f0f241151297f77d81958b96cd23a2487762a4bde55100",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "sdk": "f94d954488fc541da238592d45ffdee00c8bd3ef",
+      "kit": "086ab8a11a446b5db8f0515c0a54a4fc77119fa8",
+      "language": "he",
+      "family": "iPad",
+      "tests": [
+        "testMixedContentAndInteractiveValuesSurviveSaveAndReopen"
+      ],
+      "passed": true,
+      "passedTerminalCounts": {
+        "testMixedContentAndInteractiveValuesSurviveSaveAndReopen": 1
+      },
+      "counts": {
+        "passedTests": 1,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "logSHA256": "b0f8a26739b0fc9780bf4865cc49f29f5950c15fface59c8cf1b152b95f8c017",
+      "actualLogSHA256": "b0f8a26739b0fc9780bf4865cc49f29f5950c15fface59c8cf1b152b95f8c017",
+      "host": "Mac2"
+    },
+    {
+      "path": "/Users/m1/builds/gsd-next-signed-r5-mac2-a81ecac4-evidence/native-r5-iphone-en-rich-action-final-r1/receipt.json",
+      "sha256": "3f723614dce658df415a0880d497ace3683ddcf72fd8a45b3360aef6e84c887d",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "sdk": "f94d954488fc541da238592d45ffdee00c8bd3ef",
+      "kit": "086ab8a11a446b5db8f0515c0a54a4fc77119fa8",
+      "language": "en",
+      "family": "iPhone",
+      "tests": [
+        "testContentActionCompletesTheCanonicalTask"
+      ],
+      "passed": true,
+      "passedTerminalCounts": {
+        "testContentActionCompletesTheCanonicalTask": 1
+      },
+      "counts": {
+        "passedTests": 1,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "logSHA256": "b052dc09a56d74ebfd29bb0a8a50aac099998925491d9c4d9a090451afed8682",
+      "actualLogSHA256": "b052dc09a56d74ebfd29bb0a8a50aac099998925491d9c4d9a090451afed8682",
+      "host": "Mac2"
+    },
+    {
+      "path": "/Users/m1/builds/gsd-next-signed-r5-mac2-a81ecac4-evidence/native-r5-iphone-he-rich-action-final-r1/receipt.json",
+      "sha256": "09d9077786f32a52e270a3711873a26ba0e9ad06a0aed5749a79bbf51b1fcbc2",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "sdk": "f94d954488fc541da238592d45ffdee00c8bd3ef",
+      "kit": "086ab8a11a446b5db8f0515c0a54a4fc77119fa8",
+      "language": "he",
+      "family": "iPhone",
+      "tests": [
+        "testContentActionCompletesTheCanonicalTask"
+      ],
+      "passed": true,
+      "passedTerminalCounts": {
+        "testContentActionCompletesTheCanonicalTask": 1
+      },
+      "counts": {
+        "passedTests": 1,
+        "failedTests": 0,
+        "skippedTests": 0
+      },
+      "logSHA256": "c15ff29151fa7f0d5292e2b0a9b822a42afa8654c3babed23e4c1035e85788bd",
+      "actualLogSHA256": "c15ff29151fa7f0d5292e2b0a9b822a42afa8654c3babed23e4c1035e85788bd",
+      "host": "Mac2"
+    }
+  ],
+  "variants": [
+    {
+      "test": "test01LocalizedNavigationEditorChartsAndRTL",
+      "family": "iPad",
+      "language": "en",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "receipt": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r5-ipad-en-base-r1/receipt.json"
+    },
+    {
+      "test": "test03LocalizedWidgetView",
+      "family": "iPad",
+      "language": "en",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "receipt": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r5-ipad-en-base-r1/receipt.json"
+    },
+    {
+      "test": "test04LocalizedHanlinProvidersAndChatGPTAccount",
+      "family": "iPad",
+      "language": "en",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "receipt": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r5-ipad-en-base-r1/receipt.json"
+    },
+    {
+      "test": "test03LocalizedWidgetView",
+      "family": "iPad",
+      "language": "he",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "receipt": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r5-ipad-he-base-r1/receipt.json"
+    },
+    {
+      "test": "test04LocalizedHanlinProvidersAndChatGPTAccount",
+      "family": "iPad",
+      "language": "he",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "receipt": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r5-ipad-he-base-r1/receipt.json"
+    },
+    {
+      "test": "test01LocalizedNavigationEditorChartsAndRTL",
+      "family": "iPhone",
+      "language": "en",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "receipt": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r5-iphone-en-base-r1/receipt.json"
+    },
+    {
+      "test": "test03LocalizedWidgetView",
+      "family": "iPhone",
+      "language": "en",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "receipt": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r5-iphone-en-base-r1/receipt.json"
+    },
+    {
+      "test": "test04LocalizedHanlinProvidersAndChatGPTAccount",
+      "family": "iPhone",
+      "language": "en",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "receipt": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r5-iphone-en-base-r1/receipt.json"
+    },
+    {
+      "test": "test01LocalizedNavigationEditorChartsAndRTL",
+      "family": "iPhone",
+      "language": "he",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "receipt": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r5-iphone-he-base-r1/receipt.json"
+    },
+    {
+      "test": "test03LocalizedWidgetView",
+      "family": "iPhone",
+      "language": "he",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "receipt": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r5-iphone-he-base-r1/receipt.json"
+    },
+    {
+      "test": "test04LocalizedHanlinProvidersAndChatGPTAccount",
+      "family": "iPhone",
+      "language": "he",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "receipt": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r5-iphone-he-base-r1/receipt.json"
+    },
+    {
+      "test": "test01LocalizedNavigationEditorChartsAndRTL",
+      "family": "iPad",
+      "language": "he",
+      "source": "e9cb9af51d12cddc79e3a30688b649d123f56ba8",
+      "receipt": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r6-ipad-he-base-final-r1/receipt.json"
+    },
+    {
+      "test": "test02CloudChangesArriveAfterClosedAppAndLocalChangesUpload",
+      "family": "iPad",
+      "language": "he",
+      "source": "e9cb9af51d12cddc79e3a30688b649d123f56ba8",
+      "receipt": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r6-ipad-he-base-final-r1/receipt.json"
+    },
+    {
+      "test": "testMixedContentAndInteractiveValuesSurviveSaveAndReopen",
+      "family": "iPhone",
+      "language": "en",
+      "source": "ad1ea4f4c066b168e437a38a8e0aca858bc62528",
+      "receipt": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r7-iphone-en-mixed-final-r1/receipt.json"
+    },
+    {
+      "test": "testMixedContentAndInteractiveValuesSurviveSaveAndReopen",
+      "family": "iPhone",
+      "language": "he",
+      "source": "3940ebf5906ee53a6359a40be32fed4b1492dc03",
+      "receipt": "/Users/m1/builds/gsd-next-cloud-evidence-a81ecac4/native-r8-iphone-he-mixed-final-r1/receipt.json"
+    },
+    {
+      "test": "testContentActionCompletesTheCanonicalTask",
+      "family": "iPad",
+      "language": "en",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "receipt": "/Users/m1/builds/gsd-next-signed-r5-mac2-a81ecac4-evidence/native-r5-ipad-en-rich-action-r1/receipt.json"
+    },
+    {
+      "test": "testMixedContentAndInteractiveValuesSurviveSaveAndReopen",
+      "family": "iPad",
+      "language": "en",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "receipt": "/Users/m1/builds/gsd-next-signed-r5-mac2-a81ecac4-evidence/native-r5-ipad-en-rich-mixed-r1/receipt.json"
+    },
+    {
+      "test": "testContentActionCompletesTheCanonicalTask",
+      "family": "iPad",
+      "language": "he",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "receipt": "/Users/m1/builds/gsd-next-signed-r5-mac2-a81ecac4-evidence/native-r5-ipad-he-rich-action-r1/receipt.json"
+    },
+    {
+      "test": "testMixedContentAndInteractiveValuesSurviveSaveAndReopen",
+      "family": "iPad",
+      "language": "he",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "receipt": "/Users/m1/builds/gsd-next-signed-r5-mac2-a81ecac4-evidence/native-r5-ipad-he-rich-mixed-r1/receipt.json"
+    },
+    {
+      "test": "testContentActionCompletesTheCanonicalTask",
+      "family": "iPhone",
+      "language": "en",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "receipt": "/Users/m1/builds/gsd-next-signed-r5-mac2-a81ecac4-evidence/native-r5-iphone-en-rich-action-final-r1/receipt.json"
+    },
+    {
+      "test": "testContentActionCompletesTheCanonicalTask",
+      "family": "iPhone",
+      "language": "he",
+      "source": "dd00f9bd4ff018427d6cead624607b54bc3d470d",
+      "receipt": "/Users/m1/builds/gsd-next-signed-r5-mac2-a81ecac4-evidence/native-r5-iphone-he-rich-action-final-r1/receipt.json"
+    }
+  ]
+}

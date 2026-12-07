@@ -205,7 +205,7 @@ struct GSDHanlinAssistantView: View {
                                         renderedAdmission != nil && conversationAdmission == renderedAdmission
                                     })
                                         .id(request)
-                                        .frame(height: min(580, max(320, geometry.size.height - composerHeight - 72)))
+                                        .frame(height: min(580, max(0, geometry.size.height - composerHeight - 72)))
                                         .clipShape(RoundedRectangle(cornerRadius: 16))
                                     Button("Expand task workspace", systemImage: "arrow.up.left.and.arrow.down.right") {
                                         openWorkspace(request, admission: renderedAdmission)
