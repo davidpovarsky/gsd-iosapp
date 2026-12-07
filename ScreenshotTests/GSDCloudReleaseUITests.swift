@@ -948,6 +948,13 @@ final class GSDCloudReleaseUITests: XCTestCase {
             ])
             try capture(app, "matrix-center-" + style + "-after")
             XCTAssertTrue(opened, style + " must open the original editor from the actual task card")
+            // Diagnostic branch only: the original primary deadline and failure
+            // are already recorded above. This cannot rescue the acceptance result.
+            if !opened, language == "en",
+               ProcessInfo.processInfo.environment["GSD_MATRIX_POST_FAILURE_MENU_PROBE"] == "1" {
+                observations[observations.count - 1]["postFailureMenuProbe"] =
+                    try matrixPostFailureMenuProbe(app, card: card, style: style)
+            }
             if opened {
                 XCTAssertEqual(app.textFields["editor-title"].value as? String, "Finish the Q3 board deck")
                 cancel.tap()
@@ -957,6 +964,64 @@ final class GSDCloudReleaseUITests: XCTestCase {
                 }
             }
         }
+    }
+
+    /// Executes once after the ordinary tap has already failed its original
+    /// deadline. Uses the existing native card menu and the same real editor.
+    /// It adds no app callback, gesture, state, logging, or alternate editor.
+    private func matrixPostFailureMenuProbe(
+        _ app: XCUIApplication, card: XCUIElement, style: String
+    ) throws -> [String: Any] {
+        let cancel = app.buttons["editor-cancel"]
+        var probe: [String: Any] = [
+            "scope": "DIAGNOSTIC_ONLY_PRIMARY_GATE_FAILED",
+            "canonicalTaskID": "demo-deck",
+            "primaryDeadlineSeconds": 8,
+            "probeStartedAtUptime": ProcessInfo.processInfo.systemUptime
+        ]
+        let lateEditor = cancel.exists
+        probe["editorAppearedAfterPrimaryDeadlineBeforeProbe"] = lateEditor
+        if lateEditor {
+            probe["lateEditorTitle"] = app.textFields["editor-title"].value as? String ?? "<missing>"
+            try capture(app, "matrix-post-failure-" + style + "-late-editor")
+            return probe
+        }
+
+        probe["cardStillExists"] = card.exists
+        guard card.exists else { return probe }
+        probe["cardStillHittable"] = card.isHittable
+        let more = card.buttons["More actions"].firstMatch
+        probe["originalMenuEntry"] = more.exists ? "existing-more-actions-button" : "existing-one-second-context-press"
+        // This is the existing SavedFlowTests extension, unchanged.
+        card.openCardMenu()
+        let completeVisible = app.buttons["Complete"].waitForExistence(timeout: 5)
+        let deleteVisible = app.buttons["Delete"].exists
+        probe["originalCompleteActionVisible"] = completeVisible
+        probe["originalDeleteActionVisible"] = deleteVisible
+        try capture(app, "matrix-post-failure-" + style + "-original-menu")
+        guard completeVisible && deleteVisible else {
+            probe["editorVisibleAfterOriginalMenuEntry"] = cancel.exists
+            return probe
+        }
+
+        let editCandidates = app.buttons.matching(identifier: "Edit")
+            .allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
+        probe["hittableOriginalEditActionCount"] = editCandidates.count
+        guard editCandidates.count == 1 else { return probe }
+        let edit = editCandidates[0]
+        let frame = edit.frame
+        probe["originalEditActionFrame"] = [frame.minX, frame.minY, frame.width, frame.height]
+        edit.tap()
+        let opened = cancel.waitForExistence(timeout: 8)
+        probe["originalMenuEditOpenedEditor"] = opened
+        if opened {
+            let title = app.textFields["editor-title"].value as? String ?? "<missing>"
+            probe["originalMenuEditorTitle"] = title
+            probe["originalMenuOpenedSameCanonicalTask"] = title == "Finish the Q3 board deck"
+        }
+        try capture(app, "matrix-post-failure-" + style + "-after-original-edit")
+        probe["probeFinishedAtUptime"] = ProcessInfo.processInfo.systemUptime
+        return probe
     }
 
     /// Scroll the actual outer matrix through its inter-column gap, leaving each
