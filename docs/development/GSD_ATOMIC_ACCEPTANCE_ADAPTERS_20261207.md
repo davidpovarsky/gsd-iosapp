@@ -64,3 +64,14 @@ separate. App and GSDKit source stayed byte-identical to8fd throughout this fix.
 Closed evidence sealing and encrypted archive readback are the next retention
 step; they are not claimed complete here. No additional rerun is needed for
 this test-only source; broad UI, physical-system and release gates remain open.
+
+
+## Encrypted archive and independent restore
+
+Completed 7 December 2026 at 17:46:43 UTC. A single immutable upload produced a 78,879,007-byte archive with SHA256 5fdf7d6fbca986a7afd7b5d6f0e6759b150d3437c8e39fd8a1909e90f0d82b93 at dev_archive_crypt:evidence/GSD/c301f032-atomic-acceptance-a6af26fc/gsd-atomic-acceptance-a6af26fc-c301f032.tar.gz.
+
+Independent get and extraction verified all 145 payload entries, file bytes, modes, symlinks and empty xattr/ACL/flag state. The nested source export was extracted and all 1,674 versioned files matched the exact Git blob IDs and modes at evidence commit350acd7. The original RED runs, first routing error xcresult, complete GREEN25/25 evidence, six actual acceptance executables, source review, full source and unchanged managed helper are preserved. Original evidence remains intact.
+
+The first local receipt parser rejected rclone NOTICE lines after the successful immutable upload; job327edadb0ba0 remains ERROR. No upload was repeated. Independent recovery job21b672170dd0 parsed the actual helper receipt and completed get/restore with PASS. Its exact receipt is linked in [archive proof](GSD_ATOMIC_ACCEPTANCE_ADAPTERS_ARCHIVE_20261207.json), SHA256 ae9069f3c1f59015f9cd20bd019e9940d35680ccde0686cd8e6e12d07d27d923.
+
+This closes only the original9+8+8 acceptance-adapter scope. App/GSDKit remain byte-identical to baseline8fd762be; physical Notifications/Siri/WatchConnectivity, all broader QL11 and current UI/release gates are separate.

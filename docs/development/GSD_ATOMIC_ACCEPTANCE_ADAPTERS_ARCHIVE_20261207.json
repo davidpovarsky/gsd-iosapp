@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "startedAt": "2026-12-07T17:45:58.351862+00:00",
+  "priorFailure": "Parent parser rejected rclone NOTICE lines after successful single immutable put; original ERROR/result and logs preserved. No repeat upload.",
+  "archiveSHA256": "5fdf7d6fbca986a7afd7b5d6f0e6759b150d3437c8e39fd8a1909e90f0d82b93",
+  "archiveBytes": 78879007,
+  "remote": "dev_archive_crypt:evidence/GSD/c301f032-atomic-acceptance-a6af26fc/gsd-atomic-acceptance-a6af26fc-c301f032.tar.gz",
+  "source": "a6af26fc7032101839847228e6214ebe676fc9cf",
+  "evidenceCommit": "350acd7e6f2ba1cd4fcb86d4ca85559f97fcfec6",
+  "originalsDeleted": false,
+  "getReturnCode": 0,
+  "getLogSHA256": "248fe513f3eb4bdb419ffdf25fbcaad59fc61a973c23cf56ed27997c53d4474d",
+  "getReceipt": {
+    "schema": 1,
+    "at": "2026-12-07T17:46:41.884006+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_RESTORE_OK",
+    "remote": "dev_archive_crypt:evidence/GSD/c301f032-atomic-acceptance-a6af26fc/gsd-atomic-acceptance-a6af26fc-c301f032.tar.gz",
+    "destination": "/Users/m1/builds/gsd-lorvex-root-evidence-c301f032/atomic-adapters-archive-a6af26fc-r1/independent-readback-r2/readback.tar.gz",
+    "bytes": 78879007,
+    "sha256": "5fdf7d6fbca986a7afd7b5d6f0e6759b150d3437c8e39fd8a1909e90f0d82b93"
+  },
+  "exportedSourceFiles": 1674,
+  "finishedAt": "2026-12-07T17:46:43.283373+00:00",
+  "payloadEntriesVerified": 145,
+  "payloadManifestSHA256": "11975e701663592a9666678e2412e730985c400671eb4a1e299240a2f0fe01f8",
+  "readbackAndIndependentRestoreVerified": true,
+  "allVersionedSourceBlobsVerified": true,
+  "sourceAndNativeEvidenceUnchanged": true
+}
