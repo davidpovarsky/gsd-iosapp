@@ -54,6 +54,7 @@ struct DashboardView: View {
             .scrollContentBackground(.hidden)
             .background(Surface.paper)
             .navigationTitle(dashboardNavigationTitle)
+            .gsdHanlinToolbar()
             .navigationBarTitleDisplayMode(.inline)
             .toolbarTitleDisplayMode(.inline)
             .brandedNavigationTitle(String(localized: "Dashboard"))

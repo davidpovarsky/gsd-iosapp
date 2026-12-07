@@ -1,3 +1,17 @@
+## Original Hanlin native tool acceptance (2026-12-07)
+
+Standard tier: host presentation bindings, native accessibility queries and coordinated canonical SDK pin; task engine, provider fixture, schemas and persistence remain unchanged. Authorized continuation GSD-LORVEX-FINAL-CONTINUOUS-COMPLETION-PRO, conversation conv-c301f03200624144b2dfbfffdd80bc58, owner root/gsd_native.
+
+### Resuming From Here
+
+- Recorded e6b54327 Hebrew iPhone failure is a stale StaticText query: the xcresult hierarchy contains the exact final provider response as the original Markdown TextView, both completed tool labels, and the real created task ID h6kn9Eo_493NSM1OYKbqk. Do not relax the two-tool provider contract or manufacture results.
+- Real host defect: selecting MCP leaves HanlinMorphComposer expanded, with only 85.5 points for the transcript in the medium sheet. Its fixed 580-point workspace cannot keep the task and Expand usable together.
+- Plan: query the original TextView with the exact final response; assert the action panel closes after MCP and send; collapse the original composer bindings on selections/send; enlarge the original SDK sheet only for an actual tool-requested workspace and size that workspace to available transcript space.
+- Verification: exact signed simulator build; the full original provider/tool/consent/card/editor test on Hebrew iPhone and iPad, plus impacted launcher/draft/presentation test. Reuse prior unchanged core and cloud evidence. Build/test receipts remain in .native-validation; release/integration belongs to root.
+- State:90a86d1 signed build passed. iPhone HE failed Matrix tab hittability; video shows ordinary Matrix content, not a settings overlay. iPad HE launcher/draft passed; provider test reached both real results, usable inline task/Expand and keyboard dismissal, then failed a global lookup after full-screen expansion. The follow-up scopes the actual expanded workspace, preserves the exact canonical ID, waits for hittability and removes the card height floor.
+- Coordinated original SDK lifecycle fix53492f1 installed through the original installer and --check using existing Python3.12.16. The initial system Python3.9 import failure is retained; no helper was bypassed. Root owns canonical SDK changes.
+- Historical21 uniquely mapped across13 original receipts; all log hashes verified. Preserve12 qualified widget/rich traces with the explicit source/path boundaries in docs/development/GSD_NATIVE_ACCEPTANCE_REUSE_C301F032_20261207.md. Re-run9 original host/navigation/cloud cases and impacted launcher checks on the combined candidate. No current21 pass is claimed.
+
 ## Rich content backfill (2026-11-29)
 
 ### Resuming From Here

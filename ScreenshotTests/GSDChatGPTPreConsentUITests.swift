@@ -143,7 +143,7 @@ final class GSDChatGPTPreConsentUITests: XCTestCase {
         try openAssistantWhenReady(app)
         let modelSettings = app.navigationBars["Hanlin model settings"]
         if !modelSettings.waitForExistence(timeout: 5) {
-            try tap(app.buttons["Model"].firstMatch, "Hanlin model settings are unavailable.")
+            try tap(app.buttons["gsd.assistant.model"].firstMatch, "Hanlin model settings are unavailable.")
         }
         try require(modelSettings.waitForExistence(timeout: 5), "Hanlin model settings did not open.")
         let provider = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Provider")).firstMatch
@@ -176,7 +176,7 @@ final class GSDChatGPTPreConsentUITests: XCTestCase {
 
     private func openAssistantWhenReady(_ app: XCUIApplication) throws {
         try dismissKeyboardIntroductionIfPresent()
-        let query = app.buttons.matching(identifier: "hanlin.assistant.open")
+        let query = app.buttons.matching(identifier: "hanlin-launcher-floating")
         var readyAssistant: XCUIElement?
         let ready = wait(15) {
             let readyCandidates = query.allElementsBoundByAccessibilityElement.filter {
@@ -210,7 +210,7 @@ final class GSDChatGPTPreConsentUITests: XCTestCase {
         let data = try JSONSerialization.data(withJSONObject: [
             "schemaVersion": 1, "appSourceSHA": appSourceSHA,
             "stage": "native_matrix_before_current_attempt",
-            "queryIdentifier": "hanlin.assistant.open", "candidateCount": candidates.count,
+            "queryIdentifier": "hanlin-launcher-floating", "candidateCount": candidates.count,
             "controls": controls, "nativeScreenshotRecorded": nativeOnly,
             "browserScreenshotRequested": false, "fullHierarchyRequested": false
         ], options: [.prettyPrinted, .sortedKeys])

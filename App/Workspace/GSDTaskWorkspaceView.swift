@@ -241,6 +241,7 @@ struct GSDTaskWorkspaceSheet: View {
                     }
                 }
         }
+        .accessibilityIdentifier("gsd.task-workspace.expanded")
     }
 }
 
