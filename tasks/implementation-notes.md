@@ -46,3 +46,31 @@ product and retain any genuine failure. Implement real window coverage
 separately: the existing Catalyst DemoWindow hook changes actual
 UIWindowScene size restrictions, but existing screenshot tests do not
 qualify MiniMap/launcher geometry during a measured resize.
+
+## Actual Catalyst window acceptance added
+
+The separate Catalyst-only test is
+ScreenshotTests/GSDWindowResizeNativeAcceptanceUITests.swift, SHA-256
+b892807829be2c1753f4df2b8f6c246c174b0f19944fc772752d6e46ed66d064.
+It uses the existing isolated --demo-seed and --demo-window paths,
+measures real window width changes, retains an original editor title and
+multiline description across both size transitions, explicitly discards
+the dirty draft, and checks original Flow/launcher geometry and task
+identities without renavigation. All three original launcher styles are
+covered in the selected English or Hebrew profile.
+
+Linux Swift 6.4.3 frontend parsing, both with the host target and the
+explicit arm64-apple-ios17.0-macabi target, completed with zero diagnostics;
+source receipt bcdb81d5d2191c8a96d3230843dd480cac653d63ba10b139acdb6eeedd4459d1.
+Independent full source review by agent-gsd-native-c301f032 is CLEAR:
+4c0903f297527c6087ae794590ff55b97f0b03c7d0cc5769cc85484f38eb5573.
+The reviewer checked original window/editor/menu/localization code and
+actual Xcode 27 XCUIAutomation declarations for Catalyst click/typeKey.
+
+These are source-only results. The actual multiline accessibility
+classification, sheet/root retention, Apple compilation and native
+execution remain pending. Catalyst requires a separate managed build and
+runtime from the iOS MiniMap runner. This class is absent on iOS rather
+than producing synthetic platform skips. It does not claim iPad window
+gestures, disk persistence or personal account acceptance. Existing
+RefreshBaseline and all original acceptance selectors are unchanged.

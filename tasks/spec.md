@@ -138,3 +138,12 @@ Acceptance:
 - Actual window resize remains a separate pending gate until a runnable native scenario and observed real bounds are established. Existing Catalyst demo hooks use UIWindowScene.sizeRestrictions, but their presence is not a completed acceptance result.
 
 Out of scope: replacement engines or UI, account login/production data, new product features, changing original21/9 tests, cloud deployment, build-number allocation or release.
+
+
+## Measured Catalyst window and retained editor draft - c301f032
+
+This implements the separate actual-window acceptance already authorized above. Use the existing Mac Catalyst --demo-window hook and its original Darwin notifications; they change UIWindowScene.sizeRestrictions. The original --demo-seed harness uses an in-memory database, signed-out token store, isolated defaults and per-process scratch seams (GSDApp and HarnessLaunch). Do not use a live user store or change product hooks.
+
+For each original launcher, navigate to original Workspace/Flow at a measured wide window, then use the original New Task command to type a title and multiline description in the canonical root editor. Cross to an actually measured compact window and back with the dirty draft retained. Verify exact typed values and reachable original Save/Cancel. Explicitly discard through the original confirmation. Cross both window widths again with Flow selected, without renavigating; original Fit/controls/MiniMap/launcher remain contained and clear and at least three task identities remain. Returning wide must restore the initial measured canvas dimensions. A requested size or a retained screenshot alone is insufficient: native window widths must actually differ by more than400pt and cross compact/regular ranges while height remains unchanged.
+
+The class is compiled only for Mac Catalyst and has no synthetic iOS skip/pass. Record exact source, language and unique run ID, real window/control/task geometry and screenshots inside the runner's own temporary directory, plus XCTest attachments. This qualifies Catalyst window transitions only; it does not prove iPad window gestures, disk persistence, personal accounts or new product behavior. Original RefreshBaseline width/editor/selection tests remain unchanged. New native and Apple build results remain pending until actually run. Use separate managed Catalyst build/runtime evidence from the iOS MiniMap runner.

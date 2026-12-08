@@ -969,5 +969,6 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - [x] Add a standalone native MiniMap touch/identity check for all original launcher styles.
 - [x] Independent full source review by the GSD native owner; Linux Swift 6.4.3 syntax check passed.
 - [ ] Actual Apple test compilation, original-product native execution and per-profile evidence.
-- [ ] Implement and execute a separate actual-window scenario after capability/source review.
+- [x] Implement the separate actual Catalyst window scenario using original DemoWindow, with measured bounds and retained original editor draft; full source review passed.
+- [ ] Separate managed Catalyst build and actual window execution; iPad window resizing remains unqualified.
 - Resuming from here: source-only acceptance work; native owner continues original13f profile gates. No additional native PASS or product fix is claimed.
