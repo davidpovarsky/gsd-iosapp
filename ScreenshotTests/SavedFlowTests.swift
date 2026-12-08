@@ -169,8 +169,15 @@ final class SavedFlowTests: XCTestCase {
 extension XCUIElement {
     /// Opens a task card's menu: the `⋯` button, or a long press where a card under 280 points
     /// hides the button (docs/2026-11-15-ipad-narrower-columns.md).
-    func openCardMenu() {
+    @discardableResult
+    func openCardMenu() -> String {
         let more = buttons["More actions"].firstMatch
-        if more.exists { more.tap() } else { press(forDuration: 1.0) }
+        if more.exists {
+            more.tap()
+            return "existing-more-actions-button"
+        } else {
+            press(forDuration: 1.0)
+            return "existing-one-second-context-press"
+        }
     }
 }

@@ -990,10 +990,9 @@ final class GSDCloudReleaseUITests: XCTestCase {
         probe["cardStillExists"] = card.exists
         guard card.exists else { return probe }
         probe["cardStillHittable"] = card.isHittable
-        let more = card.buttons["More actions"].firstMatch
-        probe["originalMenuEntry"] = more.exists ? "existing-more-actions-button" : "existing-one-second-context-press"
-        // This is the existing SavedFlowTests extension, unchanged.
-        card.openCardMenu()
+        // The existing helper reports its actual selected branch; a separate
+        // visibility query must not infer whether a context press already ran.
+        probe["originalMenuEntry"] = card.openCardMenu()
         let completeVisible = app.buttons["Complete"].waitForExistence(timeout: 5)
         let deleteVisible = app.buttons["Delete"].exists
         probe["originalCompleteActionVisible"] = completeVisible
@@ -1001,6 +1000,14 @@ final class GSDCloudReleaseUITests: XCTestCase {
         try capture(app, "matrix-post-failure-" + style + "-original-menu")
         guard completeVisible && deleteVisible else {
             probe["editorVisibleAfterOriginalMenuEntry"] = cancel.exists
+            // A second diagnostic path is allowed only after both original
+            // tap paths have already failed. It never changes the primary result.
+            if !completeVisible, !deleteVisible, !cancel.exists,
+               probe["originalMenuEntry"] as? String == "existing-more-actions-button",
+               ProcessInfo.processInfo.environment["GSD_MATRIX_POST_FAILURE_CONTEXT_PROBE"] == "1" {
+                probe["postFailureContextMenuProbe"] =
+                    try matrixPostFailureContextMenuProbe(app, card: card, style: style)
+            }
             return probe
         }
 
@@ -1020,6 +1027,60 @@ final class GSDCloudReleaseUITests: XCTestCase {
             probe["originalMenuOpenedSameCanonicalTask"] = title == "Finish the Q3 board deck"
         }
         try capture(app, "matrix-post-failure-" + style + "-after-original-edit")
+        probe["probeFinishedAtUptime"] = ProcessInfo.processInfo.systemUptime
+        return probe
+    }
+
+    /// Tests the existing native contextMenu after the primary tap and original
+    /// More actions tap have both failed. Exactly one existing one-second press.
+    private func matrixPostFailureContextMenuProbe(
+        _ app: XCUIApplication, card: XCUIElement, style: String
+    ) throws -> [String: Any] {
+        let cancel = app.buttons["editor-cancel"]
+        var probe: [String: Any] = [
+            "scope": "DIAGNOSTIC_ONLY_BOTH_ORIGINAL_TAPS_FAILED",
+            "canonicalTaskID": "demo-deck",
+            "primaryDeadlineSeconds": 8,
+            "contextPressDurationSeconds": 1,
+            "probeStartedAtUptime": ProcessInfo.processInfo.systemUptime
+        ]
+        let lateEditor = cancel.exists
+        let priorMenuVisible = app.buttons["Complete"].exists || app.buttons["Delete"].exists
+        probe["editorVisibleBeforeContextPress"] = lateEditor
+        probe["originalMenuVisibleBeforeContextPress"] = priorMenuVisible
+        probe["cardStillExists"] = card.exists
+        probe["cardStillHittable"] = card.exists && card.isHittable
+        guard !lateEditor, !priorMenuVisible, card.exists, card.isHittable else { return probe }
+        let frame = card.frame
+        probe["cardFrameBeforeContextPress"] = [frame.minX, frame.minY, frame.width, frame.height]
+        try capture(app, "matrix-post-failure-" + style + "-before-original-context")
+        // SavedFlowTests already uses this same native context-menu gesture
+        // when More actions is absent; here it is an explicitly separate probe.
+        card.press(forDuration: 1)
+        probe["contextPressPerformed"] = true
+        let completeVisible = app.buttons["Complete"].waitForExistence(timeout: 5)
+        let deleteVisible = app.buttons["Delete"].exists
+        let editorBeforeEdit = cancel.exists
+        probe["originalCompleteActionVisible"] = completeVisible
+        probe["originalDeleteActionVisible"] = deleteVisible
+        probe["editorVisibleAfterContextPressBeforeEdit"] = editorBeforeEdit
+        try capture(app, "matrix-post-failure-" + style + "-original-context-menu")
+        guard completeVisible, deleteVisible, !editorBeforeEdit else { return probe }
+        let edits = app.buttons.matching(identifier: "Edit")
+            .allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
+        probe["hittableOriginalEditActionCount"] = edits.count
+        guard edits.count == 1 else { return probe }
+        let editFrame = edits[0].frame
+        probe["originalEditActionFrame"] = [editFrame.minX, editFrame.minY, editFrame.width, editFrame.height]
+        edits[0].tap()
+        let opened = cancel.waitForExistence(timeout: 8)
+        probe["originalContextMenuEditOpenedEditor"] = opened
+        if opened {
+            let title = app.textFields["editor-title"].value as? String ?? "<missing>"
+            probe["originalContextMenuEditorTitle"] = title
+            probe["originalContextMenuOpenedSameCanonicalTask"] = title == "Finish the Q3 board deck"
+        }
+        try capture(app, "matrix-post-failure-" + style + "-after-original-context-edit")
         probe["probeFinishedAtUptime"] = ProcessInfo.processInfo.systemUptime
         return probe
     }

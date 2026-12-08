@@ -945,3 +945,13 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - [ ] Signed build and fresh affected iPhone/iPad English/Hebrew native gates on the new candidate.
 - [ ] Existing official browser Continue/cancel/retry/relaunch supplemental acceptance.
 - [ ] Archive closed results with verified readback/restore and hand exact-source receipts to root integration owner.
+
+## Matrix post-failure context route (2026-12-08)
+
+### Resuming From Here
+
+- Standard bounded test-only scope: the reviewed two-file context probe and this continuation note. The primary test and all assertion lines remain byte-identical to8e.
+- Existing failed8s card and More action evidence stays failed. The opt-in context gesture can identify a separate original route; it cannot rescue acceptance.
+- Source plan4c394c00 and patchd71cb3c3 were reviewed by root; the helper now reports its actual branch, resolving the independent peer attribution finding.
+- Next: one signed managed runner build, sealed runner-only artifact, exact pairing with frozenEE app/resources and all8 dependency inputs, then root-reviewed finite2-repetition/1150s native diagnostic. No product or shared SDK/Kit change is justified by current Matrix evidence.
+- Flow product work is a separate root-owned lane and is not included in this diagnostic branch.
