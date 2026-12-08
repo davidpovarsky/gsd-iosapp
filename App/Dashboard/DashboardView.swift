@@ -19,6 +19,8 @@ struct DashboardView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.calendar) private var calendar
+    @Environment(\.gsdHanlinBottomOverlayExclusionFrame) private var hanlinOverlayExclusionFrame
+    @Environment(\.pixelLength) private var pixelLength
     @State private var trendDays = 7
 
     private var summary: AnalyticsSummary { store.analytics(trendDays: trendDays) }
@@ -36,18 +38,21 @@ struct DashboardView: View {
                 } else if summary.totalCount == 0 {
                     DashboardEmptyState()
                 } else {
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 18) {
-                            if summary.overdueCount > 0 { overdueBanner(summary.overdueCount) }
-                            statGrid(summary)
-                            trendSection(summary)
-                            quadrantDonut(summary)
-                            quadrantCompletionRings(summary)
-                            topTagsChart(summary)
-                            timeByQuadrantChart(summary)
-                            upcomingDeadlines(summary)
+                    GeometryReader { geometry in
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 18) {
+                                if summary.overdueCount > 0 { overdueBanner(summary.overdueCount) }
+                                statGrid(summary)
+                                trendSection(summary)
+                                quadrantDonut(summary)
+                                quadrantCompletionRings(summary)
+                                topTagsChart(summary)
+                                timeByQuadrantChart(summary)
+                                upcomingDeadlines(summary)
+                            }
+                            .padding(20)
                         }
-                        .padding(20)
+                        .padding(.bottom, launcherClearance(in: geometry.frame(in: .global)))
                     }
                 }
             }
@@ -63,6 +68,13 @@ struct DashboardView: View {
                 if sizeClass == .compact { syncStatusChip(sync, palette) }
             }
         }
+    }
+
+    /// Measure the outer viewport so changing the scroll area cannot change its own inset.
+    private func launcherClearance(in container: CGRect) -> CGFloat {
+        guard let launcher = hanlinOverlayExclusionFrame,
+              container.intersects(launcher) else { return 0 }
+        return min(container.height, max(0, container.maxY - launcher.minY + pixelLength))
     }
 
     private var dashboardNavigationTitle: String {

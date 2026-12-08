@@ -960,3 +960,14 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - [x] Review optional Kit geometry callback and rendered-generation/live-route GSD placement; retire empty-filter footer state; original assertions unchanged.
 - [x] Exact helper qualification: nine starts/passes, zero failures/skips; receipt15828921, source d8d/c25 unchanged, managed group/lease closed normally. This is not native acceptance.
 - [ ] Signed BFT and original Flow with affected profiles before integration/archive/release.
+
+
+## Dashboard launcher clearance — c301f032, 2026-12-08
+- Standard bounded UI fix: one existing Dashboard file, no public API or data changes.
+- [x] Preserve original iPad EN01 failure at line418 (b6536b5d), physical closure f0c51fda and the native screenshot9e9d33f2 showing the Schedule value beneath the original launcher. Original04 passed separately.
+- [x] Read the original Dashboard, measured host exclusion, Browse clearance, navigation boundary and original assertion before choosing the local viewport policy.
+- [x] In the populated Dashboard only, reduce the original ScrollView viewport by its actual global overlap with the visible launcher plus one physical pixel; retain the full existing background. Hidden, toolbar and nonoverlapping launcher states add zero.
+- [x] Preserve every Dashboard section/value/action and the entire original CloudRelease test file; no Flow, SDK, Kit, global host padding or duplicated launcher changes.
+- [x] Root reviewed exact Dashboard diffcba7c08f and proposal8cad2805; source-only CLEAR. No native pass is claimed.
+- [ ] Root integrates separately reviewed additive tests before one managed signed iOS BFT, with unchanged original assertions and budgets.
+- [ ] Run the affected original iPad Dashboard and pending profile gates on the actual candidate, retain exact signed/runtime/closure evidence, and update the existing Dashboard task1221277114769909. Native acceptance is pending.
