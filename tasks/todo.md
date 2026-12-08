@@ -971,3 +971,15 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - [x] Root reviewed exact Dashboard diffcba7c08f and proposal8cad2805; source-only CLEAR. No native pass is claimed.
 - [ ] Root integrates separately reviewed additive tests before one managed signed iOS BFT, with unchanged original assertions and budgets.
 - [ ] Run the affected original iPad Dashboard and pending profile gates on the actual candidate, retain exact signed/runtime/closure evidence, and update the existing Dashboard task1221277114769909. Native acceptance is pending.
+
+## Resume: additive original MiniMap touch acceptance — c301f032, 2026-12-08
+
+- Root owns isolated test/gsd-minimap-window-acceptance-c301f032-20261208 from13f050f.
+- [x] Read original Flow/gesture tests, original TaskGraphView, pinned SwiftFlow MiniMap and Catalyst window hooks.
+- [x] Record approved non-trivial scope in tasks/spec.md; preserve original tests/product.
+- [x] Add a standalone native MiniMap touch/identity check for all original launcher styles.
+- [x] Independent full source review by the GSD native owner; Linux Swift 6.4.3 syntax check passed.
+- [ ] Actual Apple test compilation, original-product native execution and per-profile evidence.
+- [x] Implement the separate actual Catalyst window scenario using original DemoWindow, with measured bounds and retained original editor draft; full source review passed.
+- [ ] Separate managed Catalyst build and actual window execution; iPad window resizing remains unqualified.
+- Resuming from here: source-only acceptance work; native owner continues original13f profile gates. No additional native PASS or product fix is claimed.

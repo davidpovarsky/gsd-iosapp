@@ -116,3 +116,34 @@ Constraints: original footer/canvas/scroll safe-area/List margins, original Hanl
 Edge cases: inactive compact tab, returning to Flow, adaptive root replacement, other physical column, invalid/unmeasured frames, already-clear compact base and insufficient space. Bounded lift preserves full launcher size; impossible clearance remains a visible limitation, not a claimed pass.
 
 Acceptance: nine exact helper XCTest cases for retained geometry/default/RTL/selected footer/compact/window/chrome-gap/limited-space/invalid input, then managed signed BFT and unchanged original Flow1 across3styles, Fit and canonical editor/cancel. Phone/HE/gesture/resize gates remain separate. No native success yet; frozen ffd/c26 failure and all previous evidence retained.
+
+## Original MiniMap touch and real window acceptance — c301f032, 2026-12-08
+
+Non-trivial additive native acceptance, authorized by the owner's continuous completion request for original controls, real task identities, RTL/LTR and window resizing. Root owns this isolated test branch; the native owner continues unchanged13f acceptance independently. This records the existing approved scope before implementation; no new user approval is needed for the already requested checks.
+
+Goal: prove native touch on the original SwiftFlow MiniMap pans the displayed graph under each original Hanlin launcher, retains task identity and zoom, and leaves the canonical editor usable. The existing Flow containment and background pinch/pan tests remain unchanged and separate. A later actual-window check must measure real window bounds and UI state; helper math, orientation alone and requested dimensions do not constitute window-resize acceptance.
+
+Inputs: the original demo seed, exact source SHA, owned simulator UUID, explicit en/he language and phone/tablet family, a new evidence directory, and the pinned SwiftFlow b8d018fbe8a7e154bbdc4aaab0dbacfae97ec280 implementation. Outputs: raw native screenshots/hierarchies, measured task/control frames, original task IDs/titles/status values, the actual drag coordinates and an append-only result receipt.
+
+Constraints: tests only; no changes to App, GSDKit, SDK, TaskVisualizationKit, SwiftFlow, existing tests or dependencies. Use genuine XCTest touch coordinates on the measured original control. Never call its viewport API, add a replacement control, fabricate task IDs or weaken an existing assertion/deadline. The original MiniMap has pannable=true. Its rendered12pt outer padding and20pt internal padding locate the fitted viewport center; those source-bound dimensions choose a real touch location only. Pass/fail is based on independently observed rigid task movement and canonical editor identity, not a duplicate MiniMap model.
+
+Edge cases: original floating/toolbar/quick-composer styles; English/Hebrew; physical left-to-right graph coordinates under RTL; culled offscreen nodes; selection footer; controls or launcher covering a touch; invalid fixture ownership; a no-op drag, zoom or single-card move; a wrong editor opened after transformation. Retain at least three actually hittable common task witnesses. Compare only observed identities; do not claim unseen task-state or disk persistence.
+
+Acceptance:
+- Original measured MiniMap and Controls remain contained and do not overlap the launcher before and after touch.
+- One physical horizontal MiniMap drag moves at least three common real task buttons by the same nonzero opposite horizontal vector, preserving their rendered size, pair distance, title and status.
+- A transformed real task opens its canonical editor with the observed title; Cancel restores the same canvas.
+- Every launcher produces raw before/after touch and editor evidence. Actual family/language/source/UDID are recorded.
+- Compile and run the additive native test on the unchanged product before considering a product change. Any genuine failure is retained and diagnosed at the original component. No PASS is inferred from syntax checking or source inspection.
+- Actual window resize remains a separate pending gate until a runnable native scenario and observed real bounds are established. Existing Catalyst demo hooks use UIWindowScene.sizeRestrictions, but their presence is not a completed acceptance result.
+
+Out of scope: replacement engines or UI, account login/production data, new product features, changing original21/9 tests, cloud deployment, build-number allocation or release.
+
+
+## Measured Catalyst window and retained editor draft - c301f032
+
+This implements the separate actual-window acceptance already authorized above. Use the existing Mac Catalyst --demo-window hook and its original Darwin notifications; they change UIWindowScene.sizeRestrictions. The original --demo-seed harness uses an in-memory database, signed-out token store, isolated defaults and per-process scratch seams (GSDApp and HarnessLaunch). Do not use a live user store or change product hooks.
+
+For each original launcher, navigate to original Workspace/Flow at a measured wide window, then use the original New Task command to type a title and multiline description in the canonical root editor. Cross to an actually measured compact window and back with the dirty draft retained. Verify exact typed values and reachable original Save/Cancel. Explicitly discard through the original confirmation. Cross both window widths again with Flow selected, without renavigating; original Fit/controls/MiniMap/launcher remain contained and clear and at least three task identities remain. Returning wide must restore the initial measured canvas dimensions. A requested size or a retained screenshot alone is insufficient: native window widths must actually differ by more than400pt and cross compact/regular ranges while height remains unchanged.
+
+The class is compiled only for Mac Catalyst and has no synthetic iOS skip/pass. Record exact source, language and unique run ID, real window/control/task geometry and screenshots inside the runner's own temporary directory, plus XCTest attachments. This qualifies Catalyst window transitions only; it does not prove iPad window gestures, disk persistence, personal accounts or new product behavior. Original RefreshBaseline width/editor/selection tests remain unchanged. New native and Apple build results remain pending until actually run. Use separate managed Catalyst build/runtime evidence from the iOS MiniMap runner.
