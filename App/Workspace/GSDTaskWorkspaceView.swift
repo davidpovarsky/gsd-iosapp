@@ -27,6 +27,12 @@ struct GSDTaskWorkspaceView: View {
         let actionAdmission: @MainActor () -> Bool = {
             hostAdmission() && presentationAdmission()
         }
+        let bottomControlsReporter: @MainActor (CGRect?) -> Void = { frame in
+            if frame != nil {
+                guard actionAdmission() else { return }
+            }
+            reportHanlinBottomControls?(bottomControlsOwner, frame)
+        }
         // The host keeps its connection lifetime; only the Kit's transient state is scoped.
         ZStack {
             TaskWorkspaceView(
@@ -34,12 +40,7 @@ struct GSDTaskWorkspaceView: View {
                 initialPresentation: TaskWorkspacePresentation(rawValue: request.presentation.rawValue) ?? .graph,
                 presentationState: presentationSession.binding,
                 graphBottomOverlayExclusionFrame: hanlinOverlayExclusionFrame,
-                onBottomControlsFrameChange: reportsHanlinBottomControls ? { frame in
-                    if frame != nil {
-                        guard actionAdmission() else { return }
-                    }
-                    reportHanlinBottomControls?(bottomControlsOwner, frame)
-                } : nil,
+                onBottomControlsFrameChange: reportsHanlinBottomControls ? bottomControlsReporter : nil,
                 onAction: { action in try await perform(action, isActive: actionAdmission) }
             )
             .id(bottomControlsOwner)
