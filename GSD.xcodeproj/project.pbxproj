@@ -151,6 +151,7 @@
 		B0E0777479FAA6CF0F55A049 /* DueTimeEditorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4AED0C7E688157BC1106906 /* DueTimeEditorTests.swift */; };
 		B17361EAF4ABA6F4940F94B8 /* SmartViewListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8FB17173BD410FDE2B3AD58 /* SmartViewListView.swift */; };
 		B29447FAC6CB20FEF33331F7 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = DB6823C40C75C8EBD243C8A2 /* InfoPlist.strings */; };
+		B578880F414C1E8B2EC789D3 /* GSDHanlinLauncherPlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23D7801BA96B898DE7317752 /* GSDHanlinLauncherPlacement.swift */; };
 		B5E7D6CD79E14CB160F046B4 /* ShareTitleEnricher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E938DCA2D038B4703954CF7 /* ShareTitleEnricher.swift */; };
 		B6AF4EA8BD5D386DBF3D1310 /* TodaysFocusWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FECB334B943916706D8E944 /* TodaysFocusWidget.swift */; };
 		B6DC23A31881B412AEADED81 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 823BBA9BB8B9ECD9EF8FE25E /* Localizable.xcstrings */; };
@@ -302,6 +303,7 @@
 		2178F2F555E06621CADA162B /* GSDTaskWorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSDTaskWorkspaceView.swift; sourceTree = "<group>"; };
 		21BAB82DCAFB07F2465B97B9 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		227CEB2C93074F6A92CA19EF /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		23D7801BA96B898DE7317752 /* GSDHanlinLauncherPlacement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSDHanlinLauncherPlacement.swift; sourceTree = "<group>"; };
 		2429471CF154E2FD234BA738 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		249F029B40FD9FDAA6A68A25 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		263862633905FD14A543830B /* EscalationFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EscalationFlowTests.swift; sourceTree = "<group>"; };
@@ -541,6 +543,7 @@
 				EFA29560EBE937EB26FC7145 /* GSDHanlinAssistantView.swift */,
 				EC3DD3488AE52EB146B5BF2D /* GSDHanlinComposer.swift */,
 				BB06C09A320403E1D2710944 /* GSDHanlinConversationAdmission.swift */,
+				23D7801BA96B898DE7317752 /* GSDHanlinLauncherPlacement.swift */,
 				8DF67964D934DAE28891DFB6 /* GSDHanlinRootHost.swift */,
 				ABCFD2CB1A7F53B54E6E1725 /* Info.plist */,
 				2F90A281F6CBFA4C37A0A537 /* Localizable.xcstrings */,
@@ -1391,6 +1394,7 @@
 				2FD1DA92F96666BCBC06B275 /* GSDHanlinAssistantView.swift in Sources */,
 				A4DC27FB79DF1DCAB40497FB /* GSDHanlinComposer.swift in Sources */,
 				88332CEF75CB24F70E8D500D /* GSDHanlinConversationAdmission.swift in Sources */,
+				B578880F414C1E8B2EC789D3 /* GSDHanlinLauncherPlacement.swift in Sources */,
 				F034FDB05A96561F4713EE61 /* GSDHanlinProviderCredential.swift in Sources */,
 				6A3FCB178C3FB4D28EEEB99C /* GSDHanlinRootHost.swift in Sources */,
 				1F6721700983447468D664C1 /* GSDMenuCommands.swift in Sources */,
@@ -2011,7 +2015,7 @@
 			repositoryURL = "https://github.com/davidpovarsky/task-visualization-kit.git";
 			requirement = {
 				kind = revision;
-				revision = c26ea9b07345e0950d2849830bb6e8883016d626;
+				revision = 392a47c829c2bf1e64b98d44ddbfa0cb74bfcaf3;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

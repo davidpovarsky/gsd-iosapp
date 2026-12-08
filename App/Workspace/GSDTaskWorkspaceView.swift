@@ -10,8 +10,10 @@ struct GSDTaskWorkspaceView: View {
     let store: TaskStore
     var request = GSDTaskWorkspaceRequest()
     var isActive: @MainActor () -> Bool = { true }
+    var reportsHanlinBottomControls = false
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.gsdHanlinBottomOverlayExclusionFrame) private var hanlinOverlayExclusionFrame
+    @Environment(\.gsdHanlinBottomControlsReporter) private var reportHanlinBottomControls
     @Environment(SessionStore.self) private var session
     @Environment(UndoTaskController.self) private var undo: UndoTaskController?
     @State private var editor: WorkspaceEditor?
@@ -19,6 +21,7 @@ struct GSDTaskWorkspaceView: View {
         store: GSDTaskWorkspacePresentationDefaults.store)
 
     var body: some View {
+        let bottomControlsOwner = presentationSession.presentationIdentity
         let presentationAdmission = presentationSession.actionAdmission
         let hostAdmission = isActive
         let actionAdmission: @MainActor () -> Bool = {
@@ -31,9 +34,15 @@ struct GSDTaskWorkspaceView: View {
                 initialPresentation: TaskWorkspacePresentation(rawValue: request.presentation.rawValue) ?? .graph,
                 presentationState: presentationSession.binding,
                 graphBottomOverlayExclusionFrame: hanlinOverlayExclusionFrame,
+                onBottomControlsFrameChange: reportsHanlinBottomControls ? { frame in
+                    if frame != nil {
+                        guard actionAdmission() else { return }
+                    }
+                    reportHanlinBottomControls?(bottomControlsOwner, frame)
+                } : nil,
                 onAction: { action in try await perform(action, isActive: actionAdmission) }
             )
-            .id(presentationSession.presentationIdentity)
+            .id(bottomControlsOwner)
             .opacity(store.hasLoadedTasks ? 1 : 0)
             .allowsHitTesting(store.hasLoadedTasks)
             .accessibilityHidden(!store.hasLoadedTasks)
@@ -80,7 +89,15 @@ struct GSDTaskWorkspaceView: View {
                     hasPendingAccountSwitch: observedSession.pendingAccountSwitch != nil)
             }
         }
-        .onDisappear { presentationSession.disconnect() }
+        .onChange(of: reportsHanlinBottomControls) { _, reports in
+            if !reports { reportHanlinBottomControls?(bottomControlsOwner, nil) }
+        }
+        .onDisappear {
+            if reportsHanlinBottomControls {
+                reportHanlinBottomControls?(bottomControlsOwner, nil)
+            }
+            presentationSession.disconnect()
+        }
     }
 
     private var taskObservationNeedsRetry: Bool {

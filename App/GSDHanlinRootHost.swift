@@ -12,6 +12,10 @@ struct GSDHanlinRootHost<Content: View>: View {
     @State private var panel: GSDHanlinPanelState
     @State private var launcherHeight: CGFloat = 0
     @State private var launcherGlobalFrame: CGRect = .zero
+    @State private var bottomControlsOwner: UUID?
+    @State private var bottomControlsFrame: CGRect?
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.pixelLength) private var pixelLength
     @Environment(\.horizontalSizeClass) private var sizeClass
     @AppStorage("gsd.hanlin.launcherStyle") private var style = HanlinLauncherStyle.floatingCapsule.rawValue
 
@@ -51,20 +55,30 @@ struct GSDHanlinRootHost<Content: View>: View {
             .environment(\.gsdHanlinListBottomClearance,
                          launcherStyle == .toolbarCapsule ? nil : launcherScrollClearance)
             .environment(\.gsdHanlinBottomOverlayExclusionFrame, launcherOverlayExclusionFrame)
+            .environment(\.gsdHanlinBottomControlsReporter, reportBottomControls)
             .environment(panel)
             .overlay(alignment: .bottomTrailing) {
                 if launcherStyle != .toolbarCapsule {
-                    HanlinLauncher(style: launcherStyle, controller: panel.presentation,
-                        draft: Binding(get: { panel.quickDraft }, set: { panel.quickDraft = $0 }),
-                        labels: gsdHanlinLabels, onQuickSubmit: queueQuickPrompt)
-                        .onGeometryChange(for: CGFloat.self) { geometry in
-                            geometry.size.height
-                        } action: { launcherHeight = $0 }
-                        .onGeometryChange(for: CGRect.self) { geometry in
-                            geometry.frame(in: .global)
-                        } action: { launcherGlobalFrame = $0 }
-                        .padding(.horizontal, 18)
-                        .padding(.bottom, launcherBottomPadding)
+                    GeometryReader { geometry in
+                        HanlinLauncher(style: launcherStyle, controller: panel.presentation,
+                            draft: Binding(get: { panel.quickDraft }, set: { panel.quickDraft = $0 }),
+                            labels: gsdHanlinLabels, onQuickSubmit: queueQuickPrompt)
+                            .onGeometryChange(for: CGFloat.self) { geometry in
+                                geometry.size.height
+                            } action: { launcherHeight = $0 }
+                            .onGeometryChange(for: CGRect.self) { geometry in
+                                geometry.frame(in: .global)
+                            } action: { launcherGlobalFrame = $0 }
+                            .padding(.horizontal, 18)
+                            .padding(.bottom, GSDHanlinLauncherPlacement.bottomPadding(
+                                container: geometry.frame(in: .global),
+                                footer: bottomControlsFrame,
+                                launcherSize: launcherGlobalFrame.size,
+                                trailingIsLeft: layoutDirection == .rightToLeft,
+                                horizontalPadding: 18, basePadding: launcherBottomPadding,
+                                clearance: pixelLength))
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                    }
                 }
             }
             .hanlinChatPresentation(controller: panel.presentation, labels: gsdHanlinLabels) { _ in
@@ -75,11 +89,23 @@ struct GSDHanlinRootHost<Content: View>: View {
                 if !presented { panel.close() }
             }
             .onChange(of: session.currentUserID) { _, _ in
+                bottomControlsOwner = nil
+                bottomControlsFrame = nil
                 panel.pendingQuickPrompt = nil
                 panel.quickDraft = ""
                 panel.cancelRequest()
                 panel.presentation.dismiss()
             }
+    }
+
+    private func reportBottomControls(owner: UUID, frame: CGRect?) {
+        if let frame {
+            bottomControlsOwner = owner
+            bottomControlsFrame = frame
+        } else if bottomControlsOwner == owner {
+            bottomControlsOwner = nil
+            bottomControlsFrame = nil
+        }
     }
 
     private func queueQuickPrompt(_ text: String) {
@@ -135,4 +161,5 @@ extension EnvironmentValues {
     @Entry var gsdHanlinListBottomClearance: CGFloat? = nil
     // Passed to original canvas controls; never reserves space in the canvas.
     @Entry var gsdHanlinBottomOverlayExclusionFrame: CGRect? = nil
+    @Entry var gsdHanlinBottomControlsReporter: (@MainActor (UUID, CGRect?) -> Void)? = nil
 }

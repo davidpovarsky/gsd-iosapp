@@ -104,3 +104,15 @@ The owner-authorized rich-content rollout also requires the tri-state body and
 contract-5 backfill described in [the scoped spec](../docs/2026-11-29-rich-content-backfill.md).
 Its constraints and acceptance cover pending writes, archive/trash movement,
 restores, opaque future documents, explicit clears and concurrent local edits.
+
+## Original Flow footer and Hanlin placement — c301f032, 2026-12-08
+
+Non-trivial UI contract, authorized by the owner's continuous completion instruction and root's explicit shared Kit/GSD handoff. Goal: retain the original full canvas and its selection footer while placing the original launcher above the measured footer. Actual RED is clean ffd/c26 receipt cd74232d: original containment158 passed; original full-canvas163 failed779.5<789.0. No assertion/deadline changes.
+
+Inputs: original Kit callback reports global footer CGRect, default nil; GSD main Workspace alone opts in, owner-scoped per window and actual compact-tab selection. Output: original launcher bottom padding calculated from unshifted overlay container, actual size, footer frame and physical pixelLength. Existing24/100 base padding remains the nil/no-conflict default.
+
+Constraints: original footer/canvas/scroll safe-area/List margins, original Hanlin SDK, task actions/IDs/store and c26 overlay math stay unchanged. No extra launcher, clipping, fixed footer heights or parallel renderer. Clear retired owner/route/account state; remeasure selection-height, RTL/window movements and resize. Chat/expanded cards stay outside main placement reporting.
+
+Edge cases: inactive compact tab, returning to Flow, adaptive root replacement, other physical column, invalid/unmeasured frames, already-clear compact base and insufficient space. Bounded lift preserves full launcher size; impossible clearance remains a visible limitation, not a claimed pass.
+
+Acceptance: nine exact helper XCTest cases for retained geometry/default/RTL/selected footer/compact/window/chrome-gap/limited-space/invalid input, then managed signed BFT and unchanged original Flow1 across3styles, Fit and canonical editor/cancel. Phone/HE/gesture/resize gates remain separate. No native success yet; frozen ffd/c26 failure and all previous evidence retained.

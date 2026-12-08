@@ -953,3 +953,10 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - [ ] Managed signed build-for-testing and original iPad Flow acceptance with no trace flags.
 - [ ] Required affected English/Hebrew, iPhone/iPad and resize coverage; source-qualified integration and encrypted archive.
 - Resuming from here: source prepared on a9813875. No new native pass or TestFlight release claimed.
+
+## Resume: original footer-aware Hanlin placement — c301f032, 2026-12-08
+- [x] Preserve clean ffd/c26 failurecd742: original158passed,163failed;4exports/17installed/immutable/shutdown verified.
+- [x] Read original footer source and decoded video actual19.665s; preserve original instructional footer.
+- [x] Review optional Kit geometry callback and rendered-generation/live-route GSD placement; retire empty-filter footer state; original assertions unchanged.
+- [x] Exact helper qualification: nine starts/passes, zero failures/skips; receipt15828921, source d8d/c25 unchanged, managed group/lease closed normally. This is not native acceptance.
+- [ ] Signed BFT and original Flow with affected profiles before integration/archive/release.

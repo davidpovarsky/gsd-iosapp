@@ -293,7 +293,9 @@ struct ContentView: View {
                 .tabItem { Label(String(localized: "Dashboard"), systemImage: "chart.bar.xaxis") }
                 .tag(2)
             NavigationStack {
-                GSDTaskWorkspaceView(store: store)
+                GSDTaskWorkspaceView(store: store,
+                    isActive: { palette.compactTab == 4 },
+                    reportsHanlinBottomControls: palette.compactTab == 4)
                     .navigationTitle(String(localized: "Task workspace"))
                     .navigationBarTitleDisplayMode(.inline)
                     .gsdHanlinToolbar()
@@ -471,7 +473,9 @@ private struct RegularRootView: View {
                 DashboardView()
             case .workspace:
                 NavigationStack {
-                    GSDTaskWorkspaceView(store: store)
+                    GSDTaskWorkspaceView(store: store,
+                        isActive: { palette.regularSelection == .workspace },
+                        reportsHanlinBottomControls: true)
                         .navigationTitle(String(localized: "Task workspace"))
                         .navigationBarTitleDisplayMode(.inline)
                         .gsdHanlinToolbar()
