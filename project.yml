@@ -33,7 +33,7 @@ settings:
 packages:
   TaskVisualizationKit:
     url: https://github.com/davidpovarsky/task-visualization-kit.git
-    revision: 392a47c829c2bf1e64b98d44ddbfa0cb74bfcaf3
+    revision: 0c7bb1da9bf616249b66cce8d75539dcc95fecb4
   HanlinSDK:
     path: Vendor/HanlinSDK
   GSDKit:
