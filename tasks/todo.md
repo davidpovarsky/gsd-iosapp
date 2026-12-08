@@ -955,3 +955,10 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - Source plan4c394c00 and patchd71cb3c3 were reviewed by root; the helper now reports its actual branch, resolving the independent peer attribution finding.
 - Next: one signed managed runner build, sealed runner-only artifact, exact pairing with frozenEE app/resources and all8 dependency inputs, then root-reviewed finite2-repetition/1150s native diagnostic. No product or shared SDK/Kit change is justified by current Matrix evidence.
 - Flow product work is a separate root-owned lane and is not included in this diagnostic branch.
+
+## GSD native post-deadline evidence — 2026-12-08
+
+- [x] Preserve Matrix498 actual-menu-route observer and all original assertions.
+- [x] Add root-reviewed Flow failure-only frames/hierarchy/screenshot after the original10-second waiter.
+- [ ] Qualify the new signed runner and each unchanged frozen app pairing.
+- [ ] Run only the separately admitted original cases; retain original failures without rescue.

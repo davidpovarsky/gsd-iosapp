@@ -155,7 +155,39 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
                         && !controls.frame.intersects(launcher.frame)
                         && !minimap.frame.intersects(launcher.frame)
                 }, object: nil)
-            XCTAssertEqual(XCTWaiter.wait(for: [clear], timeout: 10), .completed,
+            let clearResult = XCTWaiter.wait(for: [clear], timeout: 10)
+            if clearResult != .completed {
+                // This observation happens only after the original deadline has failed.
+                // These are sequential AX reads, not the final predicate's atomic snapshot.
+                let observedWindow = app.frame
+                let observedCanvas = canvas.frame
+                let observedLauncher = launcher.frame
+                let observedControls = controls.frame
+                let observedMinimap = minimap.frame
+                let observedViewport = observedCanvas.intersection(observedWindow)
+                let geometry = XCTAttachment(string:
+                    "style=\(style) originalWaitResult=\(clearResult.rawValue)\n"
+                    + "observedAfterOriginalDeadline=true uptime=\(ProcessInfo.processInfo.systemUptime)\n"
+                    + "app=\(observedWindow) canvas=\(observedCanvas) viewport=\(observedViewport)\n"
+                    + "launcher=\(observedLauncher) controls=\(observedControls) minimap=\(observedMinimap)\n"
+                    + "controlsEmpty=\(observedControls.isEmpty) minimapEmpty=\(observedMinimap.isEmpty)\n"
+                    + "viewportContainsControls=\(observedViewport.contains(observedControls)) "
+                    + "viewportContainsMinimap=\(observedViewport.contains(observedMinimap))\n"
+                    + "controlsIntersectsLauncher=\(observedControls.intersects(observedLauncher)) "
+                    + "minimapIntersectsLauncher=\(observedMinimap.intersects(observedLauncher))\n")
+                geometry.name = "flow-failed-original-deadline-geometry-" + style
+                geometry.lifetime = .keepAlways
+                add(geometry)
+                let hierarchy = XCTAttachment(string: app.debugDescription)
+                hierarchy.name = "flow-failed-original-deadline-hierarchy-" + style
+                hierarchy.lifetime = .keepAlways
+                add(hierarchy)
+                let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+                screenshot.name = "flow-failed-original-deadline-screen-" + style
+                screenshot.lifetime = .keepAlways
+                add(screenshot)
+            }
+            XCTAssertEqual(clearResult, .completed,
                            "Actual original Flow controls and MiniMap must fit inside the canvas and avoid the visible launcher.")
             XCTAssertTrue(launcher.isHittable, "The original AI control must remain usable.")
             let canvasFrame = canvas.frame
