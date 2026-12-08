@@ -945,3 +945,11 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - [ ] Signed build and fresh affected iPhone/iPad English/Hebrew native gates on the new candidate.
 - [ ] Existing official browser Continue/cancel/retry/relaunch supplemental acceptance.
 - [ ] Archive closed results with verified readback/restore and hand exact-source receipts to root integration owner.
+
+## Original Flow canvas measurement — c301f032, 2026-12-08
+- Standard bounded dependency fix: original native failure and PID-linked geometry trace show a zero canvas frame while the host exclusion reaches the shared Kit correctly.
+- [x] Preserve the original failing assertions and separate diagnostic263b9c6b/Kit1299bf8a evidence.
+- [x] Pin clean TaskVisualizationKit184ecb7c: direct original-canvas geometry observation; unchanged SwiftFlow, inset math, gestures, actions, and viewport.
+- [ ] Managed signed build-for-testing and original iPad Flow acceptance with no trace flags.
+- [ ] Required affected English/Hebrew, iPhone/iPad and resize coverage; source-qualified integration and encrypted archive.
+- Resuming from here: source prepared on a9813875. No new native pass or TestFlight release claimed.
