@@ -960,3 +960,14 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - [x] Review optional Kit geometry callback and rendered-generation/live-route GSD placement; retire empty-filter footer state; original assertions unchanged.
 - [x] Exact helper qualification: nine starts/passes, zero failures/skips; receipt15828921, source d8d/c25 unchanged, managed group/lease closed normally. This is not native acceptance.
 - [ ] Signed BFT and original Flow with affected profiles before integration/archive/release.
+
+## Resume: additive original MiniMap touch acceptance — c301f032, 2026-12-08
+
+- Root owns isolated test/gsd-minimap-window-acceptance-c301f032-20261208 from13f050f.
+- [x] Read original Flow/gesture tests, original TaskGraphView, pinned SwiftFlow MiniMap and Catalyst window hooks.
+- [x] Record approved non-trivial scope in tasks/spec.md; preserve original tests/product.
+- [x] Add a standalone native MiniMap touch/identity check for all original launcher styles.
+- [x] Independent full source review by the GSD native owner; Linux Swift 6.4.3 syntax check passed.
+- [ ] Actual Apple test compilation, original-product native execution and per-profile evidence.
+- [ ] Implement and execute a separate actual-window scenario after capability/source review.
+- Resuming from here: source-only acceptance work; native owner continues original13f profile gates. No additional native PASS or product fix is claimed.
