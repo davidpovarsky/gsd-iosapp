@@ -57,9 +57,19 @@ struct GSDHanlinRootHost<Content: View>: View {
             .environment(\.gsdHanlinBottomOverlayExclusionFrame, launcherOverlayExclusionFrame)
             .environment(\.gsdHanlinBottomControlsReporter, reportBottomControls)
             .environment(panel)
-            .overlay(alignment: .bottomTrailing) {
+            .overlayPreferenceValue(GSDHanlinContentBoundsKey.self, alignment: .bottomTrailing) { contentAnchors in
                 if launcherStyle != .toolbarCapsule {
                     GeometryReader { geometry in
+                        let container = geometry.frame(in: .global)
+                        let contentFrames = contentAnchors.map {
+                            geometry[$0].offsetBy(dx: container.minX, dy: container.minY)
+                        }
+                        let footerPadding = GSDHanlinLauncherPlacement.bottomPadding(
+                            container: container, footer: bottomControlsFrame,
+                            launcherSize: launcherGlobalFrame.size,
+                            trailingIsLeft: layoutDirection == .rightToLeft,
+                            horizontalPadding: 18, basePadding: launcherBottomPadding,
+                            clearance: pixelLength)
                         HanlinLauncher(style: launcherStyle, controller: panel.presentation,
                             draft: Binding(get: { panel.quickDraft }, set: { panel.quickDraft = $0 }),
                             labels: gsdHanlinLabels, onQuickSubmit: queueQuickPrompt)
@@ -70,12 +80,11 @@ struct GSDHanlinRootHost<Content: View>: View {
                                 geometry.frame(in: .global)
                             } action: { launcherGlobalFrame = $0 }
                             .padding(.horizontal, 18)
-                            .padding(.bottom, GSDHanlinLauncherPlacement.bottomPadding(
-                                container: geometry.frame(in: .global),
-                                footer: bottomControlsFrame,
+                            .padding(.bottom, GSDHanlinLauncherPlacement.bottomPaddingAvoidingContent(
+                                container: container, contentFrames: contentFrames,
                                 launcherSize: launcherGlobalFrame.size,
                                 trailingIsLeft: layoutDirection == .rightToLeft,
-                                horizontalPadding: 18, basePadding: launcherBottomPadding,
+                                horizontalPadding: 18, basePadding: footerPadding,
                                 clearance: pixelLength))
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
                     }
@@ -162,4 +171,12 @@ extension EnvironmentValues {
     // Passed to original canvas controls; never reserves space in the canvas.
     @Entry var gsdHanlinBottomOverlayExclusionFrame: CGRect? = nil
     @Entry var gsdHanlinBottomControlsReporter: (@MainActor (UUID, CGRect?) -> Void)? = nil
+}
+
+// Anchors belong to the active original content tree; no stale frame cache survives removal.
+struct GSDHanlinContentBoundsKey: PreferenceKey {
+    static var defaultValue: [Anchor<CGRect>] { [] }
+    static func reduce(value: inout [Anchor<CGRect>], nextValue: () -> [Anchor<CGRect>]) {
+        value.append(contentsOf: nextValue())
+    }
 }

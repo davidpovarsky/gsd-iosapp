@@ -10,6 +10,7 @@ import GSDSnapshot
 /// for completion, and graphite for the "created" baseline — no system blue/green.
 /// Until the store's first snapshot lands it shows `DashboardSkeleton`, not the empty state.
 struct DashboardView: View {
+    var reportsHanlinContent = false
     @Environment(TaskStore.self) private var store
     @Environment(PaletteController.self) private var palette
     @Environment(SyncCoordinator.self) private var sync
@@ -20,7 +21,7 @@ struct DashboardView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.calendar) private var calendar
     @Environment(\.gsdHanlinBottomOverlayExclusionFrame) private var hanlinOverlayExclusionFrame
-    @Environment(\.pixelLength) private var pixelLength
+    @Environment(\.gsdHanlinListBottomClearance) private var hanlinListBottomClearance
     @State private var trendDays = 7
 
     private var summary: AnalyticsSummary { store.analytics(trendDays: trendDays) }
@@ -73,11 +74,12 @@ struct DashboardView: View {
         }
     }
 
-    /// Measure the full viewport; clearance extends scroll content without shrinking that viewport.
+    /// End clearance uses the original host extent, not the capsule's content-avoidance lift.
     private func launcherClearance(in container: CGRect) -> CGFloat {
-        guard let launcher = hanlinOverlayExclusionFrame,
-              container.intersects(launcher) else { return 0 }
-        return min(container.height, max(0, container.maxY - launcher.minY + pixelLength))
+        guard reportsHanlinContent else { return 0 }
+        return GSDHanlinLauncherPlacement.scrollContentBottomMargin(
+            container: container, visibleLauncher: hanlinOverlayExclusionFrame,
+            measuredClearance: hanlinListBottomClearance)
     }
 
     private var dashboardNavigationTitle: String {
@@ -231,6 +233,9 @@ struct DashboardView: View {
                             .accessibilityIdentifier("dashboard.quadrant.value.\(stat.quadrant.rawValue)")
                     }
                 }
+            }
+            .anchorPreference(key: GSDHanlinContentBoundsKey.self, value: .bounds) { anchor in
+                reportsHanlinContent ? [anchor] : []
             }
         }
         .padding(18)

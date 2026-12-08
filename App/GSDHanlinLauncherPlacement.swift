@@ -26,6 +26,49 @@ enum GSDHanlinLauncherPlacement {
         return basePadding + min(required - basePadding, availableLift)
     }
 
+
+    /// Lift only on a real content collision. Each lift passes a fixed rectangle
+    /// boundary, so separate obstructions need at most one pass per rectangle.
+    static func bottomPaddingAvoidingContent(
+        container: CGRect, contentFrames: [CGRect], launcherSize: CGSize,
+        trailingIsLeft: Bool, horizontalPadding: CGFloat,
+        basePadding: CGFloat, clearance: CGFloat
+    ) -> CGFloat {
+        guard valid(container), launcherSize.width.isFinite, launcherSize.height.isFinite,
+              launcherSize.width > 0, launcherSize.height > 0,
+              horizontalPadding.isFinite, basePadding.isFinite else { return basePadding }
+        let frames = contentFrames.filter { valid($0) && container.intersects($0) }
+        let x = trailingIsLeft ? container.minX + horizontalPadding
+            : container.maxX - horizontalPadding - launcherSize.width
+        let gap = clearance.isFinite ? max(0, clearance) : 0
+        let maximum = max(basePadding, container.height - launcherSize.height)
+        var padding = basePadding
+        for _ in frames.indices {
+            let candidate = CGRect(x: x, y: container.maxY - padding - launcherSize.height,
+                                   width: launcherSize.width, height: launcherSize.height)
+            var next = padding
+            for frame in frames where candidate.maxX > frame.minX - gap
+                && candidate.minX < frame.maxX + gap
+                && candidate.maxY > frame.minY - gap
+                && candidate.minY < frame.maxY + gap {
+                next = max(next, min(maximum, container.maxY - frame.minY + gap))
+            }
+            guard next > padding else { break }
+            padding = next
+        }
+        return padding
+    }
+
+    /// The original host supplies visibility and the measured unshifted extent.
+    /// Content-driven launcher movement must not change scroll-content layout.
+    static func scrollContentBottomMargin(
+        container: CGRect, visibleLauncher: CGRect?, measuredClearance: CGFloat?
+    ) -> CGFloat {
+        guard valid(container), let launcher = visibleLauncher, valid(launcher),
+              let extent = measuredClearance, extent.isFinite, extent > 0 else { return 0 }
+        return min(container.height, extent)
+    }
+
     private static func valid(_ frame: CGRect) -> Bool {
         !frame.isEmpty && !frame.isNull && !frame.isInfinite
             && frame.minX.isFinite && frame.minY.isFinite

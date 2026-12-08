@@ -289,7 +289,7 @@ struct ContentView: View {
             SmartViewListView()
                 .tabItem { Label(String(localized: "Browse"), systemImage: "line.3.horizontal.decrease.circle") }
                 .tag(1)
-            DashboardView()
+            DashboardView(reportsHanlinContent: palette.compactTab == 2)
                 .tabItem { Label(String(localized: "Dashboard"), systemImage: "chart.bar.xaxis") }
                 .tag(2)
             NavigationStack {
@@ -470,7 +470,7 @@ private struct RegularRootView: View {
             case .saved:
                 NavigationStack { SavedListView() }
             case .dashboard:
-                DashboardView()
+                DashboardView(reportsHanlinContent: true)
             case .workspace:
                 NavigationStack {
                     GSDTaskWorkspaceView(store: store,

@@ -995,3 +995,20 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - [ ] Execute the added real native regression and retain actual frame/action/cancel evidence across original launcher styles.
 - [ ] Update existing Dashboard task1221277114769909 with current source-qualified results; no release/full21 claim.
 - Limitation: content margin enables end reachability; unchanged original01 still decides intermediate legend clearance.
+
+
+## Resume: Dashboard intermediate legend clearance — c301f032, 2026-12-08
+
+- [x] Preserve exact f042 original01 RED at line418 (2e04a2ab) and independent physical closure599622f4; all10 groups natural, owned device Shutdown,1121/1058/17 images unchanged. No blind retry.
+- [x] Personally view actual screenshot3ffb1db4 and read unchanged original36a2, current Dashboard871a, original SDK534 HanlinLauncher66a0 and existing host/footer placementd8d3. SDK placement is explicitly host-owned.
+- [x] Record the bounded non-trivial source contract before implementation. Existing f042 source/runtime stays frozen; this worktree alone owns the successor.
+- [x] Add actual original-legend anchor metadata and active-route gating, then a collision-only stage on the existing launcher after unchanged footer placement.
+- [x] Keep content-end clearance independent of vertical relocation using the existing measured Browse policy; no viewport shrinking or extra UI.
+- [ ] Preserve all9 original helper cases and add focused collision regressions; root/independent source review, bounded exact-source qualification, then one managed signed build.
+- [ ] Run required original01/full-viewport impacted acceptance on the real successor and preserve every outcome. MiniMap/Catalyst/other pending cells remain separate; no full21/release claim.
+- Resuming from here: source draft only; Mac native growth0 and no new device is admitted.
+
+- [ ] Qualify the Dashboard collision draft after the short-root feedback correction: preserve the native failure and first proposal, prove fixed end clearance through the measured lift, then exact helper and native gates.
+
+- [x] Root cfaade5e and independent Native e4c48381 cleared the corrected source. Exact original9 +7 collision +2 margin cases passed18/0/0 in15.099s on Apple SwiftPM (receipt281b4ab5, physicala80aa5b8), original300/jobs1. No app or native UI executed.
+- [ ] Canonical source preparation and signed app BFT, then unchanged original01/full-viewport and other affected original host gates on the published candidate.
