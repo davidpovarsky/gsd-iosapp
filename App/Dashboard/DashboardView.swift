@@ -52,8 +52,11 @@ struct DashboardView: View {
                             }
                             .padding(20)
                         }
-                        .padding(.bottom, launcherClearance(in: geometry.frame(in: .global)))
+                        .contentMargins(.bottom, launcherClearance(in: geometry.frame(in: .global)), for: .scrollContent)
+                        .accessibilityIdentifier("dashboard.scroll")
                     }
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("dashboard.viewport")
                 }
             }
             .scrollContentBackground(.hidden)
@@ -70,7 +73,7 @@ struct DashboardView: View {
         }
     }
 
-    /// Measure the outer viewport so changing the scroll area cannot change its own inset.
+    /// Measure the full viewport; clearance extends scroll content without shrinking that viewport.
     private func launcherClearance(in container: CGRect) -> CGFloat {
         guard let launcher = hanlinOverlayExclusionFrame,
               container.intersects(launcher) else { return 0 }
@@ -316,6 +319,7 @@ struct DashboardView: View {
                         }
                         .buttonStyle(.plain)
                         .padding(.vertical, 10)
+                        .accessibilityIdentifier("dashboard.deadline.open.\(task.id)")
                         if index < s.upcomingDeadlines.count - 1 {
                             Rectangle().fill(Surface.hairline).frame(height: 1)
                         }

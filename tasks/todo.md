@@ -983,3 +983,15 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - [x] Implement the separate actual Catalyst window scenario using original DemoWindow, with measured bounds and retained original editor draft; full source review passed.
 - [ ] Separate managed Catalyst build and actual window execution; iPad window resizing remains unqualified.
 - Resuming from here: source-only acceptance work; native owner continues original13f profile gates. No additional native PASS or product fix is claimed.
+
+
+## Resume: Dashboard full viewport successor — c301f032, 2026-12-08
+
+- [x] Preserve actual 1efca iPad EN01 PASS ed01e6ce/physical25eda340 and screenshot fa9d8dbe; source mapping shows the dynamic outer padding still reserves a full-width bottom band in floatingCapsule mode.
+- [x] Preserve iPhone fresh creator failure7abe6561: original45s listapps timed out with empty output, before app install/native; independent61f337 proves all groups/locks closed and owned8D47 Shutdown. No blind retry.
+- [x] Record root-authorized full-viewport scope before editing. Current frozen1efca/SDK534/Kit0c7 runtime remains unchanged.
+- [x] Root fully reviewed the local scroll-content-only successor and standalone native container/viewport/end-row/editor regression (r2fe5fcc3b/7095cb71). Linux frontend syntax passed; Apple/native acceptance is still pending.
+- [ ] Canonical XcodeGen source membership, exact signed BFT and original01 affected four-profile acceptance.
+- [ ] Execute the added real native regression and retain actual frame/action/cancel evidence across original launcher styles.
+- [ ] Update existing Dashboard task1221277114769909 with current source-qualified results; no release/full21 claim.
+- Limitation: content margin enables end reachability; unchanged original01 still decides intermediate legend clearance.
