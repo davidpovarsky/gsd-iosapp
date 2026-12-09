@@ -70,8 +70,8 @@ final class GSDDashboardViewportAcceptanceUITests: XCTestCase {
                         "The original Dashboard scroll view and launcher must exist.")
             try require(scrolls.count == 1 && launchers.count == 1,
                         "The original Dashboard scroll view and launcher must be unique.")
-            var container = try measuredContainerFrame(scroll)
             try require(launcher.isHittable, "The original launcher must remain usable.")
+            var container = try measuredFrames(scroll).container
             let lastRow = app.buttons["dashboard.deadline.open.demo-passport"].firstMatch
             try capture(app, style + "-before-scroll", scroll: scroll, container: container, launcher: launcher, row: lastRow)
             try verifyViewport(scroll, container: container, in: app, launcher: launcher, floating: style != "toolbarCapsule")
@@ -86,7 +86,8 @@ final class GSDDashboardViewportAcceptanceUITests: XCTestCase {
             for attempt in 0..<12 {
                 scroll.swipeUp()
                 let rowFrame = lastRow.exists ? lastRow.frame : .zero
-                let fullyVisible = !rowFrame.isEmpty && scroll.frame.contains(rowFrame) && lastRow.isHittable
+                let viewport = try measuredFrames(scroll).viewport
+                let fullyVisible = !rowFrame.isEmpty && viewport.contains(rowFrame) && lastRow.isHittable
                 gestures.append(["attempt": attempt + 1, "row": frame(rowFrame), "fullyVisible": fullyVisible])
                 if fullyVisible, let previous, difference(previous, rowFrame) <= pixel {
                     stableEndObservations += 1
@@ -100,11 +101,12 @@ final class GSDDashboardViewportAcceptanceUITests: XCTestCase {
                 }
             }
             try write(["gestures": gestures, "reachedStableEnd": reachedEnd], name: style + "-scroll")
-            container = try measuredContainerFrame(scroll)
+            container = try measuredFrames(scroll).container
             try capture(app, style + "-at-end", scroll: scroll, container: container, launcher: launcher, row: lastRow)
             try require(reachedEnd, "The actual final deadline must reach a stable native scroll end.")
             try verifyViewport(scroll, container: container, in: app, launcher: launcher, floating: style != "toolbarCapsule")
-            try require(lastRow.isHittable && scroll.frame.contains(lastRow.frame),
+            let endViewport = try measuredFrames(scroll).viewport
+            try require(lastRow.isHittable && endViewport.contains(lastRow.frame),
                         "The complete final deadline must be reachable inside the original viewport.")
             try require(!lastRow.frame.intersects(launcher.frame),
                         "The original launcher must not cover the final deadline at scroll end.")
@@ -119,10 +121,11 @@ final class GSDDashboardViewportAcceptanceUITests: XCTestCase {
             try require(cancel.exists && cancel.isHittable, "Original Cancel must remain available.")
             cancel.tap()
             try require(title.waitForNonExistence(timeout: 10), "The original editor must close normally.")
-            try require(lastRow.isHittable && scroll.frame.contains(lastRow.frame)
+            let returnedViewport = try measuredFrames(scroll).viewport
+            try require(lastRow.isHittable && returnedViewport.contains(lastRow.frame)
                         && !lastRow.frame.intersects(launcher.frame),
                         "Cancel must retain the reachable, unobscured original deadline.")
-            container = try measuredContainerFrame(scroll)
+            container = try measuredFrames(scroll).container
             try verifyViewport(scroll, container: container, in: app, launcher: launcher, floating: style != "toolbarCapsule")
             try capture(app, style + "-after-cancel", scroll: scroll, container: container, launcher: launcher, row: lastRow)
         } catch {
@@ -154,25 +157,29 @@ final class GSDDashboardViewportAcceptanceUITests: XCTestCase {
             .waitForExistence(timeout: 10), "The original populated Dashboard must open.")
     }
 
-    private func measuredContainerFrame(_ scroll: XCUIElement) throws -> CGRect {
-        guard let raw = scroll.value as? String else {
-            throw Failure.condition("The existing Dashboard container must expose its actual measured frame.")
+    private func measuredFrames(_ scroll: XCUIElement) throws -> (container: CGRect, viewport: CGRect) {
+        guard let raw = scroll.value as? String, let confirmed = scroll.value as? String else {
+            throw Failure.condition("The original Dashboard container and ScrollView must expose their actual measured frames.")
         }
+        try require(raw == confirmed,
+                    "Two current geometry snapshots must agree after the original launcher is visible.")
         let parts = raw.split(separator: "|", omittingEmptySubsequences: false)
-        try require(parts.count == 5 && parts.first == "dashboard.container.global.v1",
-                    "The container measurement must use the original GeometryReader's global-frame contract.")
+        try require(parts.count == 9 && parts.first == "dashboard.geometry.global.v2",
+                    "The container and ScrollView measurements must use their independent global-frame contract.")
         let values = parts.dropFirst().compactMap { Double($0) }
-        try require(values.count == 4 && values.allSatisfy { $0.isFinite },
-                    "The actual container measurement must have four finite coordinates.")
-        let measured = CGRect(x: values[0], y: values[1], width: values[2], height: values[3])
-        try require(measured.width > 0 && measured.height > 0,
-                    "The actual measured Dashboard container must have positive dimensions.")
-        return measured
+        try require(values.count == 8 && values.allSatisfy { $0.isFinite },
+                    "The actual container and ScrollView measurements must have eight finite coordinates.")
+        let container = CGRect(x: values[0], y: values[1], width: values[2], height: values[3])
+        let viewport = CGRect(x: values[4], y: values[5], width: values[6], height: values[7])
+        try require(container.width > 0 && container.height > 0
+                    && viewport.width > 0 && viewport.height > 0,
+                    "Both actual measured Dashboard frames must have positive dimensions.")
+        return (container, viewport)
     }
 
     private func verifyViewport(_ scroll: XCUIElement, container: CGRect, in app: XCUIApplication,
                                 launcher: XCUIElement, floating: Bool) throws {
-        let viewport = scroll.frame
+        let viewport = try measuredFrames(scroll).viewport
         let available = container
         try require(!viewport.isEmpty && !available.isEmpty
                     && app.frame.contains(viewport) && app.frame.contains(available),
@@ -181,7 +188,7 @@ final class GSDDashboardViewportAcceptanceUITests: XCTestCase {
             abs(viewport.minX - available.minX), abs(viewport.maxX - available.maxX),
             abs(viewport.minY - available.minY), abs(viewport.maxY - available.maxY)
         ].max() ?? .infinity
-        // Independent native AX edges can round by one physical pixel.
+        // Independently measured global layout edges can round by one physical pixel.
         try require(edgeDifference <= 1 / UIScreen.main.scale,
                     "The native ScrollView must fill the original Dashboard container on every edge.")
         if floating {
@@ -205,9 +212,10 @@ final class GSDDashboardViewportAcceptanceUITests: XCTestCase {
             try write([
                 "window": frame(app.frame), "container": frame(container),
                 "containerMeasurement": "existing GeometryReader global frame",
-                "containerRawValue": scroll.value as? String ?? "",
-                "viewportMeasurement": "original native ScrollView AX frame",
-                "viewport": frame(scroll.frame), "launcher": frame(launcher.frame),
+                "geometryRawValue": scroll.value as? String ?? "",
+                "viewportMeasurement": "original ScrollView onGeometryChange global frame",
+                "viewport": frame(try measuredFrames(scroll).viewport),
+                "rawAXViewport": frame(scroll.frame), "launcher": frame(launcher.frame),
                 "physicalPixel": Double(1 / UIScreen.main.scale),
                 "lastRow": frame(row.exists ? row.frame : .zero),
                 "lastRowHittable": row.exists && row.isHittable

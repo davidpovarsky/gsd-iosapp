@@ -23,6 +23,9 @@ struct DashboardView: View {
     @Environment(\.gsdHanlinBottomOverlayExclusionFrame) private var hanlinOverlayExclusionFrame
     @Environment(\.gsdHanlinListBottomClearance) private var hanlinListBottomClearance
     @State private var trendDays = 7
+    #if DEBUG
+    @State private var dashboardScrollLayoutFrame: CGRect?
+    #endif
 
     private var summary: AnalyticsSummary { store.analytics(trendDays: trendDays) }
 
@@ -53,11 +56,21 @@ struct DashboardView: View {
                             }
                             .padding(20)
                         }
+                        #if DEBUG
+                        .onGeometryChange(for: CGRect.self) { proxy in
+                            proxy.frame(in: .global)
+                        } action: { frame in
+                            if ProcessInfo.processInfo.arguments.contains("--dashboard-viewport-acceptance") {
+                                dashboardScrollLayoutFrame = frame
+                            }
+                        }
+                        #endif
                         .contentMargins(.bottom, launcherClearance(in: geometry.frame(in: .global)), for: .scrollContent)
                         .accessibilityIdentifier("dashboard.scroll")
                         #if DEBUG
                         .accessibilityValue(
-                            Text(verbatim: dashboardViewportGeometryValue(geometry.frame(in: .global))),
+                            Text(verbatim: dashboardViewportGeometryValue(
+                                container: geometry.frame(in: .global), viewport: dashboardScrollLayoutFrame)),
                             isEnabled: ProcessInfo.processInfo.arguments.contains("--dashboard-viewport-acceptance")
                         )
                         #endif
@@ -79,9 +92,12 @@ struct DashboardView: View {
     }
 
     #if DEBUG
-    /// Reports the existing outer container, independently of the native ScrollView's AX frame.
-    private func dashboardViewportGeometryValue(_ frame: CGRect) -> String {
-        "dashboard.container.global.v1|\(frame.minX)|\(frame.minY)|\(frame.width)|\(frame.height)"
+    /// The outer GeometryReader and original ScrollView are measured independently.
+    /// AX may expose the native scroll view's underlapping window-sized bounds.
+    private func dashboardViewportGeometryValue(container: CGRect, viewport: CGRect?) -> String {
+        guard let viewport else { return "dashboard.geometry.global.v2|unmeasured" }
+        return "dashboard.geometry.global.v2|\(container.minX)|\(container.minY)|\(container.width)|\(container.height)"
+            + "|\(viewport.minX)|\(viewport.minY)|\(viewport.width)|\(viewport.height)"
     }
     #endif
 
