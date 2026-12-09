@@ -55,9 +55,13 @@ struct DashboardView: View {
                         }
                         .contentMargins(.bottom, launcherClearance(in: geometry.frame(in: .global)), for: .scrollContent)
                         .accessibilityIdentifier("dashboard.scroll")
+                        #if DEBUG
+                        .accessibilityValue(
+                            Text(verbatim: dashboardViewportGeometryValue(geometry.frame(in: .global))),
+                            isEnabled: ProcessInfo.processInfo.arguments.contains("--dashboard-viewport-acceptance")
+                        )
+                        #endif
                     }
-                    .accessibilityElement(children: .contain)
-                    .accessibilityIdentifier("dashboard.viewport")
                 }
             }
             .scrollContentBackground(.hidden)
@@ -73,6 +77,13 @@ struct DashboardView: View {
             }
         }
     }
+
+    #if DEBUG
+    /// Reports the existing outer container, independently of the native ScrollView's AX frame.
+    private func dashboardViewportGeometryValue(_ frame: CGRect) -> String {
+        "dashboard.container.global.v1|\(frame.minX)|\(frame.minY)|\(frame.width)|\(frame.height)"
+    }
+    #endif
 
     /// End clearance uses the original host extent, not the capsule's content-avoidance lift.
     private func launcherClearance(in container: CGRect) -> CGFloat {
