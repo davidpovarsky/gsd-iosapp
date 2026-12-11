@@ -19,20 +19,17 @@ public struct WatchOutbox {
     }
 
     public mutating func add(_ command: WatchCommand) throws {
-        commands.append(command)
-        try save()
+        try save(commands + [command])
     }
 
     public mutating func remove(id: String) throws {
-        commands.removeAll { $0.id == id }
-        try save()
+        try save(commands.filter { $0.id != id })
     }
 
     /// Drops commands whose id the iPhone reported as applied.
     public mutating func drop(acknowledged ids: Set<String>) throws {
-        let before = commands.count
-        commands.removeAll { ids.contains($0.id) }
-        if commands.count != before { try save() }
+        let remaining = commands.filter { !ids.contains($0.id) }
+        if remaining.count != commands.count { try save(remaining) }
     }
 
     /// The commands to hand to the session again: those not already queued in a transfer. The
@@ -41,9 +38,11 @@ public struct WatchOutbox {
         commands.filter { !inFlight.contains($0.id) }
     }
 
-    private func save() throws {
+    private mutating func save(_ updated: [WatchCommand]) throws {
         guard let fileURL else { throw WatchStoreError.noContainer }
-        try JSONEncoder().encode(commands).write(to: fileURL, options: .atomic)
+        try JSONEncoder().encode(updated).write(to: fileURL, options: .atomic)
+        // A failed encode or write must leave the in-memory queue at its durable state.
+        commands = updated
     }
 }
 

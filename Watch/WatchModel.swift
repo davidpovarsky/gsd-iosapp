@@ -188,8 +188,8 @@ final class WatchModel: NSObject {
         guard let origin, accepts(origin) else { return nil }
         let command = WatchCommand(id: UUID().uuidString, issuedAt: .now, kind: kind,
                                    accountScope: origin.scope)
-        // WatchOutbox mutates before it writes. Publish only a durable queue so a failed
-        // save cannot appear as a pending task or be sent later during reactivation.
+        // Keep this defensive copy/publication boundary so only a durable queue can
+        // appear as pending tasks or be sent later during reactivation.
         var pending = outbox
         do { try pending.add(command) } catch { return nil }
         outbox = pending
