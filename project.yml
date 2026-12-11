@@ -57,6 +57,10 @@ targets:
       properties:
         # Home-screen label — anything longer than ~12 chars truncates under the icon.
         # The full "GSD Task Manager" name belongs in App Store Connect, not here.
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        NSUserActivityTypes:
+          - com.itorah.gsd.open-scoped-reminder
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, he]
         CFBundleDisplayName: GSD

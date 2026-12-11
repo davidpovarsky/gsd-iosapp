@@ -100,6 +100,20 @@ enum ReminderActionInbox {
         return request
     }
 
+    /// Scene activation carries only this identity. The selected root must still
+    /// consume the exact request and resolve it through the original account lease.
+    static func pendingOpenID(defaults: UserDefaults = AppGroupDefaults.shared) -> UUID? {
+        guard let data = defaults.data(forKey: pendingOpenKey) else { return nil }
+        guard let request = try? JSONDecoder().decode(OpenRequest.self, from: data),
+              request.scope.isValid, !request.taskID.isEmpty else {
+            // Preserve the original invalid/legacy-record cleanup, without
+            // consuming any valid request before the system selects its scene.
+            _ = consumePendingOpen(defaults: defaults)
+            return nil
+        }
+        return request.id
+    }
+
     /// Consume once, including a cold-launch fallback. A late live delivery cannot clear a
     /// newer request. Invalid/legacy records are refused instead of acquiring the current scope.
     static func consumePendingOpen(matching id: UUID? = nil,

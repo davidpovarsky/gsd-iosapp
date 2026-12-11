@@ -12,6 +12,7 @@ import GSDSnapshot
 struct DashboardView: View {
     var reportsHanlinContent = false
     @Environment(TaskStore.self) private var store
+    @Environment(\.gsdSceneActions) private var sceneActions
     @Environment(PaletteController.self) private var palette
     @Environment(SyncCoordinator.self) private var sync
     // Dashboard is shared: iPhone tab + iPad split-view detail. The chip is compact-only so
@@ -124,7 +125,7 @@ struct DashboardView: View {
     /// built-in Overdue Backlog smart view so the number is actionable, not just alarming.
     private func overdueBanner(_ count: Int) -> some View {
         Button {
-            DeepLinkHandoff.open(.smartView("overdue"))
+            sceneActions?.open(.smartView("overdue"))
         } label: {
             HStack(spacing: 8) {
                 Label(String(localized: "\(count) overdue"), systemImage: "exclamationmark.triangle")

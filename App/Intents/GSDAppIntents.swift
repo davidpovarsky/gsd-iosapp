@@ -156,7 +156,7 @@ struct CompleteTaskIntent: AppIntent {
     }
 }
 
-struct OpenGSDIntent: AppIntent {
+struct OpenGSDIntent: AppIntent, TargetContentProvidingIntent {
     static let title: LocalizedStringResource = "Open GSD"
     static let description = IntentDescription("Open GSD to a useful task destination.")
     static let openAppWhenRun = true
@@ -166,7 +166,7 @@ struct OpenGSDIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        DeepLinkHandoff.open(destination.route)
+        // SwiftUI routes this request to the selected scene before perform().
         return .result(dialog: "Opening GSD.")
     }
 }

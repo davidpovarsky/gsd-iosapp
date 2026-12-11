@@ -1,4 +1,5 @@
 import UIKit
+import SwiftUI
 import GSDSnapshot
 
 enum QuickAction: String {
@@ -25,23 +26,84 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         return configuration
     }
 
-    /// Quick actions arrive through the window scene (`QuickActionSceneDelegate`), both on a
-    /// cold launch and while running. The app-delegate `performActionFor` variant is the
-    /// pre-scene path and UIKit never calls it in a scene-based app.
-    static func handle(_ shortcutItem: UIApplicationShortcutItem) -> Bool {
-        guard let quickAction = QuickAction(rawValue: shortcutItem.type) else { return false }
-        DeepLinkHandoff.open(quickAction.route)
-        return true
-    }
 }
 
 @MainActor
-final class QuickActionSceneDelegate: NSObject, UIWindowSceneDelegate {
+final class QuickActionSceneDelegate: NSObject, UIWindowSceneDelegate, ObservableObject {
+    enum Destination {
+        case url(URL)
+        case reminder(UUID)
+    }
+
+    struct PendingRoute: Identifiable {
+        let id = UUID()
+        let destination: Destination
+    }
+
+    @Published private(set) var sessionIdentifier = ""
+    private(set) var isActiveForHandoff = false
+    private(set) var hasContentRoot = false
+    @Published private(set) var pendingRoutes: [PendingRoute] = []
+    @Published private(set) var handlesAppEvents = false
+
+    var pendingRouteID: UUID? { pendingRoutes.first?.id }
+
+    func attachRoot() {
+        hasContentRoot = true
+        DeepLinkHandoff.refreshSelection()
+    }
+
+    func enqueue(_ url: URL) {
+        pendingRoutes.append(.init(destination: .url(url)))
+    }
+
+    func enqueueReminder(_ id: UUID) {
+        guard DeepLinkHandoff.claimReminderDelivery(id, for: self) else { return }
+        guard !pendingRoutes.contains(where: {
+            if case .reminder(let queuedID) = $0.destination { return queuedID == id }
+            return false
+        }) else { return }
+        pendingRoutes.append(.init(destination: .reminder(id)))
+    }
+
+    func consumePendingRoute() -> Destination? {
+        guard !pendingRoutes.isEmpty else { return nil }
+        return pendingRoutes.removeFirst().destination
+    }
+
+    func selectForAppEvents(_ selected: Bool) {
+        if handlesAppEvents != selected { handlesAppEvents = selected }
+    }
+
+    func sceneDidBecomeActive(_ scene: UIScene) {
+        isActiveForHandoff = true
+        DeepLinkHandoff.refreshSelection()
+        DeepLinkHandoff.activatePendingReminder()
+    }
+
+    func sceneWillResignActive(_ scene: UIScene) {
+        isActiveForHandoff = false
+        DeepLinkHandoff.refreshSelection()
+    }
+
+    func sceneDidDisconnect(_ scene: UIScene) {
+        isActiveForHandoff = false
+        DeepLinkHandoff.unregister(self)
+    }
+
+    private func handle(_ shortcutItem: UIApplicationShortcutItem) -> Bool {
+        guard let action = QuickAction(rawValue: shortcutItem.type) else { return false }
+        enqueue(action.route.url)
+        return true
+    }
+
     func scene(
         _ scene: UIScene,
         willConnectTo session: UISceneSession,
         options connectionOptions: UIScene.ConnectionOptions
     ) {
+        sessionIdentifier = session.persistentIdentifier
+        DeepLinkHandoff.register(self)
         #if targetEnvironment(macCatalyst)
         if let windowScene = scene as? UIWindowScene {
             if let size = DemoWindow.requested {
@@ -52,7 +114,7 @@ final class QuickActionSceneDelegate: NSObject, UIWindowSceneDelegate {
         }
         #endif
         guard let shortcutItem = connectionOptions.shortcutItem else { return }
-        _ = AppDelegate.handle(shortcutItem)
+        _ = handle(shortcutItem)
     }
 
     func windowScene(
@@ -60,6 +122,6 @@ final class QuickActionSceneDelegate: NSObject, UIWindowSceneDelegate {
         performActionFor shortcutItem: UIApplicationShortcutItem,
         completionHandler: @escaping (Bool) -> Void
     ) {
-        completionHandler(AppDelegate.handle(shortcutItem))
+        completionHandler(handle(shortcutItem))
     }
 }
