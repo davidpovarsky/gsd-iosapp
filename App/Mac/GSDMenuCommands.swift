@@ -2,66 +2,64 @@ import SwiftUI
 import GSDModel
 import GSDSnapshot
 
-/// Mac-only menu-bar commands. Each item drives the SAME navigation the in-window
-/// ⌘-shortcuts and deep links already use (DeepLinkHandoff → .gsdOpenDeepLink →
-/// ContentView), so the menu bar reuses the app's routing instead of duplicating it.
+/// Menu actions come from the focused ContentView, including while one of its
+/// controls or sheets has focus. No action is broadcast to other open windows.
 struct GSDMenuCommands: Commands {
+    @FocusedValue(\.gsdSceneActions) private var sceneActions
+    @Environment(\.openWindow) private var openWindow
+    @Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
+
     var body: some Commands {
-        // Replace the stock "About GSD" with our editorial panel (ContentView shows the sheet).
         CommandGroup(replacing: .appInfo) {
-            Button(String(localized: "About GSD")) {
-                NotificationCenter.default.post(name: .gsdShowAbout, object: nil)
-            }
+            Button(String(localized: "About GSD")) { sceneActions?.perform(.about) }
+                .disabled(sceneActions == nil)
         }
-        // Replace the empty stock Help menu with our Field Guide (ContentView shows the sheet).
         CommandGroup(replacing: .help) {
-            Button(String(localized: "GSD Field Guide")) {
-                NotificationCenter.default.post(name: .gsdShowHelp, object: nil)
-            }
-            .keyboardShortcut("?", modifiers: .command)
-            Button(String(localized: "What's New in GSD")) {
-                NotificationCenter.default.post(name: .gsdShowWhatsNew, object: nil)
-            }
+            Button(String(localized: "GSD Field Guide")) { sceneActions?.perform(.help) }
+                .keyboardShortcut("?", modifiers: .command)
+                .disabled(sceneActions == nil)
+            Button(String(localized: "What's New in GSD")) { sceneActions?.perform(.whatsNew) }
+                .disabled(sceneActions == nil)
         }
-        // Replace the default File ▸ New with "New Task" (⌘N).
         CommandGroup(replacing: .newItem) {
-            Button(String(localized: "New Task")) {
-                DeepLinkHandoff.open(.capture)
-            }
-            .keyboardShortcut("n", modifiers: .command)
+            Button(String(localized: "New Task")) { sceneActions?.open(.capture) }
+                .keyboardShortcut("n", modifiers: .command)
+                .disabled(sceneActions == nil)
+            Button(String(localized: "New Window")) { openWindow(id: GSDWindow.groupID) }
+                .keyboardShortcut("n", modifiers: [.command, .shift])
+                .disabled(!supportsMultipleWindows)
         }
-        // Keep navigation shortcuts in the system View menu instead of adding a second one.
         CommandGroup(after: .sidebar) {
-            Button(String(localized: "Find…")) {
-                NotificationCenter.default.post(name: .gsdShowCommandPalette, object: nil)
-            }
-            .keyboardShortcut("k", modifiers: .command)
+            Button(String(localized: "Find…")) { sceneActions?.perform(.palette) }
+                .keyboardShortcut("k", modifiers: .command)
+                .disabled(sceneActions == nil)
             Divider()
-            // Route to the same Today's Focus smart view as the widget, quick action, and Siri
-            // intent — `.focus` opens the full Matrix grid (a different surface), so it was the
-            // odd one out under the identical "Today's Focus" label.
-            Button(String(localized: "Today's Focus")) { DeepLinkHandoff.open(.smartView("today-focus")) }
+            Button(String(localized: "Today's Focus")) { sceneActions?.open(.smartView("today-focus")) }
+                .disabled(sceneActions == nil)
             Divider()
-            Button(Quadrant.urgentImportant.title) { DeepLinkHandoff.open(.quadrant(.urgentImportant)) }
+            Button(Quadrant.urgentImportant.title) { sceneActions?.open(.quadrant(.urgentImportant)) }
                 .keyboardShortcut("1", modifiers: .command)
-            Button(Quadrant.notUrgentImportant.title) { DeepLinkHandoff.open(.quadrant(.notUrgentImportant)) }
+                .disabled(sceneActions == nil)
+            Button(Quadrant.notUrgentImportant.title) { sceneActions?.open(.quadrant(.notUrgentImportant)) }
                 .keyboardShortcut("2", modifiers: .command)
-            Button(Quadrant.urgentNotImportant.title) { DeepLinkHandoff.open(.quadrant(.urgentNotImportant)) }
+                .disabled(sceneActions == nil)
+            Button(Quadrant.urgentNotImportant.title) { sceneActions?.open(.quadrant(.urgentNotImportant)) }
                 .keyboardShortcut("3", modifiers: .command)
-            Button(Quadrant.notUrgentNotImportant.title) { DeepLinkHandoff.open(.quadrant(.notUrgentNotImportant)) }
+                .disabled(sceneActions == nil)
+            Button(Quadrant.notUrgentNotImportant.title) { sceneActions?.open(.quadrant(.notUrgentNotImportant)) }
                 .keyboardShortcut("4", modifiers: .command)
+                .disabled(sceneActions == nil)
             Divider()
-            Button(String(localized: "Dashboard")) { DeepLinkHandoff.open(.dashboard) }
-            Button(String(localized: "Archive")) { DeepLinkHandoff.open(.archive) }
-            Button(String(localized: "Settings")) { DeepLinkHandoff.open(.settings) }
+            Button(String(localized: "Dashboard")) { sceneActions?.open(.dashboard) }
+                .disabled(sceneActions == nil)
+            Button(String(localized: "Archive")) { sceneActions?.open(.archive) }
+                .disabled(sceneActions == nil)
+            Button(String(localized: "Settings")) { sceneActions?.open(.settings) }
+                .disabled(sceneActions == nil)
             Divider()
-            // Catalyst has no pull-to-refresh (UIRefreshControl never engages with
-            // trackpad/mouse scrolling), so ⌘R is the Mac's reachable manual sync.
-            // Signed out it's the same harmless no-op as pulling on iOS.
-            Button(String(localized: "Sync Now")) {
-                NotificationCenter.default.post(name: .gsdSyncNow, object: nil)
-            }
-            .keyboardShortcut("r", modifiers: .command)
+            Button(String(localized: "Sync Now")) { sceneActions?.perform(.syncNow) }
+                .keyboardShortcut("r", modifiers: .command)
+                .disabled(sceneActions == nil)
         }
     }
 }

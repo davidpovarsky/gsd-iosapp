@@ -11,6 +11,7 @@ import GSDWire
 struct GSDApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var store: TaskStore
+    @State private var startup = GSDAppStartup()
     @State private var session: SessionStore
     @State private var syncEngine: SyncEngine
     @State private var coordinator: SyncCoordinator
@@ -248,7 +249,7 @@ struct GSDApp: App {
     }
 
     var body: some Scene {
-        WindowGroup {
+        WindowGroup(id: GSDWindow.groupID) {
             // The local store couldn't be opened even after recovery — show a calm recovery screen
             // instead of the main UI (and never start sync/observation against the fallback store).
             if databaseUnavailable {
@@ -267,54 +268,43 @@ struct GSDApp: App {
                 .preferredColorScheme(DemoLaunch.appearance ?? AppTheme(rawValue: themeRaw)?.colorScheme)
                 .tint(Surface.ink) // quiet graphite chrome; genuine actions opt into Surface.tint
                 .task {
-                    store.start()
-                    await DemoSeed.seedIfRequested(store, now: demoClock ?? .now)
-                    await shareDrainer.drain()
-                    // Drain the instant a share lands while the app is already running. On Mac
-                    // Catalyst the extension never foregrounds the app and scenePhase `.active`
-                    // is unreliable, so the launch/foreground drains alone leave captures stranded.
-                    ShareOutboxSignal.observe {
-                        _Concurrency.Task { await shareDrainer.drain() }
-                    }
-                    widgetRefresher.start()
-                    watchSession.start()
-                    // Signed in, the sweep waits for the launch sync below to pull (afterCleanSync).
-                    if !coordinator.isSignedIn { try? await store.runAutoArchiveSweep() }
-                    _ = try? await store.runTrashRetentionSweep()
-                    await store.refreshBadge()
-                    coordinator.start(trigger: .launch)
-                }
-                .onChange(of: scenePhase) { _, phase in
-                    switch phase {
-                    case .active:
-                        BackgroundDatabaseWindow.resumeAppDatabaseForForeground() // before foreground sync
-                        session.enteredForeground()
-                        coordinator.enteredForeground()
-                        _Concurrency.Task { await store.refreshBadge() }
-                        _Concurrency.Task { await shareDrainer.drain() }
-                        // Reminders that fired while the app was closed free slots under the
-                        // 60-reminder cap, and a resync otherwise runs only on task changes.
-                        // Skipped before the first snapshot: the launch emission does that sweep,
-                        // and sweeping an empty snapshot would wipe live reminders.
-                        if store.hasLoadedTasks { reminderResyncer.schedule() }
-                    case .background:
-                        coordinator.enteredBackground()
-                        BackgroundRefresh.schedule()
-                        // 0xDEAD10CC is an iOS jetsam kill with no macOS equivalent, and Catalyst
-                        // scenePhase is unreliable (see project memory) — a spurious `.background`
-                        // here would suspend the DB under a still-live window and any Siri intent.
+                    await startup.runOnce(initialPhase: scenePhase) {
+                        // This registration belongs to the app, not to each window.
+                        startup.observeTokenChangesOnce {
+                            #if !targetEnvironment(macCatalyst)
+                            let databaseLease = BackgroundDatabaseWindow(isBackgrounded: {
+                                UIApplication.shared.applicationState != .active
+                            }).begin()
+                            defer { databaseLease.finish() }
+                            #endif
+                            await shareDrainer.drain()
+                        }
                         #if !targetEnvironment(macCatalyst)
-                        BackgroundDatabaseWindow.suspendAppDatabaseWhenIdle() // active owners release on exit/expiry
+                        // The existing shared owner prevents aggregate background
+                        // suspension while these original awaited startup steps finish.
+                        let databaseLease = BackgroundDatabaseWindow(isBackgrounded: {
+                            UIApplication.shared.applicationState != .active
+                        }).begin()
+                        defer { databaseLease.finish() }
                         #endif
-                    default:
-                        break
+                        store.start()
+                        await DemoSeed.seedIfRequested(store, now: demoClock ?? .now)
+                        await shareDrainer.drain()
+                        // Drain the instant a share lands while the app is already running. On Mac
+                        // Catalyst the extension never foregrounds the app and scenePhase `.active`
+                        // is unreliable, so the launch/foreground drains alone leave captures stranded.
+                        ShareOutboxSignal.observe {
+                            _Concurrency.Task { await shareDrainer.drain() }
+                        }
+                        widgetRefresher.start()
+                        watchSession.start()
+                        // Signed in, the sweep waits for the launch sync below to pull (afterCleanSync).
+                        if !coordinator.isSignedIn { try? await store.runAutoArchiveSweep() }
+                        _ = try? await store.runTrashRetentionSweep()
+                        await store.refreshBadge()
+                    } launch: {
+                        coordinator.start(trigger: .launch)
                     }
-                }
-                .onReceive(NotificationCenter.default.publisher(
-                    for: KeychainTokenStore.didChangeNotification).receive(on: RunLoop.main)) { _ in
-                    // Same-owner renewal can invalidate a frozen generation read without
-                    // changing SessionStore identity. Keep the capture and request a fresh pass.
-                    _Concurrency.Task { @MainActor in await shareDrainer.drain() }
                 }
                 .fullScreenCover(isPresented: Binding(
                     get: { !hasOnboarded },
@@ -341,6 +331,43 @@ struct GSDApp: App {
                     default: break
                     }
                 }
+            }
+        }
+        .handlesExternalEvents(matching: ["*"])
+        .onChange(of: scenePhase) {
+            // App.scenePhase is aggregate across all windows. Keep this once at
+            // Scene level, outside each ContentView's lifetime.
+            guard !databaseUnavailable,
+                  !ProcessInfo.processInfo.arguments.contains(DemoHomeScreen.launchArgument) else { return }
+            let phase = scenePhase
+            let phaseChanged = startup.updatePhase(phase)
+            switch phase {
+            case .active:
+                BackgroundDatabaseWindow.resumeAppDatabaseForForeground() // before foreground sync
+                session.enteredForeground()
+                // Initial foreground must not start SSE before shared startup.
+                // If startup completed while backgrounded, release its one launch now.
+                if !startup.startLaunchIfReady(), startup.hasLaunched, phaseChanged {
+                    coordinator.enteredForeground()
+                }
+                _Concurrency.Task { await store.refreshBadge() }
+                _Concurrency.Task { await shareDrainer.drain() }
+                // Reminders that fired while the app was closed free slots under the
+                // 60-reminder cap, and a resync otherwise runs only on task changes.
+                // Skipped before the first snapshot: the launch emission does that sweep,
+                // and sweeping an empty snapshot would wipe live reminders.
+                if store.hasLoadedTasks { reminderResyncer.schedule() }
+            case .background:
+                coordinator.enteredBackground()
+                BackgroundRefresh.schedule()
+                // 0xDEAD10CC is an iOS jetsam kill with no macOS equivalent, and Catalyst
+                // scenePhase is unreliable (see project memory) — a spurious `.background`
+                // here would suspend the DB under a still-live window and any Siri intent.
+                #if !targetEnvironment(macCatalyst)
+                BackgroundDatabaseWindow.suspendAppDatabaseWhenIdle() // active owners release on exit/expiry
+                #endif
+            default:
+                break
             }
         }
         #if targetEnvironment(macCatalyst)

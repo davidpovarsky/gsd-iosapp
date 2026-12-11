@@ -1,4 +1,5 @@
 import SwiftUI
+import AppIntents
 import UIKit
 import CoreSpotlight
 import GSDModel
@@ -16,6 +17,9 @@ import GSDHanlinAgent
 /// surfaces own (tab/sidebar selection, the Browse push path).
 struct ContentView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
+    @Environment(\.openWindow) private var openWindow
+    @EnvironmentObject private var scene: QuickActionSceneDelegate
     @Environment(TaskStore.self) private var store
     @Environment(SessionStore.self) private var session
     @AppStorage("showCompleted", store: .shared) private var showCompleted = false
@@ -29,16 +33,23 @@ struct ContentView: View {
     /// so we don't dismiss + present in the same runloop (iOS drops the second present).
     @State private var pendingEditor: EditorRequest?
     @State private var pendingSavedTaskID: String?
+    @State private var isOpeningTask = false
     /// Palette "What's new" — presented once the palette sheet has dismissed.
     @State private var pendingWhatsNew = false
     @State private var showWhatsNew = false
-    /// Mac "About GSD" panel (app menu), posted by GSDMenuCommands on Catalyst.
+    /// Mac "About GSD" panel, requested by this scene's focused menu actions.
     @State private var showAbout = false
     /// "Field Guide" help sheet, posted by Settings ▸ About (all platforms) and the Mac Help menu.
     @State private var showHelp = false
+    /// Keep routes queued through the actual dismissal, after a sheet's binding
+    /// has become false but before SwiftUI finishes removing its presentation.
+    @State private var rootSheetVisible = false
 
     var body: some View {
         routedContent
+            .accessibilityIdentifier("gsd.scene.\(scene.sessionIdentifier)")
+            .environment(\.gsdSceneActions, sceneActions)
+            .focusedSceneValue(\.gsdSceneActions, sceneActions)
             // Cross-account guard (design 2026-06-10 Fix C): a DIFFERENT account signed in
             // while this device holds tasks from the previous one — sync is parked until the
             // user chooses. Hosted here so sign-ins from Settings AND Onboarding both surface it.
@@ -111,16 +122,22 @@ struct ContentView: View {
             // preferences before it inherits the presenter's environment, so @Observable stores
             // must be re-applied on the presented content (a no-op on iOS). Without it, the sheet's
             // @Environment(TaskStore.self) read traps ("No Observable object of type TaskStore").
-            .sheet(isPresented: $palette.showPalette, onDismiss: presentPendingEditor) {
+            .sheet(isPresented: $palette.showPalette, onDismiss: finishPalettePresentation) {
                 CommandPaletteView(onSelect: handle).environment(store)
+                    .onAppear { rootSheetVisible = true }
             }
             // The one task editor sheet for every surface (see PaletteController.editor).
-            .sheet(item: $palette.editor) {
+            .sheet(item: $palette.editor, onDismiss: finishRootPresentation) {
                 TaskEditorView(request: $0, compactPresenter: sizeClass == .compact).environment(store)
+                    .onAppear { rootSheetVisible = true }
             }
-            .sheet(isPresented: $showAbout) { AboutView().presentationSizing(.fitted) }
-            .sheet(isPresented: $showHelp) { HelpView(compactPresenter: sizeClass == .compact) }
-            .sheet(isPresented: $showWhatsNew) {
+            .sheet(isPresented: $showAbout, onDismiss: finishRootPresentation) {
+                AboutView().presentationSizing(.fitted).onAppear { rootSheetVisible = true }
+            }
+            .sheet(isPresented: $showHelp, onDismiss: finishRootPresentation) {
+                HelpView(compactPresenter: sizeClass == .compact).onAppear { rootSheetVisible = true }
+            }
+            .sheet(isPresented: $showWhatsNew, onDismiss: finishRootPresentation) {
                 NavigationStack {
                     WhatsNewView().toolbar {
                         ToolbarItem(placement: .confirmationAction) {
@@ -128,47 +145,96 @@ struct ContentView: View {
                         }
                     }
                 }
+                .onAppear { rootSheetVisible = true }
             }
     }
 
     private var routedContent: some View {
         presentedContent
-            .onOpenURL { handleDeepLink($0) }
+            .handlesExternalEvents(preferring: [], allowing: (acceptsSceneRoute || !supportsMultipleWindows) ? ["*"] : [])
+            .onAppIntentExecution(OpenGSDIntent.self) { intent in
+                scene.enqueue(intent.destination.route.url)
+            }
+            .onOpenURL { scene.enqueue($0) }
+            .onContinueUserActivity(DeepLinkHandoff.reminderActivityType) { activity in
+                guard let id = DeepLinkHandoff.reminderID(from: activity) else { return }
+                scene.enqueueReminder(id)
+            }
             .onContinueUserActivity(CSSearchableItemActionType, perform: handleSpotlightActivity)
-            .onReceive(NotificationCenter.default.publisher(for: .gsdOpenDeepLink)) { notification in
-                guard let url = notification.object as? URL else { return }
-                // Delivered live — clear the persisted copy or it replays on the next cold launch.
-                DeepLinkHandoff.clearPendingURL()
-                handleDeepLink(url)
+            .onChange(of: scene.pendingRouteID) { _, _ in
+                consumeSceneRoute()
+            }
+            .onChange(of: scene.handlesAppEvents) { _, selected in
+                if selected { consumeSceneRoute() }
+            }
+            .onChange(of: acceptsSceneRoute) { _, idle in
+                if idle { consumeSceneRoute() }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .gsdOpenDeepLink)) { note in
+                guard note.object as? String == scene.sessionIdentifier else { return }
+                consumeSceneRoute()
             }
             .onReceive(NotificationCenter.default.publisher(for: ReminderActionInbox.openNotification)) { note in
-                guard let id = note.object as? UUID,
-                      let request = ReminderActionInbox.consumePendingOpen(matching: id) else { return }
-                openReminderTask(request)
-            }
-            .onReceive(NotificationCenter.default.publisher(for: .gsdShowCommandPalette)) { _ in
-                palette.showPalette = true
-            }
-            .onReceive(NotificationCenter.default.publisher(for: .gsdShowAbout)) { _ in
-                showAbout = true
-            }
-            .onReceive(NotificationCenter.default.publisher(for: .gsdShowHelp)) { _ in
-                showHelp = true
-            }
-            .onReceive(NotificationCenter.default.publisher(for: .gsdShowWhatsNew)) { _ in
-                showWhatsNew = true
-            }
-            .onReceive(NotificationCenter.default.publisher(for: .gsdSyncNow)) { _ in
-                _Concurrency.Task { await session.syncNow() }
+                guard let id = note.object as? UUID else { return }
+                DeepLinkHandoff.activatePendingReminder(matching: id)
             }
             .task {
-                if let url = DeepLinkHandoff.consumePendingURL() {
-                    handleDeepLink(url)
-                }
-                if let request = ReminderActionInbox.consumePendingOpen() {
-                    openReminderTask(request)
-                }
+                scene.attachRoot()
+                consumeSceneRoute()
+                DeepLinkHandoff.activatePendingReminder()
             }
+    }
+
+    private var sceneActions: GSDSceneActions {
+        .init(sceneID: scene.sessionIdentifier,
+              open: { scene.enqueue($0.url) },
+              perform: handleSceneCommand)
+    }
+
+    private func handleSceneCommand(_ command: GSDSceneCommand) {
+        switch command {
+        case .palette: palette.showPalette = true
+        case .about: showAbout = true
+        case .help: showHelp = true
+        case .whatsNew: showWhatsNew = true
+        case .syncNow: _Concurrency.Task { await session.syncNow() }
+        }
+    }
+
+    private var acceptsSceneRoute: Bool {
+        palette.editor == nil && !palette.showPalette && pendingEditor == nil
+            && pendingSavedTaskID == nil && !isOpeningTask
+            && !showAbout && !showHelp && !showWhatsNew && !pendingWhatsNew
+            && !rootSheetVisible
+    }
+
+    private func finishPalettePresentation() {
+        rootSheetVisible = false
+        presentPendingEditor() // preserve the original palette dismissal transition
+        consumeSceneRoute()
+    }
+
+    private func finishRootPresentation() {
+        rootSheetVisible = false
+        consumeSceneRoute()
+    }
+
+    private func consumeSceneRoute() {
+        // A route must not replace another edit. The existing Save/Cancel/discard
+        // path makes the root idle again; only then consume the next request.
+        guard acceptsSceneRoute else { return }
+        if let destination = scene.consumePendingRoute() {
+            switch destination {
+            case .url(let url): handleDeepLink(url)
+            case .reminder(let id):
+                guard DeepLinkHandoff.isCurrentReminderRecipient(id, for: scene) else { return }
+                defer { DeepLinkHandoff.finishReminderDelivery(id, for: scene) }
+                guard let request = ReminderActionInbox.consumePendingOpen(matching: id) else { return }
+                openReminderTask(request)
+            }
+        } else if let url = DeepLinkHandoff.consumePendingURL(for: scene) {
+            handleDeepLink(url)
+        }
     }
 
     @ViewBuilder private var keyboardShortcuts: some View {
@@ -179,22 +245,26 @@ struct ContentView: View {
         EmptyView()
         #else
         Group {
+            if supportsMultipleWindows {
+                Button("", action: { openWindow(id: GSDWindow.groupID) })
+                    .keyboardShortcut("n", modifiers: [.command, .shift])
+            }
             Button("", action: { palette.showPalette = true })
                 .keyboardShortcut("k", modifiers: .command)
             Button("", action: { palette.showPalette = true })
                 .keyboardShortcut("f", modifiers: .command)
-            Button("", action: { palette.editor = .new(.urgentImportant, prefill: nil) })
+            Button("", action: { scene.enqueue(DeepLinkRoute.capture.url) })
                 .keyboardShortcut("n", modifiers: .command)
             // Help lists ⌘? ("Open this field guide"); on Mac the Help menu binds it.
             Button("", action: { showHelp = true })
                 .keyboardShortcut("?", modifiers: .command)
-            Button("", action: { handleDeepLink(DeepLinkRoute.quadrant(.urgentImportant).url) })
+            Button("", action: { scene.enqueue(DeepLinkRoute.quadrant(.urgentImportant).url) })
                 .keyboardShortcut("1", modifiers: .command)
-            Button("", action: { handleDeepLink(DeepLinkRoute.quadrant(.notUrgentImportant).url) })
+            Button("", action: { scene.enqueue(DeepLinkRoute.quadrant(.notUrgentImportant).url) })
                 .keyboardShortcut("2", modifiers: .command)
-            Button("", action: { handleDeepLink(DeepLinkRoute.quadrant(.urgentNotImportant).url) })
+            Button("", action: { scene.enqueue(DeepLinkRoute.quadrant(.urgentNotImportant).url) })
                 .keyboardShortcut("3", modifiers: .command)
-            Button("", action: { handleDeepLink(DeepLinkRoute.quadrant(.notUrgentNotImportant).url) })
+            Button("", action: { scene.enqueue(DeepLinkRoute.quadrant(.notUrgentNotImportant).url) })
                 .keyboardShortcut("4", modifiers: .command)
         }
         .opacity(0)
@@ -229,7 +299,9 @@ struct ContentView: View {
     /// Spotlight result, pending handoff) the observation snapshot is still empty when
     /// the URL arrives, so a `store.tasks` lookup would silently miss every time.
     private func openTask(_ id: String) {
+        isOpeningTask = true
         _Concurrency.Task { @MainActor in
+            defer { isOpeningTask = false }
             #if !targetEnvironment(macCatalyst)
             // A task URL can arrive before the scene's foreground database resume.
             let databaseLease = BackgroundDatabaseWindow(isBackgrounded: {
@@ -252,7 +324,9 @@ struct ContentView: View {
     /// A reminder is resolved within its original account/dataset lease. The callback makes
     /// the presentation decision synchronously; external URL routing keeps its existing path.
     private func openReminderTask(_ request: ReminderActionInbox.OpenRequest) {
+        isOpeningTask = true
         _Concurrency.Task { @MainActor in
+            defer { isOpeningTask = false }
             await ReminderActionInbox.resolveOpen(request) { task in
                 if task.isSaved { openSavedTask(task.id) }
                 else { palette.editor = .edit(task) }
@@ -262,7 +336,7 @@ struct ContentView: View {
 
     private func handleSpotlightActivity(_ activity: NSUserActivity) {
         guard let id = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String else { return }
-        handleDeepLink(DeepLinkRoute.task(id).url)
+        scene.enqueue(DeepLinkRoute.task(id).url)
     }
 
     @ViewBuilder private var rootContent: some View {
@@ -328,7 +402,7 @@ struct ContentView: View {
             navigate(to: .settings)
             // SettingsView owns the push (its own NavigationStack) — same handoff
             // pattern as the Help sheet.
-            NotificationCenter.default.post(name: .gsdShowFeedback, object: nil)
+            NotificationCenter.default.post(name: .gsdShowFeedback, object: scene.sessionIdentifier)
         case .whatsNew: pendingWhatsNew = true
         case .navigate(let dest): navigate(to: dest)
         case .openSmartView(let id): openSmartView(id)

@@ -10,6 +10,9 @@ import GSDSync
 /// control that does nothing). `reshowOnboarding` flips the App-owned flag.
 struct SettingsView: View {
     @Environment(TaskStore.self) private var store
+    @Environment(\.gsdSceneActions) private var sceneActions
+    @Environment(\.supportsMultipleWindows) private var supportsMultipleWindows
+    @Environment(\.openWindow) private var openWindow
     @Environment(ShareInboxDrainer.self) private var shareDrainer
     @Environment(SessionStore.self) private var session
     @Environment(SyncCoordinator.self) private var sync
@@ -44,6 +47,16 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 appearanceSection
+                if supportsMultipleWindows {
+                    Section {
+                        Button {
+                            openWindow(id: GSDWindow.groupID)
+                        } label: {
+                            Label(String(localized: "New Window"), systemImage: "plus.square.on.square")
+                        }
+                        .accessibilityIdentifier("gsd.settings.new-window")
+                    }
+                }
                 Section("Hanlin AI") {
                     Picker("AI entry", selection: $hanlinLauncherStyle) {
                         Text("Toolbar").tag(HanlinLauncherStyle.toolbarCapsule.rawValue)
@@ -73,7 +86,9 @@ struct SettingsView: View {
                 paletteButton(palette)
             }
             .navigationDestination(isPresented: $showFeedback) { FeedbackView() }
-            .onReceive(NotificationCenter.default.publisher(for: .gsdShowFeedback)) { _ in
+            .onReceive(NotificationCenter.default.publisher(for: .gsdShowFeedback)) { note in
+                guard let sceneID = sceneActions?.sceneID,
+                      note.object as? String == sceneID else { return }
                 showFeedback = true
             }
             .onAppear {
@@ -557,7 +572,7 @@ struct SettingsView: View {
             .foregroundStyle(Surface.ink)   // navigation reads ink, not tide
             Button {
                 // ContentView owns the Help sheet (one host for Settings + the Mac Help menu).
-                NotificationCenter.default.post(name: .gsdShowHelp, object: nil)
+                sceneActions?.perform(.help)
             } label: {
                 Label(String(localized: "How to use GSD"), systemImage: "questionmark.circle")
             }
