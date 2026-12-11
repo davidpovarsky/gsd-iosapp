@@ -1,0 +1,267 @@
+{
+  "kind": "original_full_calendar_native_profile",
+  "startedUTC": "2026-12-05T23:15:16.939261+00:00",
+  "sourceSHA": "016b833d81ce9192e4d262745cadfb19d2a3c430",
+  "kitSHA": "adaf2796c40172f37f2dbf789562e29f7192c4df",
+  "controllerSHA256": "e1e4be0cfef1ee86b999d21e9e842f259b24394d33bd2266b4a6103aa0912a91",
+  "profile": "phone-en",
+  "passed": true,
+  "scope": "one_original_full_calendar_profile_not_all_visual_or_release_gates",
+  "strictSource": {
+    "head": "016b833d81ce9192e4d262745cadfb19d2a3c430",
+    "strictTestSHA256": "19769cc7f487f994832749d8d6e58b7fa2f479f0192fb34b7091689971e32c2f",
+    "appSource": "016b833d81ce9192e4d262745cadfb19d2a3c430",
+    "runnerSource": "016b833d81ce9192e4d262745cadfb19d2a3c430"
+  },
+  "originalControllerHashes": {
+    "calendar_native_driver_v1.py": "762c7df52cb5c87d7feec20cb196de6f8c0d569ee05f87e1570bc944268b576e",
+    "gsd_calendar_checkpoint_observer_v1.py": "65da16f39db72559cbc403f482060e03ec7d32e5fa42ce64908d1744ca0d9dc4",
+    "gsd_native_readonly_state_v1.py": "05b6e29327ccab69b2d41b6e54d79b7dcaac84248936d4149ccd2903f93f4b81",
+    "gsd_presentation_checkpoint_observer_v1.py": "eb8c55f171689676d43cf30993f614a122038300addde32a1eb3d0dbee1d6999"
+  },
+  "sourceBefore": {
+    "commit": "016b833d81ce9192e4d262745cadfb19d2a3c430",
+    "tree": "17519c63f3d05166ea188ad7e22874f646658fa3",
+    "verifiedFiles": 1611,
+    "testSHA256": "19769cc7f487f994832749d8d6e58b7fa2f479f0192fb34b7091689971e32c2f",
+    "extraSourceInputs": [],
+    "drift": []
+  },
+  "sdkBefore": {
+    "head": "d65bb9a3c69bd78b0ed4da7279029019ea66726a",
+    "originalGeneratedFiles": {
+      "Package.swift": "7cfb7df278c5222016b756f33568308001ec12541317cb6ebb74007ac36d2194",
+      "docs/agent-sdk/unified-package-manifest.json": "63835b1072d0465c396972ad5bed7d8451e64499500ca2eacb20ebe66ade1c87"
+    },
+    "changedPaths": [
+      "Package.swift",
+      "docs/agent-sdk/unified-package-manifest.json"
+    ]
+  },
+  "buildReceiptSHA256": "601c5c9cc4eceaf46a15457100abb2086c49ef73d91325d3ee7f4f0107b29132",
+  "productsManifestSHA256": "1bdb07e358091087956da41407867d7b1e12c985afbbb2fb08b7d7ad68791cc9",
+  "simulator": "808C8293-52B8-4E24-BD66-D177BD740D9C",
+  "deviceFamily": "phone",
+  "language": "en",
+  "xctestrunSHA256": "f2c556e49ad34f2c913fd070b0cdf9aafc2e51314e24c9b1b138b0f471fc4a0a",
+  "execution": {
+    "argv": [
+      "xcodebuild",
+      "test-without-building",
+      "-xctestrun",
+      "/Users/m1/builds/gsd-calendar-next-a81ecac4/full-calendar-phone-en-v1/focused.xctestrun",
+      "-destination",
+      "platform=iOS Simulator,id=808C8293-52B8-4E24-BD66-D177BD740D9C",
+      "-destination-timeout",
+      "90",
+      "-parallel-testing-enabled",
+      "NO",
+      "-collect-test-diagnostics",
+      "never",
+      "-resultBundlePath",
+      "/Users/m1/builds/gsd-calendar-next-a81ecac4/full-calendar-phone-en-v1/Calendar.xcresult",
+      "-testLanguage",
+      "en",
+      "-testRegion",
+      "US",
+      "-only-testing:GSDScreenshotTests/GSDCalendarPersistenceUITests/testCalendarLiveTaskActionsAndPreferencesSurviveColdRelaunch"
+    ],
+    "startedUTC": "2026-12-05T23:17:04.652865+00:00",
+    "nativeStarted": true,
+    "pid": 63279,
+    "returncode": 0,
+    "finishedUTC": "2026-12-05T23:21:49.354971+00:00",
+    "seconds": 284.70285162501386,
+    "log": "/Users/m1/builds/gsd-calendar-next-a81ecac4/full-calendar-phone-en-v1/test.log",
+    "logSHA256": "e3af3317be3291ec95a8e2a193d6a7916cfe4330fcd4e1b60e1265d4d80e0719",
+    "logBytes": 109005
+  },
+  "actualMethod": {
+    "selectedTests": [
+      "GSDCalendarPersistenceUITests/testCalendarLiveTaskActionsAndPreferencesSurviveColdRelaunch"
+    ],
+    "totalTestCount": 1,
+    "passedTests": 1,
+    "failedTests": 0,
+    "skippedTests": 0,
+    "expectedFailures": 0
+  },
+  "observationSHA256": "84d61b8c68f800ad77b9124455380e48de9e484b493c35e527becdaa71ca3d4b",
+  "sourceAfter": {
+    "commit": "016b833d81ce9192e4d262745cadfb19d2a3c430",
+    "tree": "17519c63f3d05166ea188ad7e22874f646658fa3",
+    "verifiedFiles": 1611,
+    "testSHA256": "19769cc7f487f994832749d8d6e58b7fa2f479f0192fb34b7091689971e32c2f",
+    "extraSourceInputs": [],
+    "drift": []
+  },
+  "sdkAfter": {
+    "head": "d65bb9a3c69bd78b0ed4da7279029019ea66726a",
+    "originalGeneratedFiles": {
+      "Package.swift": "7cfb7df278c5222016b756f33568308001ec12541317cb6ebb74007ac36d2194",
+      "docs/agent-sdk/unified-package-manifest.json": "63835b1072d0465c396972ad5bed7d8451e64499500ca2eacb20ebe66ade1c87"
+    },
+    "changedPaths": [
+      "Package.swift",
+      "docs/agent-sdk/unified-package-manifest.json"
+    ]
+  },
+  "productsUnchanged": true,
+  "ownedDevicesRetained": {
+    "808C8293-52B8-4E24-BD66-D177BD740D9C": {
+      "retained": true,
+      "state": "Shutdown"
+    }
+  },
+  "finishedUTC": "2026-12-05T23:21:54.399085+00:00",
+  "checks": [
+    "ordinaryTasksAndDueDatesPersisted",
+    "monthShowsSameCanonicalTaskIDs",
+    "calendarDateCancelDoesNotWrite",
+    "calendarDateSaveUpdatesLiveAgenda",
+    "calendarActionsWriteCanonicalTasksAndOutbox",
+    "monthWeekDayAndNavigationRetainSelection",
+    "calendarNavigationDoesNotWriteTasks",
+    "calendarPreferencesAndCanonicalWritesSurviveColdRelaunch",
+    "reopenedCanonicalEditorAndTableMatchCalendarWrites"
+  ],
+  "taskIDs": [
+    "4d-_ylBvFnTQu9ML20BzR",
+    "zkUwPufaEmula4DDrwuuZ",
+    "720Ih4SykCw9Ydd-gwtAv"
+  ],
+  "checkpoints": [
+    {
+      "phase": "seeded",
+      "snapshotSHA256": "7051e147434739f652b6f4ee968bf546b60afb0e46abacf163d9df3121cfa872",
+      "sqlWrites": 0,
+      "taskStates": {
+        "4d-_ylBvFnTQu9ML20BzR": {
+          "title": "Calendar acceptance A CCEA447C",
+          "dueDatePresent": true,
+          "completed": false
+        },
+        "720Ih4SykCw9Ydd-gwtAv": {
+          "title": "Calendar acceptance C CCEA447C",
+          "dueDatePresent": true,
+          "completed": false
+        },
+        "zkUwPufaEmula4DDrwuuZ": {
+          "title": "Calendar acceptance B CCEA447C",
+          "dueDatePresent": true,
+          "completed": false
+        }
+      }
+    },
+    {
+      "phase": "date-cancelled",
+      "snapshotSHA256": "7051e147434739f652b6f4ee968bf546b60afb0e46abacf163d9df3121cfa872",
+      "sqlWrites": 0,
+      "taskStates": {
+        "4d-_ylBvFnTQu9ML20BzR": {
+          "title": "Calendar acceptance A CCEA447C",
+          "dueDatePresent": true,
+          "completed": false
+        },
+        "720Ih4SykCw9Ydd-gwtAv": {
+          "title": "Calendar acceptance C CCEA447C",
+          "dueDatePresent": true,
+          "completed": false
+        },
+        "zkUwPufaEmula4DDrwuuZ": {
+          "title": "Calendar acceptance B CCEA447C",
+          "dueDatePresent": true,
+          "completed": false
+        }
+      }
+    },
+    {
+      "phase": "date-cleared",
+      "snapshotSHA256": "334e021ea8c37a87890d317b454c1b6ac14b8e2cfc57d681f56a77aac39cced9",
+      "sqlWrites": 0,
+      "taskStates": {
+        "4d-_ylBvFnTQu9ML20BzR": {
+          "title": "Calendar acceptance A CCEA447C",
+          "dueDatePresent": false,
+          "completed": false
+        },
+        "720Ih4SykCw9Ydd-gwtAv": {
+          "title": "Calendar acceptance C CCEA447C",
+          "dueDatePresent": true,
+          "completed": false
+        },
+        "zkUwPufaEmula4DDrwuuZ": {
+          "title": "Calendar acceptance B CCEA447C",
+          "dueDatePresent": true,
+          "completed": false
+        }
+      }
+    },
+    {
+      "phase": "completed",
+      "snapshotSHA256": "c6a55cf44d593df47a6d896d93cd68b9105685c4996cafc2db70047b4a305db8",
+      "sqlWrites": 0,
+      "taskStates": {
+        "4d-_ylBvFnTQu9ML20BzR": {
+          "title": "Calendar acceptance A CCEA447C",
+          "dueDatePresent": false,
+          "completed": false
+        },
+        "720Ih4SykCw9Ydd-gwtAv": {
+          "title": "Calendar acceptance C CCEA447C",
+          "dueDatePresent": true,
+          "completed": false
+        },
+        "zkUwPufaEmula4DDrwuuZ": {
+          "title": "Calendar acceptance B CCEA447C",
+          "dueDatePresent": true,
+          "completed": true
+        }
+      }
+    },
+    {
+      "phase": "presentation",
+      "snapshotSHA256": "c6a55cf44d593df47a6d896d93cd68b9105685c4996cafc2db70047b4a305db8",
+      "sqlWrites": 0,
+      "taskStates": {
+        "4d-_ylBvFnTQu9ML20BzR": {
+          "title": "Calendar acceptance A CCEA447C",
+          "dueDatePresent": false,
+          "completed": false
+        },
+        "720Ih4SykCw9Ydd-gwtAv": {
+          "title": "Calendar acceptance C CCEA447C",
+          "dueDatePresent": true,
+          "completed": false
+        },
+        "zkUwPufaEmula4DDrwuuZ": {
+          "title": "Calendar acceptance B CCEA447C",
+          "dueDatePresent": true,
+          "completed": true
+        }
+      }
+    },
+    {
+      "phase": "reopened",
+      "snapshotSHA256": "c6a55cf44d593df47a6d896d93cd68b9105685c4996cafc2db70047b4a305db8",
+      "sqlWrites": 0,
+      "taskStates": {
+        "4d-_ylBvFnTQu9ML20BzR": {
+          "title": "Calendar acceptance A CCEA447C",
+          "dueDatePresent": false,
+          "completed": false
+        },
+        "720Ih4SykCw9Ydd-gwtAv": {
+          "title": "Calendar acceptance C CCEA447C",
+          "dueDatePresent": true,
+          "completed": false
+        },
+        "zkUwPufaEmula4DDrwuuZ": {
+          "title": "Calendar acceptance B CCEA447C",
+          "dueDatePresent": true,
+          "completed": true
+        }
+      }
+    }
+  ]
+}
