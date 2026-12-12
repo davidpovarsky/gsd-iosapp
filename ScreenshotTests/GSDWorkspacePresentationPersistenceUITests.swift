@@ -667,7 +667,7 @@ final class SyncCoordinator {
     }
 }
 
-#else
+#elseif os(iOS) && !targetEnvironment(macCatalyst)
 import Foundation
 import UIKit
 import XCTest
