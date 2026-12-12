@@ -1,3 +1,4 @@
+#if os(iOS) && !targetEnvironment(macCatalyst)
 import Foundation
 import UIKit
 import XCTest
@@ -711,3 +712,4 @@ final class GSDSystemSurfaceUITests: XCTestCase {
         guard condition else { throw SystemSurfaceFailure(message: message) }
     }
 }
+#endif

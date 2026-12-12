@@ -1,3 +1,4 @@
+#if os(iOS) && !targetEnvironment(macCatalyst)
 import Foundation
 import UIKit
 import XCTest
@@ -492,3 +493,4 @@ final class GSDFlowAndBoardGestureAcceptanceUITests: XCTestCase {
         try persist()
     }
 }
+#endif
