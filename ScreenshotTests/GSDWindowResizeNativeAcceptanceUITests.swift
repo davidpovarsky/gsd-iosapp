@@ -42,6 +42,47 @@ final class GSDWindowResizeNativeAcceptanceUITests: XCTestCase {
         }
     }
 
+    func testNewWindowCommandOpensFourDistinctWorkspaceWindows() async throws {
+        continueAfterFailure = false
+        let environment = ProcessInfo.processInfo.environment
+        let source = try XCTUnwrap(environment["GSD_SYSTEM_SURFACE_APP_SOURCE"])
+        try require(source.range(of: "^[0-9a-f]{40}$", options: .regularExpression) != nil,
+                    "An exact source commit is required for window acceptance.")
+        let app = XCUIApplication(bundleIdentifier: "com.itorah.gsd")
+        app.launchArguments = ["--demo-seed", "--demo-window", "1100x860",
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        defer { app.terminate() }
+        app.launch()
+
+        var evidence: [[String: Any]] = []
+        for count in 1...4 {
+            if count > 1 {
+                app.typeKey("n", modifierFlags: [.command, .shift])
+            }
+            var frames = [CGRect]()
+            let deadline = ProcessInfo.processInfo.systemUptime + 20
+            repeat {
+                frames = app.windows.allElementsBoundByIndex.filter { window in
+                    window.exists && window.frame.width >= 350 && window.frame.height > 500
+                        && window.descendants(matching: .any)
+                            .matching(identifier: "gsd.sidebar.workspace").firstMatch.exists
+                }.map(\.frame)
+                if Set(frames.map { NSCoder.string(for: $0) }).count == count { break }
+                try await _Concurrency.Task.sleep(for: .milliseconds(200))
+            } while ProcessInfo.processInfo.systemUptime < deadline
+            evidence.append(["expectedWindows": count, "workspaceWindowFrames": frames.map(frame)])
+            let observation = try JSONSerialization.data(withJSONObject: ["sourceSHA": source,
+                "observations": evidence], options: [.prettyPrinted, .sortedKeys])
+            let attachment = XCTAttachment(data: observation, uniformTypeIdentifier: "public.json")
+            attachment.name = "native-window-geometry-\(count)"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+            try require(Set(frames.map { NSCoder.string(for: $0) }).count == count,
+                        "Expected \(count) distinct OS window rectangles containing real Workspace navigation.")
+        }
+    }
+
+
     private func prepare() throws {
         let env = ProcessInfo.processInfo.environment
         guard let source = env["GSD_SYSTEM_SURFACE_APP_SOURCE"],
