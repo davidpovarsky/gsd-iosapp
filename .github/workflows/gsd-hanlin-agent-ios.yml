@@ -27,7 +27,7 @@ jobs:
           [[ "$(git rev-parse HEAD)" == "$EXPECTED_SOURCE" ]]
           mkdir -p "$RUNNER_TEMP/review"
           printf '%s\n' "$EXPECTED_SOURCE" > "$RUNNER_TEMP/review/source-sha.txt"
-          xcodebuild -version > "$RUNNER_TEMP/review/xcode-version.txt"
+          xcodebuild -version | tee "$RUNNER_TEMP/review/xcode-version.txt"
           python3 scripts/install_hanlin_sdk.py
           python3 scripts/install_hanlin_sdk.py --check
           xcodebuild -project GSD.xcodeproj -scheme GSDScreenshots -configuration Debug \
@@ -35,7 +35,10 @@ jobs:
             -scmProvider system -jobs 3 -onlyUsePackageVersionsFromResolvedFile -disableAutomaticPackageResolution \
             -parallel-testing-enabled NO -skipMacroValidation ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
             CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGN_INJECT_BASE_ENTITLEMENTS=YES \
-            CURRENT_PROJECT_VERSION=54 build-for-testing > "$RUNNER_TEMP/review/build.log" 2>&1
+            CURRENT_PROJECT_VERSION=54 build-for-testing > "$RUNNER_TEMP/review/build.log" 2>&1 || {
+            tail -70 "$RUNNER_TEMP/review/build.log"
+            exit 74
+          }
       - name: Preserve the simulator products with signed bundle structure
         shell: bash
         run: |
