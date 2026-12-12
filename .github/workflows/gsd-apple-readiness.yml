@@ -1,98 +1,104 @@
-name: GSD Apple Developer Readiness
+name: GSD Catalyst window acceptance
 on:
-  push:
-    branches: [feat/gsd-apple-release-20261123]
-    paths: [.github/workflows/gsd-apple-readiness.yml]
   workflow_dispatch:
+    inputs:
+      source_ref:
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
-  apple-profiles:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+  catalyst-windows:
+    runs-on: xcode-27
+    timeout-minutes: 45
     env:
-      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      EXPECTED_SOURCE: 183f649b0ed3238f5d9472e5c960033627ed32d5
+      REQUESTED_SOURCE: ${{ inputs.source_ref }}
     steps:
       - uses: actions/checkout@v4
-      - name: Check Apple App Store GSD record and create App Store profiles when capable
+        with:
+          ref: 183f649b0ed3238f5d9472e5c960033627ed32d5
+          persist-credentials: false
+      - name: Build the source-bound Catalyst test suite
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m pip install -q 'PyJWT[crypto]==2.10.1'
-          python3 - <<'PY'
-          import os,base64,time,jwt,urllib.request,urllib.parse,urllib.error,json,tempfile,plistlib,subprocess
-          team="NA6HPWARQ2";group="group.com.itorah.gsd"
-          assert os.environ["APPLE_TEAM_ID"]==team
-          specs=[
-            ("main","com.itorah.gsd","4888DDZ3CZ","GSD_Tasks_MAIN_AppStore_20261123"),
-            ("widgets","com.itorah.gsd.widgets","FT8CGJA23Z","GSD_Tasks_WIDGETS_AppStore_20261123"),
-            ("share","com.itorah.gsd.share","3WU23T2RLK","GSD_Tasks_SHARE_AppStore_20261123"),
-            ("watch","com.itorah.gsd.watchkitapp","N6AZ3WK759","GSD_Tasks_WATCH_AppStore_20261123"),
-            ("watchwidgets","com.itorah.gsd.watchkitapp.widgets","8P9G9J4V48","GSD_Tasks_WATCHWIDGETS_AppStore_20261123")]
-          def api(method,path,body=None):
-            now=int(time.time())
-            token=jwt.encode({"iss":os.environ["ASC_ISSUER_ID"],"iat":now-10,"exp":now+600,"aud":"appstoreconnect-v1"},
-              base64.b64decode(os.environ["ASC_KEY_P8"]).decode(),algorithm="ES256",headers={"kid":os.environ["ASC_KEY_ID"],"typ":"JWT"})
-            req=urllib.request.Request("https://api.appstoreconnect.apple.com/v1/"+path,
-              data=json.dumps(body).encode() if body else None,method=method,
-              headers={"Authorization":"Bearer "+token,"Content-Type":"application/json"})
-            try:
-              with urllib.request.urlopen(req,timeout=30) as res:
-                data=res.read()
-                return res.status,json.loads(data) if data else {}
-            except urllib.error.HTTPError as ex:
-              try:errors=[{"code":e.get("code"),"title":e.get("title")} for e in json.loads(ex.read(4096)).get("errors",[])]
-              except Exception:errors=[]
-              print("APPLE_API_ERROR",method,path.split("?")[0],ex.code,errors,flush=True)
-              return ex.code,{}
-          report={"team":team,"group":group,"appId":None,"targets":[]}
-          rc,apps=api("GET","apps?filter%5BbundleId%5D=com.itorah.gsd")
-          if rc!=200:raise RuntimeError("App Store app lookup failed")
-          a=[x for x in apps.get("data",[]) if x["attributes"]["bundleId"]=="com.itorah.gsd"]
-          if len(a)==1:report["appId"]=a[0]["id"]
-          print("APP_STORE_RECORD",report["appId"] or "MISSING",flush=True)
-          for role,bundle,bid,name in specs:
-            rc,obj=api("GET","bundleIds/"+bid)
-            if rc!=200 or obj["data"]["attributes"]["identifier"]!=bundle:raise RuntimeError("App ID missing: "+bundle)
-            rc,caps=api("GET",f"bundleIds/{bid}/bundleIdCapabilities")
-            if rc!=200 or "APP_GROUPS" not in {v["attributes"]["capabilityType"] for v in caps.get("data",[])}:raise RuntimeError("App Group capability disabled: "+bundle)
-            rc,ls=api("GET",f"bundleIds/{bid}/profiles?limit=100")
-            if rc!=200:raise RuntimeError("Cannot list profiles: "+bundle)
-            matches=[x for x in ls.get("data",[]) if x["attributes"].get("name")==name and x["attributes"].get("profileState")=="ACTIVE"]
-            new=False
-            if matches:
-              record=matches[0];print("PROFILE_REUSED",role,flush=True)
-            else:
-              payload={"data":{"type":"profiles","attributes":{"name":name,"profileType":"IOS_APP_STORE"},
-                "relationships":{"bundleId":{"data":{"type":"bundleIds","id":bid}},
-                "certificates":{"data":[{"type":"certificates","id":"B8HSX5CPJ4"}]}}}}
-              rc,v=api("POST","profiles",payload)
-              if rc!=201:raise RuntimeError("Cannot create App Store profile for "+role)
-              record=v["data"];new=True;print("PROFILE_CREATED",role,flush=True)
-            rc,full=api("GET","profiles/"+record["id"])
-            if rc!=200:raise RuntimeError("Cannot download profile: "+role)
-            with tempfile.NamedTemporaryFile(suffix=".mobileprovision") as f:
-              f.write(base64.b64decode(full["data"]["attributes"]["profileContent"]));f.flush()
-              res=subprocess.run(["openssl","cms","-verify","-noverify","-inform","DER","-in",f.name],capture_output=True,timeout=25)
-            if res.returncode:raise RuntimeError("Invalid Apple profile signature: "+role)
-            ent=plistlib.loads(res.stdout)["Entitlements"]
-            has_group=group in ent.get("com.apple.security.application-groups",[])
-            print("SIGNED_APP_GROUP",role,has_group,flush=True)
-            if new and not has_group:
-              code,_=api("DELETE","profiles/"+record["id"])
-              print("DISCARDED_INCOMPLETE_PROFILE",role,code,flush=True)
-            report["targets"].append({"role":role,"bundle":bundle,"groupAttached":has_group,"profileId":record["id"] if has_group else None})
-          open("gsd-apple-readiness.json","w").write(json.dumps(report,indent=2))
-          if not report["appId"] or not all(x["groupAttached"] for x in report["targets"]):
-            raise RuntimeError("Pending App Store record and/or portal App Group association")
-          print("READY_FOR_SIGNING",report["appId"],flush=True)
+          [[ "$REQUESTED_SOURCE" == "$EXPECTED_SOURCE" && "$(git rev-parse HEAD)" == "$EXPECTED_SOURCE" ]]
+          mkdir -p "$RUNNER_TEMP/catalyst-receipt"
+          printf '%s\n' "$EXPECTED_SOURCE" > "$RUNNER_TEMP/catalyst-receipt/source-sha.txt"
+          sw_vers > "$RUNNER_TEMP/catalyst-receipt/system.txt"
+          xcodebuild -version > "$RUNNER_TEMP/catalyst-receipt/xcode-version.txt"
+          python3 scripts/install_hanlin_sdk.py
+          python3 scripts/install_hanlin_sdk.py --check
+          xcodebuild -project GSD.xcodeproj -scheme GSDScreenshots -configuration Debug \
+            -destination 'platform=macOS,variant=Mac Catalyst,arch=arm64' -derivedDataPath "$RUNNER_TEMP/CatalystDD" \
+            -scmProvider system -jobs 3 -onlyUsePackageVersionsFromResolvedFile -disableAutomaticPackageResolution \
+            -parallel-testing-enabled NO -skipMacroValidation ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- 'CODE_SIGN_ENTITLEMENTS=' \
+            CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO CODE_SIGNING_REQUIRED=NO CURRENT_PROJECT_VERSION=54 \
+            build-for-testing > "$RUNNER_TEMP/catalyst-build.log" 2>&1 || {
+              grep -E 'error:|\*\* TEST BUILD' "$RUNNER_TEMP/catalyst-build.log" | tail -16
+              exit 65
+            }
+      - name: Run the original native new-window command
+        env:
+          APPLE_CERTIFICATE_P12_B64: ${{ secrets.APPLE_CERTIFICATE_P12_B64 }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$APPLE_TEAM_ID" == NA6HPWARQ2 ]]
+          [[ -n "$APPLE_CERTIFICATE_P12_B64" && -n "$APPLE_CERTIFICATE_PASSWORD" ]]
+          out="$RUNNER_TEMP/catalyst-receipt"
+          keychain="$RUNNER_TEMP/catalyst-tests.keychain-db"
+          cert="$RUNNER_TEMP/catalyst-tests.p12"
+          password="$(openssl rand -hex 24)"
+          trap 'security delete-keychain "$keychain" >/dev/null 2>&1 || true; rm -f "$cert"' EXIT
+          printf '%s' "$APPLE_CERTIFICATE_P12_B64" | base64 -d > "$cert"
+          chmod 600 "$cert"
+          security create-keychain -p "$password" "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          security import "$cert" -k "$keychain" -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign >/dev/null
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain" >/dev/null
+          identity="$(security find-identity -v -p codesigning "$keychain" | awk '/Apple Distribution/{print $2; exit}')"
+          [[ -n "$identity" ]]
+          products="$RUNNER_TEMP/CatalystDD/Build/Products"
+          runner="$products/Debug-maccatalyst/GSDScreenshotTests-Runner.app"
+          plugin="$runner/Contents/PlugIns/GSDScreenshotTests.xctest"
+          for artifact in "$plugin" "$runner"; do
+            codesign --force --sign "$identity" --keychain "$keychain" --timestamp=none --options runtime \
+              --preserve-metadata=identifier,entitlements "$artifact"
+            codesign -dv --verbose=2 "$artifact" 2>&1 | grep -Fx "TeamIdentifier=$APPLE_TEAM_ID"
+          done
+          codesign --verify --deep --strict "$runner"
+          runs=("$products"/*.xctestrun)
+          [[ "${#runs[@]}" == 1 && -f "${runs[0]}" ]]
+          export TEST_RUNNER_GSD_SYSTEM_SURFACE_APP_SOURCE="$EXPECTED_SOURCE"
+          export TEST_RUNNER_GSD_TEST_LANGUAGE=en
+          export TEST_RUNNER_GSD_WINDOW_ACCEPTANCE_RUN_ID="$(uuidgen)"
+          set +e
+          xcodebuild test-without-building -xctestrun "${runs[0]}" -destination 'platform=macOS,variant=Mac Catalyst,arch=arm64' \
+            -parallel-testing-enabled NO -destination-timeout 90 -collect-test-diagnostics never -testLanguage en -testRegion US \
+            -only-testing:GSDScreenshotTests/GSDWindowResizeNativeAcceptanceUITests/testNewWindowCommandOpensFourDistinctWorkspaceWindows \
+            -resultBundlePath "$RUNNER_TEMP/CatalystResults.xcresult" > "$RUNNER_TEMP/catalyst-test.log" 2>&1
+          rc=$?
+          set -e
+          if [[ -d "$RUNNER_TEMP/CatalystResults.xcresult" ]]; then
+            xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/CatalystResults.xcresult" > "$out/native-summary.json"
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/CatalystResults.xcresult" --filter 'native-window-geometry*' --output-path "$out/windows" || true
+          fi
+          if [[ "$rc" != 0 ]]; then grep -E 'error:|Testing failed:|\*\* TEST' "$RUNNER_TEMP/catalyst-test.log" | tail -12 || true; exit "$rc"; fi
+          python3 - "$out/native-summary.json" <<'PY'
+          import json, sys
+          with open(sys.argv[1]) as stream:
+              result = json.load(stream)
+          assert result.get("result") == "Passed" and result.get("totalTestCount") == result.get("passedTests") == 1
+          assert all(result.get(k, 0) == 0 for k in ("failedTests", "skippedTests", "expectedFailures"))
           PY
-      - uses: actions/upload-artifact@v4
+      - name: Preserve native window acceptance evidence
         if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: GSD-Apple-Readiness
-          path: gsd-apple-readiness.json
-          if-no-files-found: warn
+          name: gsd-catalyst-acceptance
+          path: ${{ runner.temp }}/catalyst-receipt/
