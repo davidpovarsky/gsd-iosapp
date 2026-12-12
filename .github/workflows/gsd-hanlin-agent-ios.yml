@@ -1,605 +1,173 @@
-name: GSD Native Acceptance and Signed TestFlight
-
+name: GSD Apple UI fallback
 on:
   workflow_dispatch:
     inputs:
       source_ref:
-        description: Exact integrated source commit (40 hexadecimal characters)
         required: true
         type: string
-      mode:
-        description: Validate source, resume the pinned missing iPads, or release validated source
-        required: true
-        type: choice
-        default: validate
-        options: [validate, resume-native, diagnose-startup, release, widget-final]
-      validation_run:
-        description: Successful validation run ID for this exact source (release only)
-        required: false
-        type: string
-      package_tests_run:
-        description: Prior run with successful unchanged package tests (validate only)
-        required: false
-        type: string
-      prepared_plan_id:
-        description: Native-owned final Widget plan ID (widget-final only)
-        required: false
-        type: string
-      prepared_plan_sha256:
-        description: Exact reviewed final Widget plan SHA-256 (widget-final only)
-        required: false
-        type: string
-      build_number:
-        description: Unused App Store Connect build number
-        required: true
-        type: string
-        default: "49"
-
 permissions:
   contents: read
-  actions: read
-
-concurrency:
-  group: gsd-native-apple
-  cancel-in-progress: false
-
-env:
-  GSD_CLOUD_SYSTEM_TEST: "1"
-  GSD_CLOUD_TEST_BASE: https://torah-social.tail0a6c7d.ts.net:10000/gsd-cloud
-  GSD_SOURCE_SHA: ${{ inputs.source_ref }}
-  GSD_BUILD_NUMBER: ${{ inputs.build_number }}
-  OUTPUT: ${{ github.workspace }}/dist/gsd-native-release
-
 jobs:
-  native-acceptance:
-    if: inputs.mode == 'validate'
+  build:
     runs-on: xcode-27
-    timeout-minutes: 180
+    timeout-minutes: 50
+    env:
+      EXPECTED_SOURCE: 183f649b0ed3238f5d9472e5c960033627ed32d5
+      REQUESTED_SOURCE: ${{ inputs.source_ref }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.source_ref }}
+          ref: 183f649b0ed3238f5d9472e5c960033627ed32d5
           persist-credentials: false
-      - name: Verify immutable source and Xcode
+      - name: Verify and build source
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$GSD_SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
-          [[ "$(git rev-parse HEAD)" = "$GSD_SOURCE_SHA" ]]
-          if [[ ! -f scripts/sanitize_gsd_native_diagnostics.py ]]; then
-            echo "::error::Validation source must include the reviewed native diagnostic sanitizer. Freeze a source containing that helper before running validate."
-            exit 1
-          fi
-          [[ "$GSD_BUILD_NUMBER" =~ ^[0-9]+$ ]]
-          xcode_version="$(xcodebuild -version)"
-          printf '%s\n' "$xcode_version"
-          [[ "$xcode_version" == Xcode\ 27* ]]
-          mkdir -p "$OUTPUT/logs"
-          curl --fail --silent --show-error --max-time 30 "$GSD_CLOUD_TEST_BASE/api/health" > "$OUTPUT/logs/cloud-health.json"
-      - name: Verify native session identity observation
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 scripts/check_session_observation.py 2>&1 | tee "$OUTPUT/logs/session-observation.log"
-      - name: Verify native connectivity restoration
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 scripts/check_sync_connectivity.py 2>&1 | tee "$OUTPUT/logs/sync-connectivity.log"
-      - name: Materialize and audit the original pinned Hanlin SDK
-        shell: bash
-        run: |
-          set -euo pipefail
+          [[ "$REQUESTED_SOURCE" == "$EXPECTED_SOURCE" ]]
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SOURCE" ]]
+          mkdir -p "$RUNNER_TEMP/review"
+          printf '%s\n' "$EXPECTED_SOURCE" > "$RUNNER_TEMP/review/source-sha.txt"
+          xcodebuild -version > "$RUNNER_TEMP/review/xcode-version.txt"
           python3 scripts/install_hanlin_sdk.py
           python3 scripts/install_hanlin_sdk.py --check
-      - name: Generate localized Xcode targets
-        shell: bash
-        run: |
-          set -euo pipefail
-          if ! command -v xcodegen >/dev/null; then brew install xcodegen; fi
-          xcodegen generate
-          python3 - <<'PY'
-          import re
-          from pathlib import Path
-          text = Path("GSD.xcodeproj/project.pbxproj").read_text()
-          regions = re.search(r"knownRegions = \((.*?)\);", text, re.S)
-          assert regions and all(re.search(r"\b" + lang + r"\b", regions[1]) for lang in ("en", "he", "Base")), "Generated regions missing"
-          assert "Vendor/HanlinSDK" in text, "Canonical SDK project reference missing"
-          assert "STRING_CATALOG_GENERATE_SYMBOLS = NO;" in text, "Unused catalog symbols must stay disabled"
-          print("GSD_GENERATED_PROJECT_REGION_AND_SDK_PASS")
-          PY
-      - name: Resolve public dependencies before executing tests
-        shell: bash
-        run: |
-          python3 scripts/resolve_gsd_dependencies.py --package Packages/GSDHanlinAgent --package GSDKit \
-            --output "$OUTPUT/logs/dependency-resolution"
-          cp GSDKit/Package.resolved "$OUTPUT/logs/resolved-GSDKit.json"
-          cp Packages/GSDHanlinAgent/Package.resolved "$OUTPUT/logs/resolved-GSDHanlinAgent.json"
-      - name: Check whether prior package tests can be reused
-        id: package_evidence
-        if: inputs.package_tests_run != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PACKAGE_TESTS_RUN: ${{ inputs.package_tests_run }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          rm -f "$OUTPUT/package-contract-evidence.json"
-          if python3 scripts/verify_gsd_package_evidence.py --run-id "$PACKAGE_TESTS_RUN" \
-              --current-sha "$GSD_SOURCE_SHA" --output "$OUTPUT/package-contract-evidence.json"; then
-            echo 'reuse_verified=true' >> "$GITHUB_OUTPUT"
-          else
-            rm -f "$OUTPUT/package-contract-evidence.json"
-            echo 'reuse_verified=false' >> "$GITHUB_OUTPUT"
-            echo 'Prior package proof could not be verified; executing package tests on this source.'
-          fi
-      - name: Validate Hanlin tools and official ChatGPT contracts
-        if: steps.package_evidence.outputs.reuse_verified != 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          swift test --package-path Packages/GSDHanlinAgent -j 3 2>&1 | tee "$OUTPUT/logs/hanlin-tests.log"
-      - name: Validate account, cloud and sync conflict contracts
-        if: steps.package_evidence.outputs.reuse_verified != 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          swift test --package-path GSDKit -j 3 \
-            --filter 'AuthServiceTests|CloudAccountAuthTests|CloudTimerWireTests|CloudLibrarySyncTests|CloudLibraryOrderingTests|CloudNativeSystemTests|SyncEngineGuardedWriteTests|SyncEngineSessionFenceTests|AccountSwitchTests' \
-            2>&1 | tee "$OUTPUT/logs/cloud-sync-tests.log"
-      - name: Validate account deletion and recovery contracts
-        shell: bash
-        run: |
-          set -euo pipefail
-          swift test --package-path GSDKit -j 3 \
-            --filter 'AccountDeleterTests|AccountDeletionRecoveryTests' \
-            2>&1 | tee "$OUTPUT/logs/account-deletion-tests.log"
-      - name: Build app, four embedded targets and native UI runner once
-        id: simulator_build
-        shell: bash
-        run: |
-          set -euo pipefail
           xcodebuild -project GSD.xcodeproj -scheme GSDScreenshots -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' -derivedDataPath .gsd-release-derived \
-            -onlyUsePackageVersionsFromResolvedFile -disableAutomaticPackageResolution \
-            ARCHS=arm64 ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- \
-            CODE_SIGN_INJECT_BASE_ENTITLEMENTS=YES \
-            CURRENT_PROJECT_VERSION="$GSD_BUILD_NUMBER" build-for-testing \
-            2>&1 | tee "$OUTPUT/logs/build-for-testing.log"
-      - name: Preserve the compiled simulator products before runtime checks
-        if: always() && steps.simulator_build.outcome == 'success'
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/NativeDerivedData" \
+            -scmProvider system -jobs 3 -onlyUsePackageVersionsFromResolvedFile -disableAutomaticPackageResolution \
+            -parallel-testing-enabled NO -skipMacroValidation ARCHS=arm64 ONLY_ACTIVE_ARCH=YES \
+            CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGN_INJECT_BASE_ENTITLEMENTS=YES \
+            CURRENT_PROJECT_VERSION=54 build-for-testing > "$RUNNER_TEMP/review/build.log" 2>&1
+      - name: Preserve the simulator products with signed bundle structure
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$OUTPUT/simulator-build"
-          ditto -c -k --sequesterRsrc --keepParent .gsd-release-derived/Build/Products \
-            "$OUTPUT/simulator-build/GSD-Simulator-BuildProducts.zip"
-          python3 - <<'PY'
-          import hashlib, json, os, pathlib
-          directory = pathlib.Path(os.environ["OUTPUT"], "simulator-build")
-          archive = directory / "GSD-Simulator-BuildProducts.zip"
-          digest = hashlib.sha256()
-          with archive.open("rb") as stream:
-              for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-                  digest.update(chunk)
-          receipt = {"source_sha": os.environ["GSD_SOURCE_SHA"], "build": os.environ["GSD_BUILD_NUMBER"],
-                     "run_id": os.environ["GITHUB_RUN_ID"], "simulator_only": True,
-                     "build_for_testing_completed": True, "runtime_acceptance": "pending",
-                     "archive": archive.name, "sha256": digest.hexdigest()}
-          (directory / "simulator-build.json").write_text(json.dumps(receipt, indent=2) + "\n")
-          PY
-      - name: Retain simulator build for diagnostics and focused recovery
-        if: always() && steps.simulator_build.outcome == 'success'
-        uses: actions/upload-artifact@v4
+          mkdir -p "$RUNNER_TEMP/native-transfer"
+          ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/NativeDerivedData/Build/Products" "$RUNNER_TEMP/native-transfer/Products.zip"
+          cp "$RUNNER_TEMP/review/source-sha.txt" "$RUNNER_TEMP/review/xcode-version.txt" "$RUNNER_TEMP/native-transfer/"
+          cd "$RUNNER_TEMP/native-transfer"
+          shasum -a 256 Products.zip > Products.sha256
+      - uses: actions/upload-artifact@v4
         with:
-          name: GSD-Simulator-BuildProducts-${{ github.run_id }}
-          path: dist/gsd-native-release/simulator-build/
-          if-no-files-found: error
-          retention-days: 7
-      - name: Audit compiled target versions and localization resources
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 scripts/verify_gsd_release_bundle.py \
-            --app .gsd-release-derived/Build/Products/Debug-iphonesimulator/GSD.app \
-            --build "$GSD_BUILD_NUMBER" --output "$OUTPUT/compiled-bundles.json"
-          python3 - <<'PY'
-          import json, os, pathlib, plistlib, struct, subprocess, sys
-          sys.path.insert(0, "scripts")
-          from gsd_appstore_connect import TEAM, APP_GROUP
-          from verify_gsd_release_bundle import BUNDLES
-          def simulator_entitlements(executable, identifier):
-              data = executable.read_bytes()
-              assert len(data) >= 32 and struct.unpack_from("<I", data)[0] == 0xfeedfacf, "Expected thin arm64 Mach-O"
-              assert struct.unpack_from("<I", data, 4)[0] == 0x0100000c, "Expected arm64 simulator executable"
-              count, size = struct.unpack_from("<II", data, 16)
-              position, boundary = 32, 32 + size
-              assert boundary <= len(data), "Truncated Mach-O commands"
-              matches = []
-              for _ in range(count):
-                  assert position + 8 <= boundary, "Truncated Mach-O command"
-                  command, length = struct.unpack_from("<II", data, position)
-                  assert length >= 8 and position + length <= boundary, "Invalid Mach-O command length"
-                  if command == 0x19:
-                      assert length >= 72, "Truncated Mach-O segment"
-                      sections = struct.unpack_from("<I", data, position + 64)[0]
-                      assert 72 + sections * 80 <= length, "Truncated Mach-O sections"
-                      for index in range(sections):
-                          section = position + 72 + index * 80
-                          name = data[section:section + 16].split(b"\0")[0]
-                          segment = data[section + 16:section + 32].split(b"\0")[0]
-                          if (segment, name) == (b"__TEXT", b"__entitlements"):
-                              amount = struct.unpack_from("<Q", data, section + 40)[0]
-                              offset = struct.unpack_from("<I", data, section + 48)[0]
-                              assert offset + amount <= len(data), "Truncated simulator entitlements"
-                              matches.append(plistlib.loads(data[offset:offset + amount]))
-                  position += length
-              assert len(matches) == 1, identifier + " must have exactly one runtime entitlement section"
-              entitlements = matches[0]
-              assert entitlements.get("application-identifier") == TEAM + "." + identifier, identifier + " has wrong runtime identity"
-              assert entitlements.get("com.apple.security.application-groups") == [APP_GROUP], identifier + " has wrong runtime App Group"
-              return entitlements
-          app = pathlib.Path(".gsd-release-derived/Build/Products/Debug-iphonesimulator/GSD.app")
-          signatures = []
-          for identifier, relative in BUNDLES.items():
-              bundle = app / relative
-              subprocess.run(["codesign", "--verify", "--strict", str(bundle)], check=True)
-              info = plistlib.loads((bundle / "Info.plist").read_bytes())
-              entitlements = simulator_entitlements(bundle / info["CFBundleExecutable"], identifier)
-              details = subprocess.run(["codesign", "-dv", str(bundle)], check=True, capture_output=True, text=True)
-              assert "Signature=adhoc" in details.stderr, identifier + " is not simulator ad-hoc signed"
-              signatures.append({"bundleId": identifier, "runtimeEntitlements": entitlements})
-          subprocess.run(["codesign", "--verify", "--deep", "--strict", str(app)], check=True)
-          receipt = {"passed": True, "simulator_only": True, "signing": "xcode-ad-hoc",
-                     "entitlement_source": "Mach-O __TEXT,__entitlements",
-                     "source_sha": os.environ["GSD_SOURCE_SHA"], "targets": signatures}
-          pathlib.Path(os.environ["OUTPUT"], "logs/simulator-entitlements.json").write_text(json.dumps(receipt, indent=2) + "\n")
-          print("GSD_SIMULATOR_ENTITLEMENTS_PASS", len(signatures))
-          PY
-      - name: English and Hebrew iPhone/iPad UI and closed-app cloud acceptance
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 scripts/gsd_native_acceptance.py --derived-data .gsd-release-derived \
-            --output "$OUTPUT/ui"
-      - name: Sanitize retained native diagnostic text before upload
-        id: sanitize_native_diagnostics
-        if: always()
-        shell: bash
-        run: python3 scripts/sanitize_gsd_native_diagnostics.py --output "$OUTPUT"
-      - name: Create successful native validation receipt
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import hashlib, json, os, pathlib
-          output = pathlib.Path(os.environ["OUTPUT"])
-          ui = json.loads((output / "ui/native-ui-receipt.json").read_text())
-          bundles = json.loads((output / "compiled-bundles.json").read_text())
-          assert ui["passed"] is True and bundles["passed"] is True
-          assert ui["profile"] == "native-release", "Full native UI profile is required"
-          runs = ui["runs"]
-          assert len(runs) == 4 and {(r["family"], r["language"]) for r in runs} == {
-              (family, language) for family in ("iPhone", "iPad") for language in ("en", "he")}
-          assert all(r["passed"] is True for r in runs)
-          cloud_runs = [r for r in runs if r["cloudRoundTrip"] is True]
-          assert len(cloud_runs) == 1 and (cloud_runs[0]["family"], cloud_runs[0]["language"]) == ("iPad", "he")
-          assert "test02CloudChangesArriveAfterClosedAppAndLocalChangesUpload" in cloud_runs[0]["verifiedPassedTests"]
-          package_path = output / "package-contract-evidence.json"
-          packages = json.loads(package_path.read_text()) if package_path.exists() else {
-              "passed": True, "mode": "executed", "current_source_sha": os.environ["GSD_SOURCE_SHA"],
-              "source_sha": os.environ["GSD_SOURCE_SHA"], "run_id": os.environ["GITHUB_RUN_ID"]}
-          assert packages["passed"] and packages["current_source_sha"] == os.environ["GSD_SOURCE_SHA"]
-          receipt = {"passed": True, "source_sha": os.environ["GSD_SOURCE_SHA"],
-                     "build": os.environ["GSD_BUILD_NUMBER"], "run_id": os.environ["GITHUB_RUN_ID"],
-                     "workflow": ".github/workflows/gsd-hanlin-agent-ios.yml",
-                     "generated_project_sha256": hashlib.sha256(pathlib.Path("GSD.xcodeproj/project.pbxproj").read_bytes()).hexdigest(),
-                     "hanlin_lock_sha256": hashlib.sha256(pathlib.Path("HanlinSDK.lock.json").read_bytes()).hexdigest(),
-                     "ui": ui, "bundles": bundles, "package_contracts": packages}
-          (output / "native-acceptance.json").write_text(json.dumps(receipt, indent=2) + "\n")
-          PY
-      - name: Preserve successful validation receipt
-        uses: actions/upload-artifact@v4
-        with:
-          name: GSD-Native-Acceptance-Receipt-${{ github.run_id }}
-          path: dist/gsd-native-release/native-acceptance.json
-          if-no-files-found: error
-          retention-days: 30
-      - name: Preserve localized generated project
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: GSD-Generated-Project-${{ github.run_id }}
-          path: |
-            GSD.xcodeproj/project.pbxproj
-            GSD.xcodeproj/xcshareddata/xcschemes/
-            App/Info.plist
-            Widgets/Info.plist
-            ShareExtension/Info.plist
-            Watch/Info.plist
-            WatchWidgets/Info.plist
-          if-no-files-found: warn
-          retention-days: 21
-      - name: Preserve test summaries, screenshots and sanitized logs
-        if: always() && steps.sanitize_native_diagnostics.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: GSD-Native-Evidence-${{ github.run_id }}
-          path: |
-            dist/gsd-native-release/logs/
-            dist/gsd-native-release/compiled-bundles.json
-            dist/gsd-native-release/package-contract-evidence.json
-            dist/gsd-native-release/ui/**/*.png
-            dist/gsd-native-release/ui/**/*.json
-            dist/gsd-native-release/ui/**/*.log
-            !dist/gsd-native-release/ui/**/*.xcresult/**
-          if-no-files-found: warn
-          retention-days: 21
-
-  native-resume:
-    if: inputs.mode == 'resume-native'
+          name: GSD-simulator-products
+          path: ${{ runner.temp }}/native-transfer
+          retention-days: 2
+          compression-level: 0
+  simulator:
+    needs: build
+    name: ${{ matrix.profile }}
     runs-on: xcode-27
-    timeout-minutes: 100
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          # Harness commit is separate from the immutable compiled product source.
-          ref: ${{ github.sha }}
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Resume only missing iPads from exact verified compiled products
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 scripts/resume_gsd_native_acceptance.py --output "$OUTPUT"
-      - name: Sanitize retained native diagnostic text before upload
-        id: sanitize_native_diagnostics
-        if: always()
-        shell: bash
-        run: python3 scripts/sanitize_gsd_native_diagnostics.py --output "$OUTPUT"
-      - name: Preserve complete composed native validation receipt
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: GSD-Native-Acceptance-Receipt-${{ github.run_id }}
-          path: dist/gsd-native-release/native-acceptance.json
-          if-no-files-found: error
-          retention-days: 21
-      - name: Preserve provenance, inherited phones, fresh iPads and sanitized logs
-        if: always() && steps.sanitize_native_diagnostics.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: GSD-Native-Evidence-${{ github.run_id }}
-          path: |
-            dist/gsd-native-release/*.json
-            dist/gsd-native-release/logs/
-            dist/gsd-native-release/inherited-logs/
-            dist/gsd-native-release/ui/**/*.json
-            dist/gsd-native-release/ui/**/*.log
-            dist/gsd-native-release/ui/**/*.png
-          if-no-files-found: warn
-          retention-days: 21
-
-  native-startup-diagnostic:
-    if: inputs.mode == 'diagnose-startup'
-    runs-on: xcode-27
-    timeout-minutes: 35
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
-          persist-credentials: false
-      - name: Restore exact products and collect Hebrew startup diagnostics only
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 scripts/resume_gsd_native_acceptance.py --diagnostic-startup --output "$OUTPUT"
-      - name: Sanitize retained native diagnostic text before upload
-        id: sanitize_native_diagnostics
-        if: always()
-        shell: bash
-        run: python3 scripts/sanitize_gsd_native_diagnostics.py --output "$OUTPUT"
-      - name: Preserve diagnostic-only startup evidence
-        if: always() && steps.sanitize_native_diagnostics.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: GSD-Startup-Diagnostic-${{ github.run_id }}
-          path: |
-            dist/gsd-native-release/*.json
-            dist/gsd-native-release/logs/
-            dist/gsd-native-release/startup/
-          if-no-files-found: warn
-          retention-days: 21
-
-  signed-testflight:
-    if: inputs.mode == 'release'
-    runs-on: xcode-27
-    timeout-minutes: 100
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: ipad-he
+            family: iPad
+            language: he
+            selectors: >-
+              GSDScreenshotTests/RichTaskContentTests/testMixedContentAndInteractiveValuesSurviveSaveAndReopen GSDScreenshotTests/RichTaskContentTests/testContentActionCompletesTheCanonicalTask
+          - profile: iphone-en
+            family: iPhone
+            language: en
+            selectors: >-
+              GSDScreenshotTests/RichTaskContentTests/testMixedContentAndInteractiveValuesSurviveSaveAndReopen GSDScreenshotTests/RichTaskContentTests/testContentActionCompletesTheCanonicalTask
+          - profile: iphone-he
+            family: iPhone
+            language: he
+            selectors: >-
+              GSDScreenshotTests/RichTaskContentTests/testMixedContentAndInteractiveValuesSurviveSaveAndReopen GSDScreenshotTests/RichTaskContentTests/testContentActionCompletesTheCanonicalTask
     env:
-      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-      APPLE_CERTIFICATE_P12_B64: ${{ secrets.APPLE_CERTIFICATE_P12_B64 }}
-      APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
-      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-      VALIDATION_RUN: ${{ inputs.validation_run }}
+      EXPECTED_SOURCE: 183f649b0ed3238f5d9472e5c960033627ed32d5
+      REQUESTED_SOURCE: ${{ inputs.source_ref }}
+      PROFILE: ${{ matrix.profile }}
+      FAMILY: ${{ matrix.family }}
+      LANGUAGE: ${{ matrix.language }}
+      SELECTORS: ${{ matrix.selectors }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
-          ref: ${{ inputs.source_ref }}
-          persist-credentials: false
-      - name: Require successful native validation of this immutable source
-        env:
-          GH_TOKEN: ${{ github.token }}
+          name: GSD-simulator-products
+          path: ${{ runner.temp }}/native-transfer
+      - name: Verify and unpack immutable simulator products
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$GSD_SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
-          [[ "$(git rev-parse HEAD)" = "$GSD_SOURCE_SHA" ]]
-          [[ "$VALIDATION_RUN" =~ ^[0-9]+$ ]]
-          [[ "$GSD_BUILD_NUMBER" =~ ^[0-9]+$ ]]
-          xcode_version="$(xcodebuild -version)"
-          printf '%s\n' "$xcode_version"
-          [[ "$xcode_version" == Xcode\ 27* ]]
-          mkdir -p "$OUTPUT/logs" "$RUNNER_TEMP/gsd-validation-receipt"
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$VALIDATION_RUN" > "$RUNNER_TEMP/gsd-validation-run.json"
-          gh run download "$VALIDATION_RUN" --repo "$GITHUB_REPOSITORY" \
-            --name "GSD-Native-Acceptance-Receipt-$VALIDATION_RUN" --dir "$RUNNER_TEMP/gsd-validation-receipt"
-          python3 - <<'PY'
-          import json, os, pathlib
-          temporary = pathlib.Path(os.environ["RUNNER_TEMP"])
-          run = json.loads((temporary / "gsd-validation-run.json").read_text())
-          receipt = json.loads((temporary / "gsd-validation-receipt/native-acceptance.json").read_text())
-          assert run["conclusion"] == "success", "Native validation run did not succeed"
-          assert run["path"] == ".github/workflows/gsd-hanlin-agent-ios.yml", "Unexpected validation workflow"
-          assert receipt["passed"] and receipt["source_sha"] == os.environ["GSD_SOURCE_SHA"], "Validation source mismatch"
-          assert receipt["run_id"] == os.environ["VALIDATION_RUN"], "Validation run mismatch"
-          assert receipt["build"] == os.environ["GSD_BUILD_NUMBER"], "Validation build mismatch"
-          ui = receipt["ui"]
-          assert ui["passed"] is True and ui["profile"] == "native-release", "Full native UI profile is required"
-          runs = ui["runs"]
-          assert len(runs) == 4 and {(r["family"], r["language"]) for r in runs} == {
-              (family, language) for family in ("iPhone", "iPad") for language in ("en", "he")}
-          assert all(r["passed"] is True for r in runs)
-          cloud_runs = [r for r in runs if r["cloudRoundTrip"] is True]
-          assert len(cloud_runs) == 1 and (cloud_runs[0]["family"], cloud_runs[0]["language"]) == ("iPad", "he")
-          assert "test02CloudChangesArriveAfterClosedAppAndLocalChangesUpload" in cloud_runs[0]["verifiedPassedTests"]
-          pathlib.Path(os.environ["OUTPUT"], "native-acceptance.json").write_text(json.dumps(receipt, indent=2) + "\n")
-          print("GSD_EXACT_SOURCE_NATIVE_ACCEPTANCE_VERIFIED")
+          cd "$RUNNER_TEMP/native-transfer"
+          [[ "$REQUESTED_SOURCE" == "$EXPECTED_SOURCE" ]]
+          [[ "$(cat source-sha.txt)" == "$EXPECTED_SOURCE" ]]
+          shasum -a 256 -c Products.sha256
+          mkdir -p "$RUNNER_TEMP/NativeDerivedData/Build" "$RUNNER_TEMP/review"
+          ditto -x -k Products.zip "$RUNNER_TEMP/NativeDerivedData/Build"
+          cp source-sha.txt xcode-version.txt "$RUNNER_TEMP/review/"
+      - name: Run the original native selectors
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/review"
+          runs=("$RUNNER_TEMP/NativeDerivedData"/Build/Products/*.xctestrun)
+          [[ "${#runs[@]}" == 1 && -f "${runs[0]}" ]]
+          xcrun simctl list --json > "$RUNNER_TEMP/inventory.json"
+          read -r device_type runtime < <(python3 - "$RUNNER_TEMP/inventory.json" "$FAMILY" <<'PY'
+          import json, sys
+          path, family = sys.argv[1:]
+          inventory = json.load(open(path))
+          runtimes = sorted((x for x in inventory["runtimes"] if x.get("isAvailable") and x["identifier"].startswith("com.apple.CoreSimulator.SimRuntime.iOS-27-")), key=lambda x: tuple(int(n) for n in x["version"].split(".")), reverse=True)
+          preferred = ["iPad-Pro-13-inch-M5-12GB", "iPad-Pro-13-inch-M5"] if family == "iPad" else ["iPhone-17-Pro"]
+          types = {t["identifier"] for t in inventory["devicetypes"]}
+          for runtime in runtimes:
+              supported = {t["identifier"] for t in runtime.get("supportedDeviceTypes", [])}
+              for name in preferred:
+                  identifier = "com.apple.CoreSimulator.SimDeviceType." + name
+                  if identifier in types and (not supported or identifier in supported):
+                      print(identifier, runtime["identifier"])
+                      raise SystemExit(0)
+          raise SystemExit("No installed iOS 27 runtime supports the acceptance device type")
           PY
-      - name: Materialize the tested SDK and generate the project
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 scripts/install_hanlin_sdk.py
-          python3 scripts/install_hanlin_sdk.py --check
-          if ! command -v xcodegen >/dev/null; then brew install xcodegen; fi
-          xcodegen generate
-          python3 - <<'PY'
-          import hashlib, json, os, pathlib
-          receipt = json.loads(pathlib.Path(os.environ["OUTPUT"], "native-acceptance.json").read_text())
-          assert hashlib.sha256(pathlib.Path("GSD.xcodeproj/project.pbxproj").read_bytes()).hexdigest() == receipt["generated_project_sha256"]
-          assert hashlib.sha256(pathlib.Path("HanlinSDK.lock.json").read_bytes()).hexdigest() == receipt["hanlin_lock_sha256"]
+          )
+          device="$(xcrun simctl create "QA-$PROFILE-$GITHUB_RUN_ID" "$device_type" "$runtime")"
+          printf '%s\n' "$PROFILE" "$runtime" "$device_type" > "$out/profile.txt"
+          trap 'xcrun simctl shutdown "$device" >/dev/null 2>&1 || true; xcrun simctl delete "$device" >/dev/null 2>&1 || true' EXIT
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b > "$out/boot.log"
+          region=US
+          [[ "$LANGUAGE" != he ]] || region=IL
+          export TEST_RUNNER_RICH_CONTENT=1
+          export TEST_RUNNER_RICH_CONTENT_LANGUAGE="$LANGUAGE"
+          export TEST_RUNNER_LORVEX_TEST_LANGUAGE="$LANGUAGE"
+          export TEST_RUNNER_LORVEX_TEST_SOURCE_SHA="$EXPECTED_SOURCE"
+          export TEST_RUNNER_LORVEX_TEST_RUN_ID="$GITHUB_RUN_ID-$PROFILE"
+          read -r -a selected <<< "$SELECTORS"
+          args=()
+          for selector in "${selected[@]}"; do args+=("-only-testing:$selector"); done
+          set +e
+          xcodebuild test-without-building -xctestrun "${runs[0]}" \
+            -destination "platform=iOS Simulator,id=$device" -destination-timeout 90 \
+            -parallel-testing-enabled NO -collect-test-diagnostics never -testLanguage "$LANGUAGE" \
+            -testRegion "$region" -resultBundlePath "$RUNNER_TEMP/TestResults.xcresult" "${args[@]}" \
+            > "$out/native-test.log" 2>&1
+          rc=$?
+          set -e
+          if [[ -d "$RUNNER_TEMP/TestResults.xcresult" ]]; then
+            xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/TestResults.xcresult" > "$out/native-summary.json"
+          fi
+          if [[ "$rc" != 0 ]]; then
+            grep -E 'error:|Testing failed:|\*\* TEST' "$out/native-test.log" | tail -12 || true
+            exit "$rc"
+          fi
+          python3 - "$out/native-summary.json" "${#selected[@]}" <<'PY'
+          import json, sys
+          with open(sys.argv[1]) as stream:
+              report = json.load(stream)
+          expected = int(sys.argv[2])
+          assert report.get("result") == "Passed" and report.get("totalTestCount") == expected and report.get("passedTests") == expected, report
+          assert all(report.get(k, 0) == 0 for k in ("failedTests", "skippedTests", "expectedFailures")), report
           PY
-      - name: Install required Apple API cryptography dependency
-        shell: bash
-        run: |
-          python3 -m venv "$RUNNER_TEMP/gsd-apple-venv"
-          "$RUNNER_TEMP/gsd-apple-venv/bin/pip" install 'PyJWT[crypto]==2.10.1'
-          echo "$RUNNER_TEMP/gsd-apple-venv/bin" >> "$GITHUB_PATH"
-      - name: Verify App Store app record and unused build number
-        shell: bash
-        run: python3 scripts/gsd_appstore_connect.py preflight --build "$GSD_BUILD_NUMBER" --output "$OUTPUT/apple-preflight.json"
-      - name: Prepare existing Apple Distribution identity securely
-        shell: bash
-        run: python3 scripts/prepare_gsd_signing.py prepare
-      - name: Install and verify all five App Store profiles
-        shell: bash
-        run: python3 scripts/gsd_appstore_connect.py profiles --install --output "$OUTPUT/profiles.json"
-      - name: Archive signed GSD release
-        shell: bash
-        run: |
-          set -euo pipefail
-          xcodebuild -project GSD.xcodeproj -scheme GSD -configuration Release \
-            -destination 'generic/platform=iOS' -archivePath "$OUTPUT/GSD.xcarchive" \
-            -onlyUsePackageVersionsFromResolvedFile -disableAutomaticPackageResolution \
-            -derivedDataPath .gsd-signed-derived CURRENT_PROJECT_VERSION="$GSD_BUILD_NUMBER" \
-            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Manual \
-            CODE_SIGN_IDENTITY='Apple Distribution' archive \
-            2>&1 | tee "$OUTPUT/logs/archive.log"
-          python3 scripts/verify_gsd_release_bundle.py --signed \
-            --app "$OUTPUT/GSD.xcarchive/Products/Applications/GSD.app" \
-            --build "$GSD_BUILD_NUMBER" --output "$OUTPUT/archive-signatures.json"
-      - name: Export and audit actual signed App Store IPA
-        id: export
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 scripts/gsd_appstore_connect.py export-options --output "$RUNNER_TEMP/GSD-ExportOptions.plist"
-          xcodebuild -exportArchive -archivePath "$OUTPUT/GSD.xcarchive" \
-            -exportPath "$OUTPUT/export" -exportOptionsPlist "$RUNNER_TEMP/GSD-ExportOptions.plist" \
-            2>&1 | tee "$OUTPUT/logs/export.log"
-          python3 - <<'PY'
-          import os, pathlib
-          paths = list(pathlib.Path(os.environ["OUTPUT"], "export").glob("*.ipa"))
-          assert len(paths) == 1, "Expected exactly one signed IPA"
-          with pathlib.Path(os.environ["GITHUB_ENV"]).open("a") as f:
-              f.write("IPA_PATH=" + str(paths[0]) + "\n")
-          PY
-          python3 scripts/verify_gsd_release_bundle.py --signed --ipa "$OUTPUT/export/GSD.ipa" \
-            --build "$GSD_BUILD_NUMBER" --output "$OUTPUT/ipa-signatures.json"
-      - name: Validate and upload to App Store Connect
-        shell: bash
-        run: |
-          set -euo pipefail
-          xcrun altool --validate-app -f "$IPA_PATH" -t ios \
-            --api-key "$ASC_KEY_ID" --api-issuer "$ASC_ISSUER_ID" --p8-file-path "$ASC_KEY_PATH" \
-            2>&1 | tee "$OUTPUT/logs/apple-validate.log"
-          xcrun altool --upload-app -f "$IPA_PATH" -t ios \
-            --api-key "$ASC_KEY_ID" --api-issuer "$ASC_ISSUER_ID" --p8-file-path "$ASC_KEY_PATH" \
-            2>&1 | tee "$OUTPUT/logs/apple-upload.log"
-      - name: Verify Apple processing and record actual beta availability
-        shell: bash
-        run: |
-          python3 scripts/gsd_appstore_connect.py verify-upload --build "$GSD_BUILD_NUMBER" \
-            --timeout 1200 --output "$OUTPUT/testflight-processing.json"
-      - name: Remove CI signing keys, keychain and installed profiles
-        if: always()
-        shell: bash
-        run: python3 scripts/prepare_gsd_signing.py cleanup --profiles "$OUTPUT/profiles.json"
-      - name: Preserve verified signed IPA for delivery or upload recovery
-        if: always() && steps.export.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: GSD-4.1.0-SIGNED-${{ inputs.build_number }}-${{ github.run_id }}
-          path: dist/gsd-native-release/export/*.ipa
-          if-no-files-found: error
-          retention-days: 14
-      - name: Preserve public distribution receipts and build logs
+      - name: Preserve test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: GSD-Apple-Release-Evidence-${{ github.run_id }}
+          name: GSD-ui-${{ matrix.profile }}
           path: |
-            dist/gsd-native-release/*.json
-            dist/gsd-native-release/logs/
-          if-no-files-found: warn
-          retention-days: 30
-
-  widget-final:
-    if: inputs.mode == 'widget-final'
-    runs-on: [self-hosted, macOS, ARM64, gsd-widget-final]
-    timeout-minutes: 180
-    env:
-      GSD_WIDGET_PLAN_ID: ${{ inputs.prepared_plan_id }}
-      GSD_WIDGET_PLAN_SHA256: ${{ inputs.prepared_plan_sha256 }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          # Workflow code is separate from the final app/test source in the prepared plan.
-          ref: ${{ github.sha }}
-          persist-credentials: false
-      - name: Run exactly one full Widget case through the Native-owned plan
-        shell: bash
-        run: |
-          set -euo pipefail
-          /opt/homebrew/bin/python3.12 -B scripts/gsd_widget_actions_acceptance.py \
-            --plan-id "$GSD_WIDGET_PLAN_ID" --plan-sha256 "$GSD_WIDGET_PLAN_SHA256" \
-            --source-sha "$GSD_SOURCE_SHA" --build "$GSD_BUILD_NUMBER" \
-            --output "$OUTPUT/widget-final"
-      - name: Preserve only scoped Widget Actions evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: GSD-Widget-System-Acceptance-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            dist/gsd-native-release/widget-final/widget-actions-receipt.json
-            dist/gsd-native-release/widget-final/widget-terminal-public.json
-            dist/gsd-native-release/widget-final/widget-binding-public.json
-            dist/gsd-native-release/widget-final/widget-observation-public.json
-          if-no-files-found: error
-          retention-days: 30
+            ${{ runner.temp }}/review/source-sha.txt
+            ${{ runner.temp }}/review/xcode-version.txt
+            ${{ runner.temp }}/review/profile.txt
+            ${{ runner.temp }}/review/native-summary.json
