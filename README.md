@@ -72,3 +72,6 @@ The app also ships on iPad and Mac Catalyst — build all three before consideri
 ## License
 
 [MIT](LICENSE) © 2026 Vinny Carpenter
+
+
+[מפת הקוד · Project code atlas](CODE_ATLAS.md)
