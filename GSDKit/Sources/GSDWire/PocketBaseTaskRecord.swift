@@ -1,7 +1,7 @@
 import Foundation
 import GSDModel
 
-/// The flattened wire form of a `TimeEntry` (§7.1): the wire drops `endedAt`/`notes` and carries
+/// The flattened wire form of a `TimeEntry` (§7.1): the wire retains `endedAt`/`notes` alongside
 /// a whole-minute `minutes` duration. `startedAt` is a raw ISO-8601 string (parsed via `WireDate`).
 package struct WireTimeEntry: Codable, Equatable {
     package var id: String

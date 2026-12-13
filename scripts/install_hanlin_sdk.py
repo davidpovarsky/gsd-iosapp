@@ -20,24 +20,30 @@ def main() -> int:
     revision = lock.get("revision", "")
     if not re.fullmatch(r"[a-f0-9]{40}", revision):
         raise ValueError("Hanlin SDK requires a complete immutable revision")
-    # The lock also pins the bootstrap bytes, before executing downloaded code.
-    expected = lock.get("installerSHA256", "")
-    if not re.fullmatch(r"[a-f0-9]{64}", expected):
-        raise ValueError("Hanlin SDK requires its canonical installer digest")
+    # The installer imports a sibling helper. Verify both before either runs.
+    hashes = {"install.py": lock["installerSHA256"],
+              "native_artifacts.py": lock["nativeArtifactsSHA256"]}
+    if any(not re.fullmatch(r"[a-f0-9]{64}", value) for value in hashes.values()):
+        raise ValueError("Hanlin SDK requires immutable bootstrap digests")
     installed = HOST / "Vendor/HanlinSDK" / INSTALLER_PATH
-    if installed.is_file() and hashlib.sha256(installed.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == expected:
-        return subprocess.call([sys.executable, str(installed), "--host-root", str(HOST), *sys.argv[1:]])
-    if "--check" in sys.argv[1:]:
-        raise RuntimeError("Run scripts/install_hanlin_sdk.py before checking the installation")
-    url = f"https://raw.githubusercontent.com/davidpovarsky/hanlin-ai/{revision}/{INSTALLER_PATH}"
-    request = Request(url, headers={"User-Agent": "GSD-HanlinSDK-bootstrap"})
-    with urlopen(request, timeout=60) as response:
-        source = response.read()
-    if hashlib.sha256(source).hexdigest() != expected:
-        raise RuntimeError("Canonical installer digest does not match the immutable lock")
+    cached = all(installed.with_name(name).is_file() and
+                 hashlib.sha256(installed.with_name(name).read_bytes()).hexdigest() == expected
+                 for name, expected in hashes.items())
+    if not cached and "--check" in sys.argv[1:]:
+        raise RuntimeError("Install the locked Hanlin SDK before checking it")
     with tempfile.TemporaryDirectory(prefix="gsd-hanlin-sdk-") as directory:
         installer = Path(directory) / "install.py"
-        installer.write_bytes(source)
+        for name, expected in hashes.items():
+            if cached:
+                source = installed.with_name(name).read_bytes()
+            else:
+                url = f"https://raw.githubusercontent.com/davidpovarsky/hanlin-ai/{revision}/Scripts/SDK/{name}"
+                request = Request(url, headers={"User-Agent": "GSD-HanlinSDK-bootstrap"})
+                with urlopen(request, timeout=60) as response:
+                    source = response.read()
+            if hashlib.sha256(source).hexdigest() != expected:
+                raise RuntimeError(f"Canonical {name} digest differs from the immutable lock")
+            installer.with_name(name).write_bytes(source)
         return subprocess.call([sys.executable, str(installer), "--host-root", str(HOST), *sys.argv[1:]])
 
 

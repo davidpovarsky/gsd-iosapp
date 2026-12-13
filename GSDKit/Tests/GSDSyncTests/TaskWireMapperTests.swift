@@ -55,8 +55,8 @@ struct TaskWireMapperTests {
         ])
         let r = TaskWireMapper.toWire(task, owner: "u", deviceId: "d", defaultReminder: 15)
         #expect(r.timeEntries == [
-            WireTimeEntry(id: "te1", startedAt: "2026-06-15T08:00:00.000Z", minutes: 1),  // floor(95s)
-            WireTimeEntry(id: "te2", startedAt: "2026-06-15T08:00:00.000Z", minutes: 0)   // running → 0
+            WireTimeEntry(id: "te1", startedAt: "2026-06-15T08:00:00.000Z", minutes: 1, endedAt: "2026-06-15T08:01:35.000Z", notes: "x"),
+            WireTimeEntry(id: "te2", startedAt: "2026-06-15T08:00:00.000Z", minutes: 0, endedAt: "")   // explicitly running
         ])
     }
 
@@ -73,8 +73,8 @@ struct TaskWireMapperTests {
         #expect(task.quadrant == Quadrant(urgent: true, important: false))  // recomputed from flags
         #expect(task.parentTaskId == nil)
         #expect(task.timeEntries.count == 1)
-        #expect(task.timeEntries[0].endedAt == start.addingTimeInterval(120))  // synthesized startedAt+minutes
-        #expect(task.timeEntries[0].notes == nil)            // documented loss
+        #expect(task.timeEntries[0].endedAt == start.addingTimeInterval(120))
+        #expect(task.timeEntries[0].notes == "n")
     }
 
     // MARK: toDomain — merge (local task exists)
@@ -180,7 +180,7 @@ struct TaskWireMapperTests {
 
     // MARK: round-trip
 
-    @Test func roundTripPreservesJoinKeyAndDocumentsLoss() {
+    @Test func roundTripPreservesJoinKeyExactSecondsAndNotes() {
         let start = date("2026-06-15T08:00:00.000Z")
         let original = sampleTask(timeEntries: [TimeEntry(id: "te1", startedAt: start,
                                                           endedAt: start.addingTimeInterval(125), notes: "keep?")])
@@ -189,7 +189,16 @@ struct TaskWireMapperTests {
         #expect(restored.id == original.id)                           // Task.id ↔ task_id preserved
         #expect(wire.id == "rec-1" && wire.id != wire.taskId)         // record id kept distinct from join key
         #expect(restored.title == original.title)
-        #expect(restored.timeEntries[0].endedAt == start.addingTimeInterval(120))  // floored to 2 min (loss)
-        #expect(restored.timeEntries[0].notes == nil)                 // notes lost (documented)
+        #expect(restored.timeEntries[0].endedAt == start.addingTimeInterval(125))
+        #expect(restored.timeEntries[0].notes == "keep?")
+    }
+
+    @Test func legacyMinuteOnlyEntryStillReconstructsWithoutNotes() {
+        let start = date("2026-06-15T08:00:00.000Z")
+        var record = TaskWireMapper.toWire(sampleTask(), owner: "u", deviceId: "d", defaultReminder: 15)
+        record.timeEntries = [WireTimeEntry(id: "legacy", startedAt: WireDate.format(start), minutes: 2)]
+        let entries = TaskWireMapper.toDomain(record, mergingInto: nil).timeEntries
+        #expect(entries.first?.endedAt == start.addingTimeInterval(120))
+        #expect(entries.first?.notes == nil)
     }
 }
