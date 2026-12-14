@@ -1,0 +1,668 @@
+{"managed_build": {"workspace": "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b", "workspace_lock_key": "e13e6c903abe47a1a29aafe6.workspace.lock", "project": "gsd-iosapp", "profile": "root-editor-ios-simulator", "job_key": "07cd6aabd8d020e6d88fcc72", "package_key": "bc74da4c6c3c07362a3f80ae", "derived": "/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72", "sources": "/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72", "packages": "/Users/m1/caches/managed/packages/bc74da4c6c3c07362a3f80ae"}, "available_bytes": 735440482304}
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/GSD.xcodeproj -scheme GSDScreenshots -configuration Debug -destination "generic/platform=iOS Simulator" -jobs 3 CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- build-for-testing -derivedDataPath /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72 -clonedSourcePackagesDirPath /Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72 -packageCachePath /Users/m1/caches/managed/packages/bc74da4c6c3c07362a3f80ae
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = -
+    CODE_SIGNING_ALLOWED = YES
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  swift-atomics: https://github.com/apple/swift-atomics.git @ 1.3.1
+  opentelemetry-swift-core: https://github.com/open-telemetry/opentelemetry-swift-core.git @ 2.6.0
+  SwiftUI-Shimmer: https://github.com/markiv/SwiftUI-Shimmer @ 1.5.1
+  SwiftStreamingMarkdown: https://github.com/davidpovarsky/hanlin-streaming-markdown @ b34cbbf
+  swift-syntax: https://github.com/swiftlang/swift-syntax.git @ 603.0.2
+  HanlinSDK: /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/Vendor/HanlinSDK
+  GRDB: https://github.com/groue/GRDB.swift @ 7.12.0
+  swift-markdown: https://github.com/swiftlang/swift-markdown.git @ 0.7.3
+  GSDHanlinAgent: /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/Packages/GSDHanlinAgent
+  SwiftAISDK: https://github.com/davidpovarsky/swift-ai-sdk.git @ abf0921
+  swift-argument-parser: https://github.com/apple/swift-argument-parser @ 1.8.2
+  ForceGraph: https://github.com/ianleon/ForceGraph.git @ 55354c7
+  cmark-gfm: https://github.com/swiftlang/swift-cmark.git @ 0.9.0
+  SwiftFlow: https://github.com/davidpovarsky/SwiftFlow.git @ b8d018f
+  AdvancedKanban: https://github.com/NerdSnipe-Inc/AdvancedKanban.git @ 17c0936
+  Equatable: https://github.com/ordo-one/equatable @ 1.4.1
+  GSDKit: /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/GSDKit
+  TaskVisualizationKit: https://github.com/davidpovarsky/task-visualization-kit.git @ 5d2a8eb
+  iosMath: https://github.com/junyan72/iosMath @ ba9ab77
+  HighlightSwift: https://github.com/appstefan/highlightswift @ 99c431b
+
+Build Preparation
+Build task concurrency set to 3 via user default IDEBuildOperationMaxNumberOfConcurrentCompileTasks
+
+note: Using codesigning identity override: -
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (108 targets)
+    Target 'GSDScreenshotTests' in project 'GSD'
+        ➜ Explicit dependency on target 'GSD' in project 'GSD'
+    Target 'GSD' in project 'GSD'
+        ➜ Explicit dependency on target 'GSDWidgets' in project 'GSD'
+        ➜ Explicit dependency on target 'GSDWatch' in project 'GSD'
+        ➜ Explicit dependency on target 'GSDShareExtension' in project 'GSD'
+        ➜ Explicit dependency on target 'TaskVisualizationKit-product' in project 'TaskVisualizationKit'
+        ➜ Explicit dependency on target 'HanlinChatCore-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinAgentCore-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinHostContracts-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPresentationKit-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinRichUI-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinChatUI-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinChatPresentation-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'GSDHanlinAgent-product' in project 'GSDHanlinAgent'
+        ➜ Explicit dependency on target 'GSDModel-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDStore-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDWire-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDSync-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDSnapshot-product' in project 'GSDKit'
+    Target 'GSDSync-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDSync' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDModel' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDStore' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDWire' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GRDB-product' in project 'GRDB'
+    Target 'GSDSync' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDModel' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDStore' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDWire' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GRDB-product' in project 'GRDB'
+    Target 'GSDHanlinAgent-product' in project 'GSDHanlinAgent'
+        ➜ Explicit dependency on target 'GSDHanlinAgent' in project 'GSDHanlinAgent'
+        ➜ Explicit dependency on target 'GSDModel-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDStore-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'HanlinHostContracts-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinAgentCore-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPersistenceAdapters-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPlatformContracts-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinChatCore-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPresentationKit-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinRichUI-product' in project 'HanlinSDK'
+    Target 'GSDHanlinAgent' in project 'GSDHanlinAgent'
+        ➜ Explicit dependency on target 'GSDModel-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDStore-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'HanlinHostContracts-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinAgentCore-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPersistenceAdapters-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPlatformContracts-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinChatCore-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPresentationKit-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinRichUI-product' in project 'HanlinSDK'
+    Target 'HanlinPlatformContracts-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPlatformContracts' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinSDK_HanlinPlatformContracts' in project 'HanlinSDK'
+    Target 'HanlinPersistenceAdapters-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPersistenceAdapters' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPlatformContracts' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinHostContracts' in project 'HanlinSDK'
+    Target 'HanlinPersistenceAdapters' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPlatformContracts' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinHostContracts' in project 'HanlinSDK'
+    Target 'GSDStore-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDStore' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDModel' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GRDB-product' in project 'GRDB'
+    Target 'GSDStore' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDModel' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GRDB-product' in project 'GRDB'
+    Target 'GRDB-product' in project 'GRDB'
+        ➜ Explicit dependency on target 'GRDB' in project 'GRDB'
+        ➜ Explicit dependency on target 'GRDB_GRDB' in project 'GRDB'
+    Target 'GRDB' in project 'GRDB'
+        ➜ Explicit dependency on target 'GRDB_GRDB' in project 'GRDB'
+        ➜ Explicit dependency on target 'GRDBSQLite' in project 'GRDB'
+    Target 'GRDBSQLite' in project 'GRDB' (no dependencies)
+    Target 'GRDB_GRDB' in project 'GRDB' (no dependencies)
+    Target 'HanlinChatPresentation-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinChatPresentation' in project 'HanlinSDK'
+    Target 'HanlinChatPresentation' in project 'HanlinSDK' (no dependencies)
+    Target 'HanlinChatUI-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinChatUI' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinSDK_HanlinChatUI' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPresentationKit' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinLocalization' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinRichUI' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPlatformContracts' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'SwiftStreamingMarkdown-product' in project 'SwiftStreamingMarkdown'
+    Target 'HanlinChatUI' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinSDK_HanlinChatUI' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPresentationKit' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinLocalization' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinRichUI' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPlatformContracts' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'SwiftStreamingMarkdown-product' in project 'SwiftStreamingMarkdown'
+    Target 'SwiftStreamingMarkdown-product' in project 'SwiftStreamingMarkdown'
+        ➜ Explicit dependency on target 'SwiftStreamingMarkdown' in project 'SwiftStreamingMarkdown'
+        ➜ Explicit dependency on target 'SwiftStreamingMarkdown_SwiftStreamingMarkdown' in project 'SwiftStreamingMarkdown'
+        ➜ Explicit dependency on target 'Equatable-product' in project 'Equatable'
+        ➜ Explicit dependency on target 'Markdown-product' in project 'swift-markdown'
+        ➜ Explicit dependency on target 'HighlightSwift-product' in project 'HighlightSwift'
+        ➜ Explicit dependency on target 'iosMath-product' in project 'iosMath'
+        ➜ Explicit dependency on target 'Shimmer-product' in project 'SwiftUI-Shimmer'
+    Target 'SwiftStreamingMarkdown' in project 'SwiftStreamingMarkdown'
+        ➜ Explicit dependency on target 'SwiftStreamingMarkdown_SwiftStreamingMarkdown' in project 'SwiftStreamingMarkdown'
+        ➜ Explicit dependency on target 'Equatable-product' in project 'Equatable'
+        ➜ Explicit dependency on target 'Markdown-product' in project 'swift-markdown'
+        ➜ Explicit dependency on target 'HighlightSwift-product' in project 'HighlightSwift'
+        ➜ Explicit dependency on target 'iosMath-product' in project 'iosMath'
+        ➜ Explicit dependency on target 'Shimmer-product' in project 'SwiftUI-Shimmer'
+    Target 'Shimmer-product' in project 'SwiftUI-Shimmer'
+        ➜ Explicit dependency on target 'Shimmer' in project 'SwiftUI-Shimmer'
+    Target 'Shimmer' in project 'SwiftUI-Shimmer' (no dependencies)
+    Target 'iosMath-product' in project 'iosMath'
+        ➜ Explicit dependency on target 'iosMath' in project 'iosMath'
+        ➜ Explicit dependency on target 'iosMath_iosMath' in project 'iosMath'
+    Target 'iosMath' in project 'iosMath'
+        ➜ Explicit dependency on target 'iosMath_iosMath' in project 'iosMath'
+    Target 'iosMath_iosMath' in project 'iosMath' (no dependencies)
+    Target 'HighlightSwift-product' in project 'HighlightSwift'
+        ➜ Explicit dependency on target 'HighlightSwift' in project 'HighlightSwift'
+        ➜ Explicit dependency on target 'HighlightSwift_HighlightSwift' in project 'HighlightSwift'
+    Target 'HighlightSwift' in project 'HighlightSwift'
+        ➜ Explicit dependency on target 'HighlightSwift_HighlightSwift' in project 'HighlightSwift'
+    Target 'HighlightSwift_HighlightSwift' in project 'HighlightSwift' (no dependencies)
+    Target 'Markdown-product' in project 'swift-markdown'
+        ➜ Explicit dependency on target 'Markdown' in project 'swift-markdown'
+        ➜ Explicit dependency on target 'CAtomic' in project 'swift-markdown'
+        ➜ Explicit dependency on target 'cmark-gfm-product' in project 'cmark-gfm'
+        ➜ Explicit dependency on target 'cmark-gfm-extensions-product' in project 'cmark-gfm'
+    Target 'Markdown' in project 'swift-markdown'
+        ➜ Explicit dependency on target 'CAtomic' in project 'swift-markdown'
+        ➜ Explicit dependency on target 'cmark-gfm-product' in project 'cmark-gfm'
+        ➜ Explicit dependency on target 'cmark-gfm-extensions-product' in project 'cmark-gfm'
+    Target 'cmark-gfm-extensions-product' in project 'cmark-gfm'
+        ➜ Explicit dependency on target 'cmark-gfm-extensions' in project 'cmark-gfm'
+        ➜ Explicit dependency on target 'cmark-gfm' in project 'cmark-gfm'
+    Target 'cmark-gfm-extensions' in project 'cmark-gfm'
+        ➜ Explicit dependency on target 'cmark-gfm' in project 'cmark-gfm'
+    Target 'cmark-gfm-product' in project 'cmark-gfm'
+        ➜ Explicit dependency on target 'cmark-gfm' in project 'cmark-gfm'
+    Target 'cmark-gfm' in project 'cmark-gfm' (no dependencies)
+    Target 'CAtomic' in project 'swift-markdown' (no dependencies)
+    Target 'Equatable-product' in project 'Equatable'
+        ➜ Explicit dependency on target 'Equatable' in project 'Equatable'
+        ➜ Explicit dependency on target 'EquatableMacros' in project 'Equatable'
+    Target 'Equatable' in project 'Equatable'
+        ➜ Explicit dependency on target 'EquatableMacros' in project 'Equatable'
+    Target 'EquatableMacros' in project 'Equatable' (no dependencies)
+    Target 'SwiftStreamingMarkdown_SwiftStreamingMarkdown' in project 'SwiftStreamingMarkdown' (no dependencies)
+    Target 'HanlinSDK_HanlinChatUI' in project 'HanlinSDK' (no dependencies)
+    Target 'HanlinRichUI-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinRichUI' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinSDK_HanlinRichUI' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPresentationKit' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinLocalization' in project 'HanlinSDK'
+    Target 'HanlinRichUI' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinSDK_HanlinRichUI' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPresentationKit' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinLocalization' in project 'HanlinSDK'
+    Target 'HanlinLocalization' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinSDK_HanlinLocalization' in project 'HanlinSDK'
+    Target 'HanlinSDK_HanlinLocalization' in project 'HanlinSDK' (no dependencies)
+    Target 'HanlinSDK_HanlinRichUI' in project 'HanlinSDK' (no dependencies)
+    Target 'HanlinPresentationKit-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPresentationKit' in project 'HanlinSDK'
+    Target 'HanlinPresentationKit' in project 'HanlinSDK' (no dependencies)
+    Target 'HanlinHostContracts-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinHostContracts' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPlatformContracts' in project 'HanlinSDK'
+    Target 'HanlinAgentCore-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinAgentCore' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPlatformContracts' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinHostContracts' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinChatCore' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'JSON' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'JSONRegexRuntime' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinExactJSONSchema' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'OpenTelemetryApi-product' in project 'opentelemetry-swift-core'
+        ➜ Explicit dependency on target 'OpenTelemetrySdk-product' in project 'opentelemetry-swift-core'
+        ➜ Explicit dependency on target 'SwiftAISDK-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProviderUtils-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'OpenAIProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AnthropicProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'GoogleProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'OpenAICompatibleProvider-product' in project 'SwiftAISDK'
+    Target 'HanlinAgentCore' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPlatformContracts' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinHostContracts' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinChatCore' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'JSON' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'JSONRegexRuntime' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinExactJSONSchema' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'OpenTelemetryApi-product' in project 'opentelemetry-swift-core'
+        ➜ Explicit dependency on target 'OpenTelemetrySdk-product' in project 'opentelemetry-swift-core'
+        ➜ Explicit dependency on target 'SwiftAISDK-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProviderUtils-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'OpenAIProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AnthropicProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'GoogleProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'OpenAICompatibleProvider-product' in project 'SwiftAISDK'
+    Target 'HanlinExactJSONSchema' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinSDK_HanlinExactJSONSchema' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'JSON' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'JSONRegexRuntime' in project 'HanlinSDK'
+    Target 'HanlinSDK_HanlinExactJSONSchema' in project 'HanlinSDK' (no dependencies)
+    Target 'JSONRegexRuntime' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'JSON' in project 'HanlinSDK'
+    Target 'JSON' in project 'HanlinSDK' (no dependencies)
+    Target 'HanlinHostContracts' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPlatformContracts' in project 'HanlinSDK'
+    Target 'HanlinChatCore-product' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinChatCore' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPlatformContracts' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'OpenTelemetryApi-product' in project 'opentelemetry-swift-core'
+        ➜ Explicit dependency on target 'OpenTelemetrySdk-product' in project 'opentelemetry-swift-core'
+        ➜ Explicit dependency on target 'SwiftAISDK-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProviderUtils-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'OpenAIProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AnthropicProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'GoogleProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'OpenAICompatibleProvider-product' in project 'SwiftAISDK'
+    Target 'HanlinChatCore' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinPlatformContracts' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'OpenTelemetryApi-product' in project 'opentelemetry-swift-core'
+        ➜ Explicit dependency on target 'OpenTelemetrySdk-product' in project 'opentelemetry-swift-core'
+        ➜ Explicit dependency on target 'SwiftAISDK-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProviderUtils-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'OpenAIProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AnthropicProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'GoogleProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'OpenAICompatibleProvider-product' in project 'SwiftAISDK'
+    Target 'OpenAICompatibleProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'OpenAICompatibleProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKZodAdapter' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'EventSourceParser' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProviderUtils' in project 'SwiftAISDK'
+    Target 'OpenAICompatibleProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKZodAdapter' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'EventSourceParser' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProviderUtils' in project 'SwiftAISDK'
+    Target 'GoogleProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'GoogleProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKZodAdapter' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'EventSourceParser' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProviderUtils' in project 'SwiftAISDK'
+    Target 'GoogleProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKZodAdapter' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'EventSourceParser' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProviderUtils' in project 'SwiftAISDK'
+    Target 'AnthropicProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AnthropicProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKZodAdapter' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'EventSourceParser' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProviderUtils' in project 'SwiftAISDK'
+    Target 'AnthropicProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKZodAdapter' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'EventSourceParser' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProviderUtils' in project 'SwiftAISDK'
+    Target 'OpenAIProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'OpenAIProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKZodAdapter' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'EventSourceParser' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProviderUtils' in project 'SwiftAISDK'
+    Target 'OpenAIProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKZodAdapter' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'EventSourceParser' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProviderUtils' in project 'SwiftAISDK'
+    Target 'AISDKProviderUtils-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProviderUtils' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKZodAdapter' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'EventSourceParser' in project 'SwiftAISDK'
+    Target 'AISDKProvider-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider' in project 'SwiftAISDK'
+    Target 'SwiftAISDK-product' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'SwiftAISDK' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKZodAdapter' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'EventSourceParser' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProviderUtils' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKJSONSchema' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'GatewayProvider' in project 'SwiftAISDK'
+    Target 'SwiftAISDK' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKZodAdapter' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'EventSourceParser' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProviderUtils' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKJSONSchema' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'GatewayProvider' in project 'SwiftAISDK'
+    Target 'GatewayProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKZodAdapter' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'EventSourceParser' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProviderUtils' in project 'SwiftAISDK'
+    Target 'AISDKJSONSchema' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKZodAdapter' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'EventSourceParser' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProviderUtils' in project 'SwiftAISDK'
+    Target 'AISDKProviderUtils' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKZodAdapter' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'EventSourceParser' in project 'SwiftAISDK'
+    Target 'EventSourceParser' in project 'SwiftAISDK' (no dependencies)
+    Target 'AISDKZodAdapter' in project 'SwiftAISDK'
+        ➜ Explicit dependency on target 'AISDKProvider' in project 'SwiftAISDK'
+    Target 'AISDKProvider' in project 'SwiftAISDK' (no dependencies)
+    Target 'OpenTelemetrySdk-product' in project 'opentelemetry-swift-core'
+        ➜ Explicit dependency on target 'OpenTelemetrySdk' in project 'opentelemetry-swift-core'
+        ➜ Explicit dependency on target 'OpenTelemetryApi' in project 'opentelemetry-swift-core'
+    Target 'OpenTelemetrySdk' in project 'opentelemetry-swift-core'
+        ➜ Explicit dependency on target 'OpenTelemetryApi' in project 'opentelemetry-swift-core'
+    Target 'OpenTelemetryApi-product' in project 'opentelemetry-swift-core'
+        ➜ Explicit dependency on target 'OpenTelemetryApi' in project 'opentelemetry-swift-core'
+    Target 'OpenTelemetryApi' in project 'opentelemetry-swift-core' (no dependencies)
+    Target 'HanlinPlatformContracts' in project 'HanlinSDK'
+        ➜ Explicit dependency on target 'HanlinSDK_HanlinPlatformContracts' in project 'HanlinSDK'
+    Target 'HanlinSDK_HanlinPlatformContracts' in project 'HanlinSDK' (no dependencies)
+    Target 'TaskVisualizationKit-product' in project 'TaskVisualizationKit'
+        ➜ Explicit dependency on target 'TaskVisualizationKit' in project 'TaskVisualizationKit'
+        ➜ Explicit dependency on target 'TaskVisualizationKit_TaskVisualizationKit' in project 'TaskVisualizationKit'
+        ➜ Explicit dependency on target 'SwiftFlow-product' in project 'SwiftFlow'
+        ➜ Explicit dependency on target 'AdvancedKanban-product' in project 'AdvancedKanban'
+        ➜ Explicit dependency on target 'ForceGraph-product' in project 'ForceGraph'
+    Target 'TaskVisualizationKit' in project 'TaskVisualizationKit'
+        ➜ Explicit dependency on target 'TaskVisualizationKit_TaskVisualizationKit' in project 'TaskVisualizationKit'
+        ➜ Explicit dependency on target 'SwiftFlow-product' in project 'SwiftFlow'
+        ➜ Explicit dependency on target 'AdvancedKanban-product' in project 'AdvancedKanban'
+        ➜ Explicit dependency on target 'ForceGraph-product' in project 'ForceGraph'
+    Target 'ForceGraph-product' in project 'ForceGraph'
+        ➜ Explicit dependency on target 'ForceGraph' in project 'ForceGraph'
+    Target 'ForceGraph' in project 'ForceGraph' (no dependencies)
+    Target 'AdvancedKanban-product' in project 'AdvancedKanban'
+        ➜ Explicit dependency on target 'AdvancedKanban' in project 'AdvancedKanban'
+    Target 'AdvancedKanban' in project 'AdvancedKanban' (no dependencies)
+    Target 'SwiftFlow-product' in project 'SwiftFlow'
+        ➜ Explicit dependency on target 'SwiftFlow' in project 'SwiftFlow'
+        ➜ Explicit dependency on target 'SwiftFlow_SwiftFlow' in project 'SwiftFlow'
+    Target 'SwiftFlow' in project 'SwiftFlow'
+        ➜ Explicit dependency on target 'SwiftFlow_SwiftFlow' in project 'SwiftFlow'
+    Target 'SwiftFlow_SwiftFlow' in project 'SwiftFlow' (no dependencies)
+    Target 'TaskVisualizationKit_TaskVisualizationKit' in project 'TaskVisualizationKit' (no dependencies)
+    Target 'GSDShareExtension' in project 'GSD'
+        ➜ Explicit dependency on target 'GSDModel-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDSnapshot-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDWire-product' in project 'GSDKit'
+    Target 'GSDWire-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDWire' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDModel' in project 'GSDKit'
+    Target 'GSDWire' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDModel' in project 'GSDKit'
+    Target 'GSDWatch' in project 'GSD'
+        ➜ Explicit dependency on target 'GSDWatchWidgets' in project 'GSD'
+        ➜ Explicit dependency on target 'GSDModel-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDSnapshot-product' in project 'GSDKit'
+    Target 'GSDWatchWidgets' in project 'GSD'
+        ➜ Explicit dependency on target 'GSDModel-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDSnapshot-product' in project 'GSDKit'
+    Target 'GSDSnapshot-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDSnapshot' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDModel' in project 'GSDKit'
+    Target 'GSDSnapshot' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDModel' in project 'GSDKit'
+    Target 'GSDModel-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDModel' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDKit_GSDModel' in project 'GSDKit'
+    Target 'GSDModel' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDKit_GSDModel' in project 'GSDKit'
+    Target 'GSDKit_GSDModel' in project 'GSDKit' (no dependencies)
+    Target 'GSDWidgets' in project 'GSD'
+        ➜ Explicit dependency on target 'GSDModel-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDSnapshot-product' in project 'GSDKit'
+    Target 'GSDSnapshot-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDSnapshot' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDModel' in project 'GSDKit'
+    Target 'GSDSnapshot' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDModel' in project 'GSDKit'
+    Target 'GSDModel-product' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDModel' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDKit_GSDModel' in project 'GSDKit'
+    Target 'GSDModel' in project 'GSDKit'
+        ➜ Explicit dependency on target 'GSDKit_GSDModel' in project 'GSDKit'
+    Target 'GSDKit_GSDModel' in project 'GSDKit' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKStatCaches.noindex/iphonesimulator27.0-24A430-e829b21a6f8c9b70876ba0858053c0448dc58220667be655e1bcc261a7455254.sdkstatcache
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/GSD.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -o /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKStatCaches.noindex/iphonesimulator27.0-24A430-e829b21a6f8c9b70876ba0858053c0448dc58220667be655e1bcc261a7455254.sdkstatcache
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKStatCaches.noindex/macosx27.0-26A425-e829b21a6f8c9b70876ba0858053c0447231f6df4def33e022ae2eb8f782df1a.sdkstatcache
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/GSD.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -o /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKStatCaches.noindex/macosx27.0-26A425-e829b21a6f8c9b70876ba0858053c0447231f6df4def33e022ae2eb8f782df1a.sdkstatcache
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/SDKs/WatchSimulator27.0.sdk /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKStatCaches.noindex/watchsimulator27.0-24R360-e829b21a6f8c9b70876ba0858053c044c50668d93734557a32a78b937f5ceaf1.sdkstatcache
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/GSD.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/SDKs/WatchSimulator27.0.sdk -o /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKStatCaches.noindex/watchsimulator27.0-24R360-e829b21a6f8c9b70876ba0858053c044c50668d93734557a32a78b937f5ceaf1.sdkstatcache
+
+SwiftDriver GSD normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GSD -Onone @/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD.SwiftFileList -DDEBUG -DGSD_SDK_WITHOUT_VERTICAL_TOOLBARS -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/src/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/extensions/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/iosMath/iosMath/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/GRDB.swift/Sources/GRDBSQLite/module.modulemap -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -target x86_64-apple-ios27.0-simulator -g -module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -F /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -Xfrontend -load-plugin-executable -Xfrontend /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug/EquatableMacros\#EquatableMacros -emit-localized-strings -emit-localized-strings-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKStatCaches.noindex/iphonesimulator27.0-24A430-e829b21a6f8c9b70876ba0858053c0448dc58220667be655e1bcc261a7455254.sdkstatcache -output-file-map /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex -sdk-module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD_const_extract_protocols.json -Xcc -iquote -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-generated-files.hmap -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-own-target-headers.hmap -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD-84fd3c5e939517834562ba192231b354-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-project-headers.hmap -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/src/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/extensions/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-markdown/Sources/CAtomic/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/iosMath/iosMath -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources-normal/x86_64 -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources/x86_64 -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD-Swift.h -working-directory /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver GSD normal arm64 com.apple.xcode.tools.swift.compiler (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GSD -Onone @/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD.SwiftFileList -DDEBUG -DGSD_SDK_WITHOUT_VERTICAL_TOOLBARS -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/src/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/extensions/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/iosMath/iosMath/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/GRDB.swift/Sources/GRDBSQLite/module.modulemap -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -target arm64-apple-ios27.0-simulator -g -module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -F /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -Xfrontend -load-plugin-executable -Xfrontend /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug/EquatableMacros\#EquatableMacros -emit-localized-strings -emit-localized-strings-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKStatCaches.noindex/iphonesimulator27.0-24A430-e829b21a6f8c9b70876ba0858053c0448dc58220667be655e1bcc261a7455254.sdkstatcache -output-file-map /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex -sdk-module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD_const_extract_protocols.json -Xcc -iquote -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-generated-files.hmap -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-own-target-headers.hmap -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD-84fd3c5e939517834562ba192231b354-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-project-headers.hmap -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/src/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/extensions/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-markdown/Sources/CAtomic/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/iosMath/iosMath -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources/arm64 -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD-Swift.h -working-directory /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ GSD (in target 'GSD' from project 'GSD')
+
+SwiftCompile normal x86_64 (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    
+
+/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/App/GSDHanlinRootHost.swift:173:49: warning: Storing a closure in '@Entry var gsdHanlinBottomControlsReporter' may invalidate dependents on every update because closures may not be comparable. (from macro 'Entry ')
+171 |     // Passed to original canvas controls; never reserves space in the canvas.
+172 |     @Entry var gsdHanlinBottomOverlayExclusionFrame: CGRect? = nil
+173 |     @Entry var gsdHanlinBottomControlsReporter: (@MainActor (UUID, CGRect?) -> Void)? = nil
+    |                                                 `- warning: Storing a closure in '@Entry var gsdHanlinBottomControlsReporter' may invalidate dependents on every update because closures may not be comparable. (from macro 'Entry ')
+174 | }
+175 | 
+SwiftCompile normal arm64 Compiling\ GSDTaskWorkspaceView.swift /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/App/Workspace/GSDTaskWorkspaceView.swift (in target 'GSD' from project 'GSD')
+
+SwiftCompile normal arm64 /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/App/Workspace/GSDTaskWorkspaceView.swift (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-SwiftPerFileCompile GSDTaskWorkspaceView.swift
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ GSD (in target 'GSD' from project 'GSD')
+/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/App/GSDHanlinRootHost.swift:173:49: warning: Storing a closure in '@Entry var gsdHanlinBottomControlsReporter' may invalidate dependents on every update because closures may not be comparable. (from macro 'Entry ')
+171 |     // Passed to original canvas controls; never reserves space in the canvas.
+172 |     @Entry var gsdHanlinBottomOverlayExclusionFrame: CGRect? = nil
+173 |     @Entry var gsdHanlinBottomControlsReporter: (@MainActor (UUID, CGRect?) -> Void)? = nil
+    |                                                 `- warning: Storing a closure in '@Entry var gsdHanlinBottomControlsReporter' may invalidate dependents on every update because closures may not be comparable. (from macro 'Entry ')
+174 | }
+175 | 
+
+SwiftCompile normal arm64 (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    
+
+SwiftCompile normal x86_64 Compiling\ GSDTaskWorkspaceView.swift /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/App/Workspace/GSDTaskWorkspaceView.swift (in target 'GSD' from project 'GSD')
+
+SwiftCompile normal x86_64 /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/App/Workspace/GSDTaskWorkspaceView.swift (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-SwiftPerFileCompile GSDTaskWorkspaceView.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling GSDTaskWorkspaceView.swift (in target 'GSD' from project 'GSD')
+
+SwiftCompile normal arm64 Compiling\ GSDHanlinAssistantView.swift /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/App/GSDHanlinAssistantView.swift (in target 'GSD' from project 'GSD')
+
+SwiftCompile normal arm64 /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/App/GSDHanlinAssistantView.swift (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-SwiftPerFileCompile GSDHanlinAssistantView.swift
+
+SwiftDriverJobDiscovery normal x86_64 Compiling GSDTaskWorkspaceView.swift (in target 'GSD' from project 'GSD')
+
+SwiftCompile normal x86_64 Compiling\ GSDHanlinAssistantView.swift /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/App/GSDHanlinAssistantView.swift (in target 'GSD' from project 'GSD')
+
+SwiftCompile normal x86_64 /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/App/GSDHanlinAssistantView.swift (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-SwiftPerFileCompile GSDHanlinAssistantView.swift
+
+SwiftCompile normal x86_64 Compiling\ ContentView.swift /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/App/ContentView.swift (in target 'GSD' from project 'GSD')
+
+SwiftCompile normal x86_64 /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/App/ContentView.swift (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-SwiftPerFileCompile ContentView.swift
+
+SwiftCompile normal arm64 Compiling\ ContentView.swift /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/App/ContentView.swift (in target 'GSD' from project 'GSD')
+
+SwiftCompile normal arm64 /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/App/ContentView.swift (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-SwiftPerFileCompile ContentView.swift
+
+SwiftDriverJobDiscovery normal arm64 Compiling GSDHanlinAssistantView.swift (in target 'GSD' from project 'GSD')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling GSDHanlinAssistantView.swift (in target 'GSD' from project 'GSD')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling ContentView.swift (in target 'GSD' from project 'GSD')
+
+SwiftDriver\ Compilation GSD normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GSD -Onone @/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD.SwiftFileList -DDEBUG -DGSD_SDK_WITHOUT_VERTICAL_TOOLBARS -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/src/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/extensions/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/iosMath/iosMath/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/GRDB.swift/Sources/GRDBSQLite/module.modulemap -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -target x86_64-apple-ios27.0-simulator -g -module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -F /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -Xfrontend -load-plugin-executable -Xfrontend /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug/EquatableMacros\#EquatableMacros -emit-localized-strings -emit-localized-strings-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKStatCaches.noindex/iphonesimulator27.0-24A430-e829b21a6f8c9b70876ba0858053c0448dc58220667be655e1bcc261a7455254.sdkstatcache -output-file-map /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex -sdk-module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD_const_extract_protocols.json -Xcc -iquote -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-generated-files.hmap -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-own-target-headers.hmap -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD-84fd3c5e939517834562ba192231b354-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-project-headers.hmap -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/src/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/extensions/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-markdown/Sources/CAtomic/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/iosMath/iosMath -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources-normal/x86_64 -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources/x86_64 -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD-Swift.h -working-directory /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for GSD (in target 'GSD' from project 'GSD')
+
+SwiftDriver\ Compilation\ Requirements GSD normal arm64 com.apple.xcode.tools.swift.compiler (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GSD -Onone @/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD.SwiftFileList -DDEBUG -DGSD_SDK_WITHOUT_VERTICAL_TOOLBARS -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/src/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/extensions/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/iosMath/iosMath/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/GRDB.swift/Sources/GRDBSQLite/module.modulemap -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -target arm64-apple-ios27.0-simulator -g -module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -F /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -Xfrontend -load-plugin-executable -Xfrontend /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug/EquatableMacros\#EquatableMacros -emit-localized-strings -emit-localized-strings-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKStatCaches.noindex/iphonesimulator27.0-24A430-e829b21a6f8c9b70876ba0858053c0448dc58220667be655e1bcc261a7455254.sdkstatcache -output-file-map /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex -sdk-module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD_const_extract_protocols.json -Xcc -iquote -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-generated-files.hmap -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-own-target-headers.hmap -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD-84fd3c5e939517834562ba192231b354-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-project-headers.hmap -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/src/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/extensions/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-markdown/Sources/CAtomic/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/iosMath/iosMath -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources/arm64 -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD-Swift.h -working-directory /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for GSD (in target 'GSD' from project 'GSD')
+
+SwiftDriver\ Compilation\ Requirements GSD normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GSD -Onone @/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD.SwiftFileList -DDEBUG -DGSD_SDK_WITHOUT_VERTICAL_TOOLBARS -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/src/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/extensions/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/iosMath/iosMath/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/GRDB.swift/Sources/GRDBSQLite/module.modulemap -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -target x86_64-apple-ios27.0-simulator -g -module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -F /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -Xfrontend -load-plugin-executable -Xfrontend /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug/EquatableMacros\#EquatableMacros -emit-localized-strings -emit-localized-strings-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKStatCaches.noindex/iphonesimulator27.0-24A430-e829b21a6f8c9b70876ba0858053c0448dc58220667be655e1bcc261a7455254.sdkstatcache -output-file-map /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex -sdk-module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD_const_extract_protocols.json -Xcc -iquote -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-generated-files.hmap -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-own-target-headers.hmap -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD-84fd3c5e939517834562ba192231b354-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-project-headers.hmap -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/src/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/extensions/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-markdown/Sources/CAtomic/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/iosMath/iosMath -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources-normal/x86_64 -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources/x86_64 -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD-Swift.h -working-directory /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/Binary/GSD.debug.dylib normal x86_64 (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios27.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -F/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -filelist /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD.LinkFileList -install_name @rpath/GSD.debug.dylib -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD.swiftmodule -Xlinker -application_extension -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/Binary/GSD.debug.dylib
+
+SwiftDriverJobDiscovery normal arm64 Compiling ContentView.swift (in target 'GSD' from project 'GSD')
+
+SwiftDriver\ Compilation GSD normal arm64 com.apple.xcode.tools.swift.compiler (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GSD -Onone @/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD.SwiftFileList -DDEBUG -DGSD_SDK_WITHOUT_VERTICAL_TOOLBARS -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/src/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/extensions/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/iosMath/iosMath/module.modulemap -Xcc -fmodule-map-file\=/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/GRDB.swift/Sources/GRDBSQLite/module.modulemap -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -target arm64-apple-ios27.0-simulator -g -module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -F /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -Xfrontend -load-plugin-executable -Xfrontend /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug/EquatableMacros\#EquatableMacros -emit-localized-strings -emit-localized-strings-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKStatCaches.noindex/iphonesimulator27.0-24A430-e829b21a6f8c9b70876ba0858053c0448dc58220667be655e1bcc261a7455254.sdkstatcache -output-file-map /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex -sdk-module-cache-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD_const_extract_protocols.json -Xcc -iquote -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-generated-files.hmap -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-own-target-headers.hmap -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD-84fd3c5e939517834562ba192231b354-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-project-headers.hmap -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/src/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-cmark/extensions/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/swift-markdown/Sources/CAtomic/include -Xcc -I/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72/checkouts/iosMath/iosMath -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources-normal/arm64 -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources/arm64 -Xcc -I/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD-Swift.h -working-directory /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source -experimental-emit-module-separately -disable-cmo
+
+ConstructStubExecutorLinkFileList /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-ExecutorLinkFileList-normal-x86_64.txt (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    construct-stub-executor-link-file-list /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/Binary/GSD.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-ExecutorLinkFileList-normal-x86_64.txt
+note: Using stub executor library with Swift entry point. (in target 'GSD' from project 'GSD')
+
+Ld /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/Binary/GSD.debug.dylib normal arm64 (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios27.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -F/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -filelist /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD.LinkFileList -install_name @rpath/GSD.debug.dylib -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD.swiftmodule -Xlinker -application_extension -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/Binary/GSD.debug.dylib
+
+Copy /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD.swiftmodule (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD.swiftmodule /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD.abi.json (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD.abi.json /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD.swiftmodule (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD.swiftmodule /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD.abi.json (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD.abi.json /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD.swiftsourceinfo (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD.swiftsourceinfo /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+Copy /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD.swiftsourceinfo (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD.swiftsourceinfo /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+CreateUniversalBinary /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app/GSD.debug.dylib normal arm64\ x86_64 (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/Binary/GSD.debug.dylib /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/Binary/GSD.debug.dylib -output /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app/GSD.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-ExecutorLinkFileList-normal-arm64.txt (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    construct-stub-executor-link-file-list /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/Binary/GSD.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'GSD' from project 'GSD')
+
+Ld /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/Binary/GSD normal x86_64 (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios27.0-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -F/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-ExecutorLinkFileList-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD.app-Simulated.xcent.der /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/Binary/GSD.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/Binary/GSD
+
+Ld /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/Binary/GSD normal arm64 (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios27.0-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -F/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD-ExecutorLinkFileList-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD.app-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD.app-Simulated.xcent.der /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/Binary/GSD.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/Binary/GSD
+
+CreateUniversalBinary /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app/GSD normal arm64\ x86_64 (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/Binary/GSD /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/Binary/GSD -output /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app/GSD
+
+ExtractAppIntentsMetadata (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.FOqoM0/Metal.xctoolchain --module-name GSD --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk --xcode-version 27A266a --platform-family iOS --deployment-target 27.0 --bundle-identifier com.itorah.gsd --output /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app --target-triple arm64-apple-ios27.0-simulator --target-triple x86_64-apple-ios27.0-simulator --binary-file /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app/GSD --dependency-file /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD_dependency_info.dat --dependency-file /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD_dependency_info.dat --stringsdata-file /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD.SwiftFileList --source-file-list /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD.SwiftFileList --metadata-file-list /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD.DependencyMetadataFileList --static-metadata-file-list /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD.DependencyStaticMetadataFileList --swift-const-vals-list /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/arm64/GSD.SwiftConstValuesFileList --swift-const-vals-list /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/Objects-normal/x86_64/GSD.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing
+2026-12-14 22:20:35.741 appintentsmetadataprocessor[41960:1061859] Starting appintentsmetadataprocessor export
+2026-12-14 22:20:35.845 appintentsmetadataprocessor[41960:1061859] Writing Metadata.appintents
+2026-12-14 22:20:35.845 appintentsmetadataprocessor[41960:1061859] Metadata root: /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app/Metadata.appintents
+
+CopySwiftLibs /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app/GSD.debug.dylib --scan-folder /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app/Frameworks --scan-folder /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app/PlugIns --scan-folder /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app/SystemExtensions --scan-folder /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v27.1.266.1.FOqoM0/Metal.xctoolchain --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+CodeSign /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app/GSD.debug.dylib (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app/GSD.debug.dylib
+
+CodeSign /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app/__preview.dylib (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app/__preview.dylib
+/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app/__preview.dylib: replacing existing signature
+
+CodeSign /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/GSD.build/Debug-iphonesimulator/GSD.build/GSD.app.xcent --timestamp\=none --generate-entitlement-der /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app
+
+Validate /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app (in target 'GSD' from project 'GSD')
+    cd /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source
+    builtin-validationUtility /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products/Debug-iphonesimulator/GSD.app -shallow-bundle -infoplist-subpath Info.plist
+
+PruneExplicitPrecompiledModules /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/SDKExplicitPrecompiledModules
+
+** TEST BUILD SUCCEEDED **
+

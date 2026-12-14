@@ -1,0 +1,16 @@
+{
+  "atUTC": "2026-12-14T21:58:21.718103+00:00",
+  "sourceSHA": "8edfce7db09d80a73ea3abb6b04d2ba71b3eae2c",
+  "sourceHost": "host_ad3ff7114858ff16",
+  "sourcePath": "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/calendar-identity-diagnostic-20261214.tar.gz",
+  "archivePath": "/mnt/development/projects/gsd-lorvex-v5-c82b4f9b/naama-evidence/workspace-routing/calendar-identity-diagnostic-20261214.tar.gz",
+  "bytes": 26783149,
+  "sha256": "dca4e95592a9b289a60560dacfa2a9d0a46f65ee77c4cd6bde487009f5f6b31f",
+  "manifestEntries": 110,
+  "verifiedEntries": 110,
+  "missing": [],
+  "changed": [],
+  "extra": [],
+  "smallRawPath": "/mnt/development/projects/gsd-lorvex-v5-c82b4f9b/naama-evidence/workspace-routing/calendar-identity-proof",
+  "encryptedArchiveClaim": false
+}

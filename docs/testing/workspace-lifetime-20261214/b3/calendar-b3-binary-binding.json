@@ -1,0 +1,76 @@
+{
+  "adapterSHA256": "dbdf561791d9cb42d24519d4943465adb451458907c50a5e09395f4ef8215fa3",
+  "buildReceiptSHA256": "dfaff57dbc494d141fd08447afbc261daf99f163fdad352a69733af2061e37e3",
+  "controllerSHA256": "44c07611c50b8d3d5c12d3dc30a7b34d545986430cce32cd217a78cdf4559571",
+  "diagnostic": true,
+  "elapsedSeconds": 1.6362972089991672,
+  "finishedUTC": "2026-12-14T20:27:32.176036+00:00",
+  "frozenProductsPath": "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/Products-b3",
+  "passed": true,
+  "physicalBuildClosure": {
+    "atUTC": "2026-12-14T20:27:30.551383+00:00",
+    "knownPids": [
+      28419,
+      28420,
+      28422
+    ],
+    "lease": {
+      "after_bytes": 753740414976,
+      "before_bytes": 754074689536,
+      "child_pid": 28422,
+      "derived": "/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72",
+      "ephemeral": false,
+      "estimate_incremental_bytes": 6442450944,
+      "exit_code": 0,
+      "finished": "2026-12-14T20:25:20.950483+00:00",
+      "job_key": "07cd6aabd8d020e6d88fcc72",
+      "package_key": "bc74da4c6c3c07362a3f80ae",
+      "packages": "/Users/m1/caches/managed/packages/bc74da4c6c3c07362a3f80ae",
+      "pid": 28420,
+      "profile": "root-editor-ios-simulator",
+      "project": "gsd-iosapp",
+      "sources": "/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72",
+      "started": "2026-12-14T20:25:06.129452+00:00",
+      "state": "finished",
+      "workspace": "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b",
+      "workspace_lock_key": "e13e6c903abe47a1a29aafe6.workspace.lock"
+    },
+    "leaseSHA256": "32157a7e788c075dd382e9cb540c5df5e7963642b109cbb1975c0d2b570fa00f",
+    "readback": ""
+  },
+  "productEntries": 932,
+  "productSourcePath": "/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products",
+  "productsCopiedExactly": true,
+  "productsManifestSHA256": "68a14d1d5881c032d4cb75b45a7707dc81497efc3602567b5bc3d3dbf7119076",
+  "productsUnchangedAfterBinding": true,
+  "signatures": {
+    "GSD.app": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "GSDScreenshotTests-Runner.app": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  },
+  "sourceAfter": {
+    "commit": "b3c25c953f7e6b657bd458195fbf801f13ad82db",
+    "drift": [],
+    "extraSourceInputs": [],
+    "testSHA256": "19769cc7f487f994832749d8d6e58b7fa2f479f0192fb34b7091689971e32c2f",
+    "tree": "9d5151f57f08b0a9d3c45bda04a5c9a45305720e",
+    "verifiedFiles": 1837
+  },
+  "sourceBefore": {
+    "commit": "b3c25c953f7e6b657bd458195fbf801f13ad82db",
+    "drift": [],
+    "extraSourceInputs": [],
+    "testSHA256": "19769cc7f487f994832749d8d6e58b7fa2f479f0192fb34b7091689971e32c2f",
+    "tree": "9d5151f57f08b0a9d3c45bda04a5c9a45305720e",
+    "verifiedFiles": 1837
+  },
+  "sourceSHA": "b3c25c953f7e6b657bd458195fbf801f13ad82db",
+  "startedUTC": "2026-12-14T20:27:30.539752+00:00"
+}

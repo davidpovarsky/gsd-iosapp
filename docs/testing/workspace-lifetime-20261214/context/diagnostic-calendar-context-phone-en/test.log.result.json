@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "xcodebuild",
+    "test-without-building",
+    "-xctestrun",
+    "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/diagnostic-calendar-context-phone-en/focused.xctestrun",
+    "-destination",
+    "platform=iOS Simulator,id=71BD70FB-765E-4395-BC55-0ADC89BA7A85",
+    "-destination-timeout",
+    "90",
+    "-parallel-testing-enabled",
+    "NO",
+    "-collect-test-diagnostics",
+    "never",
+    "-resultBundlePath",
+    "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/diagnostic-calendar-context-phone-en/Calendar.xcresult",
+    "-testLanguage",
+    "en",
+    "-testRegion",
+    "US",
+    "-only-testing:GSDScreenshotTests/GSDCalendarPersistenceUITests/testCalendarLiveTaskActionsAndPreferencesSurviveColdRelaunch"
+  ],
+  "startedUTC": "2026-12-14T21:04:45.742959+00:00",
+  "nativeStarted": true,
+  "pid": 37008,
+  "returncode": 65,
+  "finishedUTC": "2026-12-14T21:05:43.320635+00:00",
+  "seconds": 57.57767049999893,
+  "log": "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/diagnostic-calendar-context-phone-en/test.log",
+  "logSHA256": "25f0ad17cd1b3bf5e772e16d413f78cab48b72b0ad82df5527fabb3d33c332c7",
+  "logBytes": 18270
+}

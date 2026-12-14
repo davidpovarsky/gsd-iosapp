@@ -1,0 +1,445 @@
+{
+  "files": {
+    "bft-identity-launch.json": {
+      "bytes": 418,
+      "sha256": "5ed21ec5dadc666851b50d938bbf58cf8198d7227841d2468688aa3900de6cfc"
+    },
+    "bft-identity-result.json": {
+      "bytes": 966,
+      "sha256": "6d3f7bf00320d42c5c5252482c1c08ddc01e8053cca704fea6c2139496603f11"
+    },
+    "bft-identity.log": {
+      "bytes": 109971,
+      "sha256": "5aa1d26a9b2040ed5fcd8571aea44be202c404eb259aa0fa490cf7f40dd85d9e"
+    },
+    "calendar-identity-binary-binding.json": {
+      "bytes": 2879,
+      "sha256": "25acea18cc76753dde17687af6325ea66f426f916d4616617693d285bd840080"
+    },
+    "calendar-identity-cofit-observation.json": {
+      "bytes": 2462,
+      "sha256": "877585ecf1f5aacc7cbe53850e6f424f1b1c34321e6117225a61f49b3361d3f3"
+    },
+    "calendar-identity-native-fresh-fit-01.json": {
+      "bytes": 2569,
+      "sha256": "c6ba122e49186e8962ca41ccaf1335e54bc85e220ed5bc87fa8c556bd007d4bc"
+    },
+    "calendar-identity-native-launch.json": {
+      "bytes": 525,
+      "sha256": "223c89b3f9b183ad181c62339f84c2f55124b3d0faa127989fb91289c29a14e0"
+    },
+    "calendar-identity-physical-closure.json": {
+      "bytes": 1958,
+      "sha256": "85941c9ca997b414129fe4460ac051ba2576db0bebdafaf20c303e17e657bfab"
+    },
+    "controller/calendar_identity_adapter.py": {
+      "bytes": 7261,
+      "sha256": "b2027bb1ae258b93f7caef3e087c8dcf74e20acd813237811f42d353ae87a06d"
+    },
+    "controller/calendar_identity_full_native.py": {
+      "bytes": 9335,
+      "sha256": "e30aa3300340e09368339a0529413c1cb904da4353b7a58864745cb2fce6cb51"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~05BVDADkBiFofO613Ms7MwHNBMoULLs0g13jxbtq-ZA00HzJDyXfKgbG-SyA4ankY1VNixDlVxIJ7VMkdklT4w==": {
+      "bytes": 13889,
+      "sha256": "328afdb62839507424af95e1437325115b94107e7d790621ba9878711221d116"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~17xgQwYSZKgW-6IkTyJNmNNwS-NOyY3Rte4xbSIpp1eNFheW1qE12GtD4bbBQi3ySXveU9b4q62TeBiGt1hARw==": {
+      "bytes": 1427,
+      "sha256": "92bd1122dc3e1c5e5b1147a64370df27113c18529eb8efd7c7f1f1669e750e02"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~2EWKv02PACath5jlHLoZ4YkMDXjPjw6S2SZiTkopC_0aidGYIL76r4XVcms_I_avZQtI62zyXnIhtJhcR8BZ1Q==": {
+      "bytes": 208633,
+      "sha256": "d3012620c0ecac0c20cdddb0060e7577f360df1ccde721694b953fea762ead68"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~2yfH0YKjSffWZRrmxEn3vfbTx2v_M_QwERZ2SwanmyCrV8LV6PTr7OnNfUtbeMAa9nD0ew48XH6Kz9yfrzGKHg==": {
+      "bytes": 870,
+      "sha256": "e5929fbce81aae7647c69ab6e22ce87c1e9f1376b69d31224c0c0ad013bde31f"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==": {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~5WCgeWrZne77TvdhjglD7_KK7C2wIN7Jhafq_c9aNSc1gTVm3nI3Nuaj_z7qZxVYVrL9b7GW-_N1g10v-5XcPA==": {
+      "bytes": 979,
+      "sha256": "e5bc20d5061799120424e045a6b096fe6076ec43e10bb2e0fc9b57fd798dfbb1"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~6pE2Qwyw7AoXLdrbc074JzAqRmxz4tHrWymJQxPMp9dxxhhfZ-Fgsb5jyIIkI-GHQHpNRG2zq882A-gQXN8-hg==": {
+      "bytes": 2163,
+      "sha256": "c5c42c87cbfe239f5397e37487ed1555e690c7a521dbbabd9334b86e046c7525"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~9G7y5ftSQBhF87dAUK7aUCD8xfzKSVw5HFb6FkJddXhhg8SU9WKHzAk7f9R4pwMmqDosDRYfEzmLFpB8WD0mjg==": {
+      "bytes": 575368,
+      "sha256": "ce4a5ecc3418ca6370ddbe463d1824b5e45aa16a2adc74536ee4cab5dffb6304"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~9I5R4NgmG2MR7WaMXJ-LDziBW1WqDbPmLAhl8KoYj4HADGoqvrXfPoswdqrDon-UkGVNIqWlyHiKdS-pSCTYLg==": {
+      "bytes": 38,
+      "sha256": "c6734c8f2e683db7e43e46b1d0c7df5b7da705bb15c83ff1b119482849034e55"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~9cwL9bbMh1n_8eSpeWswRhLQD-tnkh0z7g8__EvB9X0FIt4FxZMCJWhhRzsLoKdbg5kvF1MUj_C_IWpBYBP5Zg==": {
+      "bytes": 3002,
+      "sha256": "85ca3e4a56fdd89d629063fa816fc390b2d829ab3394db0639e324bf9a797bac"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~CW3mnpQ_Mk6ncJ-3sWsa7W9bLouQRQHUBXwcfu8PBL5svOnPM7GHn4DiwuBTMbEBmvqSoV-b6GG3M1H9VHgT6Q==": {
+      "bytes": 246,
+      "sha256": "6c688dbffb212aefa29debe892a8fa73411172c33047306a9674d0b148103d53"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~DTaW7YIDLcJ9S01raOEVCaxx6VR5uXDM5VwNA0rP6UO8sFDAB7__bJyCHf1JlOU_L4RsXrLO3H33WQ1a6H0grQ==": {
+      "bytes": 132,
+      "sha256": "c6deef09f05c0bf7cca8cc38f096627cea16f89cf4a8e4afd966b2822e259241"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~DtaRTK7ZM4c55PwHHg3cIsUymvz5_tayLw-Y8-GW1xKK4CAMtobFjYrpR9cm5R0Z3ilMmul3VwQyIDeWFFbVCw==": {
+      "bytes": 329123,
+      "sha256": "f454b85604b6afced34553346223b8f421be204e21d5c5d658366e09df9e3b55"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~DyqYkxnXqzsZZHaShhvuaESiWS2BcxDS0-ffO6uq3faUfpRMTLPVxY0TblSLYiIaK-C2KaZSxz-3MzEeQScozA==": {
+      "bytes": 1407,
+      "sha256": "be98fd159c391eb538e206a2699e9afeb36dc657adeb8e168b20ce1c4ab29ad6"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~H5_bFx4dvq8P_FgQqJNzblcl9R5Tvlz3MahxQRKeiHEoiVg2I3ykSjt_ZA3QKlFTEDgcoD9uqJcACpWG3j1UbQ==": {
+      "bytes": 1369,
+      "sha256": "87bb7c6aa76ac9f5dbce97e22580fbd498fea64f57145b3afb73ddc4ab88c35f"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~Jc94qLpTEcLJ1e85rPPCNSUqBNbpy9ZI6hcxsYSSZ_JKuqNywSSWTgH4-LB_zm1bBWdH929yVQM9gYl8WEj2Bw==": {
+      "bytes": 1428,
+      "sha256": "8845500ef0d53761550514dee0d9e9d97a0921a8f2984a8768d5d7aaab57add8"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~Prh8V5KTkwU_0O_LuYgxPYQmtGSIdUdonMZn1HpE7yJY1z0haQgcJJJPpyVAbE6v9bCbwO31K8n0ipHpDv-6pg==": {
+      "bytes": 1437,
+      "sha256": "653ff4ad91697be690151dd074f0a6235b400ecc77854171e9af023df475913d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~Td_4Fral4MLSLoOfVQ6KLhqbyAzaw3LgFQjf8kUjUbX5RBYqjMBW2IWMImQqPEcd9PMWfraQJi4PBALXgPU5XQ==": {
+      "bytes": 1429,
+      "sha256": "dc2c15356f54346dc53be1f5b8c353cf4f228ba6b4b74c99ec2b0107c3c1e1fe"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~VadJMfJWQeTVEyzL7uiH2ydveBgZxMXEerSDfodCeBmJHjoTHHju-q5UijbFaZwuF4zX6gyl_JJLmkGOO0mSZA==": {
+      "bytes": 327736,
+      "sha256": "762028c8fc627106fc06d52edc034adf431f75dece7af18fb5b83092841b7d43"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~WBbyX8wPIKWWkDwxA70Jm_T7ARw1wSfMHyy5E30A37WpBdHTPwuv3txwD-Rg4CK531PIofLAUyGIHFS3_9ztgA==": {
+      "bytes": 23703537,
+      "sha256": "4bef8376fa54173787a8d50f04358e0293601f26a1e0610d281f10492af0c696"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~XBwll2RA--d3IZePhbfwxKzLKxgLtjk70IfqEMY07gdc2dlmCQ0Vi8vOgS1ITshZ9LiLsqwXkoVMYvEI7VJiBQ==": {
+      "bytes": 995,
+      "sha256": "8514e7cf3e85fc75fac821a409ddf9eb78f54d88b5cc5b065342de5aebec0af3"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~Y0UNOct2gPXnF_tIlK3tlMlwxVwYMVRmTDQ9F8ZmlUbztqZG45PRN93nK_IpztNkqGCHvfX_8cPHVuoGICW-Mg==": {
+      "bytes": 1437,
+      "sha256": "b76e2620651b2f03908d68b1ecf14d7780e16b8160dc1d6aeb456f81e978cc3d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~a-HfWZgl2lspgU-pvQx1dOCjim9t4xUgQz3fbB2tGrrBRlWPVrt_yjlFN_ekfodx9u5tBsLEFq8-t4aWT2j4zQ==": {
+      "bytes": 1369,
+      "sha256": "20d63febac795a3d58a35ee2646b057721701d81204230697689d72945d45437"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~aNROWOTYwvzG8_DheSwhUuE-W9ZttNqo6N-W_BbMfIKjRfG8KrsHVmjOYuUysVZHYnbu7RcHQKNRYbpJG7eN6w==": {
+      "bytes": 1433,
+      "sha256": "78a61dffcf693c185daededade83b5f848ea8277c5c44816eb67a30259a2b7cf"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~aktYeyslrPNXK5QINHxr4ohDk0fobrhCmV6yTQOCxhMZMpG_QsQx8NgUUt4rHDY1nKvAAx-iKTz6Xbu2GbdrSA==": {
+      "bytes": 6364,
+      "sha256": "8055adde0513486078592df6deefe56e4d3aa24a2bd1d40fe1cd53b7182a1227"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~c8n18gk9OAIJDBMmrXII6-4gD1D7v7P4H2QHRLsjtyiinxL_8-KG06oWUT7_T-Bx33aoBx-VWTgvFQ0bvqHmhQ==": {
+      "bytes": 342293,
+      "sha256": "b7f5b96ec27b7c0817d985935b7d6ad8cd24c40df63b67e178319e6f52bad3f5"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~kSgq7PiOQxRcbwkdS9PwGueAnV5zjiM5Xt85r9uqbxTmK1bfnhzu5GTbwp0v0uIBtlI5GB8bLGDm29GnK-ZM_A==": {
+      "bytes": 1523,
+      "sha256": "9f65e6d853dd91908290240d86e5f6e8f2f003994a06ad0904c3a9da73ee75b9"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~kkDOGGbIHdWwUFs-5p1Hmd4XApiIDsjwZAe7K1EhjHYKiv7KcUGXSCGhRwddPuvNcmWcrJnP1uhSTCkehLesjQ==": {
+      "bytes": 326,
+      "sha256": "cacd4253775c34749a5f1e55f0f0281d5584de42696eb392ed0ee0d7d39911cb"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~lffFgbfzYPwgLcyc29tZUWaJrdFpYZJXnjSR7A6jFvXoZndS_4V-xT1fxOf3wiKClIGRyKSbQ1OenMTRxwyCxQ==": {
+      "bytes": 342,
+      "sha256": "5a8a722dd1dbc20bb70293b52ae7d8cb643c2ac6e8e94326726c2b1db97a878a"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~oHtWIDH-p7a1zgd4pXtKxTcUtokjkWadHolSAMP_It1M2EbknB9BzNbKQkvjz2_84TALxBBWzbNfl0AA0_J-gQ==": {
+      "bytes": 74387,
+      "sha256": "2ca0fd1b03c7c7add79955d3de67f41aad5819e6d5e30250af0a23eaf47ec912"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~pZTbQBJQFf6yJ-ZgGBz9xYY3FZgzzcpc7azTZu17tqh-vWWASDo5VPsMfEZ-Wc5CO8jnKlnLWFShBAY41B3h-g==": {
+      "bytes": 72775,
+      "sha256": "aa193a317ba455754d76ca3478576c18dbf70d4f0aa3f79ae2e458c739c339ce"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~vUASefepeqBU0y_rbk1mvHJtX4pgF7HX_TN50t0lXjS80UmxOidnQMaD4vn3wxEB-fCYiOq4P9QHtBkksPFzjA==": {
+      "bytes": 1408,
+      "sha256": "5b4b17af107c126b3462250bef2e1002694f95ecf05d809e945b8dd8c132a1f1"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~yE7Z7S8Yb8MhzQgQUtnpR4VFC2qd2aTDZvE8mv1ghmu04izRtZgbkceZW--7V8kG8GdjHnyL6IDpD8Ub1d07Lg==": {
+      "bytes": 112,
+      "sha256": "3c296492ca9129cce1751c9d32a889bc0a1a6632dead6bd24300b57993651b44"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/data.0~yo_AnjIUX4YG86WBo3YVcInd82SMirRwg18Nndyd0GKxXxfyZifrYzr-BHB2U8p7XI2DDwQq7qNfqmClMhhZvQ==": {
+      "bytes": 1437,
+      "sha256": "0bad1f79a13835d52aab46b75d76983a01e48b7e6e427ec64dcdb16e4dd7ae5a"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~05BVDADkBiFofO613Ms7MwHNBMoULLs0g13jxbtq-ZA00HzJDyXfKgbG-SyA4ankY1VNixDlVxIJ7VMkdklT4w==": {
+      "bytes": 1255,
+      "sha256": "a361f5dd9e2214170d1ebd4076cb4c7bc95259b6850f51f774c218aff6f548a4"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~17xgQwYSZKgW-6IkTyJNmNNwS-NOyY3Rte4xbSIpp1eNFheW1qE12GtD4bbBQi3ySXveU9b4q62TeBiGt1hARw==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~2EWKv02PACath5jlHLoZ4YkMDXjPjw6S2SZiTkopC_0aidGYIL76r4XVcms_I_avZQtI62zyXnIhtJhcR8BZ1Q==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~2yfH0YKjSffWZRrmxEn3vfbTx2v_M_QwERZ2SwanmyCrV8LV6PTr7OnNfUtbeMAa9nD0ew48XH6Kz9yfrzGKHg==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~4VqMqsI5lOfxRppnud6-VDWcNsU8J7VgFCJfW2dXPwOcAkvU-I8Um5yp9n0Zv6nr3VmcxYggaVMDFfR0U_vjKw==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~5WCgeWrZne77TvdhjglD7_KK7C2wIN7Jhafq_c9aNSc1gTVm3nI3Nuaj_z7qZxVYVrL9b7GW-_N1g10v-5XcPA==": {
+      "bytes": 67,
+      "sha256": "5d053ef076639700d3e6c1c89243eab258d93bde57f515893c70461e6f76194c"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~6pE2Qwyw7AoXLdrbc074JzAqRmxz4tHrWymJQxPMp9dxxhhfZ-Fgsb5jyIIkI-GHQHpNRG2zq882A-gQXN8-hg==": {
+      "bytes": 265,
+      "sha256": "9f81cd1ebc251e3b0985838c87e9a5e21bc7f9937799dfd89c7c49e13b849fda"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~9G7y5ftSQBhF87dAUK7aUCD8xfzKSVw5HFb6FkJddXhhg8SU9WKHzAk7f9R4pwMmqDosDRYfEzmLFpB8WD0mjg==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~9I5R4NgmG2MR7WaMXJ-LDziBW1WqDbPmLAhl8KoYj4HADGoqvrXfPoswdqrDon-UkGVNIqWlyHiKdS-pSCTYLg==": {
+      "bytes": 67,
+      "sha256": "53e8b80875bad6f65bbf3eb39b7199c23ce970cc895c2e908b7ce22fbe1df380"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~9cwL9bbMh1n_8eSpeWswRhLQD-tnkh0z7g8__EvB9X0FIt4FxZMCJWhhRzsLoKdbg5kvF1MUj_C_IWpBYBP5Zg==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~CW3mnpQ_Mk6ncJ-3sWsa7W9bLouQRQHUBXwcfu8PBL5svOnPM7GHn4DiwuBTMbEBmvqSoV-b6GG3M1H9VHgT6Q==": {
+      "bytes": 199,
+      "sha256": "c1027bfc6c92f2eb6e042a9f07e77e552c2b3d4ac37ece5aab681db8db0bfc30"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~DTaW7YIDLcJ9S01raOEVCaxx6VR5uXDM5VwNA0rP6UO8sFDAB7__bJyCHf1JlOU_L4RsXrLO3H33WQ1a6H0grQ==": {
+      "bytes": 199,
+      "sha256": "f1a9cac0291815dcac9a9941a5386b11c7be19ea5a1a5874097ae776a2fe1e2d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~DtaRTK7ZM4c55PwHHg3cIsUymvz5_tayLw-Y8-GW1xKK4CAMtobFjYrpR9cm5R0Z3ilMmul3VwQyIDeWFFbVCw==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~DyqYkxnXqzsZZHaShhvuaESiWS2BcxDS0-ffO6uq3faUfpRMTLPVxY0TblSLYiIaK-C2KaZSxz-3MzEeQScozA==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~H5_bFx4dvq8P_FgQqJNzblcl9R5Tvlz3MahxQRKeiHEoiVg2I3ykSjt_ZA3QKlFTEDgcoD9uqJcACpWG3j1UbQ==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~Jc94qLpTEcLJ1e85rPPCNSUqBNbpy9ZI6hcxsYSSZ_JKuqNywSSWTgH4-LB_zm1bBWdH929yVQM9gYl8WEj2Bw==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~Prh8V5KTkwU_0O_LuYgxPYQmtGSIdUdonMZn1HpE7yJY1z0haQgcJJJPpyVAbE6v9bCbwO31K8n0ipHpDv-6pg==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~Td_4Fral4MLSLoOfVQ6KLhqbyAzaw3LgFQjf8kUjUbX5RBYqjMBW2IWMImQqPEcd9PMWfraQJi4PBALXgPU5XQ==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~VadJMfJWQeTVEyzL7uiH2ydveBgZxMXEerSDfodCeBmJHjoTHHju-q5UijbFaZwuF4zX6gyl_JJLmkGOO0mSZA==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~WBbyX8wPIKWWkDwxA70Jm_T7ARw1wSfMHyy5E30A37WpBdHTPwuv3txwD-Rg4CK531PIofLAUyGIHFS3_9ztgA==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~XBwll2RA--d3IZePhbfwxKzLKxgLtjk70IfqEMY07gdc2dlmCQ0Vi8vOgS1ITshZ9LiLsqwXkoVMYvEI7VJiBQ==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~Y0UNOct2gPXnF_tIlK3tlMlwxVwYMVRmTDQ9F8ZmlUbztqZG45PRN93nK_IpztNkqGCHvfX_8cPHVuoGICW-Mg==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~a-HfWZgl2lspgU-pvQx1dOCjim9t4xUgQz3fbB2tGrrBRlWPVrt_yjlFN_ekfodx9u5tBsLEFq8-t4aWT2j4zQ==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~aNROWOTYwvzG8_DheSwhUuE-W9ZttNqo6N-W_BbMfIKjRfG8KrsHVmjOYuUysVZHYnbu7RcHQKNRYbpJG7eN6w==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~aktYeyslrPNXK5QINHxr4ohDk0fobrhCmV6yTQOCxhMZMpG_QsQx8NgUUt4rHDY1nKvAAx-iKTz6Xbu2GbdrSA==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~c8n18gk9OAIJDBMmrXII6-4gD1D7v7P4H2QHRLsjtyiinxL_8-KG06oWUT7_T-Bx33aoBx-VWTgvFQ0bvqHmhQ==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~kSgq7PiOQxRcbwkdS9PwGueAnV5zjiM5Xt85r9uqbxTmK1bfnhzu5GTbwp0v0uIBtlI5GB8bLGDm29GnK-ZM_A==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~kkDOGGbIHdWwUFs-5p1Hmd4XApiIDsjwZAe7K1EhjHYKiv7KcUGXSCGhRwddPuvNcmWcrJnP1uhSTCkehLesjQ==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~lffFgbfzYPwgLcyc29tZUWaJrdFpYZJXnjSR7A6jFvXoZndS_4V-xT1fxOf3wiKClIGRyKSbQ1OenMTRxwyCxQ==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~oHtWIDH-p7a1zgd4pXtKxTcUtokjkWadHolSAMP_It1M2EbknB9BzNbKQkvjz2_84TALxBBWzbNfl0AA0_J-gQ==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~pZTbQBJQFf6yJ-ZgGBz9xYY3FZgzzcpc7azTZu17tqh-vWWASDo5VPsMfEZ-Wc5CO8jnKlnLWFShBAY41B3h-g==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~vUASefepeqBU0y_rbk1mvHJtX4pgF7HX_TN50t0lXjS80UmxOidnQMaD4vn3wxEB-fCYiOq4P9QHtBkksPFzjA==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~yE7Z7S8Yb8MhzQgQUtnpR4VFC2qd2aTDZvE8mv1ghmu04izRtZgbkceZW--7V8kG8GdjHnyL6IDpD8Ub1d07Lg==": {
+      "bytes": 133,
+      "sha256": "eda252bbca3c50e6e4016fc3549889ad0865b62f61c4c1fcf6aa86808626dca6"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Data/refs.0~yo_AnjIUX4YG86WBo3YVcInd82SMirRwg18Nndyd0GKxXxfyZifrYzr-BHB2U8p7XI2DDwQq7qNfqmClMhhZvQ==": {
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    "diagnostic-calendar-identity-phone-en/Calendar.xcresult/Info.plist": {
+      "bytes": 776,
+      "sha256": "6fed5884528338d16174b3de33f6a4f4c96226a0fe7b33c6e16af2409dcc7e95"
+    },
+    "diagnostic-calendar-identity-phone-en/focused.xctestrun": {
+      "bytes": 7808,
+      "sha256": "0f41b5dfb64796072716e077a4cbb65313541285b05929f36feed97933d4bfcc"
+    },
+    "diagnostic-calendar-identity-phone-en/native-artifacts/calendar-phone-en/calendar-persistence.json": {
+      "bytes": 1283,
+      "sha256": "33d585151c074022a112879cad7189b9e00b2e9ed1b066a2d647a939f82d4c35"
+    },
+    "diagnostic-calendar-identity-phone-en/native-artifacts/calendar-phone-en/date-1-after-toggle.accessibility.txt": {
+      "bytes": 20685,
+      "sha256": "2cd4c742852e71be82277067c60f972b4d83c7e9adbcf4b2e9af61fad58889b5"
+    },
+    "diagnostic-calendar-identity-phone-en/native-artifacts/calendar-phone-en/date-1-after-toggle.png": {
+      "bytes": 342293,
+      "sha256": "b7f5b96ec27b7c0817d985935b7d6ad8cd24c40df63b67e178319e6f52bad3f5"
+    },
+    "diagnostic-calendar-identity-phone-en/native-artifacts/calendar-phone-en/date-1-before-toggle.accessibility.txt": {
+      "bytes": 20091,
+      "sha256": "4011179dcfc4396c0cbc0433addd58f6bfa9ea34909f916316a3fc83c3b52243"
+    },
+    "diagnostic-calendar-identity-phone-en/native-artifacts/calendar-phone-en/date-1-before-toggle.png": {
+      "bytes": 329123,
+      "sha256": "f454b85604b6afced34553346223b8f421be204e21d5c5d658366e09df9e3b55"
+    },
+    "diagnostic-calendar-identity-phone-en/native-artifacts/calendar-phone-en/failure-calendar-native-state.accessibility.txt": {
+      "bytes": 23503,
+      "sha256": "173ebf0199a0c37a47d2d00e19a1932c030f38d9e705eae56d583e55af533748"
+    },
+    "diagnostic-calendar-identity-phone-en/native-artifacts/calendar-phone-en/failure-calendar-native-state.png": {
+      "bytes": 327736,
+      "sha256": "762028c8fc627106fc06d52edc034adf431f75dece7af18fb5b83092841b7d43"
+    },
+    "diagnostic-calendar-identity-phone-en/owned-device/command-1.log": {
+      "bytes": 151224,
+      "sha256": "75805fdfbefc0dd8c4be4380f78e8bde5dfc297ff688e5a6c077d4efe7a47c79"
+    },
+    "diagnostic-calendar-identity-phone-en/owned-device/command-10.log": {
+      "bytes": 151892,
+      "sha256": "9cea9c9a52e66ebac27b9e1b371720c797cff6471f18ec0c3882c7b0e911d811"
+    },
+    "diagnostic-calendar-identity-phone-en/owned-device/command-11.log": {
+      "bytes": 151894,
+      "sha256": "f2580fdee02be7a9c258b9655ce89c4a278c86737c8f29fae478642e5e373fb8"
+    },
+    "diagnostic-calendar-identity-phone-en/owned-device/command-2.log": {
+      "bytes": 37,
+      "sha256": "8ef2556e67cd488290945bffaea21879ecc08454280e11ac085321740f42b2e9"
+    },
+    "diagnostic-calendar-identity-phone-en/owned-device/command-3.log": {
+      "bytes": 151813,
+      "sha256": "d4e0a1d4f6ce3818d9463469ec8603d25299465ed61f7618837efd011a9c84d0"
+    },
+    "diagnostic-calendar-identity-phone-en/owned-device/command-4.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "diagnostic-calendar-identity-phone-en/owned-device/command-5.log": {
+      "bytes": 3082,
+      "sha256": "8cb54301d380adfebc9aa56f158c31d8183404a4bfa5d25ec0a41d172a08fc51"
+    },
+    "diagnostic-calendar-identity-phone-en/owned-device/command-6.log": {
+      "bytes": 6,
+      "sha256": "59cdeb5db6f08ba2c25ad4fb7232a92af5c6d58215047c4479af2fb3ac467a81"
+    },
+    "diagnostic-calendar-identity-phone-en/owned-device/command-7.log": {
+      "bytes": 11,
+      "sha256": "ed071078a07d81161df3872208e4427f977154eb41ff210979a8fc4912034eb0"
+    },
+    "diagnostic-calendar-identity-phone-en/owned-device/command-8.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "diagnostic-calendar-identity-phone-en/owned-device/command-9.log": {
+      "bytes": 167,
+      "sha256": "9310426a87d5274c9c53ca7a9e7d9c8c081f4e4849e3cd9a6cea44e73688e02a"
+    },
+    "diagnostic-calendar-identity-phone-en/owned-device/owned-devices.json": {
+      "bytes": 2824,
+      "sha256": "82637a7f7e2b886899316d6554b1814f27c7888d9b7e500dcd5ef3740f5b6a5f"
+    },
+    "diagnostic-calendar-identity-phone-en/result.json": {
+      "bytes": 27611,
+      "sha256": "46ea32e5eb22df519dae98bc1a3b8befa7c141f5b0853da719783c8e63861bec"
+    },
+    "diagnostic-calendar-identity-phone-en/routing-trace/trace-43625.jsonl": {
+      "bytes": 7468,
+      "sha256": "657679b96ecc0ae6b5b1fbf38e25d1ee45a08ae0bd609e0aa4e6361bcfbbdf91"
+    },
+    "diagnostic-calendar-identity-phone-en/source-manifest.json": {
+      "bytes": 372996,
+      "sha256": "0ebc28cbd2659b8f064f5f66b9deda5e0c2eebeff4275d45edaad98282541fc5"
+    },
+    "diagnostic-calendar-identity-phone-en/start.json": {
+      "bytes": 21829,
+      "sha256": "6a49012dfb7a07b973ed4a0a7a29c2cdbb119d9fdfb034d99b31de8561af9cb4"
+    },
+    "diagnostic-calendar-identity-phone-en/test.log": {
+      "bytes": 18274,
+      "sha256": "e9c8223c00965b659ae60a437f2525be36633f725f0f671eed3cd007b2074b00"
+    },
+    "diagnostic-calendar-identity-phone-en/test.log.result.json": {
+      "bytes": 1175,
+      "sha256": "988c556d9421f762b380c691259bef5dc4081adda08bdd473e912b334c59bcd7"
+    },
+    "diagnostic-calendar-identity-phone-en/test.log.start.json": {
+      "bytes": 850,
+      "sha256": "0a7dc412337d37e868e91b0e1942b956b2b5b5c50a9e1e41ad861322383c0fca"
+    },
+    "identity-preparation-result.json": {
+      "bytes": 1427,
+      "sha256": "5b05068ff979542986c39b503a96b42b54fd28f5b43fe9095ec45462f9102102"
+    },
+    "products-manifest-identity.json": {
+      "bytes": 203119,
+      "sha256": "db73f6ebefb18f24a78a82cdb6e0249d843c3fac4700ac8903f44828aec3748e"
+    },
+    "source-manifest-identity.json": {
+      "bytes": 372996,
+      "sha256": "0ebc28cbd2659b8f064f5f66b9deda5e0c2eebeff4275d45edaad98282541fc5"
+    },
+    "source-sha.txt": {
+      "bytes": 41,
+      "sha256": "81f704796ceff0e6a7536550e8cd87bbc4c794cd7c05e79bdbdef846134209e6"
+    }
+  },
+  "sourceSHA": "8edfce7db09d80a73ea3abb6b04d2ba71b3eae2c"
+}

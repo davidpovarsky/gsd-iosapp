@@ -1,0 +1,229 @@
+Attributes: Application, 0x10a903ac0, pid: 37074, label: 'GSD'
+Element subtree:
+ →Application, 0x10a903ac0, pid: 37074, label: 'GSD'
+    Window (Main), 0x10a901680, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10a9017c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10a900c80, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10a901e00, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10a900f00, {{-402.0, -874.0}, {1206.0, 2622.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+          Other, 0x10a901040, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10a901180, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10a902800, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'gsd.scene.935CE955-3CFB-48E8-9428-E6718BB760E9'
+                Other, 0x10a902bc0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10a902d00, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10a902e40, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10a902f80, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10a9030c0, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10a903200, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x10a903340, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10a903480, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10a9035c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10a9008c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x10a902940, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10a900780, {{0.0, 0.0}, {402.0, 874.0}}
+                                        NavigationBar, 0x10a901540, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Task workspace'
+                                          StaticText, 0x10a901400, {{135.3, 73.7}, {131.3, 20.7}}, label: 'Task workspace'
+                                        Other, 0x10a9012c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x10a903980, {{0.0, 0.0}, {402.0, 874.0}}
+                                            Other, 0x10a900640, {{0.0, 0.0}, {402.0, 874.0}}
+                                              Other, 0x10a900000, {{0.0, 0.0}, {402.0, 874.0}}
+                                                Other, 0x10a900140, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'task-workspace'
+                                                  StaticText, 0x10a900280, {{16.0, 130.8}, {151.0, 24.0}}, label: 'Task workspace'
+                                                  Button, 0x10a903d40, {{282.0, 129.0}, {36.0, 44.0}}, identifier: 'task-workspace.options', label: 'Workspace options'
+                                                    Button, 0x10a900dc0, {{282.0, 129.0}, {36.0, 44.0}}
+                                                      Image, 0x10a901cc0, {{290.0, 141.0}, {20.0, 20.0}}, identifier: 'ellipsis.circle', label: 'More'
+                                                  Button, 0x10a903840, {{330.0, 128.0}, {56.0, 46.0}}, identifier: 'task-workspace.create', label: 'New task'
+                                                  StaticText, 0x10a901900, {{17.0, 157.9}, {58.0, 13.3}}, label: '1 ready'
+                                                  Image, 0x10a900500, {{17.0, 158.7}, {11.0, 11.0}}, identifier: 'play.circle', label: 'Play'
+                                                  StaticText, 0x10a903c00, {{88.7, 157.9}, {68.7, 13.3}}, label: '0 blocked'
+                                                  Image, 0x10a903700, {{88.7, 158.7}, {7.3, 10.7}}, identifier: 'lock', label: 'Lock'
+                                                  StaticText, 0x10a9003c0, {{170.3, 157.9}, {56.7, 13.3}}, label: '0 done'
+                                                  Image, 0x10a901a40, {{170.3, 158.7}, {11.0, 11.0}}, identifier: 'checkmark.circle', label: 'Selected', Selected
+                                                  ScrollView, 0x10a901b80, {{0.0, 182.0}, {402.0, 36.0}}
+                                                    Other, 0x10a900a00, {{-168.7, 182.0}, {570.7, 36.0}}
+                                                      Button, 0x10a900b40, {{-138.7, 191.0}, {57.3, 18.0}}, identifier: 'task-workspace.tab.graph', label: 'Flow'
+                                                        StaticText, 0x10a903e80, {{-138.7, 191.0}, {57.3, 18.0}}, label: 'Flow'
+                                                        Image, 0x10a901f40, {{-138.7, 193.3}, {15.7, 13.0}}, identifier: 'point.3.connected.trianglepath.dotted', label: 'Three Connected Points With A Dotted Triangular Path'
+                                                      Button, 0x10a902080, {{-49.3, 191.0}, {68.0, 18.0}}, identifier: 'task-workspace.tab.board', label: 'Board'
+                                                        Image, 0x10a9021c0, {{-49.3, 193.0}, {17.3, 13.7}}, identifier: 'rectangle.split.3x1', label: 'Column View'
+                                                        StaticText, 0x10a902300, {{-49.3, 191.0}, {68.0, 18.0}}, label: 'Board'
+                                                      Button, 0x10a902440, {{50.7, 191.0}, {82.3, 18.0}}, identifier: 'task-workspace.tab.timeline', label: 'Timeline'
+                                                        Image, 0x10a902580, {{50.7, 193.0}, {14.7, 13.7}}, identifier: 'calendar', label: 'Calendar'
+                                                        StaticText, 0x10a9026c0, {{50.7, 191.0}, {82.3, 18.0}}, label: 'Timeline'
+                                                      Button, 0x113a24500, {{164.3, 191.0}, {111.3, 18.0}}, identifier: 'task-workspace.tab.network', label: 'Connections'
+                                                        StaticText, 0x113a24000, {{164.3, 191.0}, {111.3, 18.0}}, label: 'Connections'
+                                                        Image, 0x113a24140, {{164.3, 192.7}, {15.7, 14.7}}, identifier: 'circle.hexagongrid', label: 'Circle With Circles In A Hexagonal Grid'
+                                                      Button, 0x113a24280, {{293.7, 182.0}, {92.3, 36.0}}, identifier: 'task-workspace.tab.table', label: 'Table', Selected
+                                                        StaticText, 0x113a243c0, {{307.7, 191.0}, {66.3, 18.0}}, label: 'Table'
+                                                        Image, 0x113a25a40, {{307.7, 193.0}, {17.7, 14.0}}, identifier: 'tablecells', label: 'Table'
+                                                  Button, 0x113a25b80, {{350.0, 226.0}, {36.0, 44.0}}, label: 'Filter tasks'
+                                                    Button, 0x113a25cc0, {{350.0, 226.0}, {36.0, 44.0}}
+                                                      Image, 0x113a25e00, {{358.0, 238.0}, {20.0, 20.0}}, identifier: 'line.3.horizontal.decrease.circle', label: 'Filter'
+                                                  Image, 0x113a25f40, {{27.0, 239.7}, {16.3, 16.7}}, identifier: 'magnifyingglass', label: 'Search'
+                                                  TextField, 0x113a26080, {{51.3, 237.0}, {281.7, 22.0}}, identifier: 'task-workspace.search', placeholderValue: 'Find a task'
+                                                  ScrollView, 0x113a261c0, {{0.0, 278.3}, {402.0, 595.7}}, identifier: 'task-workspace.table'
+                                                    Other, 0x113a26300, {{0.0, 278.3}, {402.0, 211.0}}
+                                                      Other, 0x113a26440, {{15.5, 293.8}, {371.0, 175.2}}
+                                                        Other, 0x113a26580, {{15.5, 293.8}, {371.0, 123.7}}, identifier: 'task-workspace.card.96wuDiaepVhXYayuf-o_N'
+                                                          Button, 0x113a266c0, {{28.0, 306.3}, {44.0, 44.0}}, identifier: 'task-workspace.complete.96wuDiaepVhXYayuf-o_N', label: 'Complete task'
+                                                          Button, 0x10a8f3340, {{82.0, 306.3}, {292.0, 44.0}}, identifier: 'task-workspace.open.96wuDiaepVhXYayuf-o_N', label: 'Calendar acceptance A 4F0AB7B0'
+                                                          StaticText, 0x10a8f3480, {{35.0, 364.3}, {50.0, 13.3}}, label: 'Schedule'
+                                                          Image, 0x10a8f35c0, {{29.3, 393.0}, {11.0, 10.0}}, identifier: 'calendar', label: 'Calendar'
+                                                          StaticText, 0x10a8f3700, {{29.3, 391.7}, {56.7, 13.3}}, label: 'Dec 14'
+                                                        Button, 0x10a8f1680, {{16.0, 425.0}, {52.7, 44.0}}, identifier: 'task-workspace.lane.96wuDiaepVhXYayuf-o_N', label: 'Schedule'
+                                                          Button, 0x10a8f3840, {{16.0, 425.0}, {52.7, 44.0}}
+                                                            StaticText, 0x10a8f3980, {{16.0, 425.0}, {52.7, 44.0}}, label: 'Schedule'
+                                                        Button, 0x10a8f3ac0, {{342.0, 425.0}, {44.0, 44.0}}, identifier: 'task-workspace.date.96wuDiaepVhXYayuf-o_N', label: 'Dec 14'
+                                                    Other, 0x10a8f3c00, {{0.0, 278.3}, {402.0, 595.7}}
+                                                      Other, 0x10a8f3d40, {{0.0, 741.0}, {402.0, 133.0}}
+                                                    Other, 0x10a8f3e80, {{0.0, 278.3}, {402.0, 595.7}}
+                                                    Other, 0x10a8f0000, {{369.0, 278.3}, {30.0, 512.7}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                      Other, 0x10a8f26c0, {{396.0, 583.0}, {3.0, 205.0}}
+                                                    Other, 0x10a8f2300, {{369.0, 278.3}, {30.0, 512.7}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                      Other, 0x10a8f2f80, {{396.0, 583.0}, {3.0, 205.0}}
+                                        Toolbar, 0x10a8f2bc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x10a8f2800, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x10a8f2a80, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10a8f2440, {{0.0, 791.0}, {402.0, 83.0}}
+                                Other, 0x10a8f2580, {{0.0, 0.0}, {402.0, 874.0}}
+                                  TabBar, 0x10a8f2080, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                                    Other, 0x10a8f21c0, {{21.0, 791.0}, {360.0, 62.0}}
+                                      Other, 0x10a8f3200, {{21.0, 791.0}, {95.2, 54.0}}
+                                      Other, 0x10a8f2d00, {{21.0, 791.0}, {360.0, 62.0}}
+                                        Button, 0x10a8f2e40, {{25.0, 795.0}, {80.9, 54.0}}, identifier: 'square.grid.2x2', label: 'Matrix'
+                                          Image, 0x10a8f30c0, {{52.0, 802.3}, {27.0, 25.0}}, identifier: 'square.grid.2x2.fill', label: 'grid 2x2'
+                                        Button, 0x10b269900, {{85.9, 795.0}, {80.9, 54.0}}, identifier: 'line.3.horizontal.decrease.circle', label: 'Browse'
+                                          Image, 0x10b26bc00, {{112.6, 801.3}, {27.3, 27.3}}, identifier: 'line.3.horizontal.decrease.circle.fill', label: 'filter'
+                                        Button, 0x10b26be80, {{146.8, 795.0}, {94.1, 54.0}}, identifier: 'chart.bar.xaxis', label: 'Dashboard'
+                                          Image, 0x10b26bd40, {{178.2, 802.3}, {31.7, 25.3}}, identifier: 'chart.bar.xaxis', label: 'Bar chart with an X axis'
+                                        Button, 0x10b26b840, {{220.9, 795.0}, {95.2, 54.0}}, identifier: 'point.3.connected.trianglepath.dotted', label: 'Workspace', Selected
+                                          Image, 0x10b26b980, {{253.2, 802.7}, {30.7, 24.3}}, identifier: 'point.3.filled.connected.trianglepath.dotted', label: 'Three filled connected points with a dotted triangular path'
+                                        Button, 0x10b26bac0, {{296.1, 795.0}, {80.9, 54.0}}, identifier: 'gearshape', label: 'Settings'
+                                          Image, 0x10b26b700, {{322.4, 801.0}, {28.0, 28.0}}, identifier: 'gearshape.fill', label: 'Gear shape, filled'
+                                      Other, 0x10b26b5c0, {{21.0, 791.0}, {360.0, 62.0}}
+                                      Other, 0x10aa5af80, {{220.9, 795.0}, {95.2, 54.0}}
+                                        Other, 0x10aa5b0c0, {{220.9, 795.0}, {95.0, 54.0}}
+                                          Other, 0x10aa5b200, {{220.9, 795.0}, {95.0, 54.0}}
+                                          Other, 0x10aa58a00, {{220.9, 795.0}, {95.0, 54.0}}
+                                            Other, 0x10aa58b40, {{220.9, 795.0}, {95.0, 54.0}}
+                                              Other, 0x10aa58500, {{220.9, 795.0}, {95.0, 54.0}}
+                                                Other, 0x10aa58640, {{220.9, 795.0}, {95.0, 54.0}}
+                                              Other, 0x10aa58780, {{220.9, 795.0}, {95.0, 54.0}}
+                                            Other, 0x10aa588c0, {{220.9, 795.0}, {95.0, 54.0}}
+                                Other, 0x10aa58c80, {{0.0, 791.0}, {402.0, 83.0}}
+                                  Other, 0x10aa59400, {{0.0, 791.0}, {402.0, 83.0}}
+                                    Other, 0x10aa59540, {{0.0, 791.0}, {402.0, 83.0}}
+                                      Other, 0x10aa583c0, {{0.0, 791.0}, {402.0, 83.0}}
+                                        Other, 0x10aa5a300, {{0.0, 791.0}, {402.0, 83.0}}
+                                          Other, 0x10aa5a440, {{0.0, 791.0}, {402.0, 83.0}}
+                          Button, 0x10aa59b80, {{239.3, 692.0}, {144.7, 48.0}}, identifier: 'hanlin-launcher-floating', label: 'Ask Hanlin'
+                            Image, 0x10aa59680, {{259.3, 704.7}, {18.7, 22.7}}, identifier: 'sparkles', label: 'Sparkle'
+                            StaticText, 0x10aa59900, {{290.0, 707.0}, {76.0, 18.0}}, label: 'Ask Hanlin'
+                    Toolbar, 0x10aa597c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                      Other, 0x10aa59cc0, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10aa59a40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10aa5a1c0, {{0.0, 0.0}, {402.0, 874.0}}
+              Button, 0x10aa59f40, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'gsd.scene.935CE955-3CFB-48E8-9428-E6718BB760E9'
+                StaticText, 0x10aa59e00, {{0.0, 0.0}, {0.0, 0.0}}
+              Button, 0x10aa59180, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'gsd.scene.935CE955-3CFB-48E8-9428-E6718BB760E9'
+                StaticText, 0x10aa5a080, {{0.0, 0.0}, {0.0, 0.0}}
+              Button, 0x10aa592c0, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'gsd.scene.935CE955-3CFB-48E8-9428-E6718BB760E9'
+                StaticText, 0x10aa58dc0, {{0.0, 0.0}, {0.0, 0.0}}
+              Button, 0x10aa59040, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'gsd.scene.935CE955-3CFB-48E8-9428-E6718BB760E9'
+                StaticText, 0x10aa58f00, {{0.0, 0.0}, {0.0, 0.0}}
+              Button, 0x10aa58280, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'gsd.scene.935CE955-3CFB-48E8-9428-E6718BB760E9'
+                StaticText, 0x10aa58140, {{0.0, 0.0}, {0.0, 0.0}}
+              Button, 0x10aa58000, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'gsd.scene.935CE955-3CFB-48E8-9428-E6718BB760E9'
+                StaticText, 0x10aa5abc0, {{0.0, 0.0}, {0.0, 0.0}}
+              Button, 0x10aa5aa80, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'gsd.scene.935CE955-3CFB-48E8-9428-E6718BB760E9'
+                StaticText, 0x10aa5a940, {{0.0, 0.0}, {0.0, 0.0}}
+              Button, 0x10aa5ae40, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'gsd.scene.935CE955-3CFB-48E8-9428-E6718BB760E9'
+                StaticText, 0x10aa5a6c0, {{0.0, 0.0}, {0.0, 0.0}}
+      Other, 0x10aa5a800, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10aa5ad00, {{-402.0, -874.0}, {1206.0, 2622.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+        Other, 0x10aa5a580, {{8.0, 415.0}, {386.0, 451.0}}
+          Button, 0x113a32080, {{153.0, 411.2}, {96.0, 23.0}}, label: 'Sheet Grabber', value: Half screen
+          Other, 0x113a321c0, {{8.0, 415.0}, {386.0, 451.0}}
+            Other, 0x113a32440, {{8.0, 415.0}, {386.0, 451.0}}
+              Other, 0x113a32580, {{8.0, 415.0}, {386.0, 451.0}}
+                Other, 0x113a32800, {{8.0, 415.0}, {386.0, 451.0}}
+                  NavigationBar, 0x113a32940, {{8.0, 430.4}, {386.0, 101.8}}, identifier: 'New Task'
+                    Other, 0x113a32a80, {{27.2, 434.2}, {73.6, 34.6}}
+                      Other, 0x113a32bc0, {{27.2, 434.2}, {73.6, 34.6}}
+                        Button, 0x113a32d00, {{27.2, 434.2}, {73.6, 34.6}}, identifier: 'editor-cancel', label: 'Cancel'
+                    Other, 0x113a32e40, {{314.9, 434.2}, {59.9, 34.6}}
+                      Other, 0x113a32f80, {{314.9, 434.2}, {59.9, 34.6}}
+                        Button, 0x113a330c0, {{314.9, 434.2}, {59.9, 34.6}}, identifier: 'editor-save', label: 'Save', Disabled
+                    StaticText, 0x113a33200, {{23.4, 485.8}, {146.6, 39.0}}, label: 'New Task'
+                  Other, 0x113a33340, {{8.0, 415.0}, {386.0, 451.0}}
+                    Other, 0x113a33480, {{8.0, 415.0}, {386.0, 451.0}}
+                      Other, 0x113a335c0, {{8.0, 415.0}, {386.0, 451.0}}
+                        Other, 0x113a33700, {{8.0, 415.0}, {386.0, 451.0}}
+                          CollectionView, 0x113a33840, {{8.0, 415.0}, {386.0, 370.3}}, identifier: 'task-editor'
+                            Other, 0x113a33980, {{-7.4, -208.5}, {416.7, 807.5}}
+                            Other, 0x113a33d40, {{8.0, 415.0}, {386.0, 370.3}}
+                              Other, 0x113a33e80, {{8.0, 415.0}, {386.0, 105.6}}
+                            Other, 0x113a33ac0, {{8.0, 415.0}, {386.0, 370.3}}
+                            Cell, 0x113a33c00, {{23.4, 532.2}, {355.3, 49.9}}
+                              Other, 0x113a326c0, {{23.4, 532.2}, {355.3, 49.9}}
+                                Other, 0x113a32300, {{23.4, 532.2}, {355.3, 49.9}}
+                                  Other, 0x10aa48000, {{23.4, 532.2}, {355.3, 49.9}}
+                              Other, 0x10aa48140, {{23.4, 532.2}, {355.3, 49.9}}
+                                Other, 0x10aa48280, {{23.4, 532.2}, {355.3, 49.9}}
+                                  Other, 0x10aa483c0, {{23.4, 532.2}, {355.3, 49.9}}
+                                    TextField, 0x10aa48500, {{38.7, 546.6}, {324.5, 21.1}}, identifier: 'editor-title', placeholderValue: 'Title'
+                            Other, 0x10aa48640, {{-7.4, 599.1}, {416.7, 253.5}}
+                            Cell, 0x10aa48780, {{23.4, 599.1}, {355.3, 38.7}}
+                              Other, 0x10aa488c0, {{23.4, 599.1}, {355.3, 38.7}}
+                              Other, 0x10aa48a00, {{23.4, 599.1}, {355.3, 38.7}}
+                                Other, 0x10aa48b40, {{23.4, 599.1}, {355.3, 38.7}}
+                                  Other, 0x10aa48c80, {{23.4, 599.1}, {355.3, 38.7}}
+                                    StaticText, 0x10aa48dc0, {{23.4, 599.1}, {355.3, 38.7}}, label: 'Quadrant'
+                            Cell, 0x10aa48f00, {{23.4, 637.8}, {355.3, 197.8}}
+                              Other, 0x10aa49040, {{23.4, 637.8}, {355.3, 197.8}}
+                                Other, 0x10aa49180, {{23.4, 637.8}, {355.3, 197.8}}
+                                  Other, 0x10aa492c0, {{23.4, 637.8}, {355.3, 197.8}}
+                                    Other, 0x10aa49400, {{23.4, 637.8}, {355.3, 197.8}}
+                              Other, 0x10aa49540, {{23.4, 637.8}, {355.3, 197.8}}
+                                Other, 0x10aa49680, {{23.4, 637.8}, {355.3, 197.8}}
+                                  Other, 0x10aa497c0, {{23.4, 637.8}, {355.3, 197.8}}
+                                    Other, 0x10aa49900, {{38.7, 652.2}, {324.5, 169.0}}
+                                      Button, 0x10aa49a40, {{38.7, 652.2}, {158.4, 79.4}}, label: 'Do First'
+                                        Image, 0x10aa49b80, {{110.1, 669.2}, {15.7, 20.5}}, identifier: 'flame.fill', label: 'Flame'
+                                        StaticText, 0x10aa49cc0, {{91.2, 698.9}, {53.5, 17.3}}, label: 'Do First'
+                                      Button, 0x10aa49e00, {{204.8, 653.8}, {158.4, 76.2}}, label: 'Schedule', Selected
+                                        Image, 0x10aa49f40, {{274.6, 670.8}, {18.9, 17.3}}, identifier: 'calendar', label: 'Calendar'
+                                        StaticText, 0x10aa4a080, {{252.1, 697.3}, {64.0, 17.3}}, label: 'Schedule'
+                                      Button, 0x10aa4a1c0, {{38.7, 742.8}, {158.4, 77.1}}, label: 'Delegate'
+                                        Image, 0x10aa4a300, {{105.0, 759.7}, {26.9, 18.2}}, identifier: 'person.2.fill', label: 'Two People, Filled'
+                                        StaticText, 0x10aa4a440, {{87.2, 787.1}, {61.5, 17.3}}, label: 'Delegate'
+                                      Button, 0x10aa4a580, {{204.8, 741.2}, {158.4, 80.0}}, label: 'Eliminate'
+                                        Image, 0x10aa4a6c0, {{274.9, 758.1}, {18.2, 21.1}}, identifier: 'trash', label: 'Trash'
+                                        StaticText, 0x10aa4a800, {{252.5, 788.5}, {63.1, 17.3}}, label: 'Eliminate'
+                            Other, 0x10aa4a940, {{362.3, 482.2}, {28.8, 303.1}}, label: 'Vertical scroll bar, 5 pages', value: 0%
+                              Other, 0x10aa4aa80, {{388.2, 775.7}, {2.9, 6.7}}
+                            Other, 0x10aa4abc0, {{362.3, 482.2}, {28.8, 303.1}}, label: 'Vertical scroll bar, 5 pages', value: 0%
+                              Other, 0x10aa4ad00, {{388.2, 775.7}, {2.9, 6.7}}
+                          Button, 0x10aa4ae40, {{121.0, 793.0}, {160.0, 34.6}}, identifier: 'editor-show-all-details', label: 'Show all details'
+                            Image, 0x10aa4af80, {{138.3, 806.5}, {12.8, 7.7}}, identifier: 'chevron.up', label: 'Go Up'
+                            StaticText, 0x10aa4b0c0, {{158.8, 801.7}, {106.9, 17.3}}, label: 'Show all details'
+                  Toolbar, 0x10aa4b200, {{8.0, 415.0}, {386.0, 451.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10aa4b340, {{8.0, 415.0}, {386.0, 451.0}}
+          Other, 0x10aa4b480, {{8.0, 415.0}, {386.0, 451.0}}
+            Other, 0x10aa4b5c0, {{8.0, 415.0}, {386.0, 451.0}}
+              Other, 0x10aa4b700, {{8.0, 415.0}, {386.0, 451.0}}
+                Other, 0x10aa4b840, {{8.0, 415.0}, {386.0, 451.0}}
+                  Other, 0x10aa4b980, {{8.0, 415.0}, {386.0, 451.0}}
+                    Other, 0x10aa4bac0, {{8.0, 415.0}, {386.0, 451.0}}
+                Other, 0x10aa4bc00, {{8.0, 415.0}, {386.0, 451.0}}
+                  Other, 0x10aa4bd40, {{8.0, 415.0}, {386.0, 451.0}}
+    Window, 0x10aa4be80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10aa50000, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10aa50140, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10a903ac0, pid: 37074, label: 'GSD'
+Query chain:
+ →Find: Target Application 'com.itorah.gsd'
+  Output: {
+    Application, 0x10aa50280, pid: 37074, label: 'GSD'
+  }
