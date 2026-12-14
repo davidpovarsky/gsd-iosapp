@@ -177,3 +177,34 @@ Preserve the nine existing footer cases byte-for-byte. Add focused cases for fra
 ### Dashboard avoidance margin correction (source review)
 
 The original visible-launcher presence and fixed host scroll extent determine Dashboard end clearance. The lifted launcher position must not gate that clearance: in a short root, moving above the Dashboard viewport must leave the same scroll-content margin. Nil/hidden/toolbar/unmeasured launchers contribute zero. Keep the original full viewport and original UI assertions.
+
+## Presentation-owned task draft — 14 December 2026
+
+Non-trivial app-only correctness change, authorized by PRODUCT-DEVELOPMENT-CONTINUOUS-V5.
+The existing exact Calendar RED establishes loss of installed TaskEditor state during B typing.
+The current owner authorizes independent product development and safe product PRs/merges.
+
+Goal: keep one complete editing draft for each admitted presentation even when SwiftUI
+reconstructs the editor content. The underlying framework trigger remains unproven.
+
+Inputs/outputs: the existing new-task/prefill or edit request seeds one presentation object.
+The original task ID, opened-as baseline and all editable fields retain their meaning.
+Views bind directly to that presentation. Save still enters TaskEditorSave/TaskStore
+with the existing admission predicate.
+
+Constraints: no second Store, persistence write before Save, shared draft across presentations,
+account/queue/renderer bypass, test action or deadline change. Preserve Cancel/discard,
+rich-input commit, save reentrancy, reminder normalization, merge, Undo and SDK/Kit pins.
+Immutable 438/b3/18cd/8edf sources and RED evidence remain unchanged.
+
+Edge cases: sequential creates have independent IDs and fields; reconstructed content in
+one presentation preserves typed and unsubmitted fields, baseline and save state. Edit
+keeps the original task and concurrent Store merge. Revoked account/root cannot save.
+Cancel releases that presentation; a later create starts empty.
+
+Acceptance: source peer review, original simulator BFT, exact source/Products binding,
+then the original Calendar phone EN selector, 1800-second controller, six SQL checkpoints
+and nine checks. The original Rich and iPad cases remain independent gates. Existing
+account-admission and EditorDraft controls remain applicable. No synthetic replacement.
+
+Out of scope: Kit, SDK, backend/cloud, schema, release/signing, test rewrites, restyling.

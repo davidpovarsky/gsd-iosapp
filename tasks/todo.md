@@ -1,3 +1,14 @@
+## Presentation-owned task draft (2026-12-14)
+
+### Resuming From Here
+
+- Original Calendar reproduces typed-title/state loss before B Save on 438, b3 and18cd.
+- Candidate8edf distinct sheet tokens also fails; preserved and not merged.
+- This candidate moves the complete transient editor state to the admitted presentation.
+- Source review and original BFT/Calendar acceptance are pending; no PASS or merge claim.
+- Keep account/renderer/store/Undo behavior, original selectors, budgets and SQL checks.
+- No native allocation is active for this source preparation.
+
 ## Original Hanlin native tool acceptance (2026-12-07)
 
 Standard tier: host presentation bindings, native accessibility queries and coordinated canonical SDK pin; task engine, provider fixture, schemas and persistence remain unchanged. Authorized continuation GSD-LORVEX-FINAL-CONTINUOUS-COMPLETION-PRO, conversation conv-c301f03200624144b2dfbfffdd80bc58, owner root/gsd_native.
