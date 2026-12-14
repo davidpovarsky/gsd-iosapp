@@ -79,7 +79,22 @@ struct GSDTaskWorkspaceView: View {
                 }
             }
         }
+        .onChange(of: editor?.id) { old, new in
+            EditorRoutingDiagnostic.record("workspace-editor-changed",
+                routeID: bottomControlsOwner, editorID: new,
+                state: new == nil ? "dismissed" : (old == nil ? "presented" : "replaced"))
+        }
+        .onChange(of: presentationSession.presentationIdentity) { old, new in
+            EditorRoutingDiagnostic.record("workspace-generation-changed",
+                routeID: new, editorID: editor?.id, state: old.uuidString)
+        }
+        .onAppear {
+            EditorRoutingDiagnostic.record("workspace-appeared",
+                routeID: bottomControlsOwner, editorID: editor?.id, allowed: actionAdmission())
+        }
         .task(id: presentationConnection) {
+            EditorRoutingDiagnostic.record("workspace-connect-began",
+                routeID: presentationSession.presentationIdentity, editorID: editor?.id)
             let observedSession = session
             presentationSession.connect(identityOwner: ObjectIdentifier(observedSession),
                                         rootTaskIDs: request.taskIDs) { [weak observedSession] in
@@ -90,11 +105,15 @@ struct GSDTaskWorkspaceView: View {
                     inProgress: observedSession.inProgress,
                     hasPendingAccountSwitch: observedSession.pendingAccountSwitch != nil)
             }
+            EditorRoutingDiagnostic.record("workspace-connect-returned",
+                routeID: presentationSession.presentationIdentity, editorID: editor?.id)
         }
         .onChange(of: reportsHanlinBottomControls) { _, reports in
             if !reports { reportHanlinBottomControls?(bottomControlsOwner, nil) }
         }
         .onDisappear {
+            EditorRoutingDiagnostic.record("workspace-disappeared",
+                routeID: bottomControlsOwner, editorID: editor?.id, allowed: actionAdmission())
             if reportsHanlinBottomControls {
                 reportHanlinBottomControls?(bottomControlsOwner, nil)
             }
@@ -192,9 +211,14 @@ struct GSDTaskWorkspaceView: View {
                 throw GSDTaskWorkspaceError.missingTask
             }
             guard isActive() else { throw HanlinHostError.staleContext }
+            EditorRoutingDiagnostic.record("workspace-open-editor-requested",
+                routeID: presentationSession.presentationIdentity,
+                editorID: editor?.id, state: task.isSaved ? "saved" : "edit", allowed: isActive())
             editor = task.isSaved ? .saved(.returnToMatrix(task)) : .task(.edit(task), isActive: isActive)
             return
         case .createTask:
+            EditorRoutingDiagnostic.record("workspace-create-editor-requested",
+                routeID: presentationSession.presentationIdentity, editorID: editor?.id, allowed: isActive())
             editor = .task(.new(.notUrgentImportant, prefill: nil), isActive: isActive)
             return
         case .setCompleted(let id, let completed):

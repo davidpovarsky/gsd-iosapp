@@ -264,6 +264,27 @@ struct TaskEditorView: View {
                 EditorRoutingDiagnostic.record("editor-disappeared", editorID: editingTaskID,
                     state: original == nil ? "new" : "edit", allowed: isActive(), hasTitle: !title.isEmpty)
             }
+            .onChange(of: title.isEmpty) { _, empty in
+                EditorRoutingDiagnostic.record("editor-title-presence-changed", editorID: editingTaskID,
+                    allowed: isActive(), hasTitle: !empty)
+            }
+            .onChange(of: isTitleFocused) { _, focused in
+                EditorRoutingDiagnostic.record("editor-title-focus-changed", editorID: editingTaskID,
+                    state: focused ? "focused" : "unfocused", allowed: isActive(), hasTitle: !title.isEmpty)
+            }
+            .onChange(of: compactPresenter) { _, compact in
+                EditorRoutingDiagnostic.record("editor-compact-presenter-changed", editorID: editingTaskID,
+                    state: compact ? "compact" : "regular", hasTitle: !title.isEmpty)
+            }
+            .onChange(of: typeSize.isAccessibilitySize) { _, accessibility in
+                EditorRoutingDiagnostic.record("editor-accessibility-size-changed", editorID: editingTaskID,
+                    state: accessibility ? "accessibility" : "ordinary", hasTitle: !title.isEmpty)
+            }
+            .onChange(of: detent) { _, value in
+                EditorRoutingDiagnostic.record("editor-detent-changed", editorID: editingTaskID,
+                    state: value == .medium ? "medium" : (value == .large ? "large" : "other"),
+                    hasTitle: !title.isEmpty)
+            }
             .onChange(of: showingRichEditor) { _, showing in
                 EditorRoutingDiagnostic.record("rich-presentation-changed", editorID: editingTaskID,
                     state: showing ? "shown" : "hidden", hasTitle: !title.isEmpty)
