@@ -1,0 +1,116 @@
+{
+  "profile": "iphone-he",
+  "source": "438231b278a950e167aa026f7a5577fe8cf98993",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+  "cases": [
+    {
+      "selectors": [
+        "GSDScreenshotTests/RichTaskContentTests/testMixedContentAndInteractiveValuesSurviveSaveAndReopen"
+      ],
+      "exit": 65,
+      "timedOut": false,
+      "summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "76F5DF75-F23F-416A-BCA3-4FE7B085D5A9",
+              "deviceName": "a6e3a837-rich-iphone-he",
+              "modelName": "iPhone 17 Pro",
+              "osBuildNumber": "24A434",
+              "osVersion": "27.0",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 1,
+            "passedTests": 0,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "GSDScreenshots \u00b7 Built with macOS 27.2.1",
+        "expectedFailures": 0,
+        "failedTests": 1,
+        "finishTime": 1797270099.552,
+        "passedTests": 0,
+        "result": "Failed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1797269904.882,
+        "statistics": [],
+        "testFailures": [
+          {
+            "failureText": "XCTAssertTrue failed",
+            "targetName": "GSDScreenshotTests",
+            "testIdentifier": 1,
+            "testIdentifierString": "RichTaskContentTests/testMixedContentAndInteractiveValuesSurviveSaveAndReopen()",
+            "testIdentifierURL": "test://com.apple.xcode/GSD/GSDScreenshotTests/RichTaskContentTests/testMixedContentAndInteractiveValuesSurviveSaveAndReopen",
+            "testName": "testMixedContentAndInteractiveValuesSurviveSaveAndReopen()"
+          }
+        ],
+        "title": "Test - GSDScreenshots",
+        "topInsights": [],
+        "totalTestCount": 1
+      },
+      "passed": false
+    },
+    {
+      "selectors": [
+        "GSDScreenshotTests/RichTaskContentTests/testContentActionCompletesTheCanonicalTask"
+      ],
+      "exit": 0,
+      "timedOut": false,
+      "summary": {
+        "devicesAndConfigurations": [
+          {
+            "device": {
+              "architecture": "arm64",
+              "deviceId": "76F5DF75-F23F-416A-BCA3-4FE7B085D5A9",
+              "deviceName": "a6e3a837-rich-iphone-he",
+              "modelName": "iPhone 17 Pro",
+              "osBuildNumber": "24A434",
+              "osVersion": "27.0",
+              "platform": "iOS Simulator"
+            },
+            "expectedFailures": 0,
+            "failedTests": 0,
+            "passedTests": 1,
+            "skippedTests": 0,
+            "testPlanConfiguration": {
+              "configurationId": "1",
+              "configurationName": "Test Scheme Action"
+            }
+          }
+        ],
+        "environmentDescription": "GSDScreenshots \u00b7 Built with macOS 27.2.1",
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "finishTime": 1797270186.796,
+        "passedTests": 1,
+        "result": "Passed",
+        "runtimeWarnings": [],
+        "skippedTests": 0,
+        "startTime": 1797270101.052,
+        "statistics": [],
+        "testFailures": [],
+        "title": "Test - GSDScreenshots",
+        "topInsights": [],
+        "totalTestCount": 1
+      },
+      "passed": true
+    }
+  ],
+  "status": "FAIL",
+  "ownedDevice": "76F5DF75-F23F-416A-BCA3-4FE7B085D5A9",
+  "shutdown": [
+    0,
+    false
+  ],
+  "disposableDeviceCleanup": [
+    0,
+    false
+  ]
+}
