@@ -18,6 +18,18 @@ export const quadrant = (urgent, important) => urgent
   ? (important ? 'urgentImportant' : 'urgentNotImportant')
   : (important ? 'notUrgentImportant' : 'notUrgentNotImportant');
 
+// Explicit tag writes share TaskStore.canonicalTags semantics. Callers validate
+// the array before entry; reads and unrelated edits retain remote tag bytes.
+export function canonicalTaskTags(tags) {
+  const seen=new Set(),canonical=[];
+  for(const tag of tags) {
+    const lower=[...tag].map(scalar=>scalar.toLowerCase()).join('');
+    const key=lower.normalize('NFC');
+    if(!seen.has(key)){seen.add(key);canonical.push(lower);}
+  }
+  return canonical;
+}
+
 export function validDate(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T/.test(value) || !Number.isFinite(Date.parse(value)))
     throw Error('Use an ISO-8601 date with time and timezone');

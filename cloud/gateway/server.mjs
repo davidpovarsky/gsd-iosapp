@@ -5,7 +5,7 @@ import { createHash, randomBytes, createCipheriv, createDecipheriv, timingSafeEq
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { quadrant, validDate, validPlannedDate, nextRecurringTask, dependencyWouldCycle, builtInViews } from './task-domain.mjs';
+import { quadrant, validDate, validPlannedDate, nextRecurringTask, dependencyWouldCycle, builtInViews, canonicalTaskTags } from './task-domain.mjs';
 import {createRequestLedger,requestIDSchema} from './request-ledger.mjs';
 import {richContentPatch, optionalRichContentPatch, richDocumentCatalog, taskRichSummary, richContentPlainText} from './rich-content.mjs';
 
@@ -341,7 +341,7 @@ export function createGateway({
       urgent:args.urgent||false,important:args.important??true,
       quadrant:quadrant(args.urgent||false,args.important??true),
       due_date:args.due_at?validDate(args.due_at):'',completed:false,completed_at:'',
-      recurrence:'none',tags:args.tags||[],subtasks:[],dependencies:[],
+      recurrence:'none',tags:canonicalTaskTags(args.tags||[]),subtasks:[],dependencies:[],
       notification_enabled:true,notification_sent:false,
       notify_before:0,last_notification_at:'',
       estimated_minutes:args.estimate_minutes||0,time_spent:0,time_entries:[],
@@ -427,6 +427,7 @@ export function createGateway({
       for(const [arg,field] of [['title','title'],['description','description'],
         ['urgent','urgent'],['important','important'],['tags','tags'],
         ['estimate_minutes','estimated_minutes']])if(a[arg]!==undefined)patch[field]=a[arg];
+      if(a.tags!==undefined)patch.tags=canonicalTaskTags(a.tags);
       if(a.clear_due)patch.due_date='';
       else if(a.due_at!==undefined)patch.due_date=validDate(a.due_at);
       if(a.clear_planned===true)patch.planned_date='';
@@ -495,15 +496,7 @@ export function createGateway({
             const stored=row.tags??[];
             if(!Array.isArray(stored)||stored.some(tag=>typeof tag!=='string'))
               throw Error('Stored task tags must be an array of strings.');
-            const seen=new Set(),tags=[];
-            for(const tag of [...stored,...a.tags]){
-              // Match TaskStore.canonicalTags: scalar lowercase, canonical equality,
-              // and the first lowercase spelling. Do not rewrite reads or rich content.
-              const lower=[...tag].map(scalar=>scalar.toLowerCase()).join('');
-              const key=lower.normalize('NFC');
-              if(!seen.has(key)){seen.add(key);tags.push(lower);}
-            }
-            changes={tags};
+            changes={tags:canonicalTaskTags([...stored,...a.tags])};
             if(changes.tags.length>20)throw Error('A task can have at most 20 tags.');
           }
           if(spec.name==='bulk_move'){
