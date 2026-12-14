@@ -1,0 +1,25 @@
+{
+  "command": [
+    "xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/admission",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/swift-build",
+    "--jobs",
+    "3",
+    "-Xswiftc",
+    "-DGSD_ROOT_EDITOR_UNBOUND_CONTROL",
+    "--filter",
+    "GSDWorkspaceMutationAdmissionTests"
+  ],
+  "mode": "unbound-control",
+  "exit": 1,
+  "started_at": 1797267252.409815,
+  "finished_at": 1797267373.640503,
+  "elapsed": 121.23068904876709,
+  "max_rss": 775421952,
+  "disk_before": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   971350180  91015556 855732260    10%  946684 8557322600    0%   /System/Volumes/Data\n",
+  "disk_after": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   971350180  93356608 853391208    10%  966619 8533912080    0%   /System/Volumes/Data\n"
+}

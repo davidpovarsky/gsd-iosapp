@@ -4,6 +4,32 @@ import GSDModel
 import GSDStore
 import HanlinChatUI
 
+/// Keeps the root sheet's original account admission through view updates and
+/// nested rich-content/dependency presentations. The draft remains available to cancel.
+struct AccountBoundTaskEditorView: View {
+    private let request: EditorRequest
+    private let compactPresenter: Bool
+    private let sessionIdentity: ObjectIdentifier
+    private let onAdmission: (TaskEditorAccountAdmission) -> Void
+    @State private var admission: TaskEditorAccountAdmission
+
+    init(request: EditorRequest, compactPresenter: Bool, session: SessionStore,
+         onAdmission: @escaping (TaskEditorAccountAdmission) -> Void) {
+        self.request = request
+        self.compactPresenter = compactPresenter
+        sessionIdentity = ObjectIdentifier(session)
+        self.onAdmission = onAdmission
+        _admission = State(initialValue: TaskEditorAccountAdmission(session: session))
+    }
+
+    var body: some View {
+        TaskEditorView(request: request, compactPresenter: compactPresenter,
+                       isActive: { admission.identityOwner == sessionIdentity && admission.isActive })
+            .onChange(of: sessionIdentity) { _, _ in admission.invalidate() }
+            .onAppear { onAdmission(admission) }
+    }
+}
+
 struct TaskEditorView: View {
     @Environment(TaskStore.self) private var store
     @Environment(\.dismiss) private var dismiss

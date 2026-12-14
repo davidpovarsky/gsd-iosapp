@@ -44,6 +44,7 @@ struct ContentView: View {
     /// Keep routes queued through the actual dismissal, after a sheet's binding
     /// has become false but before SwiftUI finishes removing its presentation.
     @State private var rootSheetVisible = false
+    @State private var rootEditorAdmission: TaskEditorAccountAdmission?
 
     var body: some View {
         routedContent
@@ -127,8 +128,10 @@ struct ContentView: View {
                     .onAppear { rootSheetVisible = true }
             }
             // The one task editor sheet for every surface (see PaletteController.editor).
-            .sheet(item: $palette.editor, onDismiss: finishRootPresentation) {
-                TaskEditorView(request: $0, compactPresenter: sizeClass == .compact).environment(store)
+            .sheet(item: $palette.editor, onDismiss: finishEditorPresentation) {
+                AccountBoundTaskEditorView(request: $0, compactPresenter: sizeClass == .compact,
+                                          session: session, onAdmission: { rootEditorAdmission = $0 })
+                    .environment(store)
                     .onAppear { rootSheetVisible = true }
             }
             .sheet(isPresented: $showAbout, onDismiss: finishRootPresentation) {
@@ -212,6 +215,14 @@ struct ContentView: View {
         rootSheetVisible = false
         presentPendingEditor() // preserve the original palette dismissal transition
         consumeSceneRoute()
+    }
+
+    private func finishEditorPresentation() {
+        // Only dismissal of the root editor ends this presentation. Its nested
+        // rich-content and dependency sheets may disappear without revoking it.
+        rootEditorAdmission?.invalidate()
+        rootEditorAdmission = nil
+        finishRootPresentation()
     }
 
     private func finishRootPresentation() {
