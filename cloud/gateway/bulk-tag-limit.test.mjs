@@ -185,11 +185,11 @@ async function prepared(f,token,count=0) {
   return row;
 }
 const receiptKey=(owner,id)=>createHash('sha256').update(JSON.stringify([owner,id])).digest('hex');
-async function assertCompletedReplay(f,token,owner,args,response) {
+async function assertCompletedReplay(f,token,owner,args,response,tool='bulk_add_tags') {
   const before=await f.snapshot(),receipt=before.state.receipts[receiptKey(owner,args.request_id)];
   assert.equal(receipt.status,'completed','Handled bulk failures retain the normal completed request receipt');
   assert.ok(receipt.result);
-  assert.deepEqual(await f.call(token,'bulk_add_tags',args),response);
+  assert.deepEqual(await f.call(token,tool,args),response);
   const after=await f.snapshot();
   assert.deepEqual(after.rows,before.rows);assert.equal(after.writes,before.writes);
   assert.equal(after.patchAttempts,before.patchAttempts);assert.equal(after.pbCalls,before.pbCalls);
@@ -413,4 +413,66 @@ for(const stored of [['Keep',null],'Keep'])
     assert.deepEqual(bad,originalBad);assertTagOnlyUpdate(valid,originalValid,['keep','work']);
     assert.equal(f.writes(),before.writes+1);assert.equal(f.patchAttempts(),before.patchAttempts+1);
     await assertCompletedReplay(f,token,bad.owner,args,response);
+  });
+
+for(const tool of ['create_task','update_task'])
+  for(const index of [1,2,6,10])
+    test(tool+' explicitly authored tags follow original Swift oracle '+(index+1),async t=>{
+      const sample=nativeTagOracle.cases[index],f=await fixture(t),token=await f.grant();
+      let row,original,args;
+      if(tool==='update_task'){
+        row=await prepared(f,token);row.tags=['Legacy','legacy','OLD'];
+        original=structuredClone(row);
+        args={id:row.task_id,tags:sample.input,request_id:tool+'-oracle-'+index};
+      }else{
+        args={title:'Title stays MIXED שלום',description:'Keep É e\u0301',
+          rich_source:'**Keep É e\u0301**',rich_plain_text:'Keep É e\u0301',
+          tags:sample.input,request_id:tool+'-oracle-'+index};
+      }
+      const before=await f.snapshot(),response=await f.call(token,tool,args),result=value(response);
+      if(tool==='create_task'){
+        assert.equal(result.created,true);row=f.row(result.taskId);
+        assert.equal(row.title,args.title);assert.equal(row.description,args.description);
+        bytesEqual(JSON.parse(row.rich_content).source,args.rich_source);
+        bytesEqual(JSON.parse(row.rich_content).plainText,args.rich_plain_text);
+        assert.equal(f.patchAttempts(),before.patchAttempts);
+      }else{
+        assert.equal(result.updated,true);assertTagOnlyUpdate(row,original,sample.output);
+        assert.equal(f.patchAttempts(),before.patchAttempts+1);
+      }
+      assert.deepEqual(row.tags,sample.output);
+      assert.deepEqual(row.tags.map(tag=>[...Buffer.from(tag,'utf8')]),sample.utf8);
+      assert.equal(f.writes(),before.writes+1);
+      await assertCompletedReplay(f,token,row.owner,args,response,tool);
+    });
+test('Create retains omitted and explicitly empty tag defaults',async t=>{
+  const f=await fixture(t),token=await f.grant();
+  for(const input of [{}, {tags:[]}]){
+    const before=await f.snapshot(),row=await f.seed(token,input);
+    assert.deepEqual(row.tags,[]);assert.equal(f.writes(),before.writes+1);
+  }
+});
+test('An unrelated update keeps legacy tag bytes; an explicit empty array clears only tags',async t=>{
+  const f=await fixture(t),token=await f.grant(),row=await prepared(f,token);
+  row.tags=['Work','work','e\u0301','é'];const original=structuredClone(row);
+  const response=await f.call(token,'update_task',{id:row.task_id,title:'Renamed only'});
+  assert.equal(value(response).updated,true);
+  assert.deepEqual(row.tags,original.tags);bytesEqual(row.rich_content,original.rich_content);
+  assert.deepEqual(row,{...original,title:'Renamed only',client_updated_at:row.client_updated_at,device_id:'chatgpt-cloud'});
+  const beforeClear=structuredClone(row),args={id:row.task_id,tags:[],request_id:'clear-authored-tags'};
+  const clear=await f.call(token,'update_task',args);assert.equal(value(clear).updated,true);
+  assertTagOnlyUpdate(row,beforeClear,[]);
+  await assertCompletedReplay(f,token,row.owner,args,clear,'update_task');
+});
+for(const tool of ['create_task','update_task'])
+  test(tool+' retains its original 20-input bound before any tag canonicalization',async t=>{
+    const f=await fixture(t),token=await f.grant(),existing=tool==='update_task'?await prepared(f,token):null;
+    const args=tool==='create_task'?{title:'Original input cap'}:{id:existing.task_id};
+    const response=await f.call(token,tool,{...args,tags:tags(20)});
+    const result=value(response),row=existing||f.row(result.taskId);
+    assert.deepEqual(row.tags,tags(20));
+    const before=await f.snapshot();
+    const refused=await f.call(token,tool,{...args,tags:Array(21).fill('SAME'),request_id:'too-many-'+tool});
+    assert.equal(refused.isError,true);assert.equal(refused.content[0].text,'Invalid tool or parameters');
+    assert.deepEqual(await f.snapshot(),before);
   });
