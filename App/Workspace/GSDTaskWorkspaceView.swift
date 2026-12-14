@@ -68,10 +68,15 @@ struct GSDTaskWorkspaceView: View {
             }
         }
         .sheet(item: $editor) { target in
-            if isActive() {
+            let active = isActive()
+            let compact = sizeClass == .compact
+            let _ = EditorRoutingDiagnostic.record("workspace-sheet-context",
+                routeID: presentationSession.presentationIdentity, editorID: target.id,
+                state: compact ? "compact" : "regular", allowed: active, deduplicate: true)
+            if active {
                 switch target {
                 case .task(let request, let admission):
-                    TaskEditorView(request: request, compactPresenter: sizeClass == .compact,
+                    TaskEditorView(request: request, compactPresenter: compact,
                                    isActive: admission)
                         .environment(store)
                 case .saved(let target):

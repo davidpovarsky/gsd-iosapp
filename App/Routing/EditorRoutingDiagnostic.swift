@@ -10,11 +10,13 @@ enum EditorRoutingDiagnostic {
     static func record(_ event: String, sceneID: String? = nil,
                        routeID: UUID? = nil, editorID: String? = nil,
                        state: String? = nil, count: Int? = nil,
-                       allowed: Bool? = nil, hasTitle: Bool? = nil) {
+                       allowed: Bool? = nil, hasTitle: Bool? = nil,
+                       deduplicate: Bool = false) {
         #if DEBUG && canImport(Darwin)
         guard shouldRecord else { return }
         writer.record(event, sceneID: sceneID, routeID: routeID, editorID: editorID,
-                      state: state, count: count, allowed: allowed, hasTitle: hasTitle)
+                      state: state, count: count, allowed: allowed, hasTitle: hasTitle,
+                      deduplicate: deduplicate)
         #endif
     }
 
@@ -51,12 +53,24 @@ enum EditorRoutingDiagnostic {
         private let lock = NSLock()
         private let queue = DispatchQueue(label: "com.itorah.gsd.editor-routing-diagnostic")
         private var sequence = 0
+        private var lastStates: [String: String] = [:]
 
         func record(_ event: String, sceneID: String?, routeID: UUID?, editorID: String?,
-                    state: String?, count: Int?, allowed: Bool?, hasTitle: Bool?) {
+                    state: String?, count: Int?, allowed: Bool?, hasTitle: Bool?,
+                    deduplicate: Bool) {
             lock.lock()
             defer { lock.unlock() }
             guard sequence < 96 else { return }
+            if deduplicate {
+                let key = [String(event.prefix(80)), String((sceneID ?? "").prefix(128)),
+                           routeID?.uuidString ?? "", String((editorID ?? "").prefix(128))]
+                    .joined(separator: "|")
+                let value = [String(describing: state), String(describing: count),
+                             String(describing: allowed), String(describing: hasTitle)]
+                    .joined(separator: "|")
+                guard lastStates[key] != value else { return }
+                lastStates[key] = value
+            }
             sequence += 1
             var entry: [String: Any] = [
                 "schema": "gsd-editor-routing-diagnostic-v1",

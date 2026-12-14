@@ -59,3 +59,23 @@ product launches; the additional gate cannot run on a physical device.
 The first fa54 build remains attributed to fa54 (trace disabled for ordinary
 Calendar). The gate change requires a separate successor source/build receipt
 before the original selector is executed. No native result is claimed here.
+
+
+## Direct sheet-context observation
+
+The b3 original Calendar run reproduced the failure and recorded 29 bounded events.
+Task B acquired a nonempty title, then its TaskEditor state disappeared and two
+new empty editingTaskIDs appeared within about 0.3 seconds. The Workspace request
+ID and presentation generation stayed stable; the observed admission calls were
+true. This proves a state lifetime replacement, not the source of that replacement.
+
+The next diagnostic adds a deduplicated observation at the exact sheet-content
+conditional. It evaluates the existing host predicate once, uses that same value
+for the existing conditional, and records changes in host admission, presenter
+size class, target ID and generation. It does not remove the conditional, add a
+new view identity, change presentation tokens, change a test or alter the store.
+A locked diagnostic-only last-state table avoids logging on every body evaluation;
+it is bounded by the existing 96-event limit. The existing 192 KiB file limit and
+fresh-simulator activation gate remain unchanged. No UI @State is written while
+building the sheet body. A true/false transient that an onAppear callback could
+miss will be recorded at evaluation time; an unchanged context is recorded once.
