@@ -141,6 +141,120 @@ final class GSDWorkspaceMutationAdmissionTests: XCTestCase {
         }
     }
 
+    func testEditorSaveRejectsRevocationDuringPreparationBeforeCreateAndEdit() async throws {
+        let savedDefaults = preserveDefaults()
+        defer { restoreDefaults(savedDefaults) }
+        for editing in [false, true] {
+            let fixture = try await WorkspaceDatabaseFixture(action: .complete)
+            defer { fixture.close() }
+            let (session, tokens, transport) = identity()
+            defer { transport.invalidateAndCancel() }
+            let presentation = presentationSession(session, roots: nil, defaults: fixture.defaults)
+            defer { presentation.disconnect() }
+            let admission = presentation.actionAdmission
+            let operation = TaskEditorSave(store: fixture.store, isActive: admission)
+            let original = editing ? try await fixture.store.fetchTask(id: "editable") : nil
+            let beforeRows = try await fixture.store.fetchAllTasks()
+            let beforeQueue = try await fixture.queue.all()
+            let preparation = WorkspaceEditorPreparationGate()
+            fixture.gate.arm(holdRead: false)
+            let pending = _Concurrency.Task { @MainActor () -> Error? in
+                do {
+                    _ = try await operation.save(openedAs: original) {
+                        await preparation.wait()
+                        return Self.editorDraft(original: original)
+                    }
+                    return nil
+                } catch { return error }
+            }
+            try await eventually { preparation.isHolding }
+            session.signOut()
+            tokens.save(workspaceFixtureToken(owner: "workspace-owner-a"))
+            session.enteredForeground()
+            XCTAssertFalse(admission(), "A -> unresolved -> A must revoke the opening editor")
+            preparation.release()
+            let error = await pending.value
+            XCTAssertEqual(error as? HanlinHostError, .staleContext)
+            XCTAssertEqual(fixture.gate.writeCount, 0, "No expired editor Store dispatch")
+            let afterRows = try await fixture.store.fetchAllTasks()
+            let afterQueue = try await fixture.queue.all()
+            XCTAssertEqual(afterRows, beforeRows, "Neither create nor edit may write after preparation")
+            XCTAssertEqual(afterQueue, beforeQueue, "An expired editor must not enqueue a write")
+        }
+    }
+
+    func testEditorSaveRejectsRevokedLeaseWithoutPreparingOrWriting() async throws {
+        let savedDefaults = preserveDefaults()
+        defer { restoreDefaults(savedDefaults) }
+        let fixture = try await WorkspaceDatabaseFixture(action: .complete)
+        defer { fixture.close() }
+        let (session, _, transport) = identity()
+        defer { transport.invalidateAndCancel() }
+        let presentation = presentationSession(session, roots: nil, defaults: fixture.defaults)
+        let operation = TaskEditorSave(store: fixture.store, isActive: presentation.actionAdmission)
+        presentation.disconnect()
+        fixture.gate.arm(holdRead: false)
+        var prepared = false
+        do {
+            _ = try await operation.save(openedAs: nil) {
+                prepared = true
+                return Self.editorDraft(original: nil)
+            }
+            XCTFail("An already expired editor must not prepare or save")
+        } catch { XCTAssertEqual(error as? HanlinHostError, .staleContext) }
+        XCTAssertFalse(prepared)
+        XCTAssertEqual(fixture.gate.readCount, 0)
+        XCTAssertEqual(fixture.gate.writeCount, 0)
+    }
+
+    func testEditorCurrentAndDefaultSavesUseOriginalCreateAndThreeWayMerge() async throws {
+        let savedDefaults = preserveDefaults()
+        defer { restoreDefaults(savedDefaults) }
+        for usesDefault in [false, true] {
+            for editing in [false, true] {
+                let fixture = try await WorkspaceDatabaseFixture(action: .complete)
+                defer { fixture.close() }
+                let (session, _, transport) = identity()
+                defer { transport.invalidateAndCancel() }
+                let presentation = presentationSession(session, roots: nil, defaults: fixture.defaults)
+                defer { presentation.disconnect() }
+                let operation = usesDefault
+                    ? TaskEditorSave(store: fixture.store)
+                    : TaskEditorSave(store: fixture.store, isActive: presentation.actionAdmission)
+                let original = editing ? try await fixture.store.fetchTask(id: "editable") : nil
+                if editing {
+                    _ = try await GSDTaskWorkspaceMutations(store: fixture.store)
+                        .setCompleted(id: "editable", completed: true)
+                }
+                fixture.gate.arm(holdRead: false)
+                let saved = try await operation.save(openedAs: original) {
+                    Self.editorDraft(original: original)
+                }
+                XCTAssertTrue(saved)
+                let id = original?.id ?? "new-editor-task"
+                let stored = try await fixture.store.fetchTask(id: id)
+                let row = try XCTUnwrap(stored)
+                XCTAssertEqual(row.title, "Prepared editor title")
+                XCTAssertEqual(row.description, "Keep original context")
+                XCTAssertEqual(row.tags, ["fixture"])
+                XCTAssertEqual(row.completed, editing, "Concurrent completion must survive the editor merge")
+                XCTAssertGreaterThan(fixture.gate.writeCount, 0)
+                let queued = try await fixture.queue.all()
+                XCTAssertTrue(queued.contains { $0.taskId == id && $0.payload == row },
+                              "The original Store must enqueue its persisted editor payload")
+            }
+        }
+    }
+
+    private static func editorDraft(original: GSDModel.Task?) -> GSDModel.Task {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        var result = original ?? GSDModel.Task(id: "new-editor-task", title: "Untitled",
+            description: "Keep original context", urgent: false, important: true,
+            createdAt: now, updatedAt: now, tags: ["fixture"])
+        result.title = "Prepared editor title"
+        return result
+    }
+
     private func presentationSession(_ session: SessionStore, roots: [String]?,
                                      defaults: UserDefaults) -> GSDTaskWorkspacePresentationSession {
         let result = GSDTaskWorkspacePresentationSession(
@@ -341,4 +455,21 @@ private final class WorkspaceRejectNetwork: URLProtocol, @unchecked Sendable {
         client?.urlProtocol(self, didFailWithError: URLError(.unsupportedURL))
     }
     override func stopLoading() {}
+}
+
+
+// Suspends only the editor's preparation boundary; task mutations remain the real Store/SQLite path.
+@MainActor
+private final class WorkspaceEditorPreparationGate {
+    private var continuation: CheckedContinuation<Void, Never>?
+    var isHolding: Bool { continuation != nil }
+
+    func wait() async {
+        await withCheckedContinuation { continuation = $0 }
+    }
+
+    func release() {
+        continuation?.resume()
+        continuation = nil
+    }
 }

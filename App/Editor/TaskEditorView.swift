@@ -61,9 +61,12 @@ struct TaskEditorView: View {
     /// Whether the presenting root is compact. Decides the sheet shape (see `body`); passed in
     /// because a sheet's own environment reads compact even on a full-width iPad.
     private let compactPresenter: Bool
+    private let isActive: @MainActor () -> Bool
 
-    init(request: EditorRequest, compactPresenter: Bool = false) {
+    init(request: EditorRequest, compactPresenter: Bool = false,
+         isActive: @escaping @MainActor () -> Bool = { true }) {
         self.compactPresenter = compactPresenter
+        self.isActive = isActive
         switch request {
         case .new(let q, let prefill):
             _title = State(initialValue: prefill?.title ?? "")
@@ -619,66 +622,64 @@ struct TaskEditorView: View {
         isSaving = true
         _Concurrency.Task { @MainActor in
             do {
-                // The original renderer acknowledges every pending field before this draft is read.
-                try await richController.commitPendingChanges()
-                // Flush typed-but-unsubmitted draft entries: the tag/subtask fields only commit
-                // on return (or a trailing comma, for tags), so tapping Save with a pending draft
-                // would otherwise silently drop it. Both adders no-op when their draft is empty.
-                addTag()
-                addSubtask()
-                var task: Task
-                if let original {
-                    // Keep these tidy-ups in step with `EditorMerge.untouched`, which the merge compares
-                    // against so they don't count as edits.
-                    task = original
-                    task.title = title.trimmingCharacters(in: .whitespaces)
-                    task.description = description
-                    task.richContent = richContent
-                    task.urgent = quadrant.isUrgent
-                    task.important = quadrant.isImportant
-                    task.tags = tags
-                    // C2: due date + recurrence
-                    task.dueDate = dueDate
-                    // Phase-4: the editor's reminder controls drive these (§9). Clearing the due date
-                    // also clears the reminder (a reminder is meaningless without a due date).
-                    // D-10: the offset is always a number and Off keeps it. This stays in step with
-                    // `EditorMerge.untouched`, which resolves a null offset the same way.
-                    task.notificationEnabled = dueDate != nil && notificationEnabled
-                    task.notifyBefore = notifyBefore ?? store.notificationSettings.defaultReminder
-                    task.recurrence = recurrence
-                    task.snoozedUntil = snoozedUntil
-                    task.estimatedMinutes = FieldLimits.normalizedEstimate(Int(estimateText))
-                    // C3: subtasks
-                    task.subtasks = subtasks
-                    // C4: dependencies
-                    task.dependencies = dependencies
-                } else {
-                    let now = Date.now
-                    task = Task(id: editingTaskID,
-                                title: title.trimmingCharacters(in: .whitespaces),
-                                description: description,
-                                urgent: quadrant.isUrgent, important: quadrant.isImportant,
-                                createdAt: now, updatedAt: now,
-                                dueDate: dueDate,
-                                recurrence: recurrence,
-                                tags: tags,
-                                subtasks: subtasks,
-                                dependencies: dependencies,
-                                notifyBefore: notifyBefore,   // nil here: the store resolves it to the Default reminder (D-10)
-                                notificationEnabled: dueDate != nil && notificationEnabled,
-                                snoozedUntil: snoozedUntil,
-                                estimatedMinutes: FieldLimits.normalizedEstimate(Int(estimateText)), richContent: richContent)
-                }
-                if let original {
-                    // Merge onto the row as it is now, so a completion or edit synced in while the
-                    // sheet was open survives (parity C10).
-                    guard try await store.saveEdits(task, openedAs: EditorMerge.untouched(original, defaultReminder: store.notificationSettings.defaultReminder)) else {
-                        saveError = String(localized: "That task no longer exists, so your changes weren't saved.")
-                        isSaving = false
-                        return
+                let operation = TaskEditorSave(store: store, isActive: isActive)
+                let saved = try await operation.save(openedAs: original) {
+                    // The original renderer acknowledges every pending field before this draft is read.
+                    try await richController.commitPendingChanges()
+                    // Flush typed-but-unsubmitted draft entries: the tag/subtask fields only commit
+                    // on return (or a trailing comma, for tags), so tapping Save with a pending draft
+                    // would otherwise silently drop it. Both adders no-op when their draft is empty.
+                    addTag()
+                    addSubtask()
+                    var task: Task
+                    if let original {
+                        // Keep these tidy-ups in step with `EditorMerge.untouched`, which the merge compares
+                        // against so they don't count as edits.
+                        task = original
+                        task.title = title.trimmingCharacters(in: .whitespaces)
+                        task.description = description
+                        task.richContent = richContent
+                        task.urgent = quadrant.isUrgent
+                        task.important = quadrant.isImportant
+                        task.tags = tags
+                        // C2: due date + recurrence
+                        task.dueDate = dueDate
+                        // Phase-4: the editor's reminder controls drive these (§9). Clearing the due date
+                        // also clears the reminder (a reminder is meaningless without a due date).
+                        // D-10: the offset is always a number and Off keeps it. This stays in step with
+                        // `EditorMerge.untouched`, which resolves a null offset the same way.
+                        task.notificationEnabled = dueDate != nil && notificationEnabled
+                        task.notifyBefore = notifyBefore ?? store.notificationSettings.defaultReminder
+                        task.recurrence = recurrence
+                        task.snoozedUntil = snoozedUntil
+                        task.estimatedMinutes = FieldLimits.normalizedEstimate(Int(estimateText))
+                        // C3: subtasks
+                        task.subtasks = subtasks
+                        // C4: dependencies
+                        task.dependencies = dependencies
+                    } else {
+                        let now = Date.now
+                        task = Task(id: editingTaskID,
+                                    title: title.trimmingCharacters(in: .whitespaces),
+                                    description: description,
+                                    urgent: quadrant.isUrgent, important: quadrant.isImportant,
+                                    createdAt: now, updatedAt: now,
+                                    dueDate: dueDate,
+                                    recurrence: recurrence,
+                                    tags: tags,
+                                    subtasks: subtasks,
+                                    dependencies: dependencies,
+                                    notifyBefore: notifyBefore,   // nil here: the store resolves it to the Default reminder (D-10)
+                                    notificationEnabled: dueDate != nil && notificationEnabled,
+                                    snoozedUntil: snoozedUntil,
+                                    estimatedMinutes: FieldLimits.normalizedEstimate(Int(estimateText)), richContent: richContent)
                     }
-                } else {
-                    try await store.create(task)
+                    return task
+                }
+                guard saved else {
+                    saveError = String(localized: "That task no longer exists, so your changes weren't saved.")
+                    isSaving = false
+                    return
                 }
                 dismiss()
             } catch let error as ValidationError {

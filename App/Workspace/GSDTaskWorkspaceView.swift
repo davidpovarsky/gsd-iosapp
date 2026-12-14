@@ -70,8 +70,9 @@ struct GSDTaskWorkspaceView: View {
         .sheet(item: $editor) { target in
             if isActive() {
                 switch target {
-                case .task(let request):
-                    TaskEditorView(request: request, compactPresenter: sizeClass == .compact)
+                case .task(let request, let admission):
+                    TaskEditorView(request: request, compactPresenter: sizeClass == .compact,
+                                   isActive: admission)
                         .environment(store)
                 case .saved(let target):
                     SavedEditorView(target: target).environment(store)
@@ -191,10 +192,10 @@ struct GSDTaskWorkspaceView: View {
                 throw GSDTaskWorkspaceError.missingTask
             }
             guard isActive() else { throw HanlinHostError.staleContext }
-            editor = task.isSaved ? .saved(.returnToMatrix(task)) : .task(.edit(task))
+            editor = task.isSaved ? .saved(.returnToMatrix(task)) : .task(.edit(task), isActive: isActive)
             return
         case .createTask:
-            editor = .task(.new(.notUrgentImportant, prefill: nil))
+            editor = .task(.new(.notUrgentImportant, prefill: nil), isActive: isActive)
             return
         case .setCompleted(let id, let completed):
             receipt = try await commands.setCompleted(id: id, completed: completed)
@@ -228,12 +229,12 @@ struct GSDTaskWorkspaceView: View {
 }
 
 private enum WorkspaceEditor: Identifiable {
-    case task(EditorRequest)
+    case task(EditorRequest, isActive: @MainActor () -> Bool)
     case saved(SavedEditorTarget)
 
     var id: String {
         switch self {
-        case .task(let request): "task-\(request.id)"
+        case .task(let request, _): "task-\(request.id)"
         case .saved(let target): "saved-\(target.id)"
         }
     }
