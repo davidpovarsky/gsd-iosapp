@@ -41,3 +41,21 @@ caller that the Calendar test actually uses. Neither diagnostic is a substitute
 for the failed original tests. No additional native test was launched by this
 source preparation; native execution requires current peer/resource fit and
 source/product binding in its own isolated workspace.
+
+## Ordinary Calendar launch boundary
+
+The full Calendar test deliberately launches without `--demo-*`, which keeps its
+ordinary file-backed guest database. The rich diagnostic launch flag would also
+activate `HarnessLaunch` and change that contract. It must not be added.
+
+The diagnostic writer therefore has a separate fail-closed DEBUG Simulator gate:
+`GSD_WORKSPACE_EDITOR_DIAGNOSTIC=1`, the original fresh-simulator marker, and
+a valid expected simulator UUID equal to the actual `SIMULATOR_UDID`. The
+controller supplies those values only for its newly owned simulator. The rich
+gate remains unchanged. No launch flag, test source, assertion, store selection,
+admission policy, or deadline changes. Both gates remain disabled in ordinary
+product launches; the additional gate cannot run on a physical device.
+
+The first fa54 build remains attributed to fa54 (trace disabled for ordinary
+Calendar). The gate change requires a separate successor source/build receipt
+before the original selector is executed. No native result is claimed here.

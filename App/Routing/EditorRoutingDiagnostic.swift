@@ -12,8 +12,7 @@ enum EditorRoutingDiagnostic {
                        state: String? = nil, count: Int? = nil,
                        allowed: Bool? = nil, hasTitle: Bool? = nil) {
         #if DEBUG && canImport(Darwin)
-        guard HarnessLaunch.isIsolated,
-              ProcessInfo.processInfo.arguments.contains("--demo-rich-input-observation") else { return }
+        guard shouldRecord else { return }
         writer.record(event, sceneID: sceneID, routeID: routeID, editorID: editorID,
                       state: state, count: count, allowed: allowed, hasTitle: hasTitle)
         #endif
@@ -28,6 +27,24 @@ enum EditorRoutingDiagnostic {
     }
 
     #if DEBUG && canImport(Darwin)
+    private static var shouldRecord: Bool {
+        if HarnessLaunch.isIsolated,
+           ProcessInfo.processInfo.arguments.contains("--demo-rich-input-observation") { return true }
+        #if targetEnvironment(simulator)
+        // Calendar acceptance deliberately uses its ordinary file-backed guest store.
+        // Do not add a --demo flag: that would select a different database contract.
+        let environment = ProcessInfo.processInfo.environment
+        guard environment["GSD_WORKSPACE_EDITOR_DIAGNOSTIC"] == "1",
+              environment["GSD_SYSTEM_SURFACE_FRESH_SIMULATOR"] == "1",
+              let expected = environment["GSD_SYSTEM_SURFACE_SIMULATOR_UDID"].flatMap(UUID.init(uuidString:)),
+              let actual = environment["SIMULATOR_UDID"].flatMap(UUID.init(uuidString:)),
+              expected == actual else { return false }
+        return true
+        #else
+        return false
+        #endif
+    }
+
     private static let writer = Writer()
 
     private final class Writer: @unchecked Sendable {
