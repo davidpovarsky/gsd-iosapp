@@ -1,0 +1,29 @@
+{
+  "phase": "baseline",
+  "source_sha": "345838e157907995ad9decaf045d48a03d05400a",
+  "command": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/gsd-editor-admission-dan-3f14851c/admission",
+    "--scratch-path",
+    "/Users/m1/builds/gsd-editor-admission-dan-3f14851c/swift-build",
+    "--jobs",
+    "2",
+    "--filter",
+    "GSDWorkspaceMutationAdmissionTests"
+  ],
+  "pid": 36792,
+  "pgid": 36792,
+  "exit": 1,
+  "reason": null,
+  "elapsed_seconds": 127.81389195899999,
+  "peak_owned_rss_bytes": 537214976,
+  "peak_new_disk_bytes": 944566272,
+  "remaining_processes": [],
+  "log_sha256": "b2b3549260dbc1414d7a053b7c668a128fa7f5daf2913e7f99ec032ef9f22879",
+  "log_bytes": 31651,
+  "finished_utc": "2026-12-14T00:27:29.853056+00:00",
+  "free_after": 18661957632
+}
