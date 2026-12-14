@@ -1,0 +1,1117 @@
+path	category	comparison	object	mode	bytes
+.agents/skills/add-component/SKILL.md	תיעוד וראיות	זהה למקור	165c2cd133497c9d17fbc0596f6077d41cf63bb3	100644	1726
+.agents/skills/build-feature/SKILL.md	תיעוד וראיות	זהה למקור	2ac93a51a98287da241ae0ba709d59c8134870bc	100644	2179
+.agents/skills/explore-recipes/SKILL.md	תיעוד וראיות	זהה למקור	92898b1da974e96e39e5ef8de9a93fcb17b28ba4	100644	1704
+.claude/skills/add-component	קישור סמלי	זהה למקור	d0dda9b6fd5bc0976440fa1f99130d28f3b59706	120000	34
+.claude/skills/build-feature	קישור סמלי	זהה למקור	e35029d595f158178f77785187154559baa61d98	120000	34
+.claude/skills/explore-recipes	קישור סמלי	זהה למקור	b4dd09fdf13369dc7df10fad37d48229afd4b278	120000	36
+.github/workflows/gsd-apple-readiness.yml	בנייה וכלים	ללא התאמה במקור	f0257bb03453b01c58d05fc1c19d660650d627b4	100644	6000
+.github/workflows/gsd-hanlin-agent-ios.yml	בנייה וכלים	ללא התאמה במקור	7337e321c4f0aa5c30a5931403f03246960219f0	100644	30893
+.github/workflows/gsd-mcp-bridge-tests.yml	בדיקות	ללא התאמה במקור	228c5f8bee2067274061c80b4870a01406053b4b	100644	1493
+.gitignore	אחר	נתיב משותף שהשתנה	b1bb778a1cc86cd65f4a035dc1004244df4d5952	100644	871
+.impeccable/critique/2026-07-02T23-41-51Z__app.md	תיעוד וראיות	זהה למקור	788aafd7bdf1876065daa595909585b234f29e6e	100644	11071
+AGENTS.md	תיעוד וראיות	זהה למקור	3c3de00808aff7669f8d5b55cbf60e4a0d0fe1e5	100644	7185
+App/AppIcon.icon/Assets/check.svg	משאבים ותרגום	זהה למקור	7d907db7d49dbdbf4a9b47cf4c5d9b706cad483f	100644	233
+App/AppIcon.icon/Assets/tile-ochre.svg	משאבים ותרגום	זהה למקור	e3fcbf683c18914973f2c4d77b978246fc90a563	100644	177
+App/AppIcon.icon/Assets/tile-rust.svg	משאבים ותרגום	זהה למקור	02f8f46b2657b44ffe7d69ba563d4546dcd0a5fc	100644	177
+App/AppIcon.icon/Assets/tile-slate.svg	משאבים ותרגום	זהה למקור	751905a2c5fd5bc93eb3397ad24794c670e51868	100644	177
+App/AppIcon.icon/Assets/tile-tide.svg	משאבים ותרגום	זהה למקור	16081a42cd61672a32764717b4e945bd334f5a93	100644	177
+App/AppIcon.icon/icon.json	אחר	זהה למקור	b5554c302c4467366e3d9d41a9a7d49511d94475	100644	4239
+App/AppShortcuts.xcstrings	משאבים ותרגום	ללא התאמה במקור	e37380483769d1d22b9ba80f0ab3f279e0a0e0ed	100644	5805
+App/Archive/ArchiveListView.swift	תיעוד וראיות	נתיב משותף שהשתנה	a93caab2fb2f948465af21d097f8b46e5ab583d0	100644	8404
+App/Assets.xcassets/AppIcon.appiconset/AppIcon-Dark.png	משאבים ותרגום	זהה למקור	2ee8e218461dcb2806fbffd05aa6f81b13a40e11	100644	29770
+App/Assets.xcassets/AppIcon.appiconset/AppIcon.png	משאבים ותרגום	זהה למקור	961b710d35dfd0ccb598a6fa28909ca9432386d7	100644	29672
+App/Assets.xcassets/AppIcon.appiconset/Contents.json	משאבים ותרגום	זהה למקור	870277307649ff4e426714c7625180ef0207b97a	100644	464
+App/Assets.xcassets/Contents.json	משאבים ותרגום	זהה למקור	46cba7dff03f1ab04c920fb8f00e73588f5e5aa2	100644	51
+App/Assets.xcassets/LaunchBackground.colorset/Contents.json	משאבים ותרגום	זהה למקור	29b8dd2490f66d0d0a640b343bb984adfef2527b	100644	695
+App/Assets.xcassets/LaunchMark.imageset/Contents.json	משאבים ותרגום	זהה למקור	9820a0dd2913142abfebe248de370c2f0d6da8e7	100644	1066
+App/Assets.xcassets/LaunchMark.imageset/LaunchMark-Dark.png	משאבים ותרגום	זהה למקור	de4e0123852ae1fe50e4e1df3ea58a43b08e129d	100644	6788
+App/Assets.xcassets/LaunchMark.imageset/LaunchMark-Dark@2x.png	משאבים ותרגום	זהה למקור	93ae7cfe669fe829a72a353706912184f261c5b9	100644	15038
+App/Assets.xcassets/LaunchMark.imageset/LaunchMark-Dark@3x.png	משאבים ותרגום	זהה למקור	b50bbe757d4d7ba5917c0f8d3a5f17fb25736ae4	100644	23313
+App/Assets.xcassets/LaunchMark.imageset/LaunchMark.png	משאבים ותרגום	זהה למקור	bbe8daa26655791ec280b111084f1e56628275f1	100644	6590
+App/Assets.xcassets/LaunchMark.imageset/LaunchMark@2x.png	משאבים ותרגום	זהה למקור	d758664074c7acee5ffd1a5887c883d40407177c	100644	14556
+App/Assets.xcassets/LaunchMark.imageset/LaunchMark@3x.png	משאבים ותרגום	זהה למקור	a16850ae8e5e8ec4110aafda0b211c4917ec9647	100644	22596
+App/Auth/AppleSignInButtonLabel.swift	מימוש נוסף	זהה למקור	23e3951be77957579f694397fc5119420c7a38c9	100644	1382
+App/Auth/CloudAccountSignInView.swift	מסכים ותצוגה	ללא התאמה במקור	8910b20412b682e165b41801737f22d40772f354	100644	4433
+App/Auth/KeychainTokenStore.swift	מצב ובקרים	נתיב משותף שהשתנה	724e9a0ccc7d86f7257c31e3d8e5ddb8559aa5ca	100644	4060
+App/Auth/LiveWebAuthPresenter.swift	מצב ובקרים	זהה למקור	12997553e585a82cebc2657b38f39e3abb951e6c	100644	3766
+App/Auth/ProviderSignInButtonLabel.swift	מימוש נוסף	זהה למקור	f789eabc772a08892809c3ef2f03e2c17e8509e4	100644	1044
+App/Auth/SessionStore.swift	מצב ובקרים	נתיב משותף שהשתנה	fffc4a0eb388de8179fc7dd4a13cf6116c46acf6	100644	13408
+App/Auth/SignedOutTokenStore.swift	מצב ובקרים	זהה למקור	cadba8fb33c9ec3215c69fb91445b596baa44197	100644	659
+App/Background/BackgroundRefresh.swift	מימוש נוסף	נתיב משותף שהשתנה	16746b919393a3afe173508a2e36e4036ddfb809	100644	5298
+App/Browse/FilteredTaskListView.swift	מסכים ותצוגה	זהה למקור	1e064002aa28d55df50cd0bcecb628d54504d1bd	100644	4654
+App/Browse/SmartViewEditorView.swift	מסכים ותצוגה	זהה למקור	8def0c54dbf1ad07539a69fb8c0e485e3074007f	100644	13030
+App/Browse/SmartViewListView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	cca7277748301b6420b90dbc7fd4fd920020cecb	100644	11375
+App/Bulk/BulkActionBar.swift	מימוש נוסף	זהה למקור	6b2c764dc7b395a74475bd9098d2b01c16fdf104	100644	10876
+App/ChatGPT/GSDChatGPTAccountState.swift	מצב ובקרים	ללא התאמה במקור	5e0c48deeb695e766fd7537cf7bd4590e8e0ed53	100644	13453
+App/ChatGPT/GSDChatGPTAuthorization.swift	מימוש נוסף	ללא התאמה במקור	a5dfe90d9256a63103d55154cd7ec37f4a45f074	100644	9901
+App/ChatGPT/GSDChatGPTCopy.swift	מימוש נוסף	ללא התאמה במקור	fb01a9c86be66a147866be2405abe5e1b81c8951	100644	3895
+App/ChatGPT/GSDChatGPTKeychain.swift	מימוש נוסף	ללא התאמה במקור	cabdb441b461178f11271ae3e5a1b4da761a3e48	100644	2351
+App/ChatGPT/GSDChatGPTSettingsView.swift	מסכים ותצוגה	ללא התאמה במקור	e06f2d74a524a7d6c0198634156770af7b387ec5	100644	5782
+App/ChatGPT/GSDCloudConnectionView.swift	מסכים ותצוגה	ללא התאמה במקור	63895847cf45ef11c5748af69ecb14d1ade96632	100644	1778
+App/ContentView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	78e848f5284477a2bc41125975478fcd998dc168	100644	26291
+App/Dashboard/DashboardSkeleton.swift	מימוש נוסף	זהה למקור	c779dcc413b9bdee5c17d63d8f066da7cd51b442	100644	1064
+App/Dashboard/DashboardView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	28ff3172ba76d0db1ee962d58dbc117161377784	100644	17575
+App/Dashboard/QuadrantCompletionRings.swift	מימוש נוסף	נתיב משותף שהשתנה	2d4fc6f9dc625883bba590f41723f54378c697bd	100644	4482
+App/Demo/DemoHomeScreen.swift	מסכים ותצוגה	נתיב משותף שהשתנה	8c398a35cba3cf073b212c6d487c2292b2e21d57	100644	5151
+App/Editor/DependencyPickerView.swift	מסכים ותצוגה	זהה למקור	53c0fa901770a9d31f50e573be629e94fb2d2b7e	100644	2373
+App/Editor/DueDateFields.swift	מימוש נוסף	זהה למקור	398bcdb3f7427e48d65cfb2fed77609bac28b274	100644	3364
+App/Editor/EditorRequest.swift	מימוש נוסף	זהה למקור	26232043f7e6d307c8baede7dc7079a682818a85	100644	352
+App/Editor/TaskEditorView.swift	מסכים ותצוגה	זהה למקור	6979500212360925309a8608bcd2e6719a7b1c3e	100644	32732
+App/Effects/ConfettiView.swift	מסכים ותצוגה	זהה למקור	c2ea5024bd622f79e12de075ddc4d6449e701993	100644	3133
+App/Effects/SkeletonShimmer.swift	מימוש נוסף	זהה למקור	e942c7040b92eaae89b90dc60d266a9d702ffa6d	100644	2555
+App/GSD-Catalyst.entitlements	בנייה וכלים	נתיב משותף שהשתנה	fe25969f92108ae26d5af4ae1afead304404cb44	100644	849
+App/GSD.entitlements	בנייה וכלים	נתיב משותף שהשתנה	695b8ac0654dcec97feab2b35adac3079c915a9f	100644	312
+App/GSDApp.swift	מימוש נוסף	נתיב משותף שהשתנה	85672b54beb80cfdda77d99d8451be2ce0b6a864	100644	17112
+App/GSDHanlinAssistantView.swift	מסכים ותצוגה	ללא התאמה במקור	4e4fae2a06b342514e9a36cc23c53df095cf10f9	100644	24516
+App/Help/HelpView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	b58a9472a12cc3239f241a046c3336c9c5640c78	100644	24071
+App/Info.plist	בנייה וכלים	נתיב משותף שהשתנה	980adb8c1ec9cab0ee85b1cc75c5e3d4e1af615e	100644	3004
+App/Intents/GSDAppIntents.swift	ניווט ופעולות	נתיב משותף שהשתנה	a91a4e81fba78ff2470d37f4bc874b52f98bd808	100644	9944
+App/Localizable.xcstrings	משאבים ותרגום	ללא התאמה במקור	162c1ac934fef346be634901712e883b447bbce2	100644	453610
+App/Mac/GSDMenuCommands.swift	מימוש נוסף	זהה למקור	220bd626e42f7e87dbb30e07552dc87956a7c600	100644	6490
+App/Matrix/CaptureBar.swift	מימוש נוסף	זהה למקור	cbaf20d841167218ad932c4d225b2942e5d0f099	100644	6878
+App/Matrix/EscalationSupport.swift	מימוש נוסף	זהה למקור	9ef8e82a23cedcd7fe2db2e3b8fa7d85ee8c39a5	100644	1322
+App/Matrix/MatrixGridView.swift	מסכים ותצוגה	זהה למקור	cf056162f9ce7ecc3cb4a8924bdff18a787f5b21	100644	8772
+App/Matrix/MatrixSkeleton.swift	מימוש נוסף	זהה למקור	8be2fcf34d2170ee18555e2c9eb06ed4a94ff6e5	100644	2020
+App/Matrix/MatrixView.swift	מסכים ותצוגה	זהה למקור	bceb52f1f0376f47109a0040686a75bc3a15d4ac	100644	8165
+App/Matrix/QuadrantCell.swift	רכיבי ממשק	נתיב משותף שהשתנה	d48507439e20ba399dadee3a13096d294651e94f	100644	13319
+App/Matrix/QuadrantSection.swift	רכיבי ממשק	זהה למקור	4fe8f13538a54ec94dae717de3d68ce7df14f126	100644	4993
+App/Matrix/SwipeRevealRow.swift	רכיבי ממשק	נתיב משותף שהשתנה	66b20913fc9ae3dfc78a8f9f198f5ba2fc374f51	100644	7862
+App/Matrix/TaskActions.swift	מימוש נוסף	נתיב משותף שהשתנה	3308767bb1b01284b761bf422228af3d8853f5de	100644	7574
+App/Matrix/TaskCardView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	759bbe8da04cd8c69928f63a37d54f0672c6e88c	100644	15672
+App/Matrix/TaskListRow.swift	רכיבי ממשק	נתיב משותף שהשתנה	79c4f7d069a751c337e1ff6235369a362e8aa8e2	100644	3863
+App/Matrix/TaskRowMenu.swift	מימוש נוסף	זהה למקור	4b56808d53bb6d13f84aecbed7cec1e4f5ad032f	100644	4480
+App/Matrix/TopThreeSection.swift	רכיבי ממשק	זהה למקור	6b17c1481e1488a7108b745e4c62401e48fdeec9	100644	8328
+App/Notifications/LiveReminderScheduler.swift	מימוש נוסף	נתיב משותף שהשתנה	af69c5d4dab4334d45c6385287ded1b1152bcd44	100644	5319
+App/Notifications/NotificationResponder.swift	מימוש נוסף	זהה למקור	92ad3eea1ef41b46859ab8fd96a4f440af183621	100644	3227
+App/Notifications/ReminderActionInbox.swift	מימוש נוסף	נתיב משותף שהשתנה	9b32c95fe662ff0985d5728d5e060346dc8fe6bc	100644	2384
+App/Notifications/ReminderResyncer.swift	מימוש נוסף	זהה למקור	b60a8074536bcfb19171fb45cb0388af5073a5d1	100644	1116
+App/Onboarding/OnboardingView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	1a21bba1b7a3f97e894e76bfc8ca5cda32d1c854	100644	12094
+App/Palette/CommandPaletteView.swift	מסכים ותצוגה	זהה למקור	3c82dc4c0ed3af806efdba4197c6e9fcceefed00	100644	9590
+App/PrivacyInfo.xcprivacy	אחר	זהה למקור	e6aec1ff9a17c60645ab84f162a1be644f3c6d3d	100644	2657
+App/Routing/DeepLinkHandoff.swift	ניווט ופעולות	נתיב משותף שהשתנה	eb22ee6fb09231fac267d24ffd935bfeaab33470	100644	1650
+App/Routing/QuickActions.swift	ניווט ופעולות	נתיב משותף שהשתנה	aff19f057911af9651cb4efc9e3c8d3a8ae08709	100644	2310
+App/Routing/SpotlightIndexer.swift	ניווט ופעולות	נתיב משותף שהשתנה	b6838af1636f53d15a3afe12c178658a99f80b93	100644	2068
+App/Saved/SavedEditorView.swift	מסכים ותצוגה	זהה למקור	672dc4b4fbae854ba995f7cd96b0dddfde6e2d8f	100644	7338
+App/Saved/SavedListView.swift	מסכים ותצוגה	זהה למקור	0437d88cf90c6047ce75f573b7ca72f76c302fe6	100644	7086
+App/Settings/DataStorageView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	f60be716da3e253a681fad0fbc1b0cb30f7a6aa0	100644	7469
+App/Settings/FeedbackView.swift	מסכים ותצוגה	זהה למקור	a7358040924245e37cb613247931932b33ee174a	100644	10551
+App/Settings/SettingsView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	9d3eb955bd7924d47eea695844ac7ddee5d331c0	100644	26727
+App/Settings/ThirdPartyNoticesView.swift	מסכים ותצוגה	ללא התאמה במקור	7f5d450e547b30e01399d033ae8850bd3d4a4572	100644	1245
+App/Settings/TrashListView.swift	מסכים ותצוגה	זהה למקור	e26a9c9b629c0a6f8f37f02af2c51d9809b6c640	100644	6785
+App/Sharing/PageTitleFetcher.swift	מימוש נוסף	זהה למקור	27cc458b96c509dc43cc858669cf0384cbcd82b0	100644	1325
+App/Sharing/ShareInboxDrainer.swift	מימוש נוסף	נתיב משותף שהשתנה	f2a6154a9ee6990ab57589366dd846a5253d2695	100644	1805
+App/Sharing/ShareTitleEnricher.swift	מימוש נוסף	זהה למקור	6047a150dbd435ab9f75fd2fe10ca90a081c9bb0	100644	2380
+App/Store/AppPreferences.swift	מצב ובקרים	זהה למקור	e5eee7f5f965cd7998f3124f31bdd32b2e1026ec	100644	321
+App/Store/DatabaseUnavailableView.swift	מסכים ותצוגה	זהה למקור	682eee764bf333affef2d496bbe67d239579b779	100644	1638
+App/Support/DemoLaunch.swift	מימוש נוסף	נתיב משותף שהשתנה	50ae7ef18addfe24823347f294b3522a12f03c4e	100644	4577
+App/Support/DemoSeed.swift	מימוש נוסף	זהה למקור	bc0371a7153bb4cf8558912a68d90c8db2736ae2	100644	1136
+App/Support/EmptyStateView.swift	מסכים ותצוגה	זהה למקור	5a18e243048210ec5e6f32696b01269f80d73670	100644	1537
+App/Support/RelativeDate.swift	מימוש נוסף	זהה למקור	02666f8c1efc041298175851106ca3f239f9f23d	100644	2430
+App/Support/StatusBadge.swift	מימוש נוסף	זהה למקור	e36b24762f581997078a32717bb2af356e1b63ac	100644	1170
+App/Support/TaskListSkeleton.swift	מימוש נוסף	זהה למקור	f9f34519a2b8f2ed1fd631f7421215130a759a38	100644	1536
+App/Support/TaskShareText.swift	מימוש נוסף	זהה למקור	e51de985e0dfff19b9da574b24a0103bd954fa75	100644	540
+App/Support/UndoTaskToast.swift	מימוש נוסף	נתיב משותף שהשתנה	8f39cfb17a440e044fb26160c998119c32a7a628	100644	5593
+App/Sweep/SweepEntryLine.swift	מימוש נוסף	נתיב משותף שהשתנה	7a2aee23ccbb3fce2e4350f71a7c4292b0c91bb6	100644	1727
+App/Sweep/SweepView.swift	מסכים ותצוגה	זהה למקור	58d5eb62657a34259b5307ba4be3f72e8813b145	100644	13090
+App/Sync/SyncCoordinator.swift	ניווט ופעולות	נתיב משותף שהשתנה	8b1e6e58c4830a90c793cbf6bf862554fdb5c297	100644	13277
+App/Sync/SyncHistoryView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	f7774aaf98aa625abc09258b2cb26becb0858376	100644	3656
+App/Sync/SyncStatusChip.swift	שירותים וגישור	זהה למקור	5e74802db388659d4da809cbd0bc62a66af58c93	100644	2636
+App/Theme/QuadrantStyle.swift	רכיבי ממשק	זהה למקור	78ba007afb948e93ea6812e98900888159817077	100644	2842
+App/Theme/Theme.swift	רכיבי ממשק	זהה למקור	07b500d79d5c5c5058cd29f70cfac12167e9a541	100644	8280
+App/Watch/WatchSessionCoordinator.swift	ניווט ופעולות	זהה למקור	2ff7a3178f4c0a531558f3297e051bfc5433a96f	100644	7635
+App/WhatsNew/WhatsNewContent.swift	מימוש נוסף	נתיב משותף שהשתנה	6d6faadff3296666ff6f6c239fc27023490a4a05	100644	1613
+App/WhatsNew/WhatsNewCue.swift	מימוש נוסף	נתיב משותף שהשתנה	182620d610f1b5168fc5e19cea10fa51870fea78	100644	3117
+App/WhatsNew/WhatsNewView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	113cab4180c3cea24cd3e78792b948bd7cdf5ff9	100644	2879
+App/Widgets/WidgetSnapshotRefresher.swift	רכיבי ממשק	זהה למקור	e7b230051bc3a69f4e725cb1ee48f0fa1f56ed9e	100644	2055
+App/en.lproj/InfoPlist.strings	משאבים ותרגום	ללא התאמה במקור	62411bf52ceefe10f43d9883b6b886dbf17e5fc4	100644	144
+App/he.lproj/InfoPlist.strings	משאבים ותרגום	ללא התאמה במקור	8c1a85a9d805ddcd412587003b1a8eb97da1447b	100644	203
+CLAUDE.md	תיעוד וראיות	זהה למקור	78c43991c444f69889bee30acd8537e9ec42dbc0	100644	8712
+DEMOS.md	תיעוד וראיות	זהה למקור	bd54eea0383bd8f1c949be84915e23c7c65e8aba	100644	13258
+Design/GSD-Design-Reference.html	רכיבי ממשק	זהה למקור	abbe8f1609281dcb84a6390945d9f6a7fc0e2c49	100644	35422
+Design/gsd-brand/gsd-appicon-1024.png	משאבים ותרגום	זהה למקור	961b710d35dfd0ccb598a6fa28909ca9432386d7	100644	29672
+Design/gsd-brand/gsd-appicon-dark-1024.png	משאבים ותרגום	זהה למקור	2ee8e218461dcb2806fbffd05aa6f81b13a40e11	100644	29770
+Design/gsd-brand/gsd-appicon-dark.svg	משאבים ותרגום	זהה למקור	bf14832e9e65aef1967ecb7989e810b0b6f7c36f	100644	13001
+Design/gsd-brand/gsd-appicon.svg	משאבים ותרגום	זהה למקור	b73d9cf654cc6e4c9e3dae7fc335484f47958e71	100644	12995
+Design/gsd-brand/gsd-brand-kit/gsd-appicon-1024.png	משאבים ותרגום	זהה למקור	961b710d35dfd0ccb598a6fa28909ca9432386d7	100644	29672
+Design/gsd-brand/gsd-brand-kit/gsd-appicon-dark-1024.png	משאבים ותרגום	זהה למקור	2ee8e218461dcb2806fbffd05aa6f81b13a40e11	100644	29770
+Design/gsd-brand/gsd-brand-kit/gsd-appicon-dark.svg	משאבים ותרגום	זהה למקור	bf14832e9e65aef1967ecb7989e810b0b6f7c36f	100644	13001
+Design/gsd-brand/gsd-brand-kit/gsd-appicon.svg	משאבים ותרגום	זהה למקור	b73d9cf654cc6e4c9e3dae7fc335484f47958e71	100644	12995
+Design/gsd-brand/gsd-brand-kit/gsd-brand-sheet.html	מסכים ותצוגה	זהה למקור	84894177703822044401be2dd21de7eac517ebfe	100644	233575
+Design/gsd-brand/gsd-brand-kit/gsd-favicon-16.png	משאבים ותרגום	זהה למקור	167acdae87278e2d1771982af9c630a917e59697	100644	495
+Design/gsd-brand/gsd-brand-kit/gsd-favicon-180.png	משאבים ותרגום	זהה למקור	4f90fec4a970fde60d816642f90e2c0d32af5699	100644	5964
+Design/gsd-brand/gsd-brand-kit/gsd-favicon-32.png	משאבים ותרגום	זהה למקור	96497145edf10d25f90c9646fb5c304652e35be2	100644	995
+Design/gsd-brand/gsd-brand-kit/gsd-favicon-48.png	משאבים ותרגום	זהה למקור	0587fbafb68c43168a6f30bd54ea3fe56bba1305	100644	1417
+Design/gsd-brand/gsd-brand-kit/gsd-favicon-512.png	משאבים ותרגום	זהה למקור	028bf7b1b4cd6c0b50f0f1beaed98a79f39d6255	100644	18763
+Design/gsd-brand/gsd-brand-kit/gsd-favicon.svg	משאבים ותרגום	זהה למקור	14fc996199785d64f6f3515fa120e29e82d6ca08	100644	12513
+Design/gsd-brand/gsd-brand-kit/gsd-lockup-compact-dark.png	משאבים ותרגום	זהה למקור	d3443a45957b15c6da36b7d8cde48fcedebb69c7	100644	121203
+Design/gsd-brand/gsd-brand-kit/gsd-lockup-compact-dark.svg	משאבים ותרגום	זהה למקור	7757380202f0988c5023fec0f8524b22f3aa98db	100644	16268
+Design/gsd-brand/gsd-brand-kit/gsd-lockup-compact.png	משאבים ותרגום	זהה למקור	d0645551038ca8008d2d3cfc83de9e2cf5d46e48	100644	120713
+Design/gsd-brand/gsd-brand-kit/gsd-lockup-compact.svg	משאבים ותרגום	זהה למקור	4607f8f3fa99aac0327ab6a6b4193b3350fe81c2	100644	16262
+Design/gsd-brand/gsd-brand-kit/gsd-lockup-horizontal-dark.png	משאבים ותרגום	זהה למקור	6d22fd15005077114b7766ea7271970e4b8b39a0	100644	147125
+Design/gsd-brand/gsd-brand-kit/gsd-lockup-horizontal-dark.svg	משאבים ותרגום	זהה למקור	c8100d3e387783e82ab36cdc51ea688c6433e02e	100644	23128
+Design/gsd-brand/gsd-brand-kit/gsd-lockup-horizontal.png	משאבים ותרגום	זהה למקור	c52eaddb8612b63ba35ea8c08bff64546497ba89	100644	146188
+Design/gsd-brand/gsd-brand-kit/gsd-lockup-horizontal.svg	משאבים ותרגום	זהה למקור	017f0208ccc2f5770fb01d59db76a132136ca44f	100644	23122
+Design/gsd-brand/gsd-brand-kit/gsd-mark-dark.png	משאבים ותרגום	זהה למקור	f17b872194ff7ec685c4b361281e05a726908d4b	100644	41669
+Design/gsd-brand/gsd-brand-kit/gsd-mark-dark.svg	משאבים ותרגום	זהה למקור	660fbee88970bdf5c9a55e37f5a91ed48f24d65b	100644	12346
+Design/gsd-brand/gsd-brand-kit/gsd-mark-mono-ink.png	משאבים ותרגום	זהה למקור	63b6486d67bb4b9a2b838d1fb6913e132c5611e2	100644	40576
+Design/gsd-brand/gsd-brand-kit/gsd-mark-mono-white.png	משאבים ותרגום	זהה למקור	af28b2f3137589520f278bd098be6a6579e23001	100644	31725
+Design/gsd-brand/gsd-brand-kit/gsd-mark-mono.svg	משאבים ותרגום	זהה למקור	7a4cddf793b32032f146987eeeece9d9769f617b	100644	12371
+Design/gsd-brand/gsd-brand-kit/gsd-mark.png	משאבים ותרגום	זהה למקור	47c92529bb059b9fcdf323da1c780b4c83d0fa9f	100644	41616
+Design/gsd-brand/gsd-brand-kit/gsd-mark.svg	משאבים ותרגום	זהה למקור	5671c0d77e3b51f0eed6c761775ddece82eea4ca	100644	12353
+Design/gsd-brand/gsd-brand-sheet.html	מסכים ותצוגה	זהה למקור	84894177703822044401be2dd21de7eac517ebfe	100644	233575
+Design/gsd-brand/gsd-favicon-16.png	משאבים ותרגום	זהה למקור	167acdae87278e2d1771982af9c630a917e59697	100644	495
+Design/gsd-brand/gsd-favicon-180.png	משאבים ותרגום	זהה למקור	4f90fec4a970fde60d816642f90e2c0d32af5699	100644	5964
+Design/gsd-brand/gsd-favicon-32.png	משאבים ותרגום	זהה למקור	96497145edf10d25f90c9646fb5c304652e35be2	100644	995
+Design/gsd-brand/gsd-favicon-48.png	משאבים ותרגום	זהה למקור	0587fbafb68c43168a6f30bd54ea3fe56bba1305	100644	1417
+Design/gsd-brand/gsd-favicon-512.png	משאבים ותרגום	זהה למקור	028bf7b1b4cd6c0b50f0f1beaed98a79f39d6255	100644	18763
+Design/gsd-brand/gsd-favicon.svg	משאבים ותרגום	זהה למקור	14fc996199785d64f6f3515fa120e29e82d6ca08	100644	12513
+Design/gsd-brand/gsd-lockup-compact-dark.png	משאבים ותרגום	זהה למקור	d3443a45957b15c6da36b7d8cde48fcedebb69c7	100644	121203
+Design/gsd-brand/gsd-lockup-compact-dark.svg	משאבים ותרגום	זהה למקור	7757380202f0988c5023fec0f8524b22f3aa98db	100644	16268
+Design/gsd-brand/gsd-lockup-compact.png	משאבים ותרגום	זהה למקור	d0645551038ca8008d2d3cfc83de9e2cf5d46e48	100644	120713
+Design/gsd-brand/gsd-lockup-compact.svg	משאבים ותרגום	זהה למקור	4607f8f3fa99aac0327ab6a6b4193b3350fe81c2	100644	16262
+Design/gsd-brand/gsd-lockup-horizontal-dark.png	משאבים ותרגום	זהה למקור	6d22fd15005077114b7766ea7271970e4b8b39a0	100644	147125
+Design/gsd-brand/gsd-lockup-horizontal-dark.svg	משאבים ותרגום	זהה למקור	c8100d3e387783e82ab36cdc51ea688c6433e02e	100644	23128
+Design/gsd-brand/gsd-lockup-horizontal.png	משאבים ותרגום	זהה למקור	c52eaddb8612b63ba35ea8c08bff64546497ba89	100644	146188
+Design/gsd-brand/gsd-lockup-horizontal.svg	משאבים ותרגום	זהה למקור	017f0208ccc2f5770fb01d59db76a132136ca44f	100644	23122
+Design/gsd-brand/gsd-mark-dark.png	משאבים ותרגום	זהה למקור	f17b872194ff7ec685c4b361281e05a726908d4b	100644	41669
+Design/gsd-brand/gsd-mark-dark.svg	משאבים ותרגום	זהה למקור	660fbee88970bdf5c9a55e37f5a91ed48f24d65b	100644	12346
+Design/gsd-brand/gsd-mark-mono-ink.png	משאבים ותרגום	זהה למקור	63b6486d67bb4b9a2b838d1fb6913e132c5611e2	100644	40576
+Design/gsd-brand/gsd-mark-mono-white.png	משאבים ותרגום	זהה למקור	af28b2f3137589520f278bd098be6a6579e23001	100644	31725
+Design/gsd-brand/gsd-mark-mono.svg	משאבים ותרגום	זהה למקור	7a4cddf793b32032f146987eeeece9d9769f617b	100644	12371
+Design/gsd-brand/gsd-mark.png	משאבים ותרגום	זהה למקור	47c92529bb059b9fcdf323da1c780b4c83d0fa9f	100644	41616
+Design/gsd-brand/gsd-mark.svg	משאבים ותרגום	זהה למקור	5671c0d77e3b51f0eed6c761775ddece82eea4ca	100644	12353
+Design/icon/README.md	תיעוד וראיות	זהה למקור	233e45df6de4bd0d090fe0c8bb69baa8c580cea1	100644	1637
+Design/icon/app-icon-dark.svg	משאבים ותרגום	זהה למקור	d893c876efdc7503ff74335cdf82402b716e2ba2	100644	1047
+Design/icon/app-icon.svg	משאבים ותרגום	זהה למקור	7a94bb99feb580b347670527322b8ffc4adaecea	100644	1134
+Design/icon/launch-mark.svg	משאבים ותרגום	זהה למקור	c804a83e875c3b81a7cae0901d9513986ba305c1	100644	982
+ExportOptions-Mac.plist	בנייה וכלים	זהה למקור	56f53e17f3135828cc77d7bcec93a5f81e9b9813	100644	946
+ExportOptions.plist	בנייה וכלים	זהה למקור	75b742cf6cc913963a072166daef07ebaafba9a1	100644	949
+GSD.xcodeproj/project.pbxproj	בנייה וכלים	נתיב משותף שהשתנה	1ef7b551c41c8e51909911827e39396de4bea26e	100644	114906
+GSD.xcodeproj/project.xcworkspace/contents.xcworkspacedata	אחר	זהה למקור	919434a6254f0e9651f402737811be6634a03e9c	100644	135
+GSD.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved	בנייה וכלים	ללא התאמה במקור	b219d8d274ad9265599f44de0ce1b9e00c8ac4a1	100644	915
+GSD.xcodeproj/xcshareddata/xcschemes/GSD.xcscheme	בנייה וכלים	נתיב משותף שהשתנה	dc5099878287e18a98f941f7c6b2fa58c3b5c7ae	100644	3337
+GSD.xcodeproj/xcshareddata/xcschemes/GSDScreenshots.xcscheme	בנייה וכלים	נתיב משותף שהשתנה	cd04f4e47c1c1a03e911612ed42ad3b801e03c6d	100644	3827
+GSD.xcodeproj/xcshareddata/xcschemes/GSDWatch.xcscheme	בנייה וכלים	נתיב משותף שהשתנה	86aae6ada836667ec040d5c6889291005546a311	100644	3377
+GSDKit/Package.resolved	בנייה וכלים	זהה למקור	da0c546047f46429e7ed0ced8667fcd5d5a14157	100644	384
+GSDKit/Package.swift	בנייה וכלים	זהה למקור	16e00135f564fc4cfb9c1d36471dbf1bcecd8af4	100644	2837
+GSDKit/Sources/GSDModel/AnalyticsEngine.swift	מימוש נוסף	זהה למקור	e58f68770ddb4ac25d2e5c2c02e4289f8138fa6a	100644	8963
+GSDKit/Sources/GSDModel/AnalyticsSummary.swift	מימוש נוסף	זהה למקור	d7235d9d7cdfba4f9c17384685cacb6f268cebb6	100644	6508
+GSDKit/Sources/GSDModel/AppGroup.swift	מימוש נוסף	נתיב משותף שהשתנה	e60444cd63d9c5219237f77bc88d54cad9bc9621	100644	952
+GSDKit/Sources/GSDModel/AutoArchive.swift	מימוש נוסף	זהה למקור	85d86d7f181674c8d8a772c021d346358a0e00dd	100644	1039
+GSDKit/Sources/GSDModel/CaptureParser.swift	מימוש נוסף	זהה למקור	1eeae7df5d6195bd63b34ac51bb241bea19a3a56	100644	4127
+GSDKit/Sources/GSDModel/CloudLibraryItem.swift	מימוש נוסף	ללא התאמה במקור	415a9f9cca34ec876efd80174a03fbd360940a1d	100644	1128
+GSDKit/Sources/GSDModel/DeadlineStatus.swift	מימוש נוסף	זהה למקור	8d25af7e53e87a8a8d78d24b8d59916569666d64	100644	697
+GSDKit/Sources/GSDModel/DependencyGraph.swift	מימוש נוסף	זהה למקור	5a0eeff13d6b1f61da65bd2b2dec3ab2b9282a3a	100644	3135
+GSDKit/Sources/GSDModel/DueDatePresets.swift	מימוש נוסף	זהה למקור	7367085cf0f97f9eb9047182d23d8fa24e1bbb3c	100644	2467
+GSDKit/Sources/GSDModel/DueTime.swift	מימוש נוסף	זהה למקור	5d0f66f1377650648d2f2a6315419142f7ae0ada	100644	2386
+GSDKit/Sources/GSDModel/EditorDraft.swift	מימוש נוסף	זהה למקור	9f039b92cf5d2370ae6ce1a2b7cf55be07815462	100644	1766
+GSDKit/Sources/GSDModel/EditorMerge.swift	מימוש נוסף	זהה למקור	d4bddb37269cbe4bd5ed8c681edea5e95a069311	100644	3137
+GSDKit/Sources/GSDModel/Escalation.swift	מימוש נוסף	זהה למקור	380f08df4fc200d8d8f874090584bcb48b143e03	100644	4878
+GSDKit/Sources/GSDModel/Feedback.swift	מימוש נוסף	זהה למקור	3fc79479cccaf62fb7f56e48d2898174bb45074c	100644	8699
+GSDKit/Sources/GSDModel/FilterCriteria.swift	מימוש נוסף	זהה למקור	ba9d61068ddc2f202e15fb7377aba16c5f623cb9	100644	4219
+GSDKit/Sources/GSDModel/IDGenerator.swift	מימוש נוסף	זהה למקור	ee5b04ab431fcaae890c586e7ad68b89dae4d7ee	100644	1159
+GSDKit/Sources/GSDModel/LinkDetector.swift	מימוש נוסף	זהה למקור	f27fc1dac1ef337daeb9980f5181c5ed78aa7543	100644	2256
+GSDKit/Sources/GSDModel/MatrixLayout.swift	מסכים ותצוגה	זהה למקור	36c5d7d6d88bffbc84d3e7b3f30eda0e0648267b	100644	2360
+GSDKit/Sources/GSDModel/NotificationSettings.swift	מימוש נוסף	זהה למקור	b56b3c5a9a8f6fbb4a3906f81fd18699c77c2340	100644	2012
+GSDKit/Sources/GSDModel/PageTitleParser.swift	מימוש נוסף	זהה למקור	d9e9ba84988b009df7643ef3b5a6ddcd007e2d24	100644	3221
+GSDKit/Sources/GSDModel/Quadrant.swift	מימוש נוסף	נתיב משותף שהשתנה	d7fd3a338546a48a44987365cd8e39c39681d902	100644	1505
+GSDKit/Sources/GSDModel/RecurrenceEngine.swift	מימוש נוסף	זהה למקור	22acedbaa82671c6fcdf147cd157d3d918856e5e	100644	3071
+GSDKit/Sources/GSDModel/RecurrenceType.swift	מודלים וחוזים	זהה למקור	9836cbfff6e67e56f6a51e6345c8ccdebdd0726f	100644	197
+GSDKit/Sources/GSDModel/ReminderAction.swift	מימוש נוסף	נתיב משותף שהשתנה	356533d6fa63680994411742a8bfe2b2690e34e8	100644	588
+GSDKit/Sources/GSDModel/ReminderMath.swift	מימוש נוסף	זהה למקור	fd6442102f78cf776630586ca4b15109377ba4f5	100644	7489
+GSDKit/Sources/GSDModel/Resources/whats-new.json	משאבים ותרגום	נתיב משותף שהשתנה	30d8eafffcea11ee164302f2fe3919250bd88f66	100644	24953
+GSDKit/Sources/GSDModel/SavedPlacement.swift	מימוש נוסף	זהה למקור	ad6eb11dfcc7ac4edc858088609df80b8d91bac2	100644	692
+GSDKit/Sources/GSDModel/SmartView.swift	מסכים ותצוגה	זהה למקור	6495208a49d13e2004b781f4f052241cad007428	100644	2497
+GSDKit/Sources/GSDModel/SmartViewLimits.swift	מימוש נוסף	זהה למקור	cfd1a580b6b3b24348f31fb8ddeb29df7af83249	100644	1215
+GSDKit/Sources/GSDModel/Subtask.swift	מימוש נוסף	זהה למקור	c1da8058ac08be750fd773f9494efb799e2a802c	100644	437
+GSDKit/Sources/GSDModel/SweepSession.swift	מימוש נוסף	זהה למקור	c1f7be191b151875d84e256d01386d95994016f0	100644	1959
+GSDKit/Sources/GSDModel/SwipeRevealMetrics.swift	מימוש נוסף	זהה למקור	e306d2a67d0fee85a0b718f728469160afccaacd	100644	1456
+GSDKit/Sources/GSDModel/Task.swift	מימוש נוסף	זהה למקור	a9450d55847fb13073994567464197929ab7d9b5	100644	6848
+GSDKit/Sources/GSDModel/TaskExport.swift	מימוש נוסף	זהה למקור	94c4f17dbc4e41b6228aa1938d5f7f9e67ce0b27	100644	12877
+GSDKit/Sources/GSDModel/TaskFilter.swift	מימוש נוסף	זהה למקור	6d553d990fe7f0cfa340df50547d0ace2a025b2d	100644	3602
+GSDKit/Sources/GSDModel/TaskImporter.swift	מימוש נוסף	זהה למקור	be5ad0e919eb515d51f93c248b1be3cd7aa5c6d4	100644	11225
+GSDKit/Sources/GSDModel/TidyOfferState.swift	מצב ובקרים	זהה למקור	275c948ae20ad14f087662645eed73dc1f92d7de	100644	672
+GSDKit/Sources/GSDModel/TimeEntry.swift	מימוש נוסף	זהה למקור	e551d4cb7d9006b9c5a5faa284994b6854883dcc	100644	629
+GSDKit/Sources/GSDModel/TimeTracking.swift	מימוש נוסף	זהה למקור	4d924a3d3fa3f5ba49e3c98cf3d00ef563c9c7ff	100644	2316
+GSDKit/Sources/GSDModel/TopThree.swift	מימוש נוסף	זהה למקור	fcbfa593172e149486c52f603ac2a94af2c4b016	100644	15683
+GSDKit/Sources/GSDModel/TrashRetention.swift	מימוש נוסף	זהה למקור	cba2c2e2bde3e06d39db479013f622cb8bb85e36	100644	1463
+GSDKit/Sources/GSDModel/URLSanitizer.swift	מימוש נוסף	זהה למקור	d7fcebfd19faa606c37e71d1ff0de440504e819c	100644	1487
+GSDKit/Sources/GSDModel/URLTitle.swift	מימוש נוסף	זהה למקור	3dd13ef927eb308ca9a11826f04f569b71caafd5	100644	2595
+GSDKit/Sources/GSDModel/Validation.swift	מימוש נוסף	זהה למקור	74e7d26eeff7be4f306d9b20548f2c1050e9ab0e	100644	3905
+GSDKit/Sources/GSDModel/WeeklySweep.swift	מימוש נוסף	זהה למקור	b071929ce3722338d9f48200636f5a4f870c9206	100644	7346
+GSDKit/Sources/GSDModel/WhatsNew.swift	מימוש נוסף	זהה למקור	2dc55d76aecccee2732315c59459fd56f8592333	100644	6744
+GSDKit/Sources/GSDSnapshot/DeepLink.swift	ניווט ופעולות	זהה למקור	21a935abdc1b529f2ef65ac1855db49af2c94b52	100644	2908
+GSDKit/Sources/GSDSnapshot/ShareInbox.swift	מימוש נוסף	נתיב משותף שהשתנה	f6808ce208b36138998f7f070f87666b3f6b65c3	100644	2949
+GSDKit/Sources/GSDSnapshot/ShareOutboxSignal.swift	מימוש נוסף	נתיב משותף שהשתנה	882fccd93d41b5c346ed694a8c7ac5f2a7db6e1d	100644	2414
+GSDKit/Sources/GSDSnapshot/ShareOutboxStore.swift	מצב ובקרים	זהה למקור	3d56c8a24fdb225ff5a9d11687f9aa5eeec028ec	100644	3178
+GSDKit/Sources/GSDSnapshot/SharedCapture.swift	מימוש נוסף	זהה למקור	a446679a62837bd830b1395e669379b9a47dc7d2	100644	2119
+GSDKit/Sources/GSDSnapshot/SharedCaptureBuilder.swift	מימוש נוסף	זהה למקור	21cbc3d44581e1050dc7227dcdbab60d4d1c4b90	100644	3065
+GSDKit/Sources/GSDSnapshot/WatchAppliedLedger.swift	מימוש נוסף	זהה למקור	ac5b08fa717385e8703a62865e8a03163790bba8	100644	1265
+GSDKit/Sources/GSDSnapshot/WatchCommand.swift	מימוש נוסף	זהה למקור	22a76825381acc401c16b65a98adf956b377411c	100644	3666
+GSDKit/Sources/GSDSnapshot/WatchCommandPlan.swift	מימוש נוסף	זהה למקור	2a38db49e79f41e695d2efe5ba158e93a81ef10c	100644	4714
+GSDKit/Sources/GSDSnapshot/WatchOutbox.swift	מימוש נוסף	זהה למקור	d9d0256d1b725b01bdc74dd1f96e21b7509769f5	100644	2624
+GSDKit/Sources/GSDSnapshot/WatchOverlay.swift	מימוש נוסף	זהה למקור	9ae61dc96bce16cfb40fc85ff9197fceb3b133d3	100644	7601
+GSDKit/Sources/GSDSnapshot/WatchReminderRoute.swift	ניווט ופעולות	זהה למקור	b2a648145864b0cb2a4c5c284ff6b62b73c6e6f0	100644	2077
+GSDKit/Sources/GSDSnapshot/WatchSnapshot.swift	מימוש נוסף	זהה למקור	3f32ce60050ef1ca11f6300a73b88617829af9d9	100644	3559
+GSDKit/Sources/GSDSnapshot/WatchSnapshotBuilder.swift	מימוש נוסף	זהה למקור	3047735b6a15e7c0c44ad97e94eaef03add31bb2	100644	2633
+GSDKit/Sources/GSDSnapshot/WatchSnapshotStore.swift	מצב ובקרים	זהה למקור	9662215462c1e9df633f5af078f09b2add545afa	100644	954
+GSDKit/Sources/GSDSnapshot/WatchToday.swift	מימוש נוסף	זהה למקור	ba35efd6fa7017e8818007005fd8fc3440f83019	100644	1226
+GSDKit/Sources/GSDSnapshot/WatchWidgetContent.swift	מימוש נוסף	זהה למקור	520e25616b570f10d2d3992d8fc61dc6e94d5b94	100644	4962
+GSDKit/Sources/GSDSnapshot/WatchWire.swift	מימוש נוסף	זהה למקור	bef0cd6111b8cb62209864a664e4e92d553c12f0	100644	665
+GSDKit/Sources/GSDSnapshot/WidgetSnapshot.swift	מימוש נוסף	נתיב משותף שהשתנה	ff2ffeadf6f57689e417491e480b3283726e932c	100644	4109
+GSDKit/Sources/GSDSnapshot/WidgetSnapshotBuilder.swift	מימוש נוסף	זהה למקור	5a0f0c56dfa52072e326763f76c55244fab4de56	100644	1413
+GSDKit/Sources/GSDSnapshot/WidgetSnapshotStore.swift	מצב ובקרים	זהה למקור	ae338a417b98e4c6b353ae334f234bd2a4aca9e9	100644	1517
+GSDKit/Sources/GSDStore/AppDatabase.swift	אחסון ונתונים	זהה למקור	b951885bc927506b52762439bc46c8eb78e67ebe	100644	3924
+GSDKit/Sources/GSDStore/AppGroupDefaults.swift	מימוש נוסף	זהה למקור	82609e73a65747eb711c2287dd8cfe0feb2dd149	100644	4097
+GSDKit/Sources/GSDStore/ArchiveRepository.swift	אחסון ונתונים	נתיב משותף שהשתנה	1ef0db3f92e1a3880df5ba7215499e2f57fcb3e4	100644	3613
+GSDKit/Sources/GSDStore/ArchivedTaskRecord.swift	מודלים וחוזים	זהה למקור	1da810e0db8f266ab9271b73fbc54244ad2fbb75	100644	3491
+GSDKit/Sources/GSDStore/BackgroundDatabaseWindow.swift	מימוש נוסף	נתיב משותף שהשתנה	b6e1d4c598f860ef8090879376f8919e89bed9ea	100644	4919
+GSDKit/Sources/GSDStore/CloudLibraryRepository.swift	אחסון ונתונים	ללא התאמה במקור	cd2f0d7e43511656c09d6a1218ae17e7e38bb803	100644	7514
+GSDKit/Sources/GSDStore/DeletedTaskRecord.swift	מודלים וחוזים	זהה למקור	60961a65669197293905bae5383afe516ae83ebb	100644	3488
+GSDKit/Sources/GSDStore/DemoFixtures.swift	מימוש נוסף	נתיב משותף שהשתנה	6e7a5d607088175d2c1fc8705a2b6b5122fb2651	100644	7671
+GSDKit/Sources/GSDStore/DeviceIdentity.swift	מימוש נוסף	זהה למקור	d2b91bd5509bfb8f7388713ac6b753ebb03903f7	100644	1440
+GSDKit/Sources/GSDStore/GSDJSON.swift	מימוש נוסף	זהה למקור	04426187258fbcb24692b8770a62f9a4bfca5ff0	100644	2275
+GSDKit/Sources/GSDStore/HarnessLaunch.swift	מימוש נוסף	נתיב משותף שהשתנה	d6a5cae84049de1db03cbc88d8a012acdff765a2	100644	1941
+GSDKit/Sources/GSDStore/Migrations.swift	מימוש נוסף	נתיב משותף שהשתנה	11f26884097fe0ce79d2b228bc151b37f7c77e3b	100644	10317
+GSDKit/Sources/GSDStore/ReminderActionHandler.swift	שירותים וגישור	נתיב משותף שהשתנה	bcb453f308f360e01cdf33468b035d5c38b6309b	100644	1979
+GSDKit/Sources/GSDStore/ReminderScheduling.swift	מימוש נוסף	זהה למקור	f8f694b44972b2d1cf9d9eeb50f6a83c31a4ba1b	100644	2379
+GSDKit/Sources/GSDStore/SmartViewPinning.swift	מימוש נוסף	זהה למקור	6411a119934fb6a78f0a8dc24e781def164c3ce0	100644	1279
+GSDKit/Sources/GSDStore/SmartViewRecord.swift	מודלים וחוזים	זהה למקור	b776e6d5b355fa9507d3408eedbff90fbc5298ae	100644	1215
+GSDKit/Sources/GSDStore/SmartViewRepository.swift	אחסון ונתונים	נתיב משותף שהשתנה	c5544623eb5da53aa621a6cc5989f0c00c42b905	100644	2898
+GSDKit/Sources/GSDStore/StoreLocation.swift	מימוש נוסף	זהה למקור	fab72dcff44b05d4d07d8bcef89db33152a2cffb	100644	1014
+GSDKit/Sources/GSDStore/SyncHistoryEntry.swift	מימוש נוסף	זהה למקור	433d6bea8aad495db6ae77c1d13c76e2b98780c6	100644	2011
+GSDKit/Sources/GSDStore/SyncHistoryRecord.swift	מודלים וחוזים	זהה למקור	960bab5250c6d67d757b08b6edfde3632e233ab4	100644	1516
+GSDKit/Sources/GSDStore/SyncHistoryRepository.swift	אחסון ונתונים	זהה למקור	e13d05fa4e674e4fa3cc58f54a18c232a6716c45	100644	2384
+GSDKit/Sources/GSDStore/SyncQueueItem.swift	מימוש נוסף	זהה למקור	7f68ca297ea3337e7ae3213c62d4f881c826ab09	100644	1585
+GSDKit/Sources/GSDStore/SyncQueueRecord.swift	מודלים וחוזים	זהה למקור	152779f00cf3c93c58565858fc8a825440daa5e0	100644	2615
+GSDKit/Sources/GSDStore/SyncQueueRepository.swift	אחסון ונתונים	זהה למקור	2ba2d906f18497a9ff1dcbe3e560df45e69633c3	100644	4590
+GSDKit/Sources/GSDStore/TaskRecord.swift	מודלים וחוזים	זהה למקור	8cafe32bd64d75e70146946a23387f79077e50ae	100644	3720
+GSDKit/Sources/GSDStore/TaskRepository.swift	אחסון ונתונים	נתיב משותף שהשתנה	846e37b897f1341865e88e0d902c372e7116a482	100644	8031
+GSDKit/Sources/GSDStore/TaskStore.swift	מצב ובקרים	נתיב משותף שהשתנה	c6348b93ceb027223d7f0d96c66eb9c48c957da8	100644	59012
+GSDKit/Sources/GSDStore/TombstoneRepository.swift	אחסון ונתונים	זהה למקור	b10e9b094ebabf9978c7458775ffb787b428fb3e	100644	5032
+GSDKit/Sources/GSDStore/TrashRepository.swift	אחסון ונתונים	נתיב משותף שהשתנה	6b5e521b702ab072a4d64c21390e1c86f8d94bd9	100644	6350
+GSDKit/Sources/GSDStore/WeeklySweepSettings.swift	מימוש נוסף	זהה למקור	c4605b71a09e79cbd88722de86f2650c57645179	100644	2601
+GSDKit/Sources/GSDSync/AccountDeleter.swift	מימוש נוסף	זהה למקור	97d112b1f9ab819e07936eb51f9762097cab9644	100644	4505
+GSDKit/Sources/GSDSync/AccountSwitch.swift	מימוש נוסף	נתיב משותף שהשתנה	9544b529a1c35be21d07baf774e4f3814a72dfff	100644	978
+GSDKit/Sources/GSDSync/AppleIdentity.swift	מימוש נוסף	זהה למקור	4cf78b083ad78021ca49e5124886d69520a18148	100644	2029
+GSDKit/Sources/GSDSync/AuthModels.swift	מודלים וחוזים	זהה למקור	bf133bbe9a14220ff0cf4cefe789f29d77bd1f44	100644	1543
+GSDKit/Sources/GSDSync/AuthSeams.swift	מימוש נוסף	נתיב משותף שהשתנה	aa3b4af9d791844e9c24b19b743dc42ecf20ef3c	100644	1483
+GSDKit/Sources/GSDSync/AuthService.swift	שירותים וגישור	נתיב משותף שהשתנה	a42ec4cb56f4c18116c6017ca85bfc0e6bbc8ed0	100644	7955
+GSDKit/Sources/GSDSync/FeedbackClient.swift	שירותים וגישור	זהה למקור	53e107ea4d9b29fd99159627a68e1a4bda089c8e	100644	2929
+GSDKit/Sources/GSDSync/LWW.swift	מימוש נוסף	זהה למקור	0c27c89b552a6ce1ef37ed7ddcb2d92458ff73e8	100644	3312
+GSDKit/Sources/GSDSync/PocketBaseClient+Auth.swift	שירותים וגישור	נתיב משותף שהשתנה	421774124802affefbd6c764aab76b4ebf4acd64	100644	2702
+GSDKit/Sources/GSDSync/PocketBaseRealtime.swift	מימוש נוסף	זהה למקור	3050b03a34294121cc79b6013d9637b6a35cb8ae	100644	4229
+GSDKit/Sources/GSDSync/RealtimeEvent.swift	מימוש נוסף	זהה למקור	f53bc15d9a233c49a52c485b3f6cd288ae081a1c	100644	801
+GSDKit/Sources/GSDSync/SSEParser.swift	מימוש נוסף	זהה למקור	0516a4d9c1257d9f9062604aa146068eb3ceb899	100644	1816
+GSDKit/Sources/GSDSync/SyncBackfill.swift	מימוש נוסף	זהה למקור	ad134b108fb7387e8b529186982c244be823e2b3	100644	1655
+GSDKit/Sources/GSDSync/SyncCursor.swift	מימוש נוסף	זהה למקור	2418e5a059cf521d49a68588ae5bcd3ecfa97004	100644	5539
+GSDKit/Sources/GSDSync/SyncEngine.swift	מימוש נוסף	נתיב משותף שהשתנה	c2d0914d4f6c004167dcbef03a47bf542b9896c8	100644	59050
+GSDKit/Sources/GSDSync/SyncHealth.swift	מימוש נוסף	זהה למקור	d90cba963209d979d4c4ae30baccbb3e9dec91f8	100644	2074
+GSDKit/Sources/GSDWire/DirectTaskPush.swift	מימוש נוסף	זהה למקור	e54f3f38cb4c03e596e40fa2a10bd31f46a88f85	100644	3469
+GSDKit/Sources/GSDWire/JWT.swift	מימוש נוסף	זהה למקור	690a8e1137387c2e0ffaf8d8a603579611d86be4	100644	1752
+GSDKit/Sources/GSDWire/PocketBaseClient.swift	שירותים וגישור	זהה למקור	772b9cefbe8ab2c8e020e1c8f59121f3b3dc2bca	100644	3774
+GSDKit/Sources/GSDWire/PocketBaseEndpoint.swift	מימוש נוסף	נתיב משותף שהשתנה	b997c65b064c0efea778b8b7aeec213ef6247f39	100644	314
+GSDKit/Sources/GSDWire/PocketBaseError.swift	מימוש נוסף	זהה למקור	9c706b17c26c474fdcd648b07516d165488f53f4	100644	442
+GSDKit/Sources/GSDWire/PocketBaseLibrary.swift	מימוש נוסף	ללא התאמה במקור	01746acc1379f42631dc0f7b12bb7b951ed29c45	100644	2408
+GSDKit/Sources/GSDWire/PocketBaseTaskList.swift	מימוש נוסף	זהה למקור	2699b24b568d81eb062654ec54066f0671807b0f	100644	6145
+GSDKit/Sources/GSDWire/PocketBaseTaskRecord.swift	מודלים וחוזים	נתיב משותף שהשתנה	7120251fae5596e2ac1faeef0e60666cfcfd9494	100644	9837
+GSDKit/Sources/GSDWire/PocketBaseTaskWrite.swift	מימוש נוסף	נתיב משותף שהשתנה	cb5f7d1d2b83729d30bd5cf4fca1ecb2eb9e6e3c	100644	5976
+GSDKit/Sources/GSDWire/SharedTokenKeychain.swift	מימוש נוסף	נתיב משותף שהשתנה	12500e235e5cb0a3d8e3d8a326852a9ea55d5c3a	100644	2457
+GSDKit/Sources/GSDWire/TaskWireMapper.swift	מימוש נוסף	נתיב משותף שהשתנה	ac0ddde8407cdf1b239a93db682a4d0658d17743	100644	9588
+GSDKit/Sources/GSDWire/WireDate.swift	מימוש נוסף	זהה למקור	6771e9efdf4af4cfede2bbce5e92fe17f1e08f8a	100644	1928
+GSDKit/Tests/GSDModelTests/AnalyticsEngineTests.swift	בדיקות	זהה למקור	e65fa9c1e01ba2872b12198137de0d9b592d408d	100644	10735
+GSDKit/Tests/GSDModelTests/AppGroupTests.swift	בדיקות	נתיב משותף שהשתנה	a270aad906c1c250783cda239a54928fc0ff86db	100644	256
+GSDKit/Tests/GSDModelTests/AutoArchiveTests.swift	בדיקות	זהה למקור	b48dc9b328605ab736d6c218e55f50b186392de9	100644	2400
+GSDKit/Tests/GSDModelTests/BuiltInSmartViewsTests.swift	בדיקות	זהה למקור	7df61813a82527788202d965285bc1c3b61ac81e	100644	3055
+GSDKit/Tests/GSDModelTests/CaptureParserCorpusTests.swift	בדיקות	זהה למקור	19d6e56b885c694cc3cb2cb916c91452017ee150	100644	1757
+GSDKit/Tests/GSDModelTests/CaptureParserTests.swift	בדיקות	זהה למקור	6b69d81f17f8eee0d303eb8b1856f678098216a5	100644	2886
+GSDKit/Tests/GSDModelTests/CarryOverLabelTests.swift	בדיקות	זהה למקור	d5b001fa5ec291772b4ac72fbaac972e98738683	100644	1038
+GSDKit/Tests/GSDModelTests/DeadlineStatusTests.swift	בדיקות	זהה למקור	21504fab107e5235671a1c1ec9c854b67744e98c	100644	1439
+GSDKit/Tests/GSDModelTests/DependencyGraphTests.swift	בדיקות	זהה למקור	f8e4bd2d38457b19629b27146867e768785e1bd0	100644	3348
+GSDKit/Tests/GSDModelTests/DueDatePresetsTests.swift	בדיקות	זהה למקור	c6769cf31c85741d1545ebabfe5c11d5cdbabf46	100644	2900
+GSDKit/Tests/GSDModelTests/DueTimeCorpusTests.swift	בדיקות	זהה למקור	1cbd6f44b510737d146351fed133d2b7aafd8404	100644	4394
+GSDKit/Tests/GSDModelTests/EditorDraftTests.swift	בדיקות	זהה למקור	349759250fe81ab98188bd3ee86813adb1dedb23	100644	2140
+GSDKit/Tests/GSDModelTests/EditorMergeTests.swift	בדיקות	זהה למקור	7762f09b28760caa8e2d2d0d03020fcd831d7da7	100644	7331
+GSDKit/Tests/GSDModelTests/EmbeddedTypesTests.swift	בדיקות	זהה למקור	2e310a33a7cdb5a3bf0bcacb39bb53fd19f584c9	100644	814
+GSDKit/Tests/GSDModelTests/EscalationCopyTests.swift	בדיקות	זהה למקור	cc442b935ba84c63c379aaa4c5d69727b7446d99	100644	1287
+GSDKit/Tests/GSDModelTests/EscalationCorpusTests.swift	בדיקות	זהה למקור	14bef7f0b336aa12163c4cb821f058aca35b7490	100644	3128
+GSDKit/Tests/GSDModelTests/EscalationEditorHintTests.swift	בדיקות	זהה למקור	374ced2bb4ba1730488666aa5cd6716ac4f3d68f	100644	2705
+GSDKit/Tests/GSDModelTests/FeedbackTests.swift	בדיקות	זהה למקור	27e9e640b0ee650f88b09a6d337c66b7eb7d53f0	100644	5496
+GSDKit/Tests/GSDModelTests/FilterCriteriaCodableTests.swift	בדיקות	זהה למקור	0732357f63a1f9579cd788528d3185046fa007b4	100644	2718
+GSDKit/Tests/GSDModelTests/Fixtures/capture-parser-corpus.json	בדיקות	זהה למקור	387c65fc1eb46e80cd22c739625e804d569b17ba	100644	20234
+GSDKit/Tests/GSDModelTests/Fixtures/due-time-corpus.json	בדיקות	זהה למקור	6ed83c0507aa9680d7c4fb496e867ccbbc589d6e	100644	42283
+GSDKit/Tests/GSDModelTests/Fixtures/escalation-corpus.json	בדיקות	זהה למקור	1439ca92b1285a9ab222b8ecd1d10598217dac2f	100644	19434
+GSDKit/Tests/GSDModelTests/Fixtures/sweep-corpus.json	בדיקות	זהה למקור	70a72d5a1c43da7aedc6a14465c5b36f001c424a	100644	38926
+GSDKit/Tests/GSDModelTests/Fixtures/top-three-corpus.json	בדיקות	זהה למקור	9d797edb5e302e8de6713863bbb50c9531061ee4	100644	72140
+GSDKit/Tests/GSDModelTests/Fixtures/whats-new-corpus.json	בדיקות	זהה למקור	826bb35cb659130e55ecb6a91f5656a24937771c	100644	8265
+GSDKit/Tests/GSDModelTests/IDGeneratorTests.swift	בדיקות	זהה למקור	619a306dbf22e64e2f7e8c4fd7169e030956fc69	100644	1270
+GSDKit/Tests/GSDModelTests/LinkDetectorTests.swift	בדיקות	זהה למקור	e7d6e8ce6a4ca8782a91c2c9e456b47f56f29fc9	100644	3089
+GSDKit/Tests/GSDModelTests/MatrixLayoutTests.swift	בדיקות	זהה למקור	f518799d2f322865c273f435a3ee3d35b742805a	100644	5564
+GSDKit/Tests/GSDModelTests/NotificationSettingsTests.swift	בדיקות	זהה למקור	f9e51f83c58d3440007ef6c0d48cef03d2a258bf	100644	1401
+GSDKit/Tests/GSDModelTests/PageTitleParserTests.swift	בדיקות	זהה למקור	a1ae569c428ed88f70e8698aa0c516cba87e416e	100644	1616
+GSDKit/Tests/GSDModelTests/QuadrantTests.swift	בדיקות	זהה למקור	90e98f86f8b154d297e93aa991519754a0384826	100644	1468
+GSDKit/Tests/GSDModelTests/RecurrenceEngineTests.swift	בדיקות	זהה למקור	83c2f8127a4e7df103ebe02378ae476be0d964ed	100644	6669
+GSDKit/Tests/GSDModelTests/ReminderMathTests.swift	בדיקות	זהה למקור	454b86ab1a6cc5831820763bf10c37614850db59	100644	7557
+GSDKit/Tests/GSDModelTests/SavedActiveSurfaceTests.swift	בדיקות	זהה למקור	1d95097f1dbb7d0f73cda9c7b85c270b22b0e17e	100644	2026
+GSDKit/Tests/GSDModelTests/SavedModelTests.swift	בדיקות	זהה למקור	fc7a5d942c115032b6000096a1adae95e8dd52a7	100644	1207
+GSDKit/Tests/GSDModelTests/SavedPlacementTests.swift	בדיקות	זהה למקור	d11c291bb739555b173d53587325494b7b24d5b3	100644	1195
+GSDKit/Tests/GSDModelTests/SmartViewImportBoundsTests.swift	בדיקות	זהה למקור	0a3989e8243d3834d44238bb557d0febcd18c616	100644	3857
+GSDKit/Tests/GSDModelTests/SweepCorpusTests.swift	בדיקות	זהה למקור	37cb8cec51ac45d335888a165e9aeda49ee17f2e	100644	4440
+GSDKit/Tests/GSDModelTests/SweepSessionTests.swift	בדיקות	זהה למקור	8fe114bb272b08aae3c3380b30dbf333d446b19c	100644	2662
+GSDKit/Tests/GSDModelTests/SwipeRevealMetricsTests.swift	בדיקות	זהה למקור	2b6ff3ed5d3d72543dab2b5de800c8ab7c1979d7	100644	2616
+GSDKit/Tests/GSDModelTests/TaskExportEnvelopeTests.swift	בדיקות	זהה למקור	19db3cc6e273ebc8fd555aa8e9a9f843de106889	100644	8799
+GSDKit/Tests/GSDModelTests/TaskExportTests.swift	בדיקות	זהה למקור	d8bab3402f27cabc6297a9e946df98c46e97488e	100644	2096
+GSDKit/Tests/GSDModelTests/TaskFilterTests.swift	בדיקות	זהה למקור	fb508241f019fa240bf5a183cba0d4fcb1ab2b7d	100644	6561
+GSDKit/Tests/GSDModelTests/TaskImporterTests.swift	בדיקות	זהה למקור	449a9302da5590b493737f3f05b947bd6a36fc8b	100644	7413
+GSDKit/Tests/GSDModelTests/TaskLenientDecodeTests.swift	בדיקות	זהה למקור	644767729dc65924eecc46f87c1bd07f6cc6ea0f	100644	3150
+GSDKit/Tests/GSDModelTests/TaskTests.swift	בדיקות	זהה למקור	3b3a94cf5b0f8071dc14649ffd368ebb3ca6cf37	100644	1620
+GSDKit/Tests/GSDModelTests/TidyOfferStateTests.swift	בדיקות	זהה למקור	82cdb47c2af16687572b9195fd48af2532827f72	100644	902
+GSDKit/Tests/GSDModelTests/TimeTrackingTests.swift	בדיקות	זהה למקור	9c4263e2e40cc2a152e5200e70df51af757e8c37	100644	2778
+GSDKit/Tests/GSDModelTests/TopThreeCorpusTests.swift	בדיקות	זהה למקור	2631bb44e3d108f9547df404374f263e8021b1e3	100644	9799
+GSDKit/Tests/GSDModelTests/TopThreeTaskFieldsTests.swift	בדיקות	זהה למקור	04057c64f2d2552b9aa43f3c989d1eff8b9c9731	100644	1900
+GSDKit/Tests/GSDModelTests/TrashRetentionTests.swift	בדיקות	זהה למקור	f56fd13dc8f9ee80ecd5f21762384ef159b931d5	100644	2914
+GSDKit/Tests/GSDModelTests/URLSanitizerTests.swift	בדיקות	זהה למקור	f50c4ea949131670a08fb15bef5dce4dabae68ed	100644	2298
+GSDKit/Tests/GSDModelTests/URLTitleTests.swift	בדיקות	זהה למקור	242c1a77f55fbe5617396f3f7ed82c67895298d5	100644	1854
+GSDKit/Tests/GSDModelTests/UnreadFieldsToCopyTests.swift	בדיקות	זהה למקור	ea4b927f22e0a0bdb9d85fced5e766d9a970dd1a	100644	1641
+GSDKit/Tests/GSDModelTests/ValidationTests.swift	בדיקות	זהה למקור	f25ab30d35bb1ae96291c2ff91d43afbc1ef4a21	100644	6723
+GSDKit/Tests/GSDModelTests/WhatsNewCorpusTests.swift	בדיקות	זהה למקור	57a0b9f0a88591477e0ac52d21854be45f847e94	100644	2279
+GSDKit/Tests/GSDModelTests/WhatsNewTests.swift	בדיקות	זהה למקור	0d1df6b7dd841e27cf39880513a6360c033486a9	100644	3856
+GSDKit/Tests/GSDSnapshotTests/DeepLinkParserTests.swift	בדיקות	זהה למקור	bc9d81f8a0a3844f984470ea0e407ae94281a582	100644	2117
+GSDKit/Tests/GSDSnapshotTests/Fixtures/escalation-corpus.json	בדיקות	זהה למקור	1439ca92b1285a9ab222b8ecd1d10598217dac2f	100644	19434
+GSDKit/Tests/GSDSnapshotTests/Fixtures/top-three-corpus.json	בדיקות	זהה למקור	9d797edb5e302e8de6713863bbb50c9531061ee4	100644	72140
+GSDKit/Tests/GSDSnapshotTests/SavedSnapshotTests.swift	בדיקות	זהה למקור	f52ed82d4fe1d2d55e10dbd5d3e0aa0b61c618a7	100644	565
+GSDKit/Tests/GSDSnapshotTests/ShareInboxTests.swift	בדיקות	נתיב משותף שהשתנה	0d410eb594515cc49d64ffba489afae8d07a0cf9	100644	9314
+GSDKit/Tests/GSDSnapshotTests/ShareOutboxStoreTests.swift	בדיקות	זהה למקור	023bc94d9883a1a7c8a668e4e8bd6d8d713f96d9	100644	2607
+GSDKit/Tests/GSDSnapshotTests/SharedCaptureBuilderTests.swift	בדיקות	זהה למקור	b6bab02956b30ae864ffc3b47a9dcb23e82a4a76	100644	5612
+GSDKit/Tests/GSDSnapshotTests/SharedCaptureTests.swift	בדיקות	זהה למקור	c153eabe040782389a446c57673766a0b1c09e78	100644	1888
+GSDKit/Tests/GSDSnapshotTests/WatchAppliedLedgerTests.swift	בדיקות	זהה למקור	b0ba750e5fa6ce15e58cd06117ba5052d9c2bb37	100644	1852
+GSDKit/Tests/GSDSnapshotTests/WatchCommandPlanTests.swift	בדיקות	זהה למקור	901c8836f3fca132cdeb6ef71c5ff211dbc28f03	100644	7944
+GSDKit/Tests/GSDSnapshotTests/WatchEscalationCorpusTests.swift	בדיקות	זהה למקור	a80f8c53852d35189a2e86ac4849c71d8da0fd20	100644	3861
+GSDKit/Tests/GSDSnapshotTests/WatchOutboxTests.swift	בדיקות	זהה למקור	64955d012d204df6945b89569d4c4c63512ae46d	100644	2991
+GSDKit/Tests/GSDSnapshotTests/WatchOverlayTests.swift	בדיקות	זהה למקור	cb77b25a50d4a16a281f33af665c63ee93f2a733	100644	5599
+GSDKit/Tests/GSDSnapshotTests/WatchReminderRouteTests.swift	בדיקות	נתיב משותף שהשתנה	cb3d7d1a3cee75fefb1e3ccfd1cefbe0f5c2134e	100644	2628
+GSDKit/Tests/GSDSnapshotTests/WatchReviewFixTests.swift	בדיקות	זהה למקור	c8637de1ca13b20fbdcff0835372bbecab72d777	100644	6372
+GSDKit/Tests/GSDSnapshotTests/WatchSnapshotBuilderTests.swift	בדיקות	זהה למקור	f4798555144084e61862f3ff344e6a36da1119dc	100644	5697
+GSDKit/Tests/GSDSnapshotTests/WatchTodayTests.swift	בדיקות	זהה למקור	22c5f77bdcda0eb11e69fd877776f680e5e747b6	100644	8382
+GSDKit/Tests/GSDSnapshotTests/WatchTopThreeCorpusTests.swift	בדיקות	זהה למקור	8d44e2705215f810b790195d418443a76181e8de	100644	4097
+GSDKit/Tests/GSDSnapshotTests/WatchWidgetContentTests.swift	בדיקות	זהה למקור	d8792712757059077b7a8767e667d5edf02f4417	100644	6321
+GSDKit/Tests/GSDSnapshotTests/WidgetSnapshotBuilderTests.swift	בדיקות	זהה למקור	8a8856e91d95c244c9b03e92f0056f76f7833147	100644	5977
+GSDKit/Tests/GSDSnapshotTests/WidgetSnapshotStoreTests.swift	בדיקות	זהה למקור	698f6f9b1be4faa0beaa20336a831fc298538a07	100644	1729
+GSDKit/Tests/GSDSnapshotTests/WidgetSnapshotTests.swift	בדיקות	זהה למקור	6930197645955cb7bdf4299cefd1c66a9f7d53c7	100644	656
+GSDKit/Tests/GSDStoreTests/AppDatabaseRecoveryTests.swift	בדיקות	זהה למקור	fb02497803eee85b4f566b1eea12cf5e8a7bb14d	100644	2263
+GSDKit/Tests/GSDStoreTests/ArchiveRepositoryTests.swift	בדיקות	זהה למקור	f52ce61f762c66d22945d71e4e5836ede3bebc13	100644	3103
+GSDKit/Tests/GSDStoreTests/BackgroundDatabaseWindowTests.swift	בדיקות	זהה למקור	36a5d6be1a8a6172ef034d14f14b154216e0a38f	100644	1914
+GSDKit/Tests/GSDStoreTests/BackgroundReminderResyncTests.swift	בדיקות	זהה למקור	674a43a66524ae25cda975302bcee8937db6af31	100644	3120
+GSDKit/Tests/GSDStoreTests/CloudLibrarySyncTests.swift	בדיקות	ללא התאמה במקור	7f7b84cd1cc3fc2fab06b57fe4429ca7a4b163c1	100644	4636
+GSDKit/Tests/GSDStoreTests/CrossPlatformBackupTests.swift	בדיקות	זהה למקור	7bc5470465236ce7aadab1aa15a71d4a6ef01b43	100644	10909
+GSDKit/Tests/GSDStoreTests/DatabaseSuspensionConfigTests.swift	בדיקות	זהה למקור	a9402e4ec39d3e5289b30ed6874c2f81fdc2274a	100644	1244
+GSDKit/Tests/GSDStoreTests/DemoFixturesTests.swift	בדיקות	זהה למקור	00e6c7c39c760c7a08fe0ef36f1feb65e2abce60	100644	3969
+GSDKit/Tests/GSDStoreTests/DeviceIdentityTests.swift	בדיקות	זהה למקור	2459232ea610efdf3567d25ccd30bedd736692e5	100644	1811
+GSDKit/Tests/GSDStoreTests/EscalationWindowStoreTests.swift	בדיקות	זהה למקור	83cea4cf55d26f4f283234cbde7a6c3abfb25f6c	100644	1471
+GSDKit/Tests/GSDStoreTests/Fixtures/ios-backup-export.json	בדיקות	זהה למקור	4859c427410feb6ca71af8ef7d6932868d6c2580	100644	4357
+GSDKit/Tests/GSDStoreTests/Fixtures/web-backup-2.1.0.json	בדיקות	זהה למקור	f4857c37967e9e81efb4afc8c12fbd2152d727eb	100644	3662
+GSDKit/Tests/GSDStoreTests/Fixtures/web-saved-14.2.0.json	בדיקות	זהה למקור	36e56f709e9cf3c7d274fabb1fd0dbcec4937576	100644	1097
+GSDKit/Tests/GSDStoreTests/Fixtures/web-top-three-2.2.0.json	בדיקות	זהה למקור	a3bbb828ca7193f27b94de7292c7b4a732f2c41b	100644	3342
+GSDKit/Tests/GSDStoreTests/HarnessLaunchTests.swift	בדיקות	נתיב משותף שהשתנה	95f86c19c48b3753b3ee4f094e3ef377ec13e059	100644	2017
+GSDKit/Tests/GSDStoreTests/IntentQueryDatabaseSuspensionTests.swift	בדיקות	ללא התאמה במקור	bc590779c42433d0de0966a403dce9ebc4cf51e6	100644	12087
+GSDKit/Tests/GSDStoreTests/MigrationTests.swift	בדיקות	זהה למקור	22643718bb1bc1043dc5533dcaafb025050b8044	100644	4902
+GSDKit/Tests/GSDStoreTests/NotificationSettingsStoreTests.swift	בדיקות	זהה למקור	f476ca5d080987d5e2c3b49eaa0f59cd8915fbe6	100644	2149
+GSDKit/Tests/GSDStoreTests/NotifyBeforeStoreTests.swift	בדיקות	זהה למקור	8e52f0e7c5ac975846770fce24a8315dfe7485d0	100644	5371
+GSDKit/Tests/GSDStoreTests/ReminderActionHandlerTests.swift	בדיקות	זהה למקור	63f77eb2c9737682b68e8b58e2639c9bb7bb90aa	100644	9358
+GSDKit/Tests/GSDStoreTests/SavedPersistenceTests.swift	בדיקות	זהה למקור	af6812c5ed0dcac6fc66562889c2f7e8364b1b02	100644	4662
+GSDKit/Tests/GSDStoreTests/SavedTransitionTests.swift	בדיקות	זהה למקור	908cc14a992cbc5bbf8ef86ffb02483f4ba96bb5	100644	9755
+GSDKit/Tests/GSDStoreTests/SmartViewPinningTests.swift	בדיקות	זהה למקור	2bbf31a708f251a2067372ca0bcec9eebd76f25f	100644	951
+GSDKit/Tests/GSDStoreTests/SmartViewRecordTests.swift	בדיקות	זהה למקור	047bc059d32a49f29c461620cbc902755a0e5547	100644	907
+GSDKit/Tests/GSDStoreTests/SmartViewRepositoryTests.swift	בדיקות	זהה למקור	0080bccf7d0dc057ff2ebd82834b827e31a7d14a	100644	1914
+GSDKit/Tests/GSDStoreTests/StoreLocationTests.swift	בדיקות	נתיב משותף שהשתנה	ea57c7733600a8465b2cb32072be0b32f80944ed	100644	268
+GSDKit/Tests/GSDStoreTests/SweepReminderResyncTests.swift	בדיקות	זהה למקור	9f60cb8d7811500aa58b0262ad8266f709b18216	100644	2683
+GSDKit/Tests/GSDStoreTests/SyncHistoryRepositoryTests.swift	בדיקות	זהה למקור	768af91f407f556dccc735cbfa348372edf6cb90	100644	2043
+GSDKit/Tests/GSDStoreTests/SyncQueueRepositoryTests.swift	בדיקות	זהה למקור	9db2438eb3dabdc42e4e17c3052ea0ada005285d	100644	5361
+GSDKit/Tests/GSDStoreTests/TaskRecordTests.swift	בדיקות	זהה למקור	99fa7385f740686663ea12ee4bb84f6ca314bc99	100644	2250
+GSDKit/Tests/GSDStoreTests/TaskRepositoryReplaceTests.swift	בדיקות	זהה למקור	6aef7c7ab2b75e3cb340891f9f1fb87fa515dfe9	100644	1007
+GSDKit/Tests/GSDStoreTests/TaskRepositoryTests.swift	בדיקות	זהה למקור	0db89fb86bd682e43e87a7eb5f72b3c07e22c362	100644	3380
+GSDKit/Tests/GSDStoreTests/TaskStoreAnalyticsTests.swift	בדיקות	זהה למקור	b9626b3e107138a244f12082c131d23785f9a1c0	100644	2319
+GSDKit/Tests/GSDStoreTests/TaskStoreArchiveTests.swift	בדיקות	נתיב משותף שהשתנה	6735a499d1d49c7b7695d48aa6f501eb4df21b11	100644	8428
+GSDKit/Tests/GSDStoreTests/TaskStoreBulkTests.swift	בדיקות	זהה למקור	cbc758527c8b619c7ed1a2d17003c359c3030580	100644	6869
+GSDKit/Tests/GSDStoreTests/TaskStoreDataTests.swift	בדיקות	זהה למקור	dfe79825d2c9595bebab707d688f2c8c2920989d	100644	16810
+GSDKit/Tests/GSDStoreTests/TaskStoreDeletePayloadTests.swift	בדיקות	זהה למקור	049a28ebc07037d1d24cebe44dd94029e328621b	100644	2780
+GSDKit/Tests/GSDStoreTests/TaskStoreDepthTests.swift	בדיקות	זהה למקור	0e9f5821bfba5614938ff912934569d5ad4b750e	100644	13298
+GSDKit/Tests/GSDStoreTests/TaskStoreEnqueueTests.swift	בדיקות	זהה למקור	58b8c1a0693ee58685be2dbd3ceb0b558db75590	100644	8324
+GSDKit/Tests/GSDStoreTests/TaskStoreFilterTests.swift	בדיקות	זהה למקור	da596f5a3fd48a1e675970158158f8c1af7204cf	100644	3493
+GSDKit/Tests/GSDStoreTests/TaskStoreLoadStateTests.swift	בדיקות	זהה למקור	75f2b6556e848481a106731c86a035836366edd3	100644	1399
+GSDKit/Tests/GSDStoreTests/TaskStoreObserverRetryTests.swift	בדיקות	זהה למקור	e99bb7c47ffb89ffaf1103772bf1ea63be71a089	100644	2614
+GSDKit/Tests/GSDStoreTests/TaskStoreQueueClearingTests.swift	בדיקות	זהה למקור	2c10bcce2beb5be703bee765dbdaeacf2a702bef	100644	13253
+GSDKit/Tests/GSDStoreTests/TaskStoreReminderHooksTests.swift	בדיקות	זהה למקור	5cc3df452926bf09efd73aebe1d484905c0c81b0	100644	12872
+GSDKit/Tests/GSDStoreTests/TaskStoreSaveEditsTests.swift	בדיקות	זהה למקור	3ae88cb7acc9f8fa120b8455078eb09a57b373a1	100644	3569
+GSDKit/Tests/GSDStoreTests/TaskStoreSetFocusTests.swift	בדיקות	זהה למקור	b8c4d51afa9e574a97b30720483aa1ef237dfa64	100644	2878
+GSDKit/Tests/GSDStoreTests/TaskStoreSmartViewTests.swift	בדיקות	זהה למקור	5aa440b5f1472927c12b58da3f904bc8921307b8	100644	3996
+GSDKit/Tests/GSDStoreTests/TaskStoreTests.swift	בדיקות	זהה למקור	8679c02d70c5eaad7d05db965dcdad8105e77a0d	100644	7452
+GSDKit/Tests/GSDStoreTests/TaskStoreTrashTests.swift	בדיקות	זהה למקור	f70594fc803ac3342db79d2e9a158149e69a34e8	100644	7156
+GSDKit/Tests/GSDStoreTests/TaskStoreUndoTests.swift	בדיקות	זהה למקור	f57825b9112b29ac6078a58dc2a24ef9f2352320	100644	4306
+GSDKit/Tests/GSDStoreTests/TaskStoreWriteOrderTests.swift	בדיקות	זהה למקור	68f372527c25d932afec2192cfcaaece355503ed	100644	10922
+GSDKit/Tests/GSDStoreTests/TombstoneRepositoryTests.swift	בדיקות	זהה למקור	a40f992d7fe70a2c1b5b45fa9b68705634c7febb	100644	4840
+GSDKit/Tests/GSDStoreTests/TopThreeBackupTests.swift	בדיקות	זהה למקור	2057431f62ca1026f6c82111b6c7ea8b070ef11b	100644	4205
+GSDKit/Tests/GSDStoreTests/TopThreePersistenceTests.swift	בדיקות	זהה למקור	2438f7c510ba1b4f9babc4f1b0cf2c36d186f6c7	100644	3374
+GSDKit/Tests/GSDStoreTests/WeeklySweepSettingsTests.swift	בדיקות	זהה למקור	fd33517e1aec5be6262cc6d7f1bcc3dfcc61b629	100644	3715
+GSDKit/Tests/GSDSyncTests/AccountDeleterTests.swift	בדיקות	זהה למקור	81e368fe83053429c79a9964c07dbf786cb478b6	100644	6228
+GSDKit/Tests/GSDSyncTests/AccountDeletionRecoveryTests.swift	בדיקות	זהה למקור	dcd83bcd7978b75cda84661c7171ae37fed0faf0	100644	3723
+GSDKit/Tests/GSDSyncTests/AccountSwitchTests.swift	בדיקות	זהה למקור	249376841f7f556ad2de3f00cbed16c9148805d0	100644	938
+GSDKit/Tests/GSDSyncTests/AppleIdentityTests.swift	בדיקות	זהה למקור	2704cb69fdd46f4a6ad6042fd980538f16b71ad9	100644	2169
+GSDKit/Tests/GSDSyncTests/AuthModelsTests.swift	בדיקות	זהה למקור	1f939b8ee850c484941ffc533bdf7c627ca9b46b	100644	1290
+GSDKit/Tests/GSDSyncTests/AuthServiceTests.swift	בדיקות	נתיב משותף שהשתנה	0aa1ad9bc4d7114c2c00a81432ab268e278afcf0	100644	13735
+GSDKit/Tests/GSDSyncTests/CloudAccountAuthTests.swift	בדיקות	ללא התאמה במקור	441542ebf6ab266f180864a19126c62a0e33a656	100644	3312
+GSDKit/Tests/GSDSyncTests/CloudLibraryOrderingTests.swift	בדיקות	ללא התאמה במקור	743001f9de2035bfbaa866d22ee164f3b37c75d5	100644	6183
+GSDKit/Tests/GSDSyncTests/CloudNativeSystemTests.swift	בדיקות	ללא התאמה במקור	8d252f2e3ecb4789dee55a158e2f95cb87edd820	100644	5833
+GSDKit/Tests/GSDSyncTests/FeedbackClientTests.swift	בדיקות	זהה למקור	c1eeb024b751c9fe903263e4998129e4ebc8911a	100644	3835
+GSDKit/Tests/GSDSyncTests/Fixtures/auth_methods.json	בדיקות	זהה למקור	54aa31d1294393bff275929a9ed339e635fc0b35	100644	1084
+GSDKit/Tests/GSDSyncTests/Fixtures/auth_with_oauth2.json	בדיקות	זהה למקור	d24714f1858d62e1254b1741ca351a7ac6b46b98	100644	139
+GSDKit/Tests/GSDSyncTests/Fixtures/pb_error.json	בדיקות	זהה למקור	248a81d030616ff99bacd6cf3e2ba1ff00747659	100644	66
+GSDKit/Tests/GSDSyncTests/Fixtures/realtime_connect.txt	בדיקות	זהה למקור	077845fbccdf018a46aed62eea295d8fd465a29e	100644	1287
+GSDKit/Tests/GSDSyncTests/Fixtures/task_empty_dates.json	בדיקות	זהה למקור	011e5077eb7b2a522db8fcd7856c19cef384df19	100644	663
+GSDKit/Tests/GSDSyncTests/Fixtures/task_list_with_malformed.json	בדיקות	זהה למקור	cd1db441369107207cfb474c54c34c8a0b108d0d	100644	244
+GSDKit/Tests/GSDSyncTests/Fixtures/task_missing_fields.json	בדיקות	זהה למקור	57bbae4d6f7b2d8447a218775ecaf36e3c87b813	100644	94
+GSDKit/Tests/GSDSyncTests/Fixtures/task_well_formed.json	בדיקות	זהה למקור	7b10756ec23b2dedbc747a15d2a046f6a4ee53fb	100644	832
+GSDKit/Tests/GSDSyncTests/JWTTests.swift	בדיקות	זהה למקור	1a7e79fe0535303b168dd1a4208e9a7c415f06e2	100644	1313
+GSDKit/Tests/GSDSyncTests/LWWTests.swift	בדיקות	זהה למקור	b42483373dbdd4998f065f1ba2635fb93c1ffa14	100644	11281
+GSDKit/Tests/GSDSyncTests/NotifyBeforeWireTests.swift	בדיקות	זהה למקור	8116cd9e4770ef876155d07bd4daf1d29218c48d	100644	9401
+GSDKit/Tests/GSDSyncTests/PocketBaseClientTests.swift	בדיקות	זהה למקור	c80cbc3dce0b525d4b916e301195d2d3122c80c6	100644	3056
+GSDKit/Tests/GSDSyncTests/PocketBaseTaskListTests.swift	בדיקות	זהה למקור	137cf1be79cb794734858b6d312604e709d49ddb	100644	7922
+GSDKit/Tests/GSDSyncTests/PocketBaseTaskRecordTests.swift	בדיקות	זהה למקור	81603440564a7960a66c041ff74bdbe52595b43e	100644	3159
+GSDKit/Tests/GSDSyncTests/PocketBaseTaskWriteTests.swift	בדיקות	זהה למקור	750234586760f3e06a30595515be4a6f9d238413	100644	5766
+GSDKit/Tests/GSDSyncTests/RealtimeEventTests.swift	בדיקות	זהה למקור	6a08c99f958e7757aed67d51642716dd54afe6ec	100644	2548
+GSDKit/Tests/GSDSyncTests/ResurrectOnSightTests.swift	בדיקות	זהה למקור	69e7a4479a4ee323a7237692d594d362f78ba40a	100644	44018
+GSDKit/Tests/GSDSyncTests/SSEParserTests.swift	בדיקות	זהה למקור	21ebc7ab1fdc03fc060003bb4b8b90590e1772a4	100644	2137
+GSDKit/Tests/GSDSyncTests/SavedAtUnreadPushTests.swift	בדיקות	זהה למקור	427dfdb34801699b6af204f6028b67daa8176064	100644	17971
+GSDKit/Tests/GSDSyncTests/SavedPocketBaseSystemTests.swift	בדיקות	זהה למקור	60beae5055302bd4c842a975f863e700db25987f	100644	3017
+GSDKit/Tests/GSDSyncTests/SavedSyncLifecycleTests.swift	בדיקות	זהה למקור	d4786f79fcd77a8c8c0e4724122243aa01fb52c7	100644	6161
+GSDKit/Tests/GSDSyncTests/SavedWireTests.swift	בדיקות	זהה למקור	69e28c83acb67e3cb66f8c89ececd6e8f4a0ec55	100644	5262
+GSDKit/Tests/GSDSyncTests/SyncBackfillTests.swift	בדיקות	זהה למקור	e15122466f6fc11b33a40785881364622545f0f2	100644	4045
+GSDKit/Tests/GSDSyncTests/SyncCursorTests.swift	בדיקות	זהה למקור	384186519f0e435e4b475a23c4dbecc0d5c25710	100644	5519
+GSDKit/Tests/GSDSyncTests/SyncEngineBackfillTests.swift	בדיקות	זהה למקור	85a268359ffa5aa9113129a902b9e5017d4c1b5e	100644	6066
+GSDKit/Tests/GSDSyncTests/SyncEngineClockSkewTests.swift	בדיקות	זהה למקור	1e20f88e25ef2eec34e5ce5f31e1b8a7d427169b	100644	17815
+GSDKit/Tests/GSDSyncTests/SyncEngineEraseTests.swift	בדיקות	זהה למקור	1d49f139d425954b7af12e72407602db4ce8efe3	100644	5805
+GSDKit/Tests/GSDSyncTests/SyncEngineGuardedWriteTests.swift	בדיקות	זהה למקור	5f82b3178b50d0018eeaffc451df32bb34245c12	100644	45140
+GSDKit/Tests/GSDSyncTests/SyncEngineHealthTests.swift	בדיקות	זהה למקור	58146cac627f5f2b2002639f5daf51856cc47415	100644	2463
+GSDKit/Tests/GSDSyncTests/SyncEngineHistoryTests.swift	בדיקות	זהה למקור	96474eab394963fbb67998bc65392d0c01193c22	100644	2451
+GSDKit/Tests/GSDSyncTests/SyncEngineInFlightRemovalTests.swift	בדיקות	זהה למקור	71b1c666ee24e9b9d9b7b89fd92ed7f4189e67cf	100644	5352
+GSDKit/Tests/GSDSyncTests/SyncEngineListingSafetyTests.swift	בדיקות	זהה למקור	de9b46508cfc94f89382cfa14bc7a60f2b51d034	100644	7637
+GSDKit/Tests/GSDSyncTests/SyncEnginePullTests.swift	בדיקות	זהה למקור	f58f3e7e383cff6500e61f8904d259e523028bca	100644	3981
+GSDKit/Tests/GSDSyncTests/SyncEnginePushIdentityTests.swift	בדיקות	זהה למקור	fef35d1cf92642942b6b153639946658a518d1a1	100644	8696
+GSDKit/Tests/GSDSyncTests/SyncEnginePushNowTests.swift	בדיקות	זהה למקור	9260e898c55bbb24b42929bfd1ae4d3e6b2e0ab3	100644	4363
+GSDKit/Tests/GSDSyncTests/SyncEnginePushTests.swift	בדיקות	זהה למקור	5554b9bc265a549a4dcec19a09af3116f9bcbc78	100644	21713
+GSDKit/Tests/GSDSyncTests/SyncEngineQueueWindowTests.swift	בדיקות	זהה למקור	87f0e0155251e1a928cbb043e15f3cc1f101c349	100644	5410
+GSDKit/Tests/GSDSyncTests/SyncEngineRealtimeTests.swift	בדיקות	זהה למקור	cd0221d0162bd124b4110310bd979c620a595a72	100644	8589
+GSDKit/Tests/GSDSyncTests/SyncEngineReconcileTests.swift	בדיקות	זהה למקור	151220dc7b81c2de25d10fd979421c5a90050262	100644	10007
+GSDKit/Tests/GSDSyncTests/SyncEngineRemoteAbsenceTests.swift	בדיקות	זהה למקור	cc37439f351493783b968173dded5b872851498f	100644	16024
+GSDKit/Tests/GSDSyncTests/SyncEngineReplaceLeftoversTests.swift	בדיקות	זהה למקור	1af8075b7afe80b19b84cd6e90ca6a94fc2b49b1	100644	5161
+GSDKit/Tests/GSDSyncTests/SyncEngineReviewFixTests.swift	בדיקות	זהה למקור	979a3a9cd4930cd39fc54c738f99ff077a14b2a0	100644	8593
+GSDKit/Tests/GSDSyncTests/SyncEngineSessionConfirmTests.swift	בדיקות	זהה למקור	206f78c5bcf670f3e8a4738e7ba69d18882238b4	100644	6316
+GSDKit/Tests/GSDSyncTests/SyncEngineSessionFenceTests.swift	בדיקות	זהה למקור	d9c06f605e2c6340197ec67edc7c9c4956203bd9	100644	22095
+GSDKit/Tests/GSDSyncTests/SyncEngineStaleDeleteTests.swift	בדיקות	זהה למקור	63e0e59b75adc8258a826c913ae8ed6c58fe7091	100644	15867
+GSDKit/Tests/GSDSyncTests/SyncEngineTombstoneTests.swift	בדיקות	זהה למקור	3f35d04e6ceb4760b21013c110e4d61f4cc882c3	100644	11533
+GSDKit/Tests/GSDSyncTests/SyncEngineUndoAfterFailedDeleteTests.swift	בדיקות	זהה למקור	7309b6e7649e34d5808c269ad49a0aa3f4bb3925	100644	7727
+GSDKit/Tests/GSDSyncTests/SyncHealthTests.swift	בדיקות	זהה למקור	6ba8b4962c9e77ce622ef7ae4485b051742d1b27	100644	2035
+GSDKit/Tests/GSDSyncTests/TaskWireMapperTests.swift	בדיקות	זהה למקור	bb52d449850dcc196ff23d7b937e6a94716595d3	100644	10603
+GSDKit/Tests/GSDSyncTests/TopThreeContract4Tests.swift	בדיקות	זהה למקור	0097d81c176577374201d892f27d33e6adf955ba	100644	9925
+GSDKit/Tests/GSDSyncTests/TopThreeWireTests.swift	בדיקות	זהה למקור	fdbbe84d8e7790cde623c9295a638aaa60fc0f5a	100644	3552
+GSDKit/Tests/GSDSyncTests/WireDateTests.swift	בדיקות	זהה למקור	08258056d0d2d25ff09d91c88496a4e9e6ee44fc	100644	1595
+GSDKit/Tests/GSDWireTests/CloudTimerWireTests.swift	בדיקות	ללא התאמה במקור	fcb112e3e4f0849f92488398dd087d48c8475fa3	100644	2452
+GSDKit/Tests/GSDWireTests/DirectTaskPushTests.swift	בדיקות	זהה למקור	dfa1b534921162feca188cc7352ddbfdaa6e149d	100644	5491
+HanlinSDK.lock.json	אחר	ללא התאמה במקור	fa9eb1d526df1deb389e4555eb1ffa23f096c0bb	100644	306
+LICENSE	אחר	זהה למקור	ecc624e0e2db49ce3e2ce67a89a5cddf4a444205	100644	1072
+PRODUCT.md	תיעוד וראיות	זהה למקור	9f232500e5a240c7c51731eb46aa5922b3cf89b0	100644	6754
+Packages/GSDHanlinAgent/Package.resolved	בנייה וכלים	ללא התאמה במקור	b219d8d274ad9265599f44de0ce1b9e00c8ac4a1	100644	915
+Packages/GSDHanlinAgent/Package.swift	בנייה וכלים	ללא התאמה במקור	a809feaf46451e8c3e36a9fa36fe85355af2e222	100644	1543
+Packages/GSDHanlinAgent/Sources/GSDHanlinAgent/GSDHanlinAgentFactory.swift	מימוש נוסף	ללא התאמה במקור	c1fbc6c7542132268254ce9768f97b5147aa7817	100644	2153
+Packages/GSDHanlinAgent/Sources/GSDHanlinAgent/GSDHanlinAssistantState.swift	מצב ובקרים	ללא התאמה במקור	b39b3be0864c0ced1aa3aaf922965ffd46eeb403	100644	10392
+Packages/GSDHanlinAgent/Sources/GSDHanlinAgent/GSDHanlinHost.swift	שירותים וגישור	ללא התאמה במקור	a989ae7d5af1c900b73c353edaa73cbc60035d08	100644	20917
+Packages/GSDHanlinAgent/Sources/GSDHanlinAgent/GSDHanlinToolCatalog.swift	מימוש נוסף	ללא התאמה במקור	c0d0bc94c352ae5cda31d0cd285b958437343ed4	100644	8016
+Packages/GSDHanlinAgent/Sources/GSDHanlinAgent/GSDRemoteBridgeState.swift	מצב ובקרים	ללא התאמה במקור	d8175f1124a74969beebe7cde36fdaeedc13cf2c	100644	12952
+Packages/GSDHanlinAgent/Tests/GSDHanlinAgentTests/ChatGPTPlanContractTests.swift	בדיקות	ללא התאמה במקור	8b3074ccca9f925f461257434da1c62a14780761	100644	24482
+Packages/GSDHanlinAgent/Tests/GSDHanlinAgentTests/GSDHanlinAgentTests.swift	בדיקות	ללא התאמה במקור	563bbd458fc5b71b916af15620c4b42cdb98590f	100644	7078
+Packages/GSDHanlinAgent/Tests/GSDHanlinAgentTests/GSDHanlinAssistantLifecycleTests.swift	בדיקות	ללא התאמה במקור	2969d729b1e5746a58698bdb54da78538a173945	100644	9386
+Packages/GSDHanlinAgent/Tests/GSDHanlinAgentTests/GSDRemoteBridgeApprovalTests.swift	בדיקות	ללא התאמה במקור	7e8fb0d089ef91e7555cae1d4ac375cf24f710ad	100644	2136
+README.md	תיעוד וראיות	זהה למקור	5e01cceb62797623a3480cbbc785615e4cdee369	100644	5006
+ScreenshotTests/DemoChoreography.swift	בדיקות	זהה למקור	e63d3760d2da5656ecc5fd373f493fc564199160	100644	19587
+ScreenshotTests/DueTimeEditorTests.swift	בדיקות	זהה למקור	acfad63abdc538deec0d828ad5046c362889b803	100644	2783
+ScreenshotTests/EditorDiscardTests.swift	בדיקות	זהה למקור	5dc3afa753eeae025fa126206302bb46fa815850	100644	2622
+ScreenshotTests/EditorSaveShortcutTests.swift	בדיקות	זהה למקור	db5e72e6a4b39eb746252b57836373ca354b91b7	100644	9086
+ScreenshotTests/EscalationFlowTests.swift	בדיקות	זהה למקור	cb7a36928a0da2c22d2b2918045e85878197bd99	100644	7038
+ScreenshotTests/GSDChatGPTPreConsentUITests.swift	בדיקות	ללא התאמה במקור	b0ce1f99cd3cfd1ef7c44f94c375e19aa6727248	100644	31097
+ScreenshotTests/GSDCloudReleaseUITests.swift	בדיקות	ללא התאמה במקור	4a302eae55e243b375f78fb7b4ef3cc3cd5ffba2	100644	45575
+ScreenshotTests/GSDNativeSystemAcceptanceUITests.swift	בדיקות	ללא התאמה במקור	ff2e6164cc201053feff63230480948315dc3740	100644	26872
+ScreenshotTests/GSDSystemSurfaceUITests.swift	בדיקות	ללא התאמה במקור	8e652a8cece32a9d0eddb2ea196d22d88be65259	100644	33960
+ScreenshotTests/GlassSetting.swift	בדיקות	זהה למקור	e402097ab389501e6049fae2af9221f88b15e3f4	100644	6133
+ScreenshotTests/PreviewChoreography.swift	בדיקות	זהה למקור	c73b5eac979eb4b9c0e75c78f1ba2c3da7d4429c	100644	2770
+ScreenshotTests/RefreshBaseline.swift	בדיקות	נתיב משותף שהשתנה	3cd9890878f58ed65390f610e274cfbe3c6928e4	100644	21253
+ScreenshotTests/SavedFlowTests.swift	בדיקות	זהה למקור	d45c08d671a44421719dbd8669f1f2ae1ac61358	100644	8896
+ScreenshotTests/ScreenshotTests.swift	בדיקות	זהה למקור	9a0883a6a269636f86505258e05a84521b3c6566	100644	16979
+ShareExtension/GSDShareExtension-Catalyst.entitlements	בנייה וכלים	נתיב משותף שהשתנה	ddd35329308b6cdde845244cdbacf50384e8ea3f	100644	1026
+ShareExtension/GSDShareExtension.entitlements	בנייה וכלים	נתיב משותף שהשתנה	695b8ac0654dcec97feab2b35adac3079c915a9f	100644	312
+ShareExtension/Info.plist	בנייה וכלים	נתיב משותף שהשתנה	c852619eebf29b384ae68d069cdffe561400dc2f	100644	1340
+ShareExtension/Localizable.xcstrings	משאבים ותרגום	ללא התאמה במקור	e9df725b27aa42a3730622f548088a5f02cd96e6	100644	6452
+ShareExtension/PrivacyInfo.xcprivacy	אחר	זהה למקור	5cb8cb1e1d30f8cf303deebbcd49d9e838181671	100644	980
+ShareExtension/ShareComposeView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	c8a271e7437e2a0b68c27bffb8897afa4e97f5a5	100644	6352
+ShareExtension/ShareViewController.swift	מצב ובקרים	נתיב משותף שהשתנה	00f75f5183cfb590f576beff9358acbd21a3dfc0	100644	8679
+THIRD_PARTY_NOTICES.md	תיעוד וראיות	נתיב משותף שהשתנה	7deda856301444a51c0b30cf9d2d0c79cb688a2f	100644	39610
+Watch/Assets.xcassets/AppIcon.appiconset/AppIcon.png	משאבים ותרגום	זהה למקור	961b710d35dfd0ccb598a6fa28909ca9432386d7	100644	29672
+Watch/Assets.xcassets/AppIcon.appiconset/Contents.json	משאבים ותרגום	זהה למקור	6232d0ca220838bd0a37c72315a7d2327a414d4e	100644	205
+Watch/Assets.xcassets/Contents.json	משאבים ותרגום	זהה למקור	46cba7dff03f1ab04c920fb8f00e73588f5e5aa2	100644	51
+Watch/CaptureView.swift	מסכים ותצוגה	זהה למקור	b7e0a166a0bd496c16c295ad1013249fbc1f1aa7	100644	2356
+Watch/DoFirstView.swift	מסכים ותצוגה	זהה למקור	dc9ca4c8ba745ab924f89906ed92c9d20f5818aa	100644	4668
+Watch/GSDWatch.entitlements	בנייה וכלים	נתיב משותף שהשתנה	695b8ac0654dcec97feab2b35adac3079c915a9f	100644	312
+Watch/GSDWatchApp.swift	מימוש נוסף	זהה למקור	17013af9a963f172bfe677cda554b9fa768fdb52	100644	1599
+Watch/Info.plist	בנייה וכלים	נתיב משותף שהשתנה	ff6053c92b3bf5ec1b6aaaaebc3161bb9c23deed	100644	984
+Watch/Localizable.xcstrings	משאבים ותרגום	ללא התאמה במקור	6173818ed76156c806085b556a4146a8b88af907	100644	18921
+Watch/PrivacyInfo.xcprivacy	אחר	זהה למקור	5cb8cb1e1d30f8cf303deebbcd49d9e838181671	100644	980
+Watch/ReminderNotifications.swift	מימוש נוסף	זהה למקור	a34dbe6dcf02cf1d60c8e1ca9dc24754b1f729f0	100644	3866
+Watch/TodayView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	029bae8de9216c24748a4b1b0a7cdfe73656f4dd	100644	4164
+Watch/WatchChrome.swift	מימוש נוסף	נתיב משותף שהשתנה	45767ce604e60485215bcf448eea456ce72ed5c8	100644	1152
+Watch/WatchModel.swift	מודלים וחוזים	זהה למקור	6dc9533bf8d954776d03eb5131d1be605dc86ddc	100644	8172
+WatchShared/OpenCaptureIntent.swift	ניווט ופעולות	זהה למקור	845c4930df77caf2b70bcf727b4a807779fcb83d	100644	1199
+WatchWidgets/CaptureControl.swift	רכיבי ממשק	זהה למקור	751919ec647375e4481f6687122f7b06bca226e2	100644	563
+WatchWidgets/GSDWatchWidget.swift	רכיבי ממשק	נתיב משותף שהשתנה	eeb21b81deab554cd02f27275715ab369c77483e	100644	4431
+WatchWidgets/GSDWatchWidgetBundle.swift	מימוש נוסף	זהה למקור	bace26163732b355f62fcd58b8708f7b2b9f9756	100644	169
+WatchWidgets/GSDWatchWidgets.entitlements	בנייה וכלים	נתיב משותף שהשתנה	695b8ac0654dcec97feab2b35adac3079c915a9f	100644	312
+WatchWidgets/Info.plist	בנייה וכלים	נתיב משותף שהשתנה	c78546d7126cba8f048db8505b0a061a04a2a2ff	100644	1011
+WatchWidgets/Localizable.xcstrings	משאבים ותרגום	ללא התאמה במקור	0c18c21be389a961b07d6088c17c036f191fb0fd	100644	7723
+WatchWidgets/PrivacyInfo.xcprivacy	אחר	זהה למקור	5cb8cb1e1d30f8cf303deebbcd49d9e838181671	100644	980
+WatchWidgets/he.lproj/InfoPlist.strings	משאבים ותרגום	ללא התאמה במקור	5132c2194dd54f089e029943a109446498f2dff9	100644	48
+Widgets/GSDWidgetBundle.swift	רכיבי ממשק	זהה למקור	91c94d9a3b3f47a87a50a44e4a79665e7ea0bd3c	100644	142
+Widgets/GSDWidgets.entitlements	בנייה וכלים	נתיב משותף שהשתנה	695b8ac0654dcec97feab2b35adac3079c915a9f	100644	312
+Widgets/Info.plist	בנייה וכלים	נתיב משותף שהשתנה	c78546d7126cba8f048db8505b0a061a04a2a2ff	100644	1011
+Widgets/Localizable.xcstrings	משאבים ותרגום	ללא התאמה במקור	2243d89c3c5b867c6e7631f1cb14da42f592fffa	100644	3849
+Widgets/PrivacyInfo.xcprivacy	אחר	זהה למקור	5cb8cb1e1d30f8cf303deebbcd49d9e838181671	100644	980
+Widgets/TodaysFocusEntry.swift	רכיבי ממשק	זהה למקור	b48b7b36873401eb0f6a536ec0d0708116cbc117	100644	132
+Widgets/TodaysFocusProvider.swift	מצב ובקרים	זהה למקור	13683f599c1179dabe1c306d6d1d49dba0c8a62f	100644	1357
+Widgets/TodaysFocusView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	d9af3c2d3ea67d84f4fed8776353be40699ff4d2	100644	4259
+Widgets/TodaysFocusWidget.swift	רכיבי ממשק	זהה למקור	e3fe7017011197ac90c79cfd9e1db2689cb976e7	100644	574
+Widgets/he.lproj/InfoPlist.strings	משאבים ותרגום	ללא התאמה במקור	5132c2194dd54f089e029943a109446498f2dff9	100644	48
+bridge/gsd-mcp-bridge.service	אחר	ללא התאמה במקור	cda7c092c9720a750cc433979e9f42db028bad75	100644	678
+bridge/live_acceptance.mjs	מימוש נוסף	ללא התאמה במקור	219fd1ff4cfcc8554c994a51e26cf16ee04cc614	100644	13722
+bridge/server.mjs	שירותים וגישור	ללא התאמה במקור	d0e3d0401dd09a4fb32e4ab0703029b727bb71fc	100644	21357
+bridge/server.test.mjs	בדיקות	ללא התאמה במקור	415c8e4dabf965007e9d1318ba60b38f7f06c416	100644	17704
+cloud/backup.py	מימוש נוסף	ללא התאמה במקור	5428a60ab005ea092fa60b56bf626248371f0a55	100644	5190
+cloud/gateway/gateway-security.test.mjs	בדיקות	ללא התאמה במקור	1c981ecbd68fe6104c34596efa93ccc65b683991	100644	5331
+cloud/gateway/gsd-cloud-gateway.service	אחר	ללא התאמה במקור	ed6e5207f29319692bca23b3a47774c8c7c5671e	100644	868
+cloud/gateway/mcp-auth.test.mjs	בדיקות	ללא התאמה במקור	a75ce9fb45e43937a34cd8ebf411fbe714f56aff	100644	6396
+cloud/gateway/oauth-localization.test.mjs	בדיקות	ללא התאמה במקור	718cab11b9d2c9d0639bc116ee01205bdf7f435e	100644	13316
+cloud/gateway/rate-limit.test.mjs	בדיקות	ללא התאמה במקור	9c19a1d720e1df414ad82cc11e6e1c222f1656eb	100644	12192
+cloud/gateway/server.mjs	שירותים וגישור	ללא התאמה במקור	6be33377d5ec3074638df606adb11a15ad5ebdf8	100644	44979
+cloud/gateway/task-domain.mjs	מודלים וחוזים	ללא התאמה במקור	cb7a7d1e606a402e3b769c8549638b2569384597	100644	2558
+cloud/gateway/tool-catalog.json	אחר	ללא התאמה במקור	b3221c6029a997717a432cfeb9809adfc6a06fda	100644	11991
+cloud/pocketbase/README.md	תיעוד וראיות	ללא התאמה במקור	c8eb1c0445b9ab24129b8f4716882090c9428c9e	100644	670
+cloud/pocketbase/gsd-pocketbase.service	אחר	ללא התאמה במקור	74b96af337175596385aee908a1846244323ce33	100644	706
+cloud/pocketbase/pb_hooks/gsd_guarded.pb.js	תלויות ופלט	ללא התאמה במקור	562e25f3e0146ea079c2e2da1f9daa00138c0034	100644	5788
+cloud/pocketbase/pb_hooks/gsd_library_helpers.js	מימוש נוסף	ללא התאמה במקור	cb9268fea31139e3f77b63a5a35de8dfe32a2ef5	100644	2399
+cloud/pocketbase/pb_migrations/1795456800_initial_gsd.js	מימוש נוסף	ללא התאמה במקור	6af4ec81721561cf032694276ac9f0e28a8a18ac	100644	2436
+cloud/pocketbase/pb_migrations/1795467600_cloud_library.js	מימוש נוסף	ללא התאמה במקור	0791334433c80c1beac745fd3ab548f07f72a21e	100644	1178
+cloud/pocketbase/test_cloud_contract.py	בדיקות	ללא התאמה במקור	767ea71687fdeda1f4f263733f5e67c84d95bc48	100644	4228
+cloud/systemd/gsd-cloud-backup.service	אחר	ללא התאמה במקור	88c35ad1bb85f26d17f1c09925ab6eea3c251f49	100644	537
+cloud/systemd/gsd-cloud-backup.timer	אחר	ללא התאמה במקור	1add9930fb113f5484952b31c56ef20561f58c95	100644	156
+cloud/test_backup_acceptance.py	בדיקות	ללא התאמה במקור	4b5c47d866dea8048be484d32eb77f26a56cacf2	100644	16389
+cloud/test_cloud_e2e.py	בדיקות	ללא התאמה במקור	7df765d8a6fde5205dc14804109f10065b0a0d74	100644	14113
+cloud/windows/README.md	תיעוד וראיות	ללא התאמה במקור	e79032d8ad00bce89d67ec6cb256d914e0f6289b	100644	4183
+cloud/windows/install_offsite_backup.py	מימוש נוסף	ללא התאמה במקור	3827030749a9fcc291e2ac35f39d5de183ab76d7	100644	9477
+cloud/windows/offsite_backup.py	מימוש נוסף	ללא התאמה במקור	f6e8d8536579dd22f3e3cfb21695f5ffc70ee66a	100644	13122
+coding-standards.md	תיעוד וראיות	זהה למקור	1a3e4edc345453aac4d758302e39177351fc978e	100644	15593
+docs/2026-06-05-prd-implementation-review.md	תיעוד וראיות	זהה למקור	0a1380d98b129aeeec67cd26690a305ac1777f88	100644	8900
+docs/2026-06-06-sign-in-with-apple-web-oauth-setup.md	תיעוד וראיות	זהה למקור	e4a251bc3a24f93fb25625c8151452032bea51e2	100644	10249
+docs/2026-08-28-capture-parser-parity.md	תיעוד וראיות	זהה למקור	77ecac9fb936e7088c72aa3d4453b212e8976e09	100644	4954
+docs/2026-08-28-trash-and-backup-parity.md	תיעוד וראיות	זהה למקור	431f0922e1e8ce1a9282ed51527511f0cb213e0f	100644	5301
+docs/2026-08-29-feedback-parity.md	תיעוד וראיות	זהה למקור	8525459f9370add65a80af80bc183750c45e8fa1	100644	2605
+docs/2026-09-15-ios27-refresh.md	תיעוד וראיות	זהה למקור	312de49f936b05bcad4bd3465ea31514420af0b7	100644	11808
+docs/2026-10-13-archive-sync-parity.md	תיעוד וראיות	זהה למקור	69077ffd985b9c31424fe0c1641822b5355631ce	100644	5607
+docs/2026-10-17-release-readiness.md	תיעוד וראיות	זהה למקור	326f4af29b7987bce0e1a276ee4dd8a1dd494af8	100644	38035
+docs/2026-10-24-iphone-duo-fold-and-bars.md	תיעוד וראיות	זהה למקור	08af23bf63d6f4daa9a4bd7ae2f662ac6a54e3ee	100644	3948
+docs/2026-10-25-demo-seed-isolation.md	תיעוד וראיות	זהה למקור	8a76e2a6106018bab41e6d027e91475a2754a028	100644	5926
+docs/2026-10-25-iphone-duo-editor-bar.md	תיעוד וראיות	זהה למקור	3e85d37e21d03ec3a448fedcdb7ab23153e70bde	100644	4450
+docs/2026-10-25-iphone-duo-help-shortcuts.md	תיעוד וראיות	זהה למקור	23dcfa4127ce863f4c9fedaf3dd6f705aff65916	100644	3171
+docs/2026-10-25-iphone-duo-matrix-rows-and-large-widget.md	תיעוד וראיות	זהה למקור	3acc35c280c386a20a424a6c795f81a2b2daf6c1	100644	4603
+docs/2026-10-25-iphone-duo-screenshot-harness.md	תיעוד וראיות	זהה למקור	28f255624ffb98fc7481ecd7f0e3651246823c26	100644	8091
+docs/2026-10-25-iphone-duo-upside-down.md	תיעוד וראיות	זהה למקור	72d5a057cee6f968b9d80a2ac44e40a0552e5033	100644	3656
+docs/2026-10-26-saved-ios.md	תיעוד וראיות	זהה למקור	3532f481baf1893555ee2e63adbca7972de343a3	100644	5481
+docs/2026-10-27-synced-field-backfill.md	תיעוד וראיות	זהה למקור	b43d87ca2ef43ae72dda0e8cb2ade81776155ac4	100644	3571
+docs/2026-10-28-matrix-card-stretch.md	תיעוד וראיות	זהה למקור	66e4eac46925a8c1fc102aea3411c07abe23bdb1	100644	4132
+docs/2026-11-01-editor-save-shortcut.md	תיעוד וראיות	זהה למקור	0d910e31474b302e348247a834dcba8c30640c5c	100644	3372
+docs/2026-11-05-matrix-adaptive-columns.md	תיעוד וראיות	זהה למקור	285bb0bd7b64ddacc7ff5e0b109bfb5f299567b0	100644	6291
+docs/2026-11-07-resurrect-on-sight.md	תיעוד וראיות	זהה למקור	1c44295e25e87665ebcf7938c1c57ecbeedd9fb8	100644	7252
+docs/2026-11-07-saved-at-unread-push.md	תיעוד וראיות	זהה למקור	729a6b28783eb509ddfba0e0160d71eac4f46078	100644	4092
+docs/2026-11-07-top-three-contract-4.md	תיעוד וראיות	זהה למקור	7b439c4df48f74286df791853fc783ab1dd9454d	100644	3060
+docs/2026-11-15-ipad-narrower-columns.md	תיעוד וראיות	זהה למקור	f92cdd47a589be155a29c7c2475a3d23413947b5	100644	9847
+docs/2026-11-16-matrix-header-band.md	תיעוד וראיות	זהה למקור	122f51080c1fe93e472d915c97948013a81c1ae0	100644	5926
+docs/adr/0001-saved-placement-parity.md	תיעוד וראיות	זהה למקור	4e7af1e5b8761263fc04834651d8fc66921ea754	100644	2033
+docs/ai-agent/BACKUP_CALENDAR_ACCEPTANCE_20261124.md	תיעוד וראיות	ללא התאמה במקור	04fbf7b1b8b6ad73f9cb5abfc56669fb1ddbf5c0	100644	6162
+docs/ai-agent/CHATGPT_PLAN_SDK_ACCEPTANCE.md	תיעוד וראיות	ללא התאמה במקור	f69a3e8cf165c7eb15be58a5f13ae416fa0d1cba	100644	6144
+docs/ai-agent/CLOUD_ACCOUNT_ACCEPTANCE_20261123.md	תיעוד וראיות	ללא התאמה במקור	37310cb34ac5279f07cfabcc8347d2c07010afe9	100644	16807
+docs/ai-agent/CLOUD_AUTH_BACKUP_ACCEPTANCE_20261124.md	תיעוד וראיות	ללא התאמה במקור	601f930895adce4832073aff9d593861ea505735	100644	9410
+docs/ai-agent/CLOUD_MCP_AUTH_ACCEPTANCE_20261124.md	תיעוד וראיות	ללא התאמה במקור	cfed8c6e2d79aba37abdc1c15768ee383dc21bfe	100644	3131
+docs/ai-agent/GSD_APPLE_PROVISIONING_20261123.json	תיעוד וראיות	ללא התאמה במקור	93a1b3d3ee793098519b2bc41fb15bf599d9e621	100644	1771
+docs/ai-agent/GSD_BUILD_REPAIR_20261123.md	תיעוד וראיות	ללא התאמה במקור	ba9c1e97fa40aa6b2aabb78a0db24d0d3654f22a	100644	5256
+docs/ai-agent/GSD_COMPLETION_20261124.md	תיעוד וראיות	ללא התאמה במקור	0d72bc232e76fb90bd5bf14ffc6a4cb2416bfeec	100644	5403
+docs/ai-agent/GSD_DELIVERY_CURRENT_20261124.md	תיעוד וראיות	ללא התאמה במקור	da5b4502c72b6ec4de68379e4d76b8d9a94c72fa	100644	135895
+docs/ai-agent/GSD_INTEGRATION_20261124.md	תיעוד וראיות	ללא התאמה במקור	c3c4f9d0c5c5c06257d9a196e3fe1354fb1c1df6	100644	26326
+docs/ai-agent/GSD_MCP_SUBPATH_FIX_20261123.md	תיעוד וראיות	ללא התאמה במקור	ae2424864fd7cd425fe838176be35c484a31a820	100644	3495
+docs/ai-agent/GSD_NATIVE_RELEASE_ACCEPTANCE.md	תיעוד וראיות	ללא התאמה במקור	376b1c67654289088a0d7a4196532892e8c0f2ff	100644	7097
+docs/ai-agent/GSD_REMOTE_MCP_HANDOFF_20261123.md	תיעוד וראיות	ללא התאמה במקור	5f94ab4b38f2b9459ec499792a8f53c9803a9f76	100644	2765
+docs/ai-agent/HANLIN_GSD_INTEGRATION.md	תיעוד וראיות	ללא התאמה במקור	d9e2d9ab59706f2629ad39c42f903117f101e893	100644	4412
+docs/ai-agent/HEBREW_RTL_ACCEPTANCE.md	תיעוד וראיות	ללא התאמה במקור	5d02ff3249a5d2ed80a1fb5af7bd5bcd5fc8c936	100644	5806
+docs/ai-agent/HE_PROFILE_BUDGET_20261124.md	תיעוד וראיות	ללא התאמה במקור	403d1bae72a7958076d962be9bd9e9bb52b0706f	100644	2394
+docs/ai-agent/HE_STARTUP_DIAGNOSTIC_20261124.md	תיעוד וראיות	ללא התאמה במקור	2d3284f8c001ee3f04026d3e936837ac70ca06a4	100644	5023
+docs/ai-agent/INTENT_QUERY_SUSPENSION_FIX_20261124.md	תיעוד וראיות	ללא התאמה במקור	743bcdabda9a6db921a84fd8a6b6258abbf88090	100644	6260
+docs/ai-agent/NATIVE_IPAD_RESUME_20261124.md	תיעוד וראיות	ללא התאמה במקור	e667e4861f7ad32aa203de5443e90b087c086db8	100644	6054
+docs/ai-agent/OAUTH_WEB_LOCALIZATION_ACCEPTANCE_20261124.md	תיעוד וראיות	ללא התאמה במקור	db4965ec89f9f03bb838db75e7e85f131fb088e9	100644	8082
+docs/ai-agent/OCI_CAPACITY_PROPOSAL_20261124.md	תיעוד וראיות	ללא התאמה במקור	f7791219233e71615f07919a13af4114c5f2efa9	100644	9979
+docs/ai-agent/OCI_TARGET_MAPPING_20261124.md	תיעוד וראיות	ללא התאמה במקור	e7c56a07178acb6c7e27431960ad6664ca75ef8b	100644	6826
+docs/ai-agent/ORACLE_CAPACITY_CLEANUP_20261124.md	תיעוד וראיות	ללא התאמה במקור	5ee03e32a478fbb06b56f33d9dfbb095a046a190	100644	6409
+docs/ai-agent/SESSION_IDENTITY_OBSERVATION_20261124.md	תיעוד וראיות	ללא התאמה במקור	c2d2b9dc945d65bed5b06511427b3c3cc4d98a54	100644	5256
+docs/ai-agent/SHARE_INPUT_ACCEPTANCE_20261124.md	תיעוד וראיות	ללא התאמה במקור	3143c12e2564a777440d9edac37eec43e918f3f3	100644	3700
+docs/ai-agent/SUPPLEMENTAL_LOCAL_VALIDATION_20261124.md	תיעוד וראיות	ללא התאמה במקור	0ca7b0e7245648a662ae1d4270f3710edd8c8fdf	100644	5912
+docs/ai-agent/SYNC_CONNECTIVITY_SCHEDULING_20261124.md	תיעוד וראיות	ללא התאמה במקור	1c318d739a02eec47a7d8873c10f14f8edc30619	100644	4294
+docs/ai-agent/SYSTEM_SURFACE_ACCEPTANCE_PLAN_20261124.md	תיעוד וראיות	ללא התאמה במקור	0768b104f03270f7a3d14fae6a02d6c04c04a329	100644	3999
+docs/ai-agent/TESTFLIGHT_DELIVERY_20261124.md	תיעוד וראיות	ללא התאמה במקור	4bee80ab1ce12799388730a63281f5c2bf81e88e	100644	3708
+docs/ai-agent/evidence/DIAGNOSTIC_REDACTION_CHECKS_20261124.json	תיעוד וראיות	ללא התאמה במקור	8c4fb1d3cdc3c4add915e5d29b9fcda3eb0fea4c	100644	1510
+docs/ai-agent/evidence/HE_PROFILE_BUDGET_CHECKS_20261124.json	תיעוד וראיות	ללא התאמה במקור	9263d15a13f2d6ede4a4cb8c204c9dff929183be	100644	1155
+docs/ai-agent/evidence/HE_STARTUP_DIAGNOSTIC_CHECKS_20261124.json	תיעוד וראיות	ללא התאמה במקור	42c07bc61026317b444d3e3bba551cf35177212c	100644	2514
+docs/ai-agent/evidence/HE_STARTUP_INSTALL_ALLOWANCE_CHECKS_20261124.json	תיעוד וראיות	ללא התאמה במקור	aeeddbce6e56b14e6164fef12db8cb71e4bcb27d	100644	1404
+docs/ai-agent/evidence/NATIVE_IPAD_RESUME_CHECKS_20261124.json	תיעוד וראיות	ללא התאמה במקור	f34e92fccbbc7a4544ef0fba8a3c87356bee3866	100644	2020
+docs/ai-agent/evidence/UI_PROFILE_COLLECTION_20261124.json	תיעוד וראיות	ללא התאמה במקור	904a54b4335d691f49e210d98a603108044f0967	100644	1218
+docs/ai-agent/evidence/backup-calendar-20261124/gsd-disk-size-review.json	תיעוד וראיות	ללא התאמה במקור	ac781ab2ec35f4eabed55551f5fffdc6e93ddf07	100644	8035
+docs/ai-agent/evidence/backup-calendar-20261124/oracle-calendar.json	תיעוד וראיות	ללא התאמה במקור	6d57c9fec2b823b1f791c959349f5312fdd06b50	100644	3177
+docs/ai-agent/evidence/backup-calendar-20261124/windows-offsite-calendar.json	תיעוד וראיות	ללא התאמה במקור	d97ca400a648b099bd38fc527dbe7e9c6a75af08	100644	4165
+docs/ai-agent/evidence/capacity-20261124/aggregate-attempt-failed.json	תיעוד וראיות	ללא התאמה במקור	1e37c15d20f318ccd02a533c4cf303d851f83e45	100644	1705
+docs/ai-agent/evidence/capacity-20261124/aggregate-configuration-readback.json	תיעוד וראיות	ללא התאמה במקור	bb0bdd616046f4e4f8f0aabc0553004efa890519	100644	2048
+docs/ai-agent/evidence/capacity-20261124/apt-cache-cleanup.json	תיעוד וראיות	ללא התאמה במקור	b8738eeee451b5f02526fdac26a002ca6cd5415d	100644	9090
+docs/ai-agent/evidence/capacity-20261124/boot-parent-capacity.json	תיעוד וראיות	ללא התאמה במקור	287af7f1d421a47476bcd6305a0a9fed030dc43a	100644	1590
+docs/ai-agent/evidence/capacity-20261124/filesystem-capacity.json	תיעוד וראיות	ללא התאמה במקור	5a911326ce70e49ca6b0997c512a402080cf30b4	100644	2228
+docs/ai-agent/evidence/capacity-20261124/oci-management-availability.json	תיעוד וראיות	ללא התאמה במקור	7da6cdfd05d76dc9e4aeb6926ad951838ce1ec90	100644	1497
+docs/ai-agent/evidence/capacity-20261124/oci-regional-aggregate.json	תיעוד וראיות	ללא התאמה במקור	030f95f74cad75c13ea133a3351981623a52e2d9	100644	6241
+docs/ai-agent/evidence/capacity-20261124/oci-target-mapping.json	תיעוד וראיות	ללא התאמה במקור	4b62c1c6b48cfd9583c8007727c04fe367bdb32d	100644	2836
+docs/ai-agent/evidence/capacity-20261124/sdk-endpoint-guard-diagnosis.json	תיעוד וראיות	ללא התאמה במקור	1d94d77049ab1d61cf10863ec6e4ea9989a54143	100644	2059
+docs/ai-agent/evidence/capacity-20261124/sdk-setup-attempts.json	תיעוד וראיות	ללא התאמה במקור	b14cc168f3c248713d8b766a8fce3031402e164a	100644	1162
+docs/ai-agent/evidence/cloud-20261124/backup-schedule.json	תיעוד וראיות	ללא התאמה במקור	625b58ad31cb7d9ecd85f90524682745fbfd6dce	100644	1275
+docs/ai-agent/evidence/cloud-20261124/deployment.json	תיעוד וראיות	ללא התאמה במקור	12ea59f3c98b27c385fc2d6f26a5eef40316f831	100644	1760
+docs/ai-agent/evidence/cloud-20261124/discovery.json	תיעוד וראיות	ללא התאמה במקור	0327e5ae98d41dc5275d0a633695daf3e2498f5a	100644	388
+docs/ai-agent/evidence/cloud-20261124/offserver-backup.json	תיעוד וראיות	ללא התאמה במקור	0a79bd6f89b65e593a802517b78e8431cb99276f	100644	313
+docs/ai-agent/evidence/cloud-20261124/offserver-scheduled.json	תיעוד וראיות	ללא התאמה במקור	872f86c0ad2a9966e0b51c59b117ed16a815e560	100644	2310
+docs/ai-agent/evidence/cloud-20261124/public-e2e.json	תיעוד וראיות	ללא התאמה במקור	d4e748b24d1e63778c2c66acba859b963bc353fd	100644	301
+docs/ai-agent/evidence/cloud-20261124/public-e2e.txt	תיעוד וראיות	ללא התאמה במקור	03f899df1b190b045a26c2d2c42909c8dde74297	100644	1018
+docs/ai-agent/evidence/cloud-auth-backup-20261124/acceptance.json	תיעוד וראיות	ללא התאמה במקור	357e53f5a5a778bf9a70f6c7628fd631eaeec12f	100644	13598
+docs/ai-agent/evidence/cloud-auth-backup-20261124/operations-readback.json	תיעוד וראיות	ללא התאמה במקור	c0ec88d116d78391552250b9c634eb6bb7455b5a	100644	1670
+docs/ai-agent/evidence/delivery-20261124/asc-readonly-20261124T225746Z.json	תיעוד וראיות	ללא התאמה במקור	e78774181f8c51e2b6f17faa3df1acaa5824a89b	100644	2624
+docs/ai-agent/evidence/delivery-20261124/asc49-train-readonly-20261125T021447Z.json	תיעוד וראיות	ללא התאמה במקור	21d0fc4ee1710bd121e7f0987e6bfe34a74407d9	100644	1401
+docs/ai-agent/evidence/delivery-20261124/asc49-train-readonly-20261125T035240Z.json	תיעוד וראיות	ללא התאמה במקור	929476a9d2482f6028057e210526840890d777f4	100644	1491
+docs/ai-agent/evidence/delivery-20261124/asc49-train-readonly-20261125T045248Z.json	תיעוד וראיות	ללא התאמה במקור	4b4a923d032cb1e4cda4309c9b83cd1f902aeea2	100644	1491
+docs/ai-agent/evidence/delivery-20261124/completion-manifest.json	תיעוד וראיות	ללא התאמה במקור	93a23ea637d9acd94254ec1f58200da880c6617a	100644	13485
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0106-manifest.json	תיעוד וראיות	ללא התאמה במקור	4cd8cc73d0b58b5d753d504ccc5fc23c0e12cbf1	100644	5672
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0225-manifest.json	תיעוד וראיות	ללא התאמה במקור	be705ea64a597d350c79aae1b74e73e3b6ede649	100644	7151
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0254-manifest.json	תיעוד וראיות	ללא התאמה במקור	1afa6a4a35e49e7aa4368d3e465c91be3c8ecce3	100644	5649
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0324-manifest.json	תיעוד וראיות	ללא התאמה במקור	406271f070ecf9b32ec5e02081ecc096d6b99164	100644	10324
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0411-manifest.json	תיעוד וראיות	ללא התאמה במקור	7dbd28dfa23c3e10a352dc503b7fd707e0a80baa	100644	21311
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0458-manifest.json	תיעוד וראיות	ללא התאמה במקור	25f67133690919d0091f469079f1d66b9b3975a5	100644	7650
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/asc49-train-readonly-20261125T065354Z.json	תיעוד וראיות	ללא התאמה במקור	6d157fbb589336c776be2c8cf8faff84857a5545	100644	1107
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/github-remote-graph-20261125T070946Z.json	תיעוד וראיות	ללא התאמה במקור	47e06e9a6e1056bf998017440c9ed616872a7479	100644	39319
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/manifest.json	תיעוד וראיות	ללא התאמה במקור	eb1b34e74a7c9acb8d6a161dd67c8d0499870870	100644	12956
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/widget-620-diagnostic-binding.json	תיעוד וראיות	ללא התאמה במקור	6a83321c0713d5dda68d0d3418bfdd43fb6772c4	100644	31023
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/widget-620-diagnostic-observation.json	תיעוד וראיות	ללא התאמה במקור	0df2446b6043d6fdcd152de8d18b023407bc48fa	100644	3003
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/widget-620-diagnostic-terminal.json	תיעוד וראיות	ללא התאמה במקור	ef219ca8ea2839542cf96acb8398d7feb17038a5	100644	1315
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/widget-620-recovery-composition.json	תיעוד וראיות	ללא התאמה במקור	00c48a787c7484bd1f127e6c4150584879c27e7d	100644	4716
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/widget-620-recovery-terminal.json	תיעוד וראיות	ללא התאמה במקור	dde6e90e15dc15c8eaeb5e93d1881260bdf401e2	100644	1428
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/widget-620-route-trace.json	תיעוד וראיות	ללא התאמה במקור	cdba7147aa77ddc2eb7f9144618e20fcd743b5ed	100644	2838
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/widget-620-trace-collection.json	תיעוד וראיות	ללא התאמה במקור	69567d6676b1e4592214f051e09e17527fee1482	100644	2401
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/widget-actions-f56-publication.json	תיעוד וראיות	ללא התאמה במקור	6fc198f9c96d1334150cd68710d049211b7294d5	100644	3025
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/widget-actions-guards-25-review.json	תיעוד וראיות	ללא התאמה במקור	8b11165eb0d08db29406aa8258cced636baea612	100644	3359
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/widget-final-fd6-build-binding.json	תיעוד וראיות	ללא התאמה במקור	96883e46cf9729cffe85999fad4ea0c6c81e1258	100644	1534
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/widget-final-fd6-build-dispatch.json	תיעוד וראיות	ללא התאמה במקור	90f0f4cc78d3af9f93b51bdb934dfca120c32830	100644	1885
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/widget-final-fd6-build-terminal.json	תיעוד וראיות	ללא התאמה במקור	bea73ad35ca40c128c544b24cf66e543eba3cb51	100644	1587
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/widget-final-fd6-composition.json	תיעוד וראיות	ללא התאמה במקור	2acbd9e119b28da61ceb185e3d1adbe6854197a3	100644	4319
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/widget-final-fd6-products.json	תיעוד וראיות	ללא התאמה במקור	a47d25a029fb580d087b512757d88ba5a25902a5	100644	6008
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/widget-final-fd6-publication.json	תיעוד וראיות	ללא התאמה במקור	7c430dd3d6385ad847887a6b82cf0bb2cf972459	100644	2900
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/widget-final-fd6-source-closure.json	תיעוד וראיות	ללא התאמה במקור	a9ef0b3bece5f897c3e366f20f4a4c730b2f4770	100644	4603
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0724/widget-route-fix-1d4033-publication.json	תיעוד וראיות	ללא התאמה במקור	21bc6a0a90df75c1f99a69b6dfcc8acda4c24048	100644	2391
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0820/actions-45573374526-artifact-read.json	תיעוד וראיות	ללא התאמה במקור	416b0da6b72de18633eea4e0c2f32a87c4130d1b	100644	1781
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0820/actions-45573374526-creation.json	תיעוד וראיות	ללא התאמה במקור	7f7d780cb812214aca3fb4bd8f93b8b4af7e1b81	100644	1381
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0820/actions-45573374526-pid416-cwd.json	תיעוד וראיות	ללא התאמה במקור	91b889ba13d47fd5c19fe2028a659bf8913fc38b	100644	198
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0820/actions-45573374526-private-state.json	תיעוד וראיות	ללא התאמה במקור	3b39ac91c09672d4b3882a070deee0add8ac003b	100644	5151
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0820/actions-45573374526-widget-receipt.json	תיעוד וראיות	ללא התאמה במקור	f5d7315656d7bd25c70d26b98fe444c27897ea5f	100644	1240
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0820/actions-45575270618-creation.json	תיעוד וראיות	ללא התאמה במקור	7d84051c98ecf9006aedc0b0a8195fdffda3058d	100644	1359
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0820/manifest.json	תיעוד וראיות	ללא התאמה במקור	0f2747a17a9185f4a6b73368bd8df61eec1237eb	100644	7081
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0820/oracle-gsd-space-inventory.json	תיעוד וראיות	ללא התאמה במקור	378a640d157cb48c832346f2d3b93ec23ffe2c5a	100644	11123
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0820/oracle-os-apt-cache-observation.json	תיעוד וראיות	ללא התאמה במקור	98657279f73112c22a664716d203277b369d38ec	100644	1286
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0842/mac-old-runner-cache-inventory.json	תיעוד וראיות	ללא התאמה במקור	60d283395a454466589408a241739ae46466ef4f	100644	9649
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0842/manifest.json	תיעוד וראיות	ללא התאמה במקור	8d658a8411837fd9e4bed3a0ffec52a07bddbb45	100644	4258
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0842/oci-operation-receipt.json	תיעוד וראיות	ללא התאמה במקור	1c39bf9a8b703aa707e2f4dcc32d1b76d8fcf841	100644	15941
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0842/oci-provider-readback.json	תיעוד וראיות	ללא התאמה במקור	1f6c57d37816c61f87f5f5f46df2df2dc8b07989	100644	5496
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/actions/actions-terminal.json	תיעוד וראיות	ללא התאמה במקור	b029aeab9133fbc4be760ecdaf210508c8adee90	100644	3691
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/actions/artifact-transfer-manifest.json	תיעוד וראיות	ללא התאמה במקור	38ae53cf62657f40679a830725d4a77c20d97f2e	100644	1929
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/actions/widget-actions-receipt.json	תיעוד וראיות	ללא התאמה במקור	0fd751cf7d96928fec8416ce582f6bdc575cca71	100644	1694
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/actions/widget-binding-public.json	תיעוד וראיות	ללא התאמה במקור	5277034301e59b0776baac0f5af45ca86b308f9b	100644	1217
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/actions/widget-observation-public.json	תיעוד וראיות	ללא התאמה במקור	a8fcb0f49268ef75a3ac14edfb8ae43756154169	100644	650
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/actions/widget-terminal-public.json	תיעוד וראיות	ללא התאמה במקור	bad4f04bb8a6efd562a8cfa3aee9f363f08b0e1c	100644	643
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/archive-attempt1-admission-terminal.json	תיעוד וראיות	ללא התאמה במקור	9749faf53efde171757877a143556bead6fb3ef3	100644	8697
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/canonical-fd6-publication.json	תיעוד וראיות	ללא התאמה במקור	7a4fdadff615ef6980c4d3a7abd484145c335f77	100644	19224
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/maintenance-approved-20-envelope.json	תיעוד וראיות	ללא התאמה במקור	64ecf259f02b113a332e9326a5a99c21e7a5f4cd	100644	46702
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/manifest.json	תיעוד וראיות	ללא התאמה במקור	4e6039882e8ca3d5a45c2536174c603ad2af2b8b	100644	13934
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/native-binding.json	תיעוד וראיות	ללא התאמה במקור	542a329382fe076709d9f65a3bbb1555743284ab	100644	97200
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/native-observation.json	תיעוד וראיות	ללא התאמה במקור	e24f44ae62aa5ed156117c2ad74e5f67e3c37374	100644	2688
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/native-terminal.json	תיעוד וראיות	ללא התאמה במקור	139b8e2996c6d9e0a9e3d9d38b68976c72c6d109	100644	14038
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/root-widget-acceptance-review.json	תיעוד וראיות	ללא התאמה במקור	a870407c12a453b6e71402cca057365027a20172	100644	4478
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/visual/12-installed-widget-initial.hierarchy.txt	תיעוד וראיות	ללא התאמה במקור	03a8f95f36130098ffed60537d0c61ccc64b824b	100644	29150
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/visual/12-installed-widget-initial.png	תיעוד וראיות	ללא התאמה במקור	3e3e4a517d8c9f98cf97b8024501954254ad5ddb	100644	3046486
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/visual/14-installed-widget-refreshed.hierarchy.txt	תיעוד וראיות	ללא התאמה במקור	08b81714cc8adf4eab5081ebd5dd9d19cd062652	100644	20967
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/visual/14-installed-widget-refreshed.png	תיעוד וראיות	ללא התאמה במקור	d7f2a8b20ec45b788dd71491d001842abbe95b57	100644	3045969
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/visual/15-widget-row-task-editor.hierarchy.txt	תיעוד וראיות	ללא התאמה במקור	235f5b818d88e25a52818f2629a2046c571054c0	100644	26353
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/visual/15-widget-row-task-editor.png	תיעוד וראיות	ללא התאמה במקור	f25cc5398447ebf656dcceaf1d730badce54d0b3	100644	472084
+docs/ai-agent/evidence/delivery-20261124/continuation-20261125-0906/visual/completion-manifest.json	תיעוד וראיות	ללא התאמה במקור	98efb9cb0dafecfcc3934cca6dc9304941523754	100644	3669
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/archive/archive-signatures.json	תיעוד וראיות	ללא התאמה במקור	bef94345049f65eb81d2a72c98ea3b95592ca71a	100644	1912
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/archive/archive-terminal.json	תיעוד וראיות	ללא התאמה במקור	781f493d92c82fafe4d8c03453c767859c9f16f9	100644	40269
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/archive/cache-owner-terminal.json	תיעוד וראיות	ללא התאמה במקור	5ee69cfbb9e19ff8d33e53bf647c11f916161dd4	100644	410
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/archive/completion-manifest.json	תיעוד וראיות	ללא התאמה במקור	02eb4f268e10e4eb831b1ec815ad50c653ef90cf	100644	3623
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/archive/ipa-signatures.json	תיעוד וראיות	ללא התאמה במקור	bef94345049f65eb81d2a72c98ea3b95592ca71a	100644	1912
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/archive/ownership-reconciliation.json	תיעוד וראיות	ללא התאמה במקור	e4a2a1fb04886fc9acb142cc398e502d3fe6ea27	100644	5231
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/archive/prearchive-build-train.json	תיעוד וראיות	ללא התאמה במקור	69da7436ab5caab91f477a0d8c08f3f1244ee013	100644	1082
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/archive/release-status.json	תיעוד וראיות	ללא התאמה במקור	0cfa1783e48b4d55f2aeea9073e6cfe81f432c42	100644	4306
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/cloud/final-operations.json	תיעוד וראיות	ללא התאמה במקור	b15c29f2d4fdb602d3bec14af523ecef84a2d65e	100644	7140
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/integration/merge-tree-preparation-f464.json	תיעוד וראיות	ללא התאמה במקור	4182d0b37ebf4d9bf31cb1569916d8c4760a2a9a	100644	26007
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/manifest.json	תיעוד וראיות	ללא התאמה במקור	fd806445d7e4d704e3664f74e2d29a492713b07d	100644	20481
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/native-reuse/native-input-delta.diff	תיעוד וראיות	ללא התאמה במקור	362fa1b0482e6c50073d8e927104e92c1a2f1427	100644	6978
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/native-reuse/native-input-reuse.json	תיעוד וראיות	ללא התאמה במקור	335ddc8c55b6ad6f13b13ddd82c44c6f676820f4	100644	3075
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/testflight/completion-manifest.json	תיעוד וראיות	ללא התאמה במקור	62461a2e658aaa33a416c7f720eb35b2f742b576	100644	2053
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/testflight/owner-group-after-20261125.json	תיעוד וראיות	ללא התאמה במקור	6073cb0be743a6eb88410489977e6737d7ae09cd	100644	1741
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/testflight/owner-group-before-20261125.json	תיעוד וראיות	ללא התאמה במקור	4e033eb2657eb58acfe326ac4ff90f98e54f896b	100644	1455
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/testflight/owner-group-build49-association-once.json	תיעוד וראיות	ללא התאמה במקור	eae9cc6d7dc106d6eb2c6a68980bc9d13bd9a987	100644	474
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/testflight/owner-testflight-availability-20261125.json	תיעוד וראיות	ללא התאמה במקור	be1b805284971bb382df23af67de523d79b4dde4	100644	5501
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/upload/apple-preupload-preflight.json	תיעוד וראיות	ללא התאמה במקור	6fcd273d1d08291747befdb7ee9391d2f1232df8	100644	152
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/upload/apple-preupload-train.json	תיעוד וראיות	ללא התאמה במקור	682ff338d89a9feae583718d51193ddd5caa7665	100644	1082
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/upload/capacity-observations.json	תיעוד וראיות	ללא התאמה במקור	ee9fc7170c7232b79a65e6f0f2d6a56e8dfed5c3	100644	933
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/upload/completion-manifest.json	תיעוד וראיות	ללא התאמה במקור	c8286e39d41a6c4e18f7a39f2de684b43b4f7b4d	100644	5124
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/upload/final-upload-admission.json	תיעוד וראיות	ללא התאמה במקור	d3f859c60d2920ec513fef57b346420b7a689ec0	100644	10247
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/upload/final-upload-claim.json	תיעוד וראיות	ללא התאמה במקור	99a56365430b5f4efe71d8e9d8201f52a8d6481f	100644	6274
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/upload/final-upload-dispatch.json	תיעוד וראיות	ללא התאמה במקור	f9d5b081f8854d73be4c42fd899a6c56fe6d299e	100644	1491
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/upload/final-upload-terminal.json	תיעוד וראיות	ללא התאמה במקור	99a56365430b5f4efe71d8e9d8201f52a8d6481f	100644	6274
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/upload/initial-admission-stopped-envelope.json	תיעוד וראיות	ללא התאמה במקור	a71e487e4cf9736f9967fa8f70e6de7fba14c597	100644	3115
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/upload/preupload-release-status.json	תיעוד וראיות	ללא התאמה במקור	0cfa1783e48b4d55f2aeea9073e6cfe81f432c42	100644	4306
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/upload/release-status.json	תיעוד וראיות	ללא התאמה במקור	8149901476c0be7c2dea18807914d80c2871b8d8	100644	10594
+docs/ai-agent/evidence/delivery-20261124/final-delivery-20261125/upload/testflight-processing.json	תיעוד וראיות	ללא התאמה במקור	715a0ed90c4964da6db0d7667ba33617296c595d	100644	353
+docs/ai-agent/evidence/delivery-20261124/ipad-en-dashboard.png	תיעוד וראיות	ללא התאמה במקור	491094d7fd962207926d9cfcf416e35bd3728f6b	100644	1539740
+docs/ai-agent/evidence/delivery-20261124/ipad-he-dashboard.png	תיעוד וראיות	ללא התאמה במקור	2c33b95e623e562e80b8e272e9024af9954656ae	100644	1510623
+docs/ai-agent/evidence/delivery-20261124/iphone-en-matrix.png	תיעוד וראיות	ללא התאמה במקור	80b38f08cecbcc4fe4242a3664b41d15f618f968	100644	424809
+docs/ai-agent/evidence/delivery-20261124/iphone-he-matrix.png	תיעוד וראיות	ללא התאמה במקור	5f90cb11389fb810ec6d135a09343acb335380b1	100644	406845
+docs/ai-agent/evidence/delivery-20261124/native-build-671.json	תיעוד וראיות	ללא התאמה במקור	298353a82eafea58bcfec75bf1c1b1681b4d2805	100644	1449
+docs/ai-agent/evidence/delivery-20261124/native-ui-671.json	תיעוד וראיות	ללא התאמה במקור	a99f4c303817c1268c68fab1a11a5a3efb6f12eb	100644	3054
+docs/ai-agent/evidence/delivery-20261124/oracle-readonly-health-20261125T031134Z.json	תיעוד וראיות	ללא התאמה במקור	b87397fd6577ee3a474b700cdfee33b3b78411c3	100644	4114
+docs/ai-agent/evidence/delivery-20261124/oracle-release-readiness-20261124T235834Z.json	תיעוד וראיות	ללא התאמה במקור	718ee4b591ac35f1a887d1c5ce42b3436fef56b3	100644	1952
+docs/ai-agent/evidence/delivery-20261124/oracle-scheduled-backup-20261125T032340Z.json	תיעוד וראיות	ללא התאמה במקור	3b4f851431539f0d6a46ef12859d0a1973686dbb	100644	1107
+docs/ai-agent/evidence/delivery-20261124/packages-77c045-historical.json	תיעוד וראיות	ללא התאמה במקור	f39a20b53e658859944c93cb8ca095a7b63c8be8	100644	1569
+docs/ai-agent/evidence/delivery-20261124/packages-9d0faa-historical.json	תיעוד וראיות	ללא התאמה במקור	764c6e8cdb95c69634ac6f568f89ddcc6776a3e4	100644	1500
+docs/ai-agent/evidence/delivery-20261124/preconsent-f1-observation.json	תיעוד וראיות	ללא התאמה במקור	2588f770fb1aa6934cd1ead85e607c3966963487	100644	1880
+docs/ai-agent/evidence/delivery-20261124/release49-9f-archive-signatures.json	תיעוד וראיות	ללא התאמה במקור	bef94345049f65eb81d2a72c98ea3b95592ca71a	100644	1912
+docs/ai-agent/evidence/delivery-20261124/release49-9f-archive-terminal.json	תיעוד וראיות	ללא התאמה במקור	bb219def21af1fbf8d3a317a61ab7f53d2c03862	100644	7214
+docs/ai-agent/evidence/delivery-20261124/release49-9f-ipa-signatures.json	תיעוד וראיות	ללא התאמה במקור	bef94345049f65eb81d2a72c98ea3b95592ca71a	100644	1912
+docs/ai-agent/evidence/delivery-20261124/release49-9f-status.json	תיעוד וראיות	ללא התאמה במקור	453106407860710a30c578eb01c5cc1616bea502	100644	7415
+docs/ai-agent/evidence/delivery-20261124/release49-9f-transfer-manifest.json	תיעוד וראיות	ללא התאמה במקור	464f2fc07bd4bfa8690d911cb0574e53ac99c79f	100644	1192
+docs/ai-agent/evidence/delivery-20261124/share-0ae-after-cancel.png	תיעוד וראיות	ללא התאמה במקור	981c96021bbdc7232063894a4ad71c766009423c	100644	846012
+docs/ai-agent/evidence/delivery-20261124/share-0ae-observation-summary.json	תיעוד וראיות	ללא התאמה במקור	28df8a9668247861240c9db1ca899137db53ec5f	100644	587
+docs/ai-agent/evidence/delivery-20261124/share-0ae-runtime-binding.json	תיעוד וראיות	ללא התאמה במקור	f553ead3c63cee766c9d0fcae2e36b10d937c317	100644	1401
+docs/ai-agent/evidence/delivery-20261124/share-0ae-summary.json	תיעוד וראיות	ללא התאמה במקור	c90f89196491bdc695492937e278abe1719f94ab	100644	636
+docs/ai-agent/evidence/delivery-20261124/share-0ae-terminal.json	תיעוד וראיות	ללא התאמה במקור	928239b1813984f03931b4855ad1a8d51a9d20ad	100644	1078
+docs/ai-agent/evidence/delivery-20261124/share-0ae-test-counts.json	תיעוד וראיות	ללא התאמה במקור	0caa5a606dcabc69d235d5f76c15adc902cf262d	100644	148
+docs/ai-agent/evidence/delivery-20261124/share-9190-observation-summary.json	תיעוד וראיות	ללא התאמה במקור	9e498e8410c9d877f230d17e01efe3e75001fc3a	100644	561
+docs/ai-agent/evidence/delivery-20261124/share-9190-returned-activity-sheet.png	תיעוד וראיות	ללא התאמה במקור	01a5c0af8d4a0a70f5c2c6da8bc3c5f1f4dec8e9	100644	844466
+docs/ai-agent/evidence/delivery-20261124/share-9190-runtime-binding.json	תיעוד וראיות	ללא התאמה במקור	6e77f760f6713482b174d0438f909ce0225926fd	100644	1378
+docs/ai-agent/evidence/delivery-20261124/share-9190-summary.json	תיעוד וראיות	ללא התאמה במקור	f174f9760b6bc9e2d2d06f9b29235d28cf053ed7	100644	636
+docs/ai-agent/evidence/delivery-20261124/share-9190-terminal.json	תיעוד וראיות	ללא התאמה במקור	a157026fec3942f77398eea3608bc8efaa6b793c	100644	952
+docs/ai-agent/evidence/delivery-20261124/share-9f-post-add-failed.png	תיעוד וראיות	ללא התאמה במקור	ed304c62e88f4e87ff4755d8fbedaac00396849d	100644	397431
+docs/ai-agent/evidence/delivery-20261124/share-b558-after-dismissal.png	תיעוד וראיות	ללא התאמה במקור	fdac648ea5a082f6bf9f2bf2819334f67e1e979c	100644	395765
+docs/ai-agent/evidence/delivery-20261124/share-b558-observation-summary.json	תיעוד וראיות	ללא התאמה במקור	ee5ee449060609160010f42d2723487180e81a73	100644	555
+docs/ai-agent/evidence/delivery-20261124/share-b558-root-review.json	תיעוד וראיות	ללא התאמה במקור	4decc5625c0afa5648c2c858a6f93eb5595cad6e	100644	1735
+docs/ai-agent/evidence/delivery-20261124/share-b558-runtime-binding.json	תיעוד וראיות	ללא התאמה במקור	c1a6d8d0e8a08de067e3b99f0888d66c34466326	100644	1997
+docs/ai-agent/evidence/delivery-20261124/share-b558-summary.json	תיעוד וראיות	ללא התאמה במקור	ccaac2018c8e707b8af81cb09786819037861d0d	100644	1245
+docs/ai-agent/evidence/delivery-20261124/share-b558-terminal.json	תיעוד וראיות	ללא התאמה במקור	f7261ec16630b7c378d83815feec5b6b252de750	100644	951
+docs/ai-agent/evidence/delivery-20261124/share-b558-test-counts.json	תיעוד וראיות	ללא התאמה במקור	b4777c9d4387a79f35bc4a3412898f20aa7fc0c6	100644	112
+docs/ai-agent/evidence/delivery-20261124/shortcut-7098-binding.json	תיעוד וראיות	ללא התאמה במקור	240d00e32debbfde319fa9234c547ab3ef413d15	100644	8367
+docs/ai-agent/evidence/delivery-20261124/shortcut-7098-observation.json	תיעוד וראיות	ללא התאמה במקור	2676dc30a736ab90a3c42e49daec8e07b72b6ff9	100644	1195
+docs/ai-agent/evidence/delivery-20261124/shortcut-7098-task-after-relaunch.png	תיעוד וראיות	ללא התאמה במקור	450ad59646ae13d49694c65021e4b448dfac3e0e	100644	371768
+docs/ai-agent/evidence/delivery-20261124/shortcuts-9190-registered-gsd.png	תיעוד וראיות	ללא התאמה במקור	0d7af8dd86fa809c6a2611573d21aa006d4e18f2	100644	147401
+docs/ai-agent/evidence/delivery-20261124/simulator-products-9f.json	תיעוד וראיות	ללא התאמה במקור	4ede22b96a1d0c5ad6dac0a9818810dd747c13f6	100644	6000
+docs/ai-agent/evidence/delivery-20261124/source-reuse-9f.json	תיעוד וראיות	ללא התאמה במקור	7f22c6e763c4b02f458deac1aaf61bc8165aacbc	100644	14140
+docs/ai-agent/evidence/delivery-20261124/source-root-review-9f.json	תיעוד וראיות	ללא התאמה במקור	97a892f6661aa6289a132ae570fc7f5d2d743f73	100644	4856
+docs/ai-agent/evidence/delivery-20261124/supplemental-f1-summary.json	תיעוד וראיות	ללא התאמה במקור	4215e143aa08b64e31d4577719ba39f2a76db2c0	100644	1300
+docs/ai-agent/evidence/delivery-20261124/systems-7098-build-binding.json	תיעוד וראיות	ללא התאמה במקור	8bdd36abc27e27f3f024330c54f5b99f092f32b7	100644	1284
+docs/ai-agent/evidence/delivery-20261124/systems-7098-build-terminal.json	תיעוד וראיות	ללא התאמה במקור	009a59bbd3745eb28467dccf4c52abdf2b486572	100644	984
+docs/ai-agent/evidence/delivery-20261124/systems-7098-cache-terminal.json	תיעוד וראיות	ללא התאמה במקור	34500f7c42dd6dfa2bb8b45b66e45cb09de11de0	100644	481
+docs/ai-agent/evidence/delivery-20261124/systems-7098-composed-products.json	תיעוד וראיות	ללא התאמה במקור	c3563645ae3e86821bc1166a8f94cf531fdef3b7	100644	6006
+docs/ai-agent/evidence/delivery-20261124/systems-7098-composition.json	תיעוד וראיות	ללא התאמה במקור	dd42130aa54103e5e636c7cfdfbafd28dbcb4cc5	100644	1157
+docs/ai-agent/evidence/delivery-20261124/systems-7098-source-closure.json	תיעוד וראיות	ללא התאמה במקור	14774c8ba76ea237882a3557db648d20ea76e28a	100644	1223
+docs/ai-agent/evidence/delivery-20261124/systems-7098-terminal-transfer-manifest.json	תיעוד וראיות	ללא התאמה במקור	86876b70444e2eba4284edd17d5cf9bfdd7b57cc	100644	2987
+docs/ai-agent/evidence/delivery-20261124/systems-7098-terminal.json	תיעוד וראיות	ללא התאמה במקור	c430de4bdab921a1ddcc4e44a7dd2f44fb55dd07	100644	17735
+docs/ai-agent/evidence/delivery-20261124/systems-7098-transfer-manifest.json	תיעוד וראיות	ללא התאמה במקור	989bbd6226a510dc77690d24dbb08d7f3cd38d78	100644	2485
+docs/ai-agent/evidence/delivery-20261124/systems-870-build-binding.json	תיעוד וראיות	ללא התאמה במקור	0f9b225065a1a69034c0415ff730b61230ab7228	100644	1283
+docs/ai-agent/evidence/delivery-20261124/systems-870-build-terminal.json	תיעוד וראיות	ללא התאמה במקור	fd43a0c47e102c7b0ff6e1842627657bc84df16a	100644	900
+docs/ai-agent/evidence/delivery-20261124/systems-870-capacity-transition.json	תיעוד וראיות	ללא התאמה במקור	ef65ac944e4b32a5312628382c8dc2cd99758163	100644	2151
+docs/ai-agent/evidence/delivery-20261124/systems-870-shortcut-binding.json	תיעוד וראיות	ללא התאמה במקור	5715228ce94ca9def56fa76526cf2e08edbac829	100644	8294
+docs/ai-agent/evidence/delivery-20261124/systems-870-shortcut-observation.json	תיעוד וראיות	ללא התאמה במקור	7b297b5eead93a81474d9c9d11beb1ccf52c4433	100644	883
+docs/ai-agent/evidence/delivery-20261124/systems-870-widget-binding.json	תיעוד וראיות	ללא התאמה במקור	65fbe3344e5c28a0255841fdb2ecbebbd90b9cde	100644	7873
+docs/ai-agent/evidence/delivery-20261124/systems-870-widget-observation.json	תיעוד וראיות	ללא התאמה במקור	565600efd3c69ddf3da3c9129a7a059faa467489	100644	524
+docs/ai-agent/evidence/delivery-20261124/systems-9190-shortcut-binding.json	תיעוד וראיות	ללא התאמה במקור	e992ba017de721095c5b6caa33e9b7a50f335ad9	100644	5631
+docs/ai-agent/evidence/delivery-20261124/systems-9190-shortcut-observation.json	תיעוד וראיות	ללא התאמה במקור	d6912ff2578c45cb899b2f6aba0ef2df420c22c0	100644	767
+docs/ai-agent/evidence/delivery-20261124/systems-9190-widget-binding.json	תיעוד וראיות	ללא התאמה במקור	470267dbc84d38d9899672596fc36e5749d7e677	100644	5264
+docs/ai-agent/evidence/delivery-20261124/systems-9190-widget-observation.json	תיעוד וראיות	ללא התאמה במקור	0c85e95898ff9b99602545673311a2f0337c9299	100644	511
+docs/ai-agent/evidence/delivery-20261124/visual-qa-671.json	תיעוד וראיות	ללא התאמה במקור	43fcda1bbf5757e797b0fbc111cf225af4533aea	100644	23307
+docs/ai-agent/evidence/delivery-20261124/watch-ee5-root-review.json	תיעוד וראיות	ללא התאמה במקור	f3d3cc114cf8082f68d47e81212123d2601d2f98	100644	1172
+docs/ai-agent/evidence/delivery-20261124/watch-ee5-summary.json	תיעוד וראיות	ללא התאמה במקור	fe3f62652ca0008ce3a7af25ca71a02a2f646790	100644	1711
+docs/ai-agent/evidence/delivery-20261124/watch-ee5-visual-review.json	תיעוד וראיות	ללא התאמה במקור	1f1fe57924e72f74e89075ca4eb4ccb2cd1f9115	100644	1259
+docs/ai-agent/evidence/delivery-20261124/watch-en.png	תיעוד וראיות	ללא התאמה במקור	131bcc4041385b18aeed2a18a1d54a556352b404	100644	26299
+docs/ai-agent/evidence/delivery-20261124/watch-he.png	תיעוד וראיות	ללא התאמה במקור	c847cb863bf0c5af5bdbf42caa815ddbc6071e27	100644	22028
+docs/ai-agent/evidence/delivery-20261124/widget-3ca-binding.json	תיעוד וראיות	ללא התאמה במקור	d333bb1db2219532e9e42e36fd82cf46edab316c	100644	10524
+docs/ai-agent/evidence/delivery-20261124/widget-3ca-build-binding.json	תיעוד וראיות	ללא התאמה במקור	41d42ebab0c54866b265a7339f75a2a55e09212e	100644	1283
+docs/ai-agent/evidence/delivery-20261124/widget-3ca-build-terminal.json	תיעוד וראיות	ללא התאמה במקור	e9e75c0d49e006216ba8d8a5e891fae578275106	100644	1183
+docs/ai-agent/evidence/delivery-20261124/widget-3ca-build-transfer-manifest.json	תיעוד וראיות	ללא התאמה במקור	ab3bf7bb7ad072e8386d9b6238028b9131c64be7	100644	3520
+docs/ai-agent/evidence/delivery-20261124/widget-3ca-cache-terminal.json	תיעוד וראיות	ללא התאמה במקור	c3c77a3d505bf87aa0165c942cb7e9701556bdc9	100644	481
+docs/ai-agent/evidence/delivery-20261124/widget-3ca-composed-products.json	תיעוד וראיות	ללא התאמה במקור	16a68324c3adca22db363fe1c823c7b800be1dd7	100644	6006
+docs/ai-agent/evidence/delivery-20261124/widget-3ca-composition.json	תיעוד וראיות	ללא התאמה במקור	f1497e091b854f31a39dbf6a3b2cd4d88a7546dd	100644	1156
+docs/ai-agent/evidence/delivery-20261124/widget-3ca-inactive-intermediates-cleanup-v2-20261125.json	תיעוד וראיות	ללא התאמה במקור	47e570475cb48f342eaf7e1984ce125a81d5fc74	100644	23993
+docs/ai-agent/evidence/delivery-20261124/widget-3ca-observation.json	תיעוד וראיות	ללא התאמה במקור	3285497b60469e84f686d13199436f9c1849e294	100644	2589
+docs/ai-agent/evidence/delivery-20261124/widget-3ca-preservation.json	תיעוד וראיות	ללא התאמה במקור	1e4586fd7ffe7bc5d593c919ae68ba462a254b83	100644	1223
+docs/ai-agent/evidence/delivery-20261124/widget-3ca-prior-evidence-binding.json	תיעוד וראיות	ללא התאמה במקור	e7168eb44184d18e0e98a9432cb5c9931e31f793	100644	697
+docs/ai-agent/evidence/delivery-20261124/widget-3ca-source-closure.json	תיעוד וראיות	ללא התאמה במקור	b06cd21b65c0a2b43d4d4cee3d3dafcf3bbf2e0c	100644	1467
+docs/ai-agent/evidence/delivery-20261124/widget-3ca-source-publication.json	תיעוד וראיות	ללא התאמה במקור	1051c29e9f89349dbcc0571c48d2fd6956ebe3b7	100644	1339
+docs/ai-agent/evidence/delivery-20261124/widget-3ca-terminal-transfer-manifest.json	תיעוד וראיות	ללא התאמה במקור	0fe6dd921d81d768a13e11a0241f9932e68c0a6b	100644	2602
+docs/ai-agent/evidence/delivery-20261124/widget-3ca-terminal.json	תיעוד וראיות	ללא התאמה במקור	13f503971568a325f7032f3cc56b251d9efb1901	100644	13095
+docs/ai-agent/evidence/delivery-20261124/widget-7098-binding.json	תיעוד וראיות	ללא התאמה במקור	4ce2387187422bebbdc3c40e19a6690438c5e764	100644	9396
+docs/ai-agent/evidence/delivery-20261124/widget-7098-observation.json	תיעוד וראיות	ללא התאמה במקור	ad0e97db0b3c2f37e3c9af1b0279d089bf1cb603	100644	1645
+docs/ai-agent/evidence/delivery-20261124/widget-791-binding.json	תיעוד וראיות	ללא התאמה במקור	617f8a084b5f2f8759b3bda0bfff302795f3986b	100644	7746
+docs/ai-agent/evidence/delivery-20261124/widget-791-build-binding.json	תיעוד וראיות	ללא התאמה במקור	6c250a308e0726629444ea0d5dde87d468531200	100644	1283
+docs/ai-agent/evidence/delivery-20261124/widget-791-build-terminal.json	תיעוד וראיות	ללא התאמה במקור	cfad3de87ce95340c2af18d6667775c8a8b5a213	100644	1183
+docs/ai-agent/evidence/delivery-20261124/widget-791-build-transfer-manifest.json	תיעוד וראיות	ללא התאמה במקור	ac34477d91cf053d9750755627e7facb7479abd4	100644	2261
+docs/ai-agent/evidence/delivery-20261124/widget-791-cache-terminal.json	תיעוד וראיות	ללא התאמה במקור	0706e28e6d9b3e1947c968482642c846ff221fbe	100644	481
+docs/ai-agent/evidence/delivery-20261124/widget-791-composed-products.json	תיעוד וראיות	ללא התאמה במקור	d08e5870c4ded27f2736a9485815fe2770e8e9e7	100644	6006
+docs/ai-agent/evidence/delivery-20261124/widget-791-composition.json	תיעוד וראיות	ללא התאמה במקור	305b1cdb1f0d339541b461c13406c48346fc697f	100644	1156
+docs/ai-agent/evidence/delivery-20261124/widget-791-home-retained-diagnosis.json	תיעוד וראיות	ללא התאמה במקור	468a4d0ece476b6d7edd33dcc3a51b186c04d18b	100644	4126
+docs/ai-agent/evidence/delivery-20261124/widget-791-observation.json	תיעוד וראיות	ללא התאמה במקור	607ba2f73914cecb525a619cb8301b3316297db6	100644	511
+docs/ai-agent/evidence/delivery-20261124/widget-791-preservation.json	תיעוד וראיות	ללא התאמה במקור	be7a8fb4e92b567f9734fde4ec673a511e0171a6	100644	1228
+docs/ai-agent/evidence/delivery-20261124/widget-791-prior-evidence-binding.json	תיעוד וראיות	ללא התאמה במקור	7a3dd9854007cfc00965cacf96dfe8f4ed2a12ff	100644	703
+docs/ai-agent/evidence/delivery-20261124/widget-791-source-closure.json	תיעוד וראיות	ללא התאמה במקור	2d3f75ca025aea40c21058712119419f4f8422e0	100644	1467
+docs/ai-agent/evidence/delivery-20261124/widget-791-terminal-transfer-manifest.json	תיעוד וראיות	ללא התאמה במקור	0135a8174ddd81b5678e8eac6b5a6f5c59a2afd6	100644	2246
+docs/ai-agent/evidence/delivery-20261124/widget-791-terminal.json	תיעוד וראיות	ללא התאמה במקור	c7d62fae4f638862733b9a26584c375ad044230b	100644	9859
+docs/ai-agent/evidence/delivery-20261124/widget-9190-menu-and-keyboard-introduction.png	תיעוד וראיות	ללא התאמה במקור	465da28d2b336f6179493454ab468478567aa35d	100644	1534329
+docs/ai-agent/evidence/delivery-20261124/widget-a2-binding.json	תיעוד וראיות	ללא התאמה במקור	b57219d32a8fbae894bcd59a4543c3ead92662ff	100644	10512
+docs/ai-agent/evidence/delivery-20261124/widget-a2-build-binding.json	תיעוד וראיות	ללא התאמה במקור	b1c1cbf71d18b325d243b5a3a096c8833bf04f38	100644	1283
+docs/ai-agent/evidence/delivery-20261124/widget-a2-build-continuation.json	תיעוד וראיות	ללא התאמה במקור	b6bf1a5d753564e2ad072c762cabc0d8cbbb25cd	100644	533
+docs/ai-agent/evidence/delivery-20261124/widget-a2-build-terminal.json	תיעוד וראיות	ללא התאמה במקור	db7ba3571cd9637644cf20b621ef348c0efe3238	100644	1267
+docs/ai-agent/evidence/delivery-20261124/widget-a2-build-transfer-manifest.json	תיעוד וראיות	ללא התאמה במקור	ef71f763b2a9a5df7516facfd38bea07c15790b8	100644	1968
+docs/ai-agent/evidence/delivery-20261124/widget-a2-cache-terminal.json	תיעוד וראיות	ללא התאמה במקור	6d1e80f72868f5fa74fed839b1091a2cf0b057f7	100644	481
+docs/ai-agent/evidence/delivery-20261124/widget-a2-composed-products.json	תיעוד וראיות	ללא התאמה במקור	5cb9ed286adae8cd49153b074a318782b5f75ad7	100644	6012
+docs/ai-agent/evidence/delivery-20261124/widget-a2-composition.json	תיעוד וראיות	ללא התאמה במקור	491a364c4bfc7b6312ce92cefb40e90996ff7865	100644	1156
+docs/ai-agent/evidence/delivery-20261124/widget-a2-observation.json	תיעוד וראיות	ללא התאמה במקור	c9b99ed7adbaac55c66cba8c022cf8d0fae7fdd4	100644	2468
+docs/ai-agent/evidence/delivery-20261124/widget-a2-source-closure.json	תיעוד וראיות	ללא התאמה במקור	1ea8b721c8ae559f139c0bcf4ab93a4b8f9e277f	100644	1467
+docs/ai-agent/evidence/delivery-20261124/widget-a2-terminal-transfer-manifest.json	תיעוד וראיות	ללא התאמה במקור	85c3be6a4864ed23f81dfdd0f8f9a5b7c0ca0a46	100644	2171
+docs/ai-agent/evidence/delivery-20261124/widget-a2-terminal.json	תיעוד וראיות	ללא התאמה במקור	9143bb191ff18f4a11c1a0c054efba5e6d19a760	100644	11220
+docs/ai-agent/evidence/delivery-20261124/widget-cleanup-guard-v2-review-receipt.json	תיעוד וראיות	ללא התאמה במקור	f7587c9f78ff339fcca8cc820eae82a41ebfa655	100644	1668
+docs/ai-agent/evidence/native-45319427964-simulator-entitlements.json	תיעוד וראיות	ללא התאמה במקור	93e3e9e07d589011bceacd89dc8335a840a01583	100644	2530
+docs/ai-agent/evidence/native-45397928701/ipad-he/08-account-created.geometry.json	תיעוד וראיות	ללא התאמה במקור	9d097e4eef37e976f49828e575827062bea8800f	100644	594
+docs/ai-agent/evidence/native-45397928701/ipad-he/08-account-created.png	תיעוד וראיות	ללא התאמה במקור	fb8cf707a446b665c1da6bf95795b4d2c51ded1d	100644	426289
+docs/ai-agent/evidence/native-45397928701/ipad-he/09-closed-app-cloud-task.geometry.json	תיעוד וראיות	ללא התאמה במקור	a7aee50d9c18978379640ba6132f5fa52db6b82d	100644	600
+docs/ai-agent/evidence/native-45397928701/ipad-he/09-closed-app-cloud-task.png	תיעוד וראיות	ללא התאמה במקור	fb57ffe9b70730af90c6e5cab29ea9898be7175a	100644	1603103
+docs/ai-agent/evidence/native-45397928701/ipad-he/10-cloud-round-trip.geometry.json	תיעוד וראיות	ללא התאמה במקור	6bbdf0180d37129d6eb15359a7d1a56f079a316d	100644	595
+docs/ai-agent/evidence/native-45397928701/ipad-he/10-cloud-round-trip.png	תיעוד וראיות	ללא התאמה במקור	e79f849e1e0a26758f94f36342bb6762de3baaac	100644	1613841
+docs/ai-agent/evidence/native-45397928701/ipad-he/18-account-deleted-signed-out.geometry.json	תיעוד וראיות	ללא התאמה במקור	002adf487e6a8932dd2103884770d3ad764b28ec	100644	605
+docs/ai-agent/evidence/native-45397928701/ipad-he/18-account-deleted-signed-out.png	תיעוד וראיות	ללא התאמה במקור	5aa3079d717f3b3ecf460b0013ed929c2162e53c	100644	415989
+docs/ai-agent/evidence/native-45397928701/manifest.json	תיעוד וראיות	ללא התאמה במקור	ff3297bc020b581e7b35466ebddc2084eb4cc3cd	100644	2085
+docs/ai-agent/evidence/native-45397928701/native-acceptance.json	תיעוד וראיות	ללא התאמה במקור	a89f29c3df5e1e4a97d27ded20a767e8995cdf86	100644	5471
+docs/ai-agent/evidence/native-45397928701/oracle-owner-zero.json	תיעוד וראיות	ללא התאמה במקור	954a5779f068926e01e3841d9568f2c9638aac08	100644	595
+docs/ai-agent/evidence/oauth-web-20261124/oauth-localization-deployment.json	תיעוד וראיות	ללא התאמה במקור	3d2374edb7a92696ba571be32f2df768400022f9	100644	1750
+docs/ai-agent/evidence/oauth-web-20261124/oauth-localization-public-smoke.json	תיעוד וראיות	ללא התאמה במקור	6c36a3567022619b84e71e64b8afc6ca4f0438b5	100644	725
+docs/ai-agent/evidence/oauth-web-20261124/oauth-referrer-deployment.json	תיעוד וראיות	ללא התאמה במקור	abbf457543469bab9e3b28c74c8c0152bb5c2b46	100644	2119
+docs/ai-agent/evidence/oauth-web-20261124/oauth-visual-cleanup.json	תיעוד וראיות	ללא התאמה במקור	5ebd590677f57f4bf54f3e489a390a9d163f91a5	100644	1089
+docs/ai-agent/evidence/oauth-web-20261124/windows-focused-tests.json	תיעוד וראיות	ללא התאמה במקור	e86e57db740fa81c4f4eaec2146b3ccec108bcb7	100644	3930
+docs/ai-agent/evidence/session-observation-20261124/activation-swift-parse.json	תיעוד וראיות	ללא התאמה במקור	cbf4868d54d998039531e7762a750a946eba292a	100644	757
+docs/ai-agent/evidence/session-observation-20261124/swift-parse.json	תיעוד וראיות	ללא התאמה במקור	a3aeac64ccc4312d23b6c9fa78ab75cdef5de15c	100644	689
+docs/ai-agent/evidence/session-observation-20261124/windows-toolchain-attempts.json	תיעוד וראיות	ללא התאמה במקור	26d6be020ab2719e39364f205d4a91942e17f7dc	100644	13323
+docs/ai-agent/evidence/share-input-20261124/foundation-regressions.json	תיעוד וראיות	ללא התאמה במקור	f733ed7cc30f6b76fb14a4c8ed50b420b65ee39a	100644	4133
+docs/ai-agent/evidence/sync-connectivity-20261124/windows-parse-timeout.json	תיעוד וראיות	ללא התאמה במקור	f3f10acde7359eb9dc28379bdb881e270d2f38f6	100644	774
+docs/ai-agent/evidence/sync-connectivity-20261124/windows-parse.json	תיעוד וראיות	ללא התאמה במקור	438228a51714360e2f9b0ee1c0f5bba31a1282e8	100644	886
+docs/ai-agent/evidence/testflight48-20261124/archive-signatures.json	תיעוד וראיות	ללא התאמה במקור	e5d958b6ff8b84d470f2d2ec81b451ad845f72ec	100644	1912
+docs/ai-agent/evidence/testflight48-20261124/ipa-signatures.json	תיעוד וראיות	ללא התאמה במקור	e5d958b6ff8b84d470f2d2ec81b451ad845f72ec	100644	1912
+docs/ai-agent/evidence/testflight48-20261124/owner-availability.json	תיעוד וראיות	ללא התאמה במקור	79e325d7d5c9dd14e9451c8342a951855bd21e08	100644	1089
+docs/ai-agent/evidence/testflight48-20261124/profiles.json	תיעוד וראיות	ללא התאמה במקור	27d85d003dc319e4f8971911513ccffd2cc0961f	100644	1540
+docs/ai-agent/evidence/testflight48-20261124/provenance.json	תיעוד וראיות	ללא התאמה במקור	49cebcf7e1da12aa4f7b1aaab49fe28c8beaa8ce	100644	1391
+docs/ai-agent/evidence/testflight48-20261124/testflight-processing.json	תיעוד וראיות	ללא התאמה במקור	8439814ec15ce92a83713741dc1c7b092490a062	100644	342
+docs/ai-agent/evidence/testflight48-20261124/upload-result.json	תיעוד וראיות	ללא התאמה במקור	6a9bcd40cd92ffc867fb6e8d5542f809a5b89b20	100644	266
+docs/assets/demo-music.mp3	תיעוד וראיות	זהה למקור	dbfa7f3ea47928bf0fe61bf3e0baf17be1b5a636	100644	5223653
+docs/assets/music.mp4	תיעוד וראיות	זהה למקור	c553a7b3c24106cbbcb4f2e09961fc64d73c389e	100644	3899898
+docs/demo-video-device-shots.md	תיעוד וראיות	זהה למקור	2c9409354bf4fdc19bd979a128bfeff7eb03924a	100644	2289
+docs/feature-parity-iphone-ipad.md	תיעוד וראיות	זהה למקור	77fd9363c1893ecaba5dd30d276509c5b4e4edee	100644	12010
+docs/images/saved-ios/ipad-dark.png	תיעוד וראיות	זהה למקור	70cdb4439129197d2be264d2d9340b3b6e08dfb7	100644	307606
+docs/images/saved-ios/iphone-light.png	תיעוד וראיות	זהה למקור	d0d6aea8dddd4fc5874b54bfb5e2526b3bf9a55e	100644	217706
+docs/specs/2026-05-30-phase-0-2-foundations-core-depth.md	תיעוד וראיות	זהה למקור	b3bce7cdf3045779538536ff04b927e2f8c8c34f	100644	21053
+docs/specs/2026-05-30-phase-3a-filtering-navigation.md	תיעוד וראיות	זהה למקור	b0106a97a4ff58496154b29cb50952d4ea1f3bf2	100644	11595
+docs/specs/2026-05-30-phase-3b-organize.md	תיעוד וראיות	זהה למקור	28dfc6695aa0425026fbe3edeb84be72e986b2e3	100644	8967
+docs/specs/2026-05-30-phase-3c-insights-data.md	תיעוד וראיות	זהה למקור	e9735a0949a3faee36dc7de98c9f1ab55f8a8c37	100644	8130
+docs/specs/2026-05-30-phase-4-notifications.md	תיעוד וראיות	זהה למקור	2cb0ac0a7f55920ee96be8427d07d35836a94628	100644	9501
+docs/specs/2026-05-30-phase-5a-sync-foundation.md	תיעוד וראיות	זהה למקור	55b88ac7603d25adcc696001f382a73b7c593451	100644	16144
+docs/specs/2026-05-30-phase-5b-auth-transport.md	תיעוד וראיות	זהה למקור	91e72791a8e6ffa8096b0b96de974097a6f77d17	100644	14252
+docs/specs/2026-05-30-phase-5c-sync-engine.md	תיעוד וראיות	זהה למקור	3fd625711c9b4c1f050d964fe2e0896c64a159c9	100644	18146
+docs/specs/2026-06-02-phase-5d-realtime-status.md	תיעוד וראיות	זהה למקור	9922c0fbe4e77c3dd05b55e9d634f8c94af00d83	100644	22018
+docs/specs/2026-06-03-phase-6a-widget-foundation.md	תיעוד וראיות	זהה למקור	62f6f0e13ccdf160acacd52f6ebb3a030230600a	100644	15113
+docs/specs/2026-06-03-phase-6d-share-extension.md	תיעוד וראיות	זהה למקור	9177341e8fe2c8a07759d9bc637dc4e55faecbfa	100644	13758
+docs/specs/2026-11-06-apple-watch.md	תיעוד וראיות	זהה למקור	b03ffe6655e98f9872f93be32d65010c5f4d1d11	100644	23098
+docs/specs/gsd-android-spec.md	תיעוד וראיות	זהה למקור	b682f62395953ab4fba7a04257c2a12462fe1c4a	100644	86142
+docs/superpowers/plans/2026-05-30-phase-0-foundations.md	תיעוד וראיות	זהה למקור	c35813b7919dc9d8cd68f0645c2583a8f66ec66d	100644	51537
+docs/superpowers/plans/2026-05-30-phase-1-core-app.md	תיעוד וראיות	זהה למקור	b72b02d467b501984574649c42f947275e66bf1d	100644	61852
+docs/superpowers/plans/2026-05-30-phase-2-task-depth.md	תיעוד וראיות	זהה למקור	9199e1012e980f93c4d74e4bda4185786cbbf0a5	100644	100308
+docs/superpowers/plans/2026-05-30-phase-3a-filtering-navigation.md	תיעוד וראיות	זהה למקור	d80f7b15aa6fa9933866c411fce172583e008f60	100644	47048
+docs/superpowers/plans/2026-05-30-phase-3b-organize.md	תיעוד וראיות	זהה למקור	97e138ebad7f7e18a81f470b78b6694f63a0f86d	100644	148439
+docs/superpowers/plans/2026-05-30-phase-3c-insights-data.md	תיעוד וראיות	זהה למקור	df41d1bad5599fa5750f7b5b51f6b5b3b63a1f21	100644	118292
+docs/superpowers/plans/2026-05-30-phase-4-notifications.md	תיעוד וראיות	זהה למקור	6e5694c5b49276ccd262d7a90a779c1237650b6f	100644	103562
+docs/superpowers/plans/2026-05-30-phase-5a-sync-foundation.md	תיעוד וראיות	זהה למקור	e5d08d9c2c24e7c9c1002dc6c62f3c377cef165a	100644	71567
+docs/superpowers/plans/2026-05-30-phase-5b-auth-transport.md	תיעוד וראיות	זהה למקור	a88b7b65ad658fd78d03730161354a76d16e18f3	100644	60728
+docs/superpowers/plans/2026-05-30-phase-5c-sync-engine.md	תיעוד וראיות	זהה למקור	cbd18e9d609affbc87ca82aa71c17aa48e87384b	100644	74931
+docs/superpowers/plans/2026-06-02-phase-5d-realtime-status.md	תיעוד וראיות	זהה למקור	d7f23606d01338531536ad1f1803824baf47bc4e	100644	115198
+docs/superpowers/plans/2026-06-03-phase-6a-widget-foundation.md	תיעוד וראיות	זהה למקור	376b6f4742d4a267e7c8093f2e9a52fb64662c99	100644	43578
+docs/superpowers/plans/2026-06-03-phase-6d-share-extension.md	תיעוד וראיות	זהה למקור	d9194c82ea784691b130b32dab1b6d78279e77c2	100644	50592
+docs/superpowers/plans/2026-06-05-sign-in-with-apple.md	תיעוד וראיות	זהה למקור	2ea0156989ed7038c2d0cbb93710331880daaa4e	100644	18382
+docs/superpowers/plans/2026-06-10-deferred-sync-hardening.md	תיעוד וראיות	זהה למקור	4552ed1465c035cf291b5eae15313bc379656715	100644	48556
+docs/superpowers/plans/2026-06-13-unified-task-card-interaction.md	תיעוד וראיות	זהה למקור	da575589e9deca3bb49906518a1e34829986131d	100644	16077
+docs/superpowers/plans/2026-06-14-marketing-demo-video.md	תיעוד וראיות	זהה למקור	38dcc1cfe8008f29a52dcb83cb312438d0b6bbda	100644	26762
+docs/superpowers/plans/2026-06-15-mac-catalyst.md	תיעוד וראיות	זהה למקור	425f0e1c5c69bd5c78b3638eeaf9499056f005c2	100644	32571
+docs/superpowers/plans/2026-06-15-simulated-widget-demo-beat.md	תיעוד וראיות	זהה למקור	cf16444edb39a9359e7ecdb456ced3b2530c5ede	100644	11593
+docs/superpowers/plans/2026-06-16-account-deletion.md	תיעוד וראיות	זהה למקור	84c92e897b4028490d70c41eb858658b29bbbe93	100644	20277
+docs/superpowers/plans/2026-06-25-shared-link-title-fetch.md	תיעוד וראיות	זהה למקור	5fb60f49fafd9e7bdca98ab4d79b83a3a4a86cfc	100644	18406
+docs/superpowers/plans/2026-11-05-matrix-adaptive-columns.md	תיעוד וראיות	זהה למקור	73ca2d8d992c362adbcd1dca8085e94409ebe79c	100644	7587
+docs/superpowers/specs/2026-06-03-appicon-launch-testflight-design.md	תיעוד וראיות	זהה למקור	18d26f8c043ea347822541ea75f769b7d3d1a332	100644	3037
+docs/superpowers/specs/2026-06-05-ipad-swipe-parity-design.md	תיעוד וראיות	זהה למקור	696fec505d8b16290b96474b2c83e001a33e3d65	100644	4282
+docs/superpowers/specs/2026-06-05-sign-in-with-apple-design.md	תיעוד וראיות	זהה למקור	332883766ff738078744a19f94bca5b37df689a5	100644	11017
+docs/superpowers/specs/2026-06-10-deferred-sync-hardening-design.md	תיעוד וראיות	זהה למקור	c8ac6080d65bb14aec4a6168236d6994fbfcfc22	100644	12568
+docs/superpowers/specs/2026-06-13-unified-task-card-interaction-design.md	תיעוד וראיות	זהה למקור	f93f65e52565c1b3e6a0f4fa16828a155e893e09	100644	9809
+docs/superpowers/specs/2026-06-14-marketing-demo-video-design.md	תיעוד וראיות	זהה למקור	5297a2a317736f82bbd92fe831631fcff3f70e1d	100644	7401
+docs/superpowers/specs/2026-06-15-simulated-widget-demo-scene-design.md	תיעוד וראיות	זהה למקור	f299e79ff5dabb8498b7e54d3f1385b1ba80d62e	100644	6727
+docs/superpowers/specs/2026-06-16-account-deletion-design.md	תיעוד וראיות	זהה למקור	dfc3d809646b59f7924987468893f2b8a2263fa4	100644	9423
+docs/superpowers/specs/2026-06-16-help-field-guide-design.md	תיעוד וראיות	זהה למקור	19b19e329b0c9c61bc03b94c80bc2f4f6737f53d	100644	6045
+docs/superpowers/specs/2026-06-18-iphone-sync-chip-parity-design.md	תיעוד וראיות	זהה למקור	3fa45474cf14966b8bb19f68f82529afd717bc73	100644	3902
+docs/superpowers/specs/2026-06-20-demo-outro-screen-design.md	תיעוד וראיות	זהה למקור	482c9a201d6d3bd5ba43cccb53c138778d72523f	100644	4236
+docs/superpowers/specs/2026-06-20-demo-video-pipeline-design.md	תיעוד וראיות	זהה למקור	0c92d80b3e0a3f4a50dc9303bb937b518929a1e9	100644	15796
+docs/superpowers/specs/2026-06-24-mac-share-extension-design.md	תיעוד וראיות	זהה למקור	c5c5c13a3a555ce1474e2785dd6ed8ab645ba420	100644	5675
+docs/superpowers/specs/2026-06-24-tappable-share-urls-design.md	תיעוד וראיות	זהה למקור	a422605b69fdfd1744528e2589c07fc05b3bc67e	100644	6333
+docs/superpowers/specs/2026-06-25-shared-link-title-fetch-design.md	תיעוד וראיות	זהה למקור	7cd84aac03ff445d11a8b43eb220f36094404ff8	100644	6110
+docs/superpowers/specs/2026-09-07-product-video-design.md	תיעוד וראיות	זהה למקור	8c22e8f02898bafb7f199db9faee19d88885561a	100644	11901
+plugins/gsd-chatgpt-mcp/.codex-plugin/plugin.json	בנייה וכלים	ללא התאמה במקור	9178e145e2c581a14cd457b87ff7f1bd1008f4d3	100644	980
+plugins/gsd-chatgpt-mcp/.mcp.json	בנייה וכלים	ללא התאמה במקור	b5f394231b949df3796fa7c5d66397cd55186844	100644	629
+plugins/gsd-chatgpt-mcp/mcp.json	בנייה וכלים	ללא התאמה במקור	6a68322f5b746150b8988d5b6756fb82092198d6	100644	680
+plugins/gsd-chatgpt-mcp/plugin.json	בנייה וכלים	ללא התאמה במקור	518779820c9a04dd278278b70fef45212319b2ef	100644	1074
+plugins/gsd-chatgpt-mcp/skills/gsd-planning/SKILL.md	תיעוד וראיות	ללא התאמה במקור	ef19c041853db205c9a5796a4a8e3adbc9577f7c	100644	1543
+project.yml	בנייה וכלים	נתיב משותף שהשתנה	e3aa912bf87a74d3d311e658e10f15d8504f0aaa	100644	13274
+screenshots/appstore-6.3/01-matrix.png	משאבים ותרגום	זהה למקור	06615627abf790ebbed65bf90d42e87ccbc49bd1	100644	429277
+screenshots/appstore-6.3/02-capture.png	משאבים ותרגום	זהה למקור	a2930d662d417f8dd194a194a8a7d27da2e88f56	100644	488751
+screenshots/appstore-6.3/03-editor.png	משאבים ותרגום	זהה למקור	5ceabb33ae6017241b00263b4b4d459ecd06065d	100644	202261
+screenshots/appstore-6.3/04-browse.png	משאבים ותרגום	זהה למקור	afefdcfb078071353f9dabd024e7e7b0a40389d9	100644	261742
+screenshots/appstore-6.3/05-dashboard.png	משאבים ותרגום	זהה למקור	ce2b68b510aa506339a4258783730262b83fa809	100644	1069454
+screenshots/appstore-6.3/06-settings.png	משאבים ותרגום	זהה למקור	237cf1c8d275fcb72f6e173bcc2089ade9dd9def	100644	291736
+screenshots/appstore-6.3/dark-01-matrix.png	משאבים ותרגום	זהה למקור	d631178c749b55dfbe4854f923ff75c0ecb8bc6f	100644	319433
+screenshots/appstore-6.3/dark-05-dashboard.png	משאבים ותרגום	זהה למקור	e5db0ea7e98246d3ba229dbbe4c9624513274aa7	100644	439777
+screenshots/appstore-ipad/01-matrix.png	משאבים ותרגום	זהה למקור	b24fe807f1218d0270fab93042668f02abffbc5c	100644	1132748
+screenshots/appstore-ipad/02-editor.png	משאבים ותרגום	זהה למקור	91dcc332369911a0746f8b68ab74f915e06a592d	100644	693739
+screenshots/appstore-ipad/03-smartview.png	משאבים ותרגום	זהה למקור	1a4b3a734e30b116662b6c62d0eb27d015e2d295	100644	347445
+screenshots/appstore-ipad/04-dashboard.png	משאבים ותרגום	זהה למקור	23eb4f47b71411d27b9afcd3a8c53f2854982c11	100644	988798
+screenshots/appstore-ipad/05-settings.png	משאבים ותרגום	זהה למקור	5118a7c27d7da95d34eadf04cd56c5864249592c	100644	430183
+screenshots/appstore-ipad/dark-01-matrix.png	משאבים ותרגום	זהה למקור	49bacefd30c12301f845cbd7e6cf8584ac1cc1ac	100644	563431
+screenshots/appstore-ipad/dark-04-dashboard.png	משאבים ותרגום	זהה למקור	5826ee089d7033f0c02c1204d8f8a928f55682ca	100644	479609
+screenshots/appstore-preview/gsd-preview-iphone-886x1920.mp4	אחר	זהה למקור	39c07ad53133ac15438151053f575610cdc42ae0	100644	1730227
+screenshots/appstore/01-matrix.png	משאבים ותרגום	זהה למקור	0fad1bff3463516be9ec7d45249c59fccf3e7488	100644	629037
+screenshots/appstore/02-capture.png	משאבים ותרגום	זהה למקור	a9dc9c4e4d7f30f95e25c4d54853a41b580116ca	100644	681614
+screenshots/appstore/03-editor.png	משאבים ותרגום	זהה למקור	f6eb3dffbfaf439648a73e50d149f287c918f867	100644	290946
+screenshots/appstore/04-browse.png	משאבים ותרגום	זהה למקור	097239f310c2c637cdab89c8304fffc37f5b32e0	100644	367706
+screenshots/appstore/05-dashboard.png	משאבים ותרגום	זהה למקור	96e2364c713bbbb6c18d2e73b5e1eb5cdbc88df6	100644	1399463
+screenshots/appstore/06-settings.png	משאבים ותרגום	זהה למקור	1d07dae22cb735c08500297c3eab7191a7e07d09	100644	446772
+screenshots/appstore/dark-01-matrix.png	משאבים ותרגום	זהה למקור	6af467a6e7ab78d2d2b8926108c01949bd9e476e	100644	486977
+screenshots/appstore/dark-05-dashboard.png	משאבים ותרגום	זהה למקור	e8d0073739a75809b837e62901f0103fb6138021	100644	602790
+screenshots/raw/01-matrix.png	משאבים ותרגום	זהה למקור	f49f0b5040fe41364c29945dedeb7e0fda4352ed	100644	476106
+screenshots/raw/02-capture.png	משאבים ותרגום	זהה למקור	fa00e3898196f1d831dc69061fcb79e44859f35d	100644	535268
+screenshots/raw/03-editor.png	משאבים ותרגום	זהה למקור	5e519e2b75ce53a7aac6c7261f5d3ab682ed57c0	100644	221996
+screenshots/raw/04-browse.png	משאבים ותרגום	זהה למקור	04a50d2ce96b29d3256fb47cfe812b0b278dba19	100644	273340
+screenshots/raw/05-dashboard.png	משאבים ותרגום	זהה למקור	f9d256d72b4b04f8474c9f8e7aeedf342fd898c8	100644	1186343
+screenshots/raw/06-settings.png	משאבים ותרגום	זהה למקור	130fcdf9353941c11827a844886948231e3c072b	100644	313196
+screenshots/raw/dark-01-matrix.png	משאבים ותרגום	זהה למקור	e7359c958640c3c8ebc1fc0274e0f24a4b0db276	100644	362504
+screenshots/raw/dark-05-dashboard.png	משאבים ותרגום	זהה למקור	e8be01266379d5d6de47e9fc260e10fe276cff4b	100644	480659
+screenshots/raw/ipad-01-matrix.png	משאבים ותרגום	זהה למקור	32cb81c4753c386b540800d2603c96c59bc769dc	100644	1562073
+screenshots/raw/ipad-02-editor.png	משאבים ותרגום	זהה למקור	f387a2dcf3cc2a900203ee8cc5602c82dbfc2863	100644	787685
+screenshots/raw/ipad-03-smartview.png	משאבים ותרגום	זהה למקור	092fdcd19a769779590a4f546e04a2635ff20998	100644	356133
+screenshots/raw/ipad-04-dashboard.png	משאבים ותרגום	זהה למקור	399c6f05ab624d81714a3136ebc686588a9b0774	100644	1625535
+screenshots/raw/ipad-05-settings.png	משאבים ותרגום	זהה למקור	b55f2b3c1596cb51a06b9459aaccbd5b8287e80c	100644	469735
+screenshots/raw/ipad-dark-01-matrix.png	משאבים ותרגום	זהה למקור	d2f4bcffb04383b8f2ded6bd510ccb822dea8e88	100644	629112
+screenshots/raw/ipad-dark-04-dashboard.png	משאבים ותרגום	זהה למקור	e08a10c3b06b7d669eaf7d57f679ce4c9bca5ee6	100644	573794
+scripts/assets/outro-card.svg.tmpl	משאבים ותרגום	זהה למקור	e1792279f86d4aa3e7809b2761bfe5b6e1b4cfae	100644	1865
+scripts/audit_hebrew_localization.py	בנייה וכלים	ללא התאמה במקור	0e8afc477bde87ddfdc901ca89a592fd939f81cd	100644	8399
+scripts/build-demo.sh	בנייה וכלים	זהה למקור	21517433407cfc455653c2609430c7a966f5a7bd	100644	5559
+scripts/build_gsd_hanlin_ipad_ipa.sh	בנייה וכלים	ללא התאמה במקור	c5273b62bd054aef6840242e259f2ea101df2c11	100644	3677
+scripts/bump-version.sh	בנייה וכלים	זהה למקור	9ab882f1d9f0a86f9f85af56b7de315c71723f91	100755	5692
+scripts/capture-screens.sh	בנייה וכלים	נתיב משותף שהשתנה	c05b701d23bc645275bcd753f1ed118321a2d273	100644	8824
+scripts/capture-video-clips.sh	בנייה וכלים	זהה למקור	0709c7323684ba26cfdf3608738243318470329d	100644	6699
+scripts/check_session_observation.py	בנייה וכלים	ללא התאמה במקור	3e8c4d84a4c973bb1c5924fa50dffbf9a3f1b5c9	100644	15102
+scripts/check_sync_connectivity.py	בנייה וכלים	ללא התאמה במקור	9f1e0cca941c6f26a963087b614aee43ea0dd658	100644	15833
+scripts/diagnose_gsd_he_startup.py	בנייה וכלים	ללא התאמה במקור	af1d2671f4bf9cc0fc9b37700be45ed057994b80	100644	16331
+scripts/encode.sh	בנייה וכלים	זהה למקור	751d54450b263a60800e0ebe5d7f60c23269d83f	100755	12895
+scripts/gsd_appstore_connect.py	בנייה וכלים	ללא התאמה במקור	fca017f43d3e805e8786ea8db40d2b9f6d9c1870	100644	10138
+scripts/gsd_local_supplemental_validation.py	בנייה וכלים	ללא התאמה במקור	28a8de9d13dd746eca3ee925d135bb5a097cb3fa	100644	37614
+scripts/gsd_native_acceptance.py	בנייה וכלים	ללא התאמה במקור	e59591dda73789f0ad79e89066efb4a8f89368fa	100644	13365
+scripts/gsd_simulator_smoke.py	בנייה וכלים	ללא התאמה במקור	0314ed42d7632911596d94b84ee251cd1861f0f5	100644	10398
+scripts/gsd_widget_actions_acceptance.py	בנייה וכלים	ללא התאמה במקור	9e7683e5c62a54307c83638a113e7e4dce3e56cd	100644	27244
+scripts/install_hanlin_sdk.py	בנייה וכלים	ללא התאמה במקור	5db9505f650b86e1a13a1a5e400b55755b2b6e8c	100644	2058
+scripts/package_gsd_sideload_ipa.py	בנייה וכלים	ללא התאמה במקור	fee35efc2aa56f2466c73f7c93bdbf0a62474bef	100644	7241
+scripts/pb-add-autodate-fields.sh	בנייה וכלים	זהה למקור	91a77264ec4b0915f34394894121d8f5b21d0b06	100755	4728
+scripts/prepare_gsd_signing.py	בנייה וכלים	ללא התאמה במקור	a97e8c01e65de043b4bdb60046fef17366a68ad8	100644	4565
+scripts/record-demo.sh	בנייה וכלים	זהה למקור	e4aae022aa0a9f373a5e672004f16164ceff485c	100644	1548
+scripts/record-demos.sh	בנייה וכלים	זהה למקור	296cb3f1652bb8a370899a78945b786b4bcc6581	100755	5142
+scripts/release.sh	בנייה וכלים	זהה למקור	1e4c245634eed32a13e4f77871a58b60c1bd7a3d	100755	8205
+scripts/resolve_gsd_dependencies.py	בנייה וכלים	ללא התאמה במקור	42d7b5d5f0b8f2f9c42c7be6a562c923b36b4c96	100644	4129
+scripts/resume_gsd_native_acceptance.py	בנייה וכלים	ללא התאמה במקור	3fad1687fcd47ec9ee050c425283330fb9423625	100644	22176
+scripts/sanitize_gsd_native_diagnostics.py	בנייה וכלים	ללא התאמה במקור	d2b8c5e1a19b122661ef8ef07de9502041a689bc	100644	3063
+scripts/share_input_extraction_regressions.swift	בנייה וכלים	ללא התאמה במקור	3665c6cca0e76446e8a71aae3b4e8d0ce7b64452	100644	5054
+scripts/test_gsd_local_supplemental_validation.py	בדיקות	ללא התאמה במקור	7d347dec8e81af58fc320fb6e7513f8058846dfe	100644	7821
+scripts/test_gsd_native_acceptance.py	בדיקות	ללא התאמה במקור	3aadbb0635c2b87e31f435f24853c3f189242613	100644	2043
+scripts/test_gsd_widget_actions_acceptance.py	בדיקות	ללא התאמה במקור	ffc2e946363d7fa63d9daad8c536ee0ced65424a	100644	19874
+scripts/test_package_gsd_sideload_ipa.py	בדיקות	ללא התאמה במקור	4d808c6e329ba5d2b6d97cca66e4ac865ff41368	100644	4113
+scripts/test_resolve_gsd_dependencies.py	בדיקות	ללא התאמה במקור	e507af8fea60aaf6b4a832062fc5e2f9493d6cd0	100644	2530
+scripts/test_share_input_extraction.py	בדיקות	ללא התאמה במקור	dd38eeeb58d03ad5ff979920da823c7fc852bb73	100755	4678
+scripts/test_verify_gsd_package_evidence.py	בדיקות	ללא התאמה במקור	28c599ce21bb3ea3ecf14fce2bef5e92e3833431	100644	5028
+scripts/test_verify_gsd_release_bundle.py	בדיקות	ללא התאמה במקור	58214668754aef80ac62b22f2337e823070f276f	100644	4051
+scripts/verify-saved-sync.mjs	בנייה וכלים	זהה למקור	26e1c60156c07fa938791f5ea6d8de10520a9e8f	100644	5411
+scripts/verify_gsd_package_evidence.py	בנייה וכלים	ללא התאמה במקור	38492228575c1114799c7be70573348ce7cedf79	100644	9200
+scripts/verify_gsd_release_bundle.py	בנייה וכלים	ללא התאמה במקור	80441308ccee8d9ddfb0499f554aabab77186044	100644	6183
+skills-lock.json	אחר	זהה למקור	b5c3a8f8b43f097884b6ec91166cc7986673d46c	100644	764
+social-posts-2.1.0.txt	אחר	זהה למקור	f764448abddc21713b450d3e9986851366e8b4cb	100644	2203
+spec.md	תיעוד וראיות	זהה למקור	340a7b40a63608829dd63f480ff164f156be7b0f	100644	76786
+tasks/lessons.md	תיעוד וראיות	זהה למקור	c7851d700d9e8bd876480dc32d923abf6ad383f3	100644	22103
+tasks/make-video.md	תיעוד וראיות	זהה למקור	3e47c1b81d5460f40128b6134b3390016736f11d	100644	4539
+tasks/spec.md	תיעוד וראיות	זהה למקור	7f2db82f2378cc935a919e86a1c4673524080978	100644	3272
+tasks/todo.md	תיעוד וראיות	נתיב משותף שהשתנה	ae19c2422c61c3ee030f64981e83612ced847b74	100644	55313
+video/.gitignore	אחר	זהה למקור	21168cbebf7ff6400a785010008b7317a2d34c31	100644	245
+video/.prettierrc	אחר	זהה למקור	37d50717489bca6263092b73a98be49c44e60251	100644	66
+video/README.md	תיעוד וראיות	זהה למקור	957e6f4dcdbb823c8d03633a8d54a562fd06b528	100644	1878
+video/eslint.config.mjs	מימוש נוסף	זהה למקור	13b44a0d6501e6fa427a37fb920b3014ebf77add	100644	79
+video/package-lock.json	אחר	נתיב משותף שהשתנה	63101d1cc66dd107fd47931948776c98e195547b	100644	189920
+video/package.json	בנייה וכלים	נתיב משותף שהשתנה	d8a24740d5bcc2c6ef740af2ffecfb38dad4e22a	100644	927
+video/public/brand/gsd-lockup-horizontal.svg	משאבים ותרגום	זהה למקור	017f0208ccc2f5770fb01d59db76a132136ca44f	100644	23122
+video/public/brand/gsd-mark.svg	משאבים ותרגום	זהה למקור	5671c0d77e3b51f0eed6c761775ddece82eea4ca	100644	12353
+video/remotion.config.ts	מימוש נוסף	זהה למקור	31d58ab7aecbb360cb9d48098cf7c23de516eb2a	100644	332
+video/scripts/make-music.sh	בנייה וכלים	זהה למקור	2c14655f8ed803038725e46f96c05a47bbe37186	100644	703
+video/scripts/render.sh	בנייה וכלים	זהה למקור	2eae170321a087a3d5fd6f0de5fd96193dbc29b8	100644	1183
+video/scripts/verify.sh	בנייה וכלים	זהה למקור	5fd5a6f2d1e5aee1d1d1daf63cb3ac8802ca4023	100644	1811
+video/src/Caption.tsx	מימוש נוסף	זהה למקור	2d74829333bfd5f6e593576907ba9cb5f8554b91	100644	4677
+video/src/DeviceClip.tsx	מימוש נוסף	זהה למקור	33da076f1d041631be4072dc4dfbc43aa0fd84b5	100644	2108
+video/src/EndCard.tsx	רכיבי ממשק	זהה למקור	2e25c555c6a1e14b6ee1bad695a48ea7108fbaf5	100644	2617
+video/src/GSDVideo.tsx	מימוש נוסף	זהה למקור	7bf58c105dd0ab703d9557d8eb5755289b0d9b86	100644	1362
+video/src/Hook.tsx	מימוש נוסף	זהה למקור	83003b7d3d2b3f3263a215f3cd37ef6529c8a3e0	100644	2893
+video/src/Root.tsx	מימוש נוסף	זהה למקור	64198c5769ff07671824389acbf0c1159122ab44	100644	987
+video/src/Stage.tsx	מימוש נוסף	זהה למקור	4aa7198a8cda9d7fb5047cd00c0a6ec4c5edc29f	100644	2881
+video/src/beats.test.ts	בדיקות	זהה למקור	2e2cab5712edc717060fdefd475597d3843f3a12	100644	2054
+video/src/beats.ts	מימוש נוסף	זהה למקור	52a9b5d11e9196bba5ed767b2ffac63fdbd2515e	100644	2683
+video/src/fonts.ts	מימוש נוסף	זהה למקור	a6b2d580b434998915a451a37cc0bd0aa9036440	100644	496
+video/src/index.css	מימוש נוסף	זהה למקור	496ff7acc03bfe5bb21db3cd986ee1743ba9fbfb	100644	222
+video/src/index.ts	מימוש נוסף	זהה למקור	f31c790edb3e2f1611a701c7637cc396353d1ff7	100644	109
+video/src/layout.test.ts	בדיקות	זהה למקור	754ac453fdd66de5373e31240aa1be9b557787b6	100644	2682
+video/src/layout.ts	מסכים ותצוגה	זהה למקור	537b613d7608456b93131e2211a28985f9c74d15	100644	3682
+video/src/theme.ts	רכיבי ממשק	זהה למקור	6ef7695c27171a897df31cbc2d0f3b3dce70fd19	100644	1527
+video/tsconfig.json	אחר	זהה למקור	86690ae2cc41f8fcb89fbca5380025bda772cf42	100644	408
+whatsnew.txt	אחר	זהה למקור	6ba54aa83f713cd53d836896fae5efd1175f4e56	100644	1746
