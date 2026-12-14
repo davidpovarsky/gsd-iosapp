@@ -50,7 +50,13 @@ final class PaletteController {
     /// Hosted here rather than per surface so an open editor survives the compact/regular
     /// root swap when the window is resized mid-session (iPad multitasking, iPhone on iPad,
     /// iPhone Mirroring): the surfaces are rebuilt, the root and this controller are not.
-    var editor: EditorRequest?
+    var editor: EditorRequest? {
+        didSet {
+            EditorRoutingDiagnostic.record("palette-editor-set",
+                state: EditorRoutingDiagnostic.requestState(oldValue) + "->"
+                    + EditorRoutingDiagnostic.requestState(editor))
+        }
+    }
 
     /// Carries the surface in view from the regular root to the compact one. An iPhone Duo closes
     /// mid-session and an iPad window narrows; each root keeps its own selection, so without this

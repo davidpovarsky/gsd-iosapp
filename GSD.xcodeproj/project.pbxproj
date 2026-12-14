@@ -176,6 +176,7 @@
 		D60CB7324BAB1C0C08155644 /* GSDWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5EDBD5EA890785FDB28B334 /* GSDWatchApp.swift */; };
 		D6B9C09BDC9C8E560A15D8DB /* ReminderNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = C997150B1A6CB40674C2D6A7 /* ReminderNotifications.swift */; };
 		D9CDF0AAA290E4340C9C26DD /* RichInputObservation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A52767A1F82B7BD7CAF6549B /* RichInputObservation.swift */; };
+		D9ED42A38DAFA879C72F7640 /* EditorRoutingDiagnostic.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55E9603B848F2777120353EA /* EditorRoutingDiagnostic.swift */; };
 		DACC42097CA817467D39DB1C /* HanlinChatUI in Frameworks */ = {isa = PBXBuildFile; productRef = CA16396C2702795CC7BA0486 /* HanlinChatUI */; };
 		DAD1C4162E0C6658137A4C21 /* GSDModel in Frameworks */ = {isa = PBXBuildFile; productRef = A10EBE9AD3F19E9BF692E87E /* GSDModel */; };
 		DB380D23011DF9BDF0944B77 /* SavedEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B93691C9CC9D87C7E8FEB5B8 /* SavedEditorView.swift */; };
@@ -357,6 +358,7 @@
 		531AB1F6701988603C7B9B09 /* StatusBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBadge.swift; sourceTree = "<group>"; };
 		5330BAA39313764AA74C5228 /* TopThreeSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopThreeSection.swift; sourceTree = "<group>"; };
 		53A151034146B4714F731EE2 /* TaskActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskActions.swift; sourceTree = "<group>"; };
+		55E9603B848F2777120353EA /* EditorRoutingDiagnostic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorRoutingDiagnostic.swift; sourceTree = "<group>"; };
 		5786EAF6D1A1869947855193 /* GSD.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GSD.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		58879367B58AD6DB9D3F3B6D /* QuadrantCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuadrantCell.swift; sourceTree = "<group>"; };
 		5A7B229DAFAC4E845FCCC5C5 /* DemoHomeScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoHomeScreen.swift; sourceTree = "<group>"; };
@@ -909,6 +911,7 @@
 			isa = PBXGroup;
 			children = (
 				79AF2835774B7DBAABCD9A82 /* DeepLinkHandoff.swift */,
+				55E9603B848F2777120353EA /* EditorRoutingDiagnostic.swift */,
 				E5926F6AB19ED313D6DF461F /* GSDSceneActions.swift */,
 				BE4AB4A7D546F89E5F67F5AA /* QuickActions.swift */,
 				874A98A2278EE80A36EC0976 /* SpotlightIndexer.swift */,
@@ -1392,6 +1395,7 @@
 				607FFB701B4CA73F83C3E8C4 /* DependencyPickerView.swift in Sources */,
 				C042FD87B9B9F5D2F514029C /* DueDateFields.swift in Sources */,
 				9E629D3EB66EB065393218F5 /* EditorRequest.swift in Sources */,
+				D9ED42A38DAFA879C72F7640 /* EditorRoutingDiagnostic.swift in Sources */,
 				8D3E507485820DA79F4330BC /* EmptyStateView.swift in Sources */,
 				983DA110817AB2C20438BDA1 /* EscalationSupport.swift in Sources */,
 				6CAFA93976207C55ECB637C0 /* FeedbackView.swift in Sources */,

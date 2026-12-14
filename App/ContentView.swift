@@ -218,6 +218,9 @@ struct ContentView: View {
     }
 
     private func finishEditorPresentation() {
+        EditorRoutingDiagnostic.record("root-editor-dismissed", sceneID: scene.sessionIdentifier,
+            state: EditorRoutingDiagnostic.requestState(palette.editor),
+            count: scene.pendingRoutes.count, allowed: rootEditorAdmission?.isActive)
         // Only dismissal of the root editor ends this presentation. Its nested
         // rich-content and dependency sheets may disappear without revoking it.
         rootEditorAdmission?.invalidate()
@@ -226,6 +229,8 @@ struct ContentView: View {
     }
 
     private func finishRootPresentation() {
+        EditorRoutingDiagnostic.record("root-presentation-finished", sceneID: scene.sessionIdentifier,
+            state: EditorRoutingDiagnostic.requestState(palette.editor), count: scene.pendingRoutes.count)
         rootSheetVisible = false
         consumeSceneRoute()
     }
@@ -233,6 +238,9 @@ struct ContentView: View {
     private func consumeSceneRoute() {
         // A route must not replace another edit. The existing Save/Cancel/discard
         // path makes the root idle again; only then consume the next request.
+        EditorRoutingDiagnostic.record("root-consume-attempt", sceneID: scene.sessionIdentifier,
+            state: EditorRoutingDiagnostic.requestState(palette.editor),
+            count: scene.pendingRoutes.count, allowed: acceptsSceneRoute)
         guard acceptsSceneRoute else { return }
         if let destination = scene.consumePendingRoute() {
             switch destination {
@@ -264,7 +272,11 @@ struct ContentView: View {
                 .keyboardShortcut("k", modifiers: .command)
             Button("", action: { palette.showPalette = true })
                 .keyboardShortcut("f", modifiers: .command)
-            Button("", action: { scene.enqueue(DeepLinkRoute.capture.url) })
+            Button("", action: {
+                EditorRoutingDiagnostic.record("keyboard-capture", sceneID: scene.sessionIdentifier,
+                    count: scene.pendingRoutes.count)
+                scene.enqueue(DeepLinkRoute.capture.url)
+            })
                 .keyboardShortcut("n", modifiers: .command)
             // Help lists ⌘? ("Open this field guide"); on Mac the Help menu binds it.
             Button("", action: { showHelp = true })
@@ -285,6 +297,8 @@ struct ContentView: View {
 
     private func handleDeepLink(_ url: URL) {
         guard let route = DeepLinkParser.route(from: url) else { return }  // ignores gsd://oauth-callback
+        EditorRoutingDiagnostic.record("root-handle-route", sceneID: scene.sessionIdentifier,
+            state: url == DeepLinkRoute.capture.url ? "capture" : "other", count: scene.pendingRoutes.count)
         switch route {
         case .focus:
             navigate(to: .matrix)   // the Matrix's Q1 quadrant IS today's focus

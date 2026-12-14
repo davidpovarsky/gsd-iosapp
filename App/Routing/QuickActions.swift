@@ -54,7 +54,13 @@ final class QuickActionSceneDelegate: NSObject, UIWindowSceneDelegate, Observabl
     }
 
     func enqueue(_ url: URL) {
-        pendingRoutes.append(.init(destination: .url(url)))
+        let pending = PendingRoute(destination: .url(url))
+        EditorRoutingDiagnostic.record("enqueue-before", sceneID: sessionIdentifier,
+            routeID: pending.id, state: url == DeepLinkRoute.capture.url ? "capture" : "other",
+            count: pendingRoutes.count)
+        pendingRoutes.append(pending)
+        EditorRoutingDiagnostic.record("enqueue-after", sceneID: sessionIdentifier,
+            routeID: pending.id, count: pendingRoutes.count)
     }
 
     func enqueueReminder(_ id: UUID) {
@@ -68,7 +74,10 @@ final class QuickActionSceneDelegate: NSObject, UIWindowSceneDelegate, Observabl
 
     func consumePendingRoute() -> Destination? {
         guard !pendingRoutes.isEmpty else { return nil }
-        return pendingRoutes.removeFirst().destination
+        let pending = pendingRoutes.removeFirst()
+        EditorRoutingDiagnostic.record("consume", sceneID: sessionIdentifier,
+            routeID: pending.id, count: pendingRoutes.count)
+        return pending.destination
     }
 
     func selectForAppEvents(_ selected: Bool) {

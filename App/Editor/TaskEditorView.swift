@@ -255,7 +255,19 @@ struct TaskEditorView: View {
                 }
             }
             .editorBarNeverMinimizes()
-            .onAppear { if baseline == nil { baseline = currentDraft } }
+            .onAppear {
+                EditorRoutingDiagnostic.record("editor-appeared", editorID: editingTaskID,
+                    state: original == nil ? "new" : "edit", allowed: isActive(), hasTitle: !title.isEmpty)
+                if baseline == nil { baseline = currentDraft }
+            }
+            .onDisappear {
+                EditorRoutingDiagnostic.record("editor-disappeared", editorID: editingTaskID,
+                    state: original == nil ? "new" : "edit", allowed: isActive(), hasTitle: !title.isEmpty)
+            }
+            .onChange(of: showingRichEditor) { _, showing in
+                EditorRoutingDiagnostic.record("rich-presentation-changed", editorID: editingTaskID,
+                    state: showing ? "shown" : "hidden", hasTitle: !title.isEmpty)
+            }
             // A swipe-down would drop the draft with no prompt (SwiftUI has no hook for the
             // attempt), so while there are edits the sheet closes only through Cancel or Save.
             .interactiveDismissDisabled(isSaving || richController.isCommitting || hasUnsavedChanges)
@@ -644,6 +656,8 @@ struct TaskEditorView: View {
     }
 
     private func save() {
+        EditorRoutingDiagnostic.record("save-invoked", editorID: editingTaskID,
+            allowed: canSave, hasTitle: !title.isEmpty)
         guard canSave else { return }
         isSaving = true
         _Concurrency.Task { @MainActor in
@@ -651,7 +665,9 @@ struct TaskEditorView: View {
                 let operation = TaskEditorSave(store: store, isActive: isActive)
                 let saved = try await operation.save(openedAs: original) {
                     // The original renderer acknowledges every pending field before this draft is read.
+                    EditorRoutingDiagnostic.record("prepare-renderer-began", editorID: editingTaskID)
                     try await richController.commitPendingChanges()
+                    EditorRoutingDiagnostic.record("prepare-renderer-returned", editorID: editingTaskID)
                     // Flush typed-but-unsubmitted draft entries: the tag/subtask fields only commit
                     // on return (or a trailing comma, for tags), so tapping Save with a pending draft
                     // would otherwise silently drop it. Both adders no-op when their draft is empty.
@@ -702,16 +718,21 @@ struct TaskEditorView: View {
                     }
                     return task
                 }
+                EditorRoutingDiagnostic.record("canonical-save-returned", editorID: editingTaskID, allowed: saved)
                 guard saved else {
                     saveError = String(localized: "That task no longer exists, so your changes weren't saved.")
                     isSaving = false
                     return
                 }
+                EditorRoutingDiagnostic.record("editor-dismiss-requested", editorID: editingTaskID)
                 dismiss()
             } catch let error as ValidationError {
+                EditorRoutingDiagnostic.record("save-failed", editorID: editingTaskID, state: "validation")
                 saveError = error.message
                 isSaving = false
             } catch {
+                EditorRoutingDiagnostic.record("save-failed", editorID: editingTaskID,
+                    state: String(describing: type(of: error)))
                 saveError = String(localized: "Couldn't save. Please try again.")
                 isSaving = false
             }
