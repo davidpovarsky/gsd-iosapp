@@ -75,11 +75,11 @@ struct GSDTaskWorkspaceView: View {
                 state: compact ? "compact" : "regular", allowed: active, deduplicate: true)
             if active {
                 switch target {
-                case .task(let request, let admission):
+                case .task(let request, _, let admission):
                     TaskEditorView(request: request, compactPresenter: compact,
                                    isActive: admission)
                         .environment(store)
-                case .saved(let target):
+                case .saved(let target, _):
                     SavedEditorView(target: target).environment(store)
                 }
             }
@@ -219,12 +219,16 @@ struct GSDTaskWorkspaceView: View {
             EditorRoutingDiagnostic.record("workspace-open-editor-requested",
                 routeID: presentationSession.presentationIdentity,
                 editorID: editor?.id, state: task.isSaved ? "saved" : "edit", allowed: isActive())
-            editor = task.isSaved ? .saved(.returnToMatrix(task)) : .task(.edit(task), isActive: isActive)
+            let presentationID = UUID()
+            editor = task.isSaved
+                ? .saved(.returnToMatrix(task), presentationID: presentationID)
+                : .task(.edit(task), presentationID: presentationID, isActive: isActive)
             return
         case .createTask:
             EditorRoutingDiagnostic.record("workspace-create-editor-requested",
                 routeID: presentationSession.presentationIdentity, editorID: editor?.id, allowed: isActive())
-            editor = .task(.new(.notUrgentImportant, prefill: nil), isActive: isActive)
+            editor = .task(.new(.notUrgentImportant, prefill: nil),
+                           presentationID: UUID(), isActive: isActive)
             return
         case .setCompleted(let id, let completed):
             receipt = try await commands.setCompleted(id: id, completed: completed)
@@ -257,14 +261,16 @@ struct GSDTaskWorkspaceView: View {
     }
 }
 
+// Each accepted open action owns one stable presentation token. Sequential new
+// requests share a domain ID, but each opens a separate sheet lifetime.
 private enum WorkspaceEditor: Identifiable {
-    case task(EditorRequest, isActive: @MainActor () -> Bool)
-    case saved(SavedEditorTarget)
+    case task(EditorRequest, presentationID: UUID, isActive: @MainActor () -> Bool)
+    case saved(SavedEditorTarget, presentationID: UUID)
 
     var id: String {
         switch self {
-        case .task(let request, _): "task-\(request.id)"
-        case .saved(let target): "saved-\(target.id)"
+        case .task(_, let presentationID, _): "task-\(presentationID.uuidString)"
+        case .saved(_, let presentationID): "saved-\(presentationID.uuidString)"
         }
     }
 }
