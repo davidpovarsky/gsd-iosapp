@@ -135,7 +135,7 @@ struct TaskEditorView: View {
     private var canSave: Bool {
         !title.trimmingCharacters(in: .whitespaces).isEmpty
             && !isSaving && !richController.isCommitting && !confirmingDiscard
-            && !showingDependencyPicker && !showingRichEditor
+            && !showingDependencyPicker && !showingRichEditor && isActive()
     }
 
     var body: some View {

@@ -24,7 +24,11 @@ struct TaskEditorSave {
 
     func save(openedAs original: GSDModel.Task?,
               prepare: @MainActor () async throws -> GSDModel.Task) async throws -> Bool {
+        guard isActive() else { throw HanlinHostError.staleContext }
         let task = try await prepare()
+        // Preparation can suspend while the opening account/root/host lease is revoked.
+        // Admit the original Store dispatch only; a transaction already entered remains its responsibility.
+        guard isActive() else { throw HanlinHostError.staleContext }
         if let original {
             return try await store.saveEdits(task, openedAs: EditorMerge.untouched(
                 original, defaultReminder: store.notificationSettings.defaultReminder))
