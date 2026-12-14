@@ -1,0 +1,397 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/DD/Build/Products/GSDScreenshots_iphonesimulator27.0-arm64-x86_64.xctestrun -destination "platform=iOS Simulator,id=76F5DF75-F23F-416A-BCA3-4FE7B085D5A9" -destination-timeout 90 -parallel-testing-enabled NO -collect-test-diagnostics never -testLanguage he -testRegion IL -resultBundlePath /Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/acceptance-rich/iphone-he/1.xcresult "-only-testing:GSDScreenshotTests/RichTaskContentTests/testMixedContentAndInteractiveValuesSurviveSaveAndReopen"
+
+Writing result bundle at path:
+	/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/acceptance-rich/iphone-he/1.xcresult
+
+2026-12-14 18:39:23.904827+0100 GSDScreenshotTests-Runner[64230:448052] [Default] Running tests...
+objc[64230]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.Klc5xS/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1021e4398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.Klc5xS/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x105ee8310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-14 18:39:56.022.
+Test Suite 'GSDScreenshotTests.xctest' started at 2026-12-14 18:39:56.023.
+Test Suite 'RichTaskContentTests' started at 2026-12-14 18:39:56.023.
+Test Case '-[GSDScreenshotTests.RichTaskContentTests testMixedContentAndInteractiveValuesSurviveSaveAndReopen]' started.
+    t =     0.13s Start Test at 2026-12-14 18:39:56.151
+    t =     0.41s Set Up
+    t =     1.02s Open com.itorah.gsd
+    t =     1.02s     Launch com.itorah.gsd
+2026-12-14 18:39:57.155 xcodebuild[63668:443494] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 18:39:57.155 xcodebuild[63668:443494] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     8.44s         Setting up automation session
+    t =    11.15s         Wait for com.itorah.gsd to idle
+    t =    13.46s Type 'n' key with modifiers '⌘' (0x10)
+    t =    13.46s     Wait for com.itorah.gsd to idle
+    t =    13.46s     Find the Target Application 'com.itorah.gsd'
+    t =    13.72s     Check for interrupting elements affecting "GSD" Application
+    t =    13.78s     Synthesize event
+    t =    14.63s     Wait for com.itorah.gsd to idle
+    t =    14.97s Waiting 3.0s for "task-editor" Any to exist
+    t =    16.06s     Checking `Expect predicate `existsNoRetry == 1` for object "task-editor" Any`
+    t =    16.06s         Checking existence of `"task-editor" Any`
+    t =    16.20s Waiting 5.0s for "editor-title" TextField to exist
+    t =    17.22s     Checking `Expect predicate `existsNoRetry == 1` for object "editor-title" TextField`
+    t =    17.22s         Checking existence of `"editor-title" TextField`
+    t =    17.40s Tap "editor-title" TextField
+    t =    17.40s     Wait for com.itorah.gsd to idle
+    t =    17.43s     Find the "editor-title" TextField
+    t =    17.49s     Check for interrupting elements affecting "editor-title" TextField
+    t =    17.55s     Synthesize event
+    t =    18.01s     Wait for com.itorah.gsd to idle
+    t =    19.75s Type 'Rich content accep...' into "editor-title" TextField
+    t =    19.75s     Wait for com.itorah.gsd to idle
+    t =    19.78s     Find the "editor-title" TextField
+    t =    19.88s     Check for interrupting elements affecting "editor-title" TextField
+    t =    19.94s     Synthesize event
+    t =    20.54s     Wait for com.itorah.gsd to idle
+    t =    20.54s Checking existence of `"editor-show-all-details" Button`
+    t =    20.61s Checking existence of `"task-rich-content-edit" Button`
+    t =    20.73s Tap "editor-show-all-details" Button
+    t =    20.73s     Wait for com.itorah.gsd to idle
+    t =    20.87s     Find the "editor-show-all-details" Button
+    t =    20.96s     Check for interrupting elements affecting "editor-show-all-details" Button
+    t =    21.25s     Synthesize event
+    t =    21.66s     Wait for com.itorah.gsd to idle
+    t =    23.01s Checking `Expect predicate `BLOCKPREDICATE(0x10712e700)` for object "task-editor" Any`
+    t =    23.01s     Checking existence of `"task-editor" Any`
+    t =    23.08s     Find the "task-editor" Any
+    t =    23.36s     Find the "task-editor" CollectionView
+    t =    23.50s Checking existence of `"task-rich-content-edit" Button`
+    t =    23.66s Find the "task-rich-content-edit" Button
+    t =    23.86s Find the "task-rich-content-edit" Button
+    t =    24.07s Find the "task-rich-content-edit" Button
+    t =    24.14s Checking existence of `"task-rich-content-edit" Button`
+    t =    24.23s Find the "task-rich-content-edit" Button
+    t =    24.36s Find the "task-rich-content-edit" Button
+    t =    24.54s Find the "task-rich-content-edit" Button
+    t =    24.64s Tap "task-rich-content-edit" Button
+    t =    24.64s     Wait for com.itorah.gsd to idle
+    t =    24.65s     Find the "task-rich-content-edit" Button
+    t =    24.78s     Check for interrupting elements affecting "task-rich-content-edit" Button
+    t =    24.86s     Synthesize event
+    t =    25.18s     Wait for com.itorah.gsd to idle
+    t =    25.79s Waiting 10.0s for "task-rich-editor" Any to exist
+    t =    26.82s     Checking `Expect predicate `existsNoRetry == 1` for object "task-rich-editor" Any`
+    t =    26.83s         Checking existence of `"task-rich-editor" Any`
+    t =    27.93s Checking `Expect predicate `BLOCKPREDICATE(0x10712c480)` for object "task-rich-editor-done" Button`
+    t =    27.93s     Checking existence of `"task-rich-editor-done" Button`
+    t =    28.02s     Find the "task-rich-editor-done" Button
+    t =    28.19s     Find the "task-rich-editor-done" Button
+    t =    29.42s Checking `Expect predicate `BLOCKPREDICATE(0x10712c480)` for object "task-rich-editor-scroll" ScrollView`
+    t =    29.42s     Checking existence of `"task-rich-editor-scroll" ScrollView`
+    t =    29.51s     Find the "task-rich-editor-scroll" ScrollView
+    t =    29.67s     Find the "task-rich-editor-scroll" ScrollView
+    t =    30.85s Checking `Expect predicate `BLOCKPREDICATE(0x10712eca0)` for object "hanlin-rich-document-add" Button`
+    t =    30.86s     Checking existence of `"hanlin-rich-document-add" Button`
+    t =    30.96s     Find the "hanlin-rich-document-add" Button
+    t =    31.12s     Find the "hanlin-rich-document-add" Button
+    t =    31.51s Checking existence of `"hanlin-rich-document-add" Button`
+    t =    31.62s Find the "hanlin-rich-document-add" Button
+    t =    31.91s Find the "hanlin-rich-document-add" Button
+    t =    32.24s Find the "hanlin-rich-document-add" Button
+    t =    32.62s Checking existence of `"hanlin-rich-document-add" Button`
+    t =    32.71s Find the "hanlin-rich-document-add" Button
+    t =    33.14s Find the "hanlin-rich-document-add" Button
+    t =    33.40s Find the "hanlin-rich-document-add" Button
+    t =    33.73s Tap "hanlin-rich-document-add" Button
+    t =    33.73s     Wait for com.itorah.gsd to idle
+    t =    33.84s     Find the "hanlin-rich-document-add" Button
+    t =    34.04s     Check for interrupting elements affecting "hanlin-rich-document-add" Button
+    t =    34.22s     Synthesize event
+    t =    34.60s     Wait for com.itorah.gsd to idle
+    t =    35.07s Waiting 5.0s for "hanlin-rich-template-text" Button to exist
+    t =    36.12s     Checking `Expect predicate `existsNoRetry == 1` for object "hanlin-rich-template-text" Button`
+    t =    36.12s         Checking existence of `"hanlin-rich-template-text" Button`
+    t =    36.27s Tap "hanlin-rich-template-text" Button
+    t =    36.28s     Wait for com.itorah.gsd to idle
+    t =    36.39s     Find the "hanlin-rich-template-text" Button
+    t =    36.55s     Check for interrupting elements affecting "hanlin-rich-template-text" Button
+    t =    36.80s     Synthesize event
+    t =    37.23s     Wait for com.itorah.gsd to idle
+    t =    37.64s Waiting 5.0s for "hanlin-rich-insert-content" Any to exist
+    t =    38.75s     Checking `Expect predicate `existsNoRetry == 1` for object "hanlin-rich-insert-content" Any`
+    t =    38.75s         Checking existence of `"hanlin-rich-insert-content" Any`
+    t =    38.98s Tap "hanlin-rich-insert-content" Any
+    t =    38.98s     Wait for com.itorah.gsd to idle
+    t =    39.01s     Find the "hanlin-rich-insert-content" Any
+    t =    39.23s     Check for interrupting elements affecting "hanlin-rich-insert-content" TextView
+    t =    39.47s     Synthesize event
+    t =    39.93s     Wait for com.itorah.gsd to idle
+    t =    40.26s Type 'A useful rich note' into "hanlin-rich-insert-content" TextView
+    t =    40.27s     Wait for com.itorah.gsd to idle
+    t =    40.30s     Find the "hanlin-rich-insert-content" TextView
+    t =    40.78s     Check for interrupting elements affecting "hanlin-rich-insert-content" TextView
+    t =    41.25s     Synthesize event
+    t =    42.07s     Wait for com.itorah.gsd to idle
+    t =    43.21s Checking existence of `Keyboard (First Match)`
+    t =    43.27s Checking existence of `"hanlin-rich-insert-confirm" Button`
+    t =    43.42s Find the "hanlin-rich-insert-confirm" Button
+    t =    43.53s Find the "hanlin-rich-insert-confirm" Button
+    t =    43.74s Find the Target Application 'com.itorah.gsd'
+    t =    43.82s Find the Keyboard (First Match)
+    t =    43.87s Find the "hanlin-rich-insert-confirm" Button
+    t =    44.26s Checking existence of `Keyboard (First Match)`
+    t =    44.29s Checking existence of `"hanlin-rich-insert-confirm" Button`
+    t =    44.40s Find the "hanlin-rich-insert-confirm" Button
+    t =    44.55s Find the "hanlin-rich-insert-confirm" Button
+    t =    44.98s Find the Target Application 'com.itorah.gsd'
+    t =    45.15s Find the Keyboard (First Match)
+    t =    45.22s Find the "hanlin-rich-insert-confirm" Button
+    t =    45.57s Tap "hanlin-rich-insert-confirm" Button
+    t =    45.57s     Wait for com.itorah.gsd to idle
+    t =    45.63s     Find the "hanlin-rich-insert-confirm" Button
+    t =    45.86s     Check for interrupting elements affecting "hanlin-rich-insert-confirm" Button
+    t =    46.16s     Synthesize event
+    t =    46.67s     Wait for com.itorah.gsd to idle
+    t =    47.33s Waiting 5.0s for "hanlin-rich-insert-confirm" Button to not exist
+    t =    48.40s     Checking `Expect predicate `existsNoRetry == 0` for object "hanlin-rich-insert-confirm" Button`
+    t =    48.40s         Checking existence of `"hanlin-rich-insert-confirm" Button`
+    t =    48.49s Checking existence of `"hanlin-rich-insert-error" Any`
+    t =    48.80s Checking existence of `"hanlin-rich-document" Any`
+    t =    48.94s Tap "task-rich-editor-undo" Button
+    t =    48.94s     Wait for com.itorah.gsd to idle
+    t =    48.97s     Find the "task-rich-editor-undo" Button
+    t =    49.07s     Check for interrupting elements affecting "task-rich-editor-undo" Button
+    t =    49.16s     Synthesize event
+    t =    49.59s     Wait for com.itorah.gsd to idle
+    t =    50.32s Checking existence of `"hanlin-rich-document" Any`
+    t =    50.61s Tap "task-rich-editor-redo" Button
+    t =    50.61s     Wait for com.itorah.gsd to idle
+    t =    50.67s     Find the "task-rich-editor-redo" Button
+    t =    50.75s     Check for interrupting elements affecting "task-rich-editor-redo" Button
+    t =    50.84s     Synthesize event
+    t =    51.19s     Wait for com.itorah.gsd to idle
+    t =    51.90s Checking existence of `"hanlin-rich-document" Any`
+    t =    53.06s Checking `Expect predicate `BLOCKPREDICATE(0x10712d8c0)` for object "hanlin-rich-document-add" Button`
+    t =    53.06s     Checking existence of `"hanlin-rich-document-add" Button`
+    t =    53.13s     Find the "hanlin-rich-document-add" Button
+    t =    53.21s     Find the "hanlin-rich-document-add" Button
+    t =    53.41s Checking existence of `"hanlin-rich-document-add" Button`
+    t =    53.48s Find the "hanlin-rich-document-add" Button
+    t =    53.58s Find the "hanlin-rich-document-add" Button
+    t =    53.68s Find the "hanlin-rich-document-add" Button
+    t =    53.82s Checking existence of `"hanlin-rich-document-add" Button`
+    t =    53.89s Find the "hanlin-rich-document-add" Button
+    t =    54.04s Find the "hanlin-rich-document-add" Button
+    t =    54.13s Find the "hanlin-rich-document-add" Button
+    t =    54.41s Tap "hanlin-rich-document-add" Button
+    t =    54.44s     Wait for com.itorah.gsd to idle
+    t =    54.54s     Find the "hanlin-rich-document-add" Button
+    t =    54.63s     Check for interrupting elements affecting "hanlin-rich-document-add" Button
+    t =    54.76s     Synthesize event
+    t =    55.25s     Wait for com.itorah.gsd to idle
+    t =    55.62s Waiting 5.0s for "hanlin-rich-template-checklist" Button to exist
+    t =    56.64s     Checking `Expect predicate `existsNoRetry == 1` for object "hanlin-rich-template-checklist" Button`
+    t =    56.64s         Checking existence of `"hanlin-rich-template-checklist" Button`
+    t =    56.77s Tap "hanlin-rich-template-checklist" Button
+    t =    56.77s     Wait for com.itorah.gsd to idle
+    t =    56.81s     Find the "hanlin-rich-template-checklist" Button
+    t =    56.93s     Check for interrupting elements affecting "hanlin-rich-template-checklist" Button
+    t =    57.09s     Synthesize event
+    t =    57.47s     Wait for com.itorah.gsd to idle
+    t =    57.85s Waiting 5.0s for "hanlin-rich-insert-title" Any to exist
+    t =    58.87s     Checking `Expect predicate `existsNoRetry == 1` for object "hanlin-rich-insert-title" Any`
+    t =    58.87s         Checking existence of `"hanlin-rich-insert-title" Any`
+    t =    59.17s Tap "hanlin-rich-insert-title" Any
+    t =    59.17s     Wait for com.itorah.gsd to idle
+    t =    59.23s     Find the "hanlin-rich-insert-title" Any
+    t =    59.49s     Check for interrupting elements affecting "hanlin-rich-insert-title" TextField
+    t =    59.77s     Synthesize event
+    t =    60.12s     Wait for com.itorah.gsd to idle
+    t =    60.45s Type 'Preparation' into "hanlin-rich-insert-title" TextField
+    t =    60.45s     Wait for com.itorah.gsd to idle
+    t =    60.48s     Find the "hanlin-rich-insert-title" TextField
+    t =    60.81s     Check for interrupting elements affecting "hanlin-rich-insert-title" TextField
+    t =    61.02s     Synthesize event
+    t =    61.45s     Wait for com.itorah.gsd to idle
+    t =    61.47s Waiting 5.0s for "hanlin-rich-insert-row-label-0" Any to exist
+    t =    62.49s     Checking `Expect predicate `existsNoRetry == 1` for object "hanlin-rich-insert-row-label-0" Any`
+    t =    62.49s         Checking existence of `"hanlin-rich-insert-row-label-0" Any`
+    t =    62.83s Tap "hanlin-rich-insert-row-label-0" Any
+    t =    62.83s     Wait for com.itorah.gsd to idle
+    t =    62.85s     Find the "hanlin-rich-insert-row-label-0" Any
+    t =    63.17s     Check for interrupting elements affecting "hanlin-rich-insert-row-label-0" TextField
+    t =    63.38s     Synthesize event
+    t =    63.73s     Wait for com.itorah.gsd to idle
+    t =    63.78s Type 'Bring documents' into "hanlin-rich-insert-row-label-0" TextField
+    t =    63.78s     Wait for com.itorah.gsd to idle
+    t =    63.79s     Find the "hanlin-rich-insert-row-label-0" TextField
+    t =    64.08s     Check for interrupting elements affecting "hanlin-rich-insert-row-label-0" TextField
+    t =    64.26s     Synthesize event
+    t =    65.00s     Wait for com.itorah.gsd to idle
+    t =    66.04s Checking existence of `Keyboard (First Match)`
+    t =    66.07s Checking existence of `"hanlin-rich-insert-confirm" Button`
+    t =    66.16s Find the "hanlin-rich-insert-confirm" Button
+    t =    66.28s Find the "hanlin-rich-insert-confirm" Button
+    t =    66.47s Find the Target Application 'com.itorah.gsd'
+    t =    66.54s Find the Keyboard (First Match)
+    t =    66.58s Find the "hanlin-rich-insert-confirm" Button
+    t =    67.12s Checking existence of `Keyboard (First Match)`
+    t =    67.14s Checking existence of `"hanlin-rich-insert-confirm" Button`
+    t =    67.23s Find the "hanlin-rich-insert-confirm" Button
+    t =    67.36s Find the "hanlin-rich-insert-confirm" Button
+    t =    67.51s Find the Target Application 'com.itorah.gsd'
+    t =    67.61s Find the Keyboard (First Match)
+    t =    67.65s Find the "hanlin-rich-insert-confirm" Button
+    t =    67.80s Tap "hanlin-rich-insert-confirm" Button
+    t =    67.80s     Wait for com.itorah.gsd to idle
+    t =    67.82s     Find the "hanlin-rich-insert-confirm" Button
+    t =    67.95s     Check for interrupting elements affecting "hanlin-rich-insert-confirm" Button
+    t =    68.08s     Synthesize event
+    t =    68.42s     Wait for com.itorah.gsd to idle
+    t =    69.16s Waiting 5.0s for "hanlin-rich-insert-confirm" Button to not exist
+    t =    70.25s     Checking `Expect predicate `existsNoRetry == 0` for object "hanlin-rich-insert-confirm" Button`
+    t =    70.25s         Checking existence of `"hanlin-rich-insert-confirm" Button`
+    t =    70.40s Ignoring failure to get hierarchy for remote element in process 65185 (Error getting main window kAXErrorServerNotFound)
+    t =    70.41s Checking existence of `"hanlin-rich-insert-error" Any`
+    t =    70.79s Ignoring failure to get hierarchy for remote element in process 65185 (Error getting main window kAXErrorServerNotFound)
+    t =    71.93s Checking `Expect predicate `BLOCKPREDICATE(0x10712fe70)` for object "hanlin-rich-document-add" Button`
+    t =    71.93s     Checking existence of `"hanlin-rich-document-add" Button`
+    t =    72.14s     Find the "hanlin-rich-document-add" Button
+    t =    72.35s     Find the "hanlin-rich-document-add" Button
+    t =    72.49s Checking existence of `"hanlin-rich-document-add" Button`
+    t =    72.61s Find the "hanlin-rich-document-add" Button
+    t =    72.76s Find the "hanlin-rich-document-add" Button
+    t =    72.88s Find the "hanlin-rich-document-add" Button
+    t =    73.08s Checking existence of `"hanlin-rich-document-add" Button`
+    t =    73.18s Find the "hanlin-rich-document-add" Button
+    t =    73.29s Find the "hanlin-rich-document-add" Button
+    t =    73.41s Find the "hanlin-rich-document-add" Button
+    t =    73.63s Tap "hanlin-rich-document-add" Button
+    t =    73.63s     Wait for com.itorah.gsd to idle
+    t =    73.64s     Find the "hanlin-rich-document-add" Button
+    t =    73.75s     Check for interrupting elements affecting "hanlin-rich-document-add" Button
+    t =    73.87s     Synthesize event
+    t =    74.20s     Wait for com.itorah.gsd to idle
+    t =    74.66s Waiting 5.0s for "hanlin-rich-template-card" Button to exist
+    t =    75.69s     Checking `Expect predicate `existsNoRetry == 1` for object "hanlin-rich-template-card" Button`
+    t =    75.69s         Checking existence of `"hanlin-rich-template-card" Button`
+    t =    75.83s Tap "hanlin-rich-template-card" Button
+    t =    75.83s     Wait for com.itorah.gsd to idle
+    t =    75.84s     Find the "hanlin-rich-template-card" Button
+    t =    75.94s     Check for interrupting elements affecting "hanlin-rich-template-card" Button
+    t =    76.04s     Synthesize event
+    t =    76.35s     Wait for com.itorah.gsd to idle
+    t =    76.74s Waiting 5.0s for "hanlin-rich-insert-title" Any to exist
+    t =    77.81s     Checking `Expect predicate `existsNoRetry == 1` for object "hanlin-rich-insert-title" Any`
+    t =    77.81s         Checking existence of `"hanlin-rich-insert-title" Any`
+    t =    78.03s Tap "hanlin-rich-insert-title" Any
+    t =    78.03s     Wait for com.itorah.gsd to idle
+    t =    78.04s     Find the "hanlin-rich-insert-title" Any
+    t =    78.24s     Check for interrupting elements affecting "hanlin-rich-insert-title" TextField
+    t =    78.36s     Synthesize event
+    t =    78.66s     Wait for com.itorah.gsd to idle
+    t =    79.02s Type 'Project card' into "hanlin-rich-insert-title" TextField
+    t =    79.02s     Wait for com.itorah.gsd to idle
+    t =    79.03s     Find the "hanlin-rich-insert-title" TextField
+    t =    79.29s     Check for interrupting elements affecting "hanlin-rich-insert-title" TextField
+    t =    79.49s     Synthesize event
+    t =    79.91s     Wait for com.itorah.gsd to idle
+    t =    79.95s Waiting 5.0s for "hanlin-rich-insert-content" Any to exist
+    t =    81.00s     Checking `Expect predicate `existsNoRetry == 1` for object "hanlin-rich-insert-content" Any`
+    t =    81.00s         Checking existence of `"hanlin-rich-insert-content" Any`
+    t =    81.31s Tap "hanlin-rich-insert-content" Any
+    t =    81.31s     Wait for com.itorah.gsd to idle
+    t =    81.33s     Find the "hanlin-rich-insert-content" Any
+    t =    81.64s     Check for interrupting elements affecting "hanlin-rich-insert-content" TextView
+    t =    81.92s     Synthesize event
+    t =    82.26s     Wait for com.itorah.gsd to idle
+    t =    82.28s Type 'Keep the project c...' into "hanlin-rich-insert-content" TextView
+    t =    82.28s     Wait for com.itorah.gsd to idle
+    t =    82.30s     Find the "hanlin-rich-insert-content" TextView
+    t =    82.61s     Check for interrupting elements affecting "hanlin-rich-insert-content" TextView
+    t =    82.94s     Synthesize event
+    t =    83.60s     Wait for com.itorah.gsd to idle
+    t =    84.66s Checking existence of `Keyboard (First Match)`
+    t =    84.68s Checking existence of `"hanlin-rich-insert-confirm" Button`
+    t =    84.84s Find the "hanlin-rich-insert-confirm" Button
+    t =    84.98s Find the "hanlin-rich-insert-confirm" Button
+    t =    85.19s Find the Target Application 'com.itorah.gsd'
+    t =    85.28s Find the Keyboard (First Match)
+    t =    85.33s Find the "hanlin-rich-insert-confirm" Button
+    t =    85.69s Checking existence of `Keyboard (First Match)`
+    t =    85.72s Checking existence of `"hanlin-rich-insert-confirm" Button`
+    t =    85.87s Find the "hanlin-rich-insert-confirm" Button
+    t =    86.00s Find the "hanlin-rich-insert-confirm" Button
+    t =    86.23s Find the Target Application 'com.itorah.gsd'
+    t =    86.32s Find the Keyboard (First Match)
+    t =    86.35s Find the "hanlin-rich-insert-confirm" Button
+    t =    86.51s Tap "hanlin-rich-insert-confirm" Button
+    t =    86.51s     Wait for com.itorah.gsd to idle
+    t =    86.54s     Find the "hanlin-rich-insert-confirm" Button
+    t =    86.65s     Check for interrupting elements affecting "hanlin-rich-insert-confirm" Button
+    t =    86.76s     Synthesize event
+    t =    87.12s     Wait for com.itorah.gsd to idle
+    t =    87.83s Waiting 5.0s for "hanlin-rich-insert-confirm" Button to not exist
+    t =    88.91s     Checking `Expect predicate `existsNoRetry == 0` for object "hanlin-rich-insert-confirm" Button`
+    t =    88.91s         Checking existence of `"hanlin-rich-insert-confirm" Button`
+    t =    89.04s Ignoring failure to get hierarchy for remote element in process 65391 (Error getting main window kAXErrorServerNotFound)
+    t =    89.06s Checking existence of `"hanlin-rich-insert-error" Any`
+    t =    90.48s Checking `Expect predicate `BLOCKPREDICATE(0x10712fc90)` for object "hanlin-rich-document-add" Button`
+    t =    90.48s     Checking existence of `"hanlin-rich-document-add" Button`
+    t =    90.60s     Find the "hanlin-rich-document-add" Button
+    t =    90.75s     Find the "hanlin-rich-document-add" Button
+    t =    90.88s Checking existence of `"hanlin-rich-document-add" Button`
+    t =    91.01s Find the "hanlin-rich-document-add" Button
+    t =    91.16s Find the "hanlin-rich-document-add" Button
+    t =    91.31s Find the "hanlin-rich-document-add" Button
+    t =    91.55s Checking existence of `"hanlin-rich-document-add" Button`
+    t =    91.70s Ignoring failure to get hierarchy for remote element in process 65391 (Error getting main window kAXErrorServerNotFound)
+    t =    91.72s Find the "hanlin-rich-document-add" Button
+    t =    91.91s Find the "hanlin-rich-document-add" Button
+    t =    92.05s Find the "hanlin-rich-document-add" Button
+    t =    92.23s Tap "hanlin-rich-document-add" Button
+    t =    92.23s     Wait for com.itorah.gsd to idle
+    t =    92.25s     Find the "hanlin-rich-document-add" Button
+    t =    92.38s     Check for interrupting elements affecting "hanlin-rich-document-add" Button
+    t =    92.53s     Synthesize event
+    t =    92.89s     Wait for com.itorah.gsd to idle
+    t =    93.33s Waiting 5.0s for "hanlin-rich-template-table" Button to exist
+    t =    94.38s     Checking `Expect predicate `existsNoRetry == 1` for object "hanlin-rich-template-table" Button`
+    t =    94.38s         Checking existence of `"hanlin-rich-template-table" Button`
+    t =    94.57s Tap "hanlin-rich-template-table" Button
+    t =    94.57s     Wait for com.itorah.gsd to idle
+    t =    94.60s     Find the "hanlin-rich-template-table" Button
+    t =    94.78s     Check for interrupting elements affecting "hanlin-rich-template-table" Button
+    t =    95.00s     Synthesize event
+    t =    95.40s     Wait for com.itorah.gsd to idle
+    t =    95.82s Waiting 5.0s for "hanlin-rich-insert-first-column" Any to exist
+    t =    96.91s     Checking `Expect predicate `existsNoRetry == 1` for object "hanlin-rich-insert-first-column" Any`
+    t =    96.91s         Checking existence of `"hanlin-rich-insert-first-column" Any`
+    t =    97.30s         Capturing element debug description
+    t =    97.84s     Checking `Expect predicate `existsNoRetry == 1` for object "hanlin-rich-insert-first-column" Any`
+    t =    97.84s         Checking existence of `"hanlin-rich-insert-first-column" Any`
+    t =    98.23s         Capturing element debug description
+    t =    98.88s     Checking `Expect predicate `existsNoRetry == 1` for object "hanlin-rich-insert-first-column" Any`
+    t =    98.88s         Checking existence of `"hanlin-rich-insert-first-column" Any`
+    t =    99.32s         Capturing element debug description
+    t =    99.86s     Checking `Expect predicate `existsNoRetry == 1` for object "hanlin-rich-insert-first-column" Any`
+    t =    99.86s         Checking existence of `"hanlin-rich-insert-first-column" Any`
+    t =   100.25s         Capturing element debug description
+    t =   100.84s     Checking `Expect predicate `existsNoRetry == 1` for object "hanlin-rich-insert-first-column" Any`
+    t =   100.84s         Checking existence of `"hanlin-rich-insert-first-column" Any`
+    t =   101.17s         Capturing element debug description
+    t =   101.18s     Checking existence of `"hanlin-rich-insert-first-column" Any`
+    t =   101.56s Collecting debug information to assist test failure triage
+    t =   101.56s     Requesting snapshot of accessibility hierarchy for app with pid 64595
+/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/source/ScreenshotTests/RichTaskContentTests.swift:272: error: -[GSDScreenshotTests.RichTaskContentTests testMixedContentAndInteractiveValuesSurviveSaveAndReopen] : XCTAssertTrue failed
+    t =   102.70s Tear Down
+Test Case '-[GSDScreenshotTests.RichTaskContentTests testMixedContentAndInteractiveValuesSurviveSaveAndReopen]' failed (102.957 seconds).
+Test Suite 'RichTaskContentTests' failed at 2026-12-14 18:41:39.109.
+	 Executed 1 test, with 1 failure (0 unexpected) in 102.957 (103.087) seconds
+Test Suite 'GSDScreenshotTests.xctest' failed at 2026-12-14 18:41:39.111.
+	 Executed 1 test, with 1 failure (0 unexpected) in 102.957 (103.088) seconds
+Test Suite 'Selected tests' failed at 2026-12-14 18:41:39.111.
+	 Executed 1 test, with 1 failure (0 unexpected) in 102.957 (103.089) seconds
+2026-12-14 18:41:39.548 xcodebuild[63668:443494] [MT] IDETestOperationsObserverDebug: 194.526 elapsed -- Testing started completed.
+2026-12-14 18:41:39.548 xcodebuild[63668:443494] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-14 18:41:39.548 xcodebuild[63668:443494] [MT] IDETestOperationsObserverDebug: 194.526 sec, +194.526 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/acceptance-rich/iphone-he/1.xcresult
+
+Failing tests:
+	RichTaskContentTests.testMixedContentAndInteractiveValuesSurviveSaveAndReopen()
+
+** TEST EXECUTE FAILED **
+
+Testing started

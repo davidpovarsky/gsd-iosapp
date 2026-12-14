@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stdout": "Exported 1 attachment for: RichTaskContentTests/testMixedContentAndInteractiveValuesSurviveSaveAndReopen():\nFile: 86D77465-5C2E-437D-ADFA-DD79DFC04F0A.txt, suggested name: \"App UI hierarchy for com.itorah_0_6DDA4F88-C1F1-41C5-A75D-35B6150C0DAF.gsd\"\n\nGenerated manifest file with attachment details: /Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/triage-rich-iphone-he/manifest.json\n",
+  "stderr": ""
+}

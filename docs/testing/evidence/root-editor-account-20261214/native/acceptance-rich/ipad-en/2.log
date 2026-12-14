@@ -1,0 +1,376 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/DD/Build/Products/GSDScreenshots_iphonesimulator27.0-arm64-x86_64.xctestrun -destination "platform=iOS Simulator,id=04A29CCE-0689-4807-85BD-9F067A169878" -destination-timeout 90 -parallel-testing-enabled NO -collect-test-diagnostics never -testLanguage en -testRegion US -resultBundlePath /Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/acceptance-rich/ipad-en/2.xcresult "-only-testing:GSDScreenshotTests/RichTaskContentTests/testContentActionCompletesTheCanonicalTask"
+
+Writing result bundle at path:
+	/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/acceptance-rich/ipad-en/2.xcresult
+
+2026-12-14 18:22:44.442350+0100 GSDScreenshotTests-Runner[53593:364298] [Default] Running tests...
+2026-12-14 18:22:44.466148+0100 GSDScreenshotTests-Runner[53593:364298] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-14 18:22:47.113.
+Test Suite 'GSDScreenshotTests.xctest' started at 2026-12-14 18:22:47.114.
+Test Suite 'RichTaskContentTests' started at 2026-12-14 18:22:47.114.
+Test Case '-[GSDScreenshotTests.RichTaskContentTests testContentActionCompletesTheCanonicalTask]' started.
+    t =     0.00s Start Test at 2026-12-14 18:22:47.119
+    t =     0.03s Set Up
+    t =     0.04s Open com.itorah.gsd
+    t =     0.04s     Launch com.itorah.gsd
+2026-12-14 18:22:47.235 xcodebuild[53592:363873] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 18:22:47.235 xcodebuild[53592:363873] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[53593]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.Klc5xS/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a074398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.Klc5xS/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a1ac310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.47s         Setting up automation session
+    t =     3.57s         Wait for com.itorah.gsd to idle
+    t =     5.97s Type 'n' key with modifiers '⌘' (0x10)
+    t =     5.97s     Wait for com.itorah.gsd to idle
+    t =     5.98s     Find the Target Application 'com.itorah.gsd'
+    t =     6.25s     Check for interrupting elements affecting "GSD" Application
+    t =     6.33s         Wait for com.apple.springboard to idle
+    t =     6.35s     Synthesize event
+    t =     6.70s     Wait for com.itorah.gsd to idle
+    t =     7.22s Waiting 3.0s for "task-editor" Any to exist
+    t =     8.29s     Checking `Expect predicate `existsNoRetry == 1` for object "task-editor" Any`
+    t =     8.29s         Checking existence of `"task-editor" Any`
+    t =     8.37s Waiting 5.0s for "editor-title" TextField to exist
+    t =     9.38s     Checking `Expect predicate `existsNoRetry == 1` for object "editor-title" TextField`
+    t =     9.38s         Checking existence of `"editor-title" TextField`
+    t =     9.53s Tap "editor-title" TextField
+    t =     9.53s     Wait for com.itorah.gsd to idle
+    t =     9.53s     Find the "editor-title" TextField
+    t =     9.65s     Check for interrupting elements affecting "editor-title" TextField
+    t =     9.75s         Wait for com.apple.springboard to idle
+    t =     9.77s     Synthesize event
+    t =    10.07s     Wait for com.itorah.gsd to idle
+    t =    10.30s Type 'Rich action accept...' into "editor-title" TextField
+    t =    10.30s     Wait for com.itorah.gsd to idle
+    t =    10.66s     Find the "editor-title" TextField
+    t =    10.81s     Check for interrupting elements affecting "editor-title" TextField
+    t =    10.92s         Wait for com.apple.springboard to idle
+    t =    10.95s     Synthesize event
+    t =    11.52s     Wait for com.itorah.gsd to idle
+    t =    12.59s Checking existence of `Keyboard (First Match)`
+    t =    12.61s Checking existence of `"editor-save" Button`
+    t =    12.73s Find the "editor-save" Button
+    t =    12.86s Find the "editor-save" Button
+    t =    13.00s Find the Target Application 'com.itorah.gsd'
+    t =    13.09s Find the Keyboard (First Match)
+    t =    13.11s Find the "editor-save" Button
+    t =    13.55s Checking existence of `Keyboard (First Match)`
+    t =    13.56s Checking existence of `"editor-save" Button`
+    t =    13.69s Find the "editor-save" Button
+    t =    13.82s Find the "editor-save" Button
+    t =    13.97s Find the Target Application 'com.itorah.gsd'
+    t =    14.06s Find the Keyboard (First Match)
+    t =    14.09s Find the "editor-save" Button
+    t =    14.22s Tap "editor-save" Button
+    t =    14.22s     Wait for com.itorah.gsd to idle
+    t =    14.23s     Find the "editor-save" Button
+    t =    14.36s     Check for interrupting elements affecting "editor-save" Button
+    t =    14.52s         Wait for com.apple.springboard to idle
+    t =    14.55s     Synthesize event
+    t =    14.85s     Wait for com.itorah.gsd to idle
+    t =    15.68s Waiting 5.0s for "task-editor" Any to not exist
+    t =    16.75s     Checking `Expect predicate `existsNoRetry == 0` for object "task-editor" Any`
+    t =    16.75s         Checking existence of `"task-editor" Any`
+    t =    17.05s Type 'k' key with modifiers '⌘' (0x10)
+    t =    17.05s     Wait for com.itorah.gsd to idle
+    t =    17.05s     Find the Target Application 'com.itorah.gsd'
+    t =    17.12s     Check for interrupting elements affecting "GSD" Application
+    t =    17.19s         Wait for com.apple.springboard to idle
+    t =    17.21s     Synthesize event
+    t =    17.56s     Wait for com.itorah.gsd to idle
+    t =    17.63s Waiting 5.0s for SearchField (First Match) to exist
+    t =    18.64s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =    18.64s         Checking existence of `SearchField (First Match)`
+    t =    18.67s Tap SearchField (First Match)
+    t =    18.67s     Wait for com.itorah.gsd to idle
+    t =    18.68s     Find the SearchField (First Match)
+    t =    18.71s     Check for interrupting elements affecting "Search tasks, views, actions" SearchField
+    t =    18.82s         Wait for com.apple.springboard to idle
+    t =    18.84s     Synthesize event
+    t =    19.14s     Wait for com.itorah.gsd to idle
+    t =    20.02s Type 'Rich action accept...' into "Search tasks, views, actions" SearchField
+    t =    20.03s     Wait for com.itorah.gsd to idle
+    t =    20.03s     Find the "Search tasks, views, actions" SearchField
+    t =    20.09s     Check for interrupting elements affecting "Search tasks, views, actions" SearchField
+    t =    20.20s         Wait for com.apple.springboard to idle
+    t =    20.22s     Synthesize event
+    t =    20.79s     Wait for com.itorah.gsd to idle
+    t =    20.80s Waiting 5.0s for "palette-row-Rich action acceptance" Any to exist
+    t =    21.87s     Checking `Expect predicate `existsNoRetry == 1` for object "palette-row-Rich action acceptance" Any`
+    t =    21.87s         Checking existence of `"palette-row-Rich action acceptance" Any`
+    t =    22.04s Tap "palette-row-Rich action acceptance" Any
+    t =    22.04s     Wait for com.itorah.gsd to idle
+    t =    22.04s     Find the "palette-row-Rich action acceptance" Any
+    t =    22.21s     Check for interrupting elements affecting "palette-row-Rich action acceptance" Button
+    t =    22.31s         Wait for com.apple.springboard to idle
+    t =    22.35s     Synthesize event
+    t =    22.66s     Wait for com.itorah.gsd to idle
+    t =    23.16s Waiting 5.0s for "task-editor" Any to exist
+    t =    24.24s     Checking `Expect predicate `existsNoRetry == 1` for object "task-editor" Any`
+    t =    24.24s         Checking existence of `"task-editor" Any`
+    t =    24.30s Checking existence of `"editor-show-all-details" Button`
+    t =    25.51s Checking `Expect predicate `BLOCKPREDICATE(0x10acde5b0)` for object "task-editor" Any`
+    t =    25.51s     Checking existence of `"task-editor" Any`
+    t =    25.56s     Find the "task-editor" Any
+    t =    25.61s     Find the "task-editor" CollectionView
+    t =    25.67s Checking existence of `"task-rich-content-edit" Button`
+    t =    25.78s Find the "task-rich-content-edit" Button
+    t =    25.90s Find the "task-rich-content-edit" Button
+    t =    26.02s Find the "task-rich-content-edit" Button
+    t =    26.16s Checking existence of `"task-rich-content-edit" Button`
+    t =    26.28s Find the "task-rich-content-edit" Button
+    t =    26.40s Find the "task-rich-content-edit" Button
+    t =    26.52s Find the "task-rich-content-edit" Button
+    t =    26.65s Tap "task-rich-content-edit" Button
+    t =    26.65s     Wait for com.itorah.gsd to idle
+    t =    26.66s     Find the "task-rich-content-edit" Button
+    t =    26.77s     Check for interrupting elements affecting "task-rich-content-edit" Button
+    t =    26.87s         Wait for com.apple.springboard to idle
+    t =    26.89s     Synthesize event
+    t =    27.20s     Wait for com.itorah.gsd to idle
+    t =    27.68s Waiting 10.0s for "task-rich-editor" Any to exist
+    t =    28.75s     Checking `Expect predicate `existsNoRetry == 1` for object "task-rich-editor" Any`
+    t =    28.75s         Checking existence of `"task-rich-editor" Any`
+    t =    29.87s Checking `Expect predicate `BLOCKPREDICATE(0x10acde1f0)` for object "task-rich-editor-done" Button`
+    t =    29.87s     Checking existence of `"task-rich-editor-done" Button`
+    t =    30.01s     Find the "task-rich-editor-done" Button
+    t =    30.14s     Find the "task-rich-editor-done" Button
+    t =    31.34s Checking `Expect predicate `BLOCKPREDICATE(0x10acddf50)` for object "task-rich-editor-scroll" ScrollView`
+    t =    31.34s     Checking existence of `"task-rich-editor-scroll" ScrollView`
+    t =    31.47s     Find the "task-rich-editor-scroll" ScrollView
+    t =    31.62s     Find the "task-rich-editor-scroll" ScrollView
+    t =    32.83s Checking `Expect predicate `BLOCKPREDICATE(0x10acdd4d0)` for object "hanlin-rich-document-add" Button`
+    t =    32.83s     Checking existence of `"hanlin-rich-document-add" Button`
+    t =    32.96s     Find the "hanlin-rich-document-add" Button
+    t =    33.10s     Find the "hanlin-rich-document-add" Button
+    t =    33.24s Checking existence of `"hanlin-rich-document-add" Button`
+    t =    33.36s Find the "hanlin-rich-document-add" Button
+    t =    33.50s Find the "hanlin-rich-document-add" Button
+    t =    33.63s Find the "hanlin-rich-document-add" Button
+    t =    33.77s Checking existence of `"hanlin-rich-document-add" Button`
+    t =    33.89s Find the "hanlin-rich-document-add" Button
+    t =    34.02s Find the "hanlin-rich-document-add" Button
+    t =    34.16s Find the "hanlin-rich-document-add" Button
+    t =    34.30s Tap "hanlin-rich-document-add" Button
+    t =    34.30s     Wait for com.itorah.gsd to idle
+    t =    34.30s     Find the "hanlin-rich-document-add" Button
+    t =    34.43s     Check for interrupting elements affecting "hanlin-rich-document-add" Button
+    t =    34.55s         Wait for com.apple.springboard to idle
+    t =    34.57s     Synthesize event
+    t =    34.87s     Wait for com.itorah.gsd to idle
+    t =    35.30s Waiting 5.0s for "hanlin-rich-template-action" Button to exist
+    t =    36.37s     Checking `Expect predicate `existsNoRetry == 1` for object "hanlin-rich-template-action" Button`
+    t =    36.37s         Checking existence of `"hanlin-rich-template-action" Button`
+    t =    36.53s Tap "hanlin-rich-template-action" Button
+    t =    36.53s     Wait for com.itorah.gsd to idle
+    t =    36.54s     Find the "hanlin-rich-template-action" Button
+    t =    36.69s     Check for interrupting elements affecting "hanlin-rich-template-action" Button
+    t =    36.81s         Wait for com.apple.springboard to idle
+    t =    36.83s     Synthesize event
+    t =    37.13s     Wait for com.itorah.gsd to idle
+    t =    37.50s Waiting 5.0s for "hanlin-rich-insert-action" Any to exist
+    t =    38.57s     Checking `Expect predicate `existsNoRetry == 1` for object "hanlin-rich-insert-action" Any`
+    t =    38.57s         Checking existence of `"hanlin-rich-insert-action" Any`
+    t =    38.83s Tap "hanlin-rich-insert-action" Any
+    t =    38.83s     Wait for com.itorah.gsd to idle
+    t =    38.83s     Find the "hanlin-rich-insert-action" Any
+    t =    39.06s     Check for interrupting elements affecting "hanlin-rich-insert-action" Button
+    t =    39.18s         Wait for com.apple.springboard to idle
+    t =    39.23s     Synthesize event
+    t =    39.53s     Wait for com.itorah.gsd to idle
+    t =    40.70s Waiting 5.0s for "Complete task" Button to exist
+    t =    41.76s     Checking `Expect predicate `existsNoRetry == 1` for object "Complete task" Button`
+    t =    41.76s         Checking existence of `"Complete task" Button`
+    t =    41.82s Tap "Complete task" Button
+    t =    41.82s     Wait for com.itorah.gsd to idle
+    t =    41.82s     Find the "Complete task" Button
+    t =    41.87s     Check for interrupting elements affecting "Complete task" Button
+    t =    41.99s         Wait for com.apple.springboard to idle
+    t =    42.01s     Synthesize event
+    t =    42.30s     Wait for com.itorah.gsd to idle
+    t =    43.71s Tap "hanlin-rich-insert-confirm" Button
+    t =    43.71s     Wait for com.itorah.gsd to idle
+    t =    43.71s     Find the "hanlin-rich-insert-confirm" Button
+    t =    43.85s     Check for interrupting elements affecting "hanlin-rich-insert-confirm" Button
+    t =    43.97s         Wait for com.apple.springboard to idle
+    t =    43.98s     Synthesize event
+    t =    44.29s     Wait for com.itorah.gsd to idle
+    t =    44.83s Waiting 5.0s for "hanlin-rich-insert-confirm" Button to not exist
+    t =    45.89s     Checking `Expect predicate `existsNoRetry == 0` for object "hanlin-rich-insert-confirm" Button`
+    t =    45.89s         Checking existence of `"hanlin-rich-insert-confirm" Button`
+    t =    46.06s Ignoring failure to get hierarchy for remote element in process 55019 (Error getting main window kAXErrorServerNotFound)
+    t =    46.06s Tap "task-rich-editor-done" Button
+    t =    46.06s     Wait for com.itorah.gsd to idle
+    t =    46.06s     Find the "task-rich-editor-done" Button
+    t =    46.20s Ignoring failure to get hierarchy for remote element in process 55019 (Error getting main window kAXErrorServerNotFound)
+    t =    46.20s     Check for interrupting elements affecting "task-rich-editor-done" Button
+    t =    46.33s Ignoring failure to get hierarchy for remote element in process 55019 (Error getting main window kAXErrorServerNotFound)
+    t =    46.33s         Wait for com.apple.springboard to idle
+    t =    46.35s     Synthesize event
+    t =    46.66s     Wait for com.itorah.gsd to idle
+    t =    47.78s Waiting 5.0s for "task-rich-editor" Any to not exist
+    t =    48.84s     Checking `Expect predicate `existsNoRetry == 0` for object "task-rich-editor" Any`
+    t =    48.84s         Checking existence of `"task-rich-editor" Any`
+    t =    49.56s Tap "editor-save" Button
+    t =    49.56s     Wait for com.itorah.gsd to idle
+    t =    49.56s     Find the "editor-save" Button
+    t =    49.69s     Check for interrupting elements affecting "editor-save" Button
+    t =    49.90s         Wait for com.apple.springboard to idle
+    t =    49.92s     Synthesize event
+    t =    50.22s     Wait for com.itorah.gsd to idle
+    t =    50.87s Waiting 5.0s for "task-editor" Any to not exist
+    t =    51.93s     Checking `Expect predicate `existsNoRetry == 0` for object "task-editor" Any`
+    t =    51.93s         Checking existence of `"task-editor" Any`
+    t =    52.23s Waiting 5.0s for Any (First Match) to exist
+    t =    53.25s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    53.25s         Checking existence of `Any (First Match)`
+    t =    53.38s Find the Any (First Match)
+    t =    53.52s Type 'k' key with modifiers '⌘' (0x10)
+    t =    53.52s     Wait for com.itorah.gsd to idle
+    t =    53.52s     Find the Target Application 'com.itorah.gsd'
+    t =    53.59s     Check for interrupting elements affecting "GSD" Application
+    t =    53.67s         Wait for com.apple.springboard to idle
+    t =    53.68s     Synthesize event
+    t =    54.03s     Wait for com.itorah.gsd to idle
+    t =    54.07s Waiting 5.0s for SearchField (First Match) to exist
+    t =    55.13s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =    55.14s         Checking existence of `SearchField (First Match)`
+    t =    55.16s Tap SearchField (First Match)
+    t =    55.16s     Wait for com.itorah.gsd to idle
+    t =    55.17s     Find the SearchField (First Match)
+    t =    55.20s     Check for interrupting elements affecting "Search tasks, views, actions" SearchField
+    t =    55.31s         Wait for com.apple.springboard to idle
+    t =    55.33s     Synthesize event
+    t =    55.64s     Wait for com.itorah.gsd to idle
+    t =    56.52s Type 'Rich action accept...' into "Search tasks, views, actions" SearchField
+    t =    56.52s     Wait for com.itorah.gsd to idle
+    t =    56.53s     Find the "Search tasks, views, actions" SearchField
+    t =    56.59s     Check for interrupting elements affecting "Search tasks, views, actions" SearchField
+    t =    56.70s         Wait for com.apple.springboard to idle
+    t =    56.72s     Synthesize event
+    t =    57.29s     Wait for com.itorah.gsd to idle
+    t =    57.30s Waiting 5.0s for "palette-row-Rich action acceptance" Any to exist
+    t =    58.36s     Checking `Expect predicate `existsNoRetry == 1` for object "palette-row-Rich action acceptance" Any`
+    t =    58.36s         Checking existence of `"palette-row-Rich action acceptance" Any`
+    t =    58.53s Tap "palette-row-Rich action acceptance" Any
+    t =    58.53s     Wait for com.itorah.gsd to idle
+    t =    58.54s     Find the "palette-row-Rich action acceptance" Any
+    t =    58.70s     Check for interrupting elements affecting "palette-row-Rich action acceptance" Button
+    t =    58.80s         Wait for com.apple.springboard to idle
+    t =    58.86s     Synthesize event
+    t =    59.16s     Wait for com.itorah.gsd to idle
+    t =    59.18s Waiting 5.0s for "task-editor" Any to exist
+    t =    60.23s     Checking `Expect predicate `existsNoRetry == 1` for object "task-editor" Any`
+    t =    60.23s         Checking existence of `"task-editor" Any`
+    t =    60.32s Checking existence of `"editor-show-all-details" Button`
+    t =    61.63s Checking `Expect predicate `BLOCKPREDICATE(0x10acdf150)` for object "task-editor" Any`
+    t =    61.64s     Checking existence of `"task-editor" Any`
+    t =    61.69s     Find the "task-editor" Any
+    t =    61.75s     Find the "task-editor" CollectionView
+    t =    61.81s Checking existence of `"Complete task" Button`
+    t =    62.05s Ignoring failure to get hierarchy for remote element in process 55206 (Error getting main window kAXErrorServerNotFound)
+    t =    62.06s Press "task-editor" CollectionView[0.50, 0.36] for 0.1 seconds, then drag to "task-editor" CollectionView[0.50, 0.08] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    62.06s     Wait for com.itorah.gsd to idle
+    t =    62.06s     Find the "task-editor" CollectionView
+    t =    62.12s     Check for interrupting elements affecting "task-editor" CollectionView
+    t =    62.23s Ignoring failure to get hierarchy for remote element in process 55206 (Error getting main window kAXErrorServerNotFound)
+    t =    62.23s         Wait for com.apple.springboard to idle
+    t =    62.26s     Synthesize event
+    t =    62.26s         Find the "task-editor" CollectionView
+    t =    62.32s         Find the "task-editor" CollectionView
+    t =    62.38s         Find the "task-editor" CollectionView
+    t =    62.44s         Find the "task-editor" CollectionView
+    t =    62.49s         Find the "task-editor" CollectionView
+    t =    63.59s     Wait for com.itorah.gsd to idle
+    t =    63.97s Checking existence of `"Complete task" Button`
+    t =    64.12s Find the "Complete task" Button
+    t =    64.27s Find the "openui-native-Button-root/root/children/0/buttons/0" Button
+    t =    64.42s Find the "openui-native-Button-root/root/children/0/buttons/0" Button
+    t =    64.58s Checking existence of `"openui-native-Button-root/root/children/0/buttons/0" Button`
+    t =    64.72s Find the "openui-native-Button-root/root/children/0/buttons/0" Button
+    t =    64.87s Find the "openui-native-Button-root/root/children/0/buttons/0" Button
+    t =    65.02s Find the "openui-native-Button-root/root/children/0/buttons/0" Button
+    t =    65.17s Tap "openui-native-Button-root/root/children/0/buttons/0" Button
+    t =    65.17s     Wait for com.itorah.gsd to idle
+    t =    65.27s     Find the "openui-native-Button-root/root/children/0/buttons/0" Button
+    t =    65.41s     Check for interrupting elements affecting "openui-native-Button-root/root/children/0/buttons/0" Button
+    t =    65.53s         Wait for com.apple.springboard to idle
+    t =    65.55s     Synthesize event
+    t =    65.84s     Wait for com.itorah.gsd to idle
+    t =    65.85s Checking existence of `"task-rich-content-error" Any`
+    t =    66.29s Tap "editor-cancel" Button
+    t =    66.29s     Wait for com.itorah.gsd to idle
+    t =    66.30s     Find the "editor-cancel" Button
+    t =    66.42s     Check for interrupting elements affecting "editor-cancel" Button
+    t =    66.53s         Wait for com.apple.springboard to idle
+    t =    66.55s     Synthesize event
+    t =    66.85s     Wait for com.itorah.gsd to idle
+    t =    67.44s Waiting 5.0s for "task-editor" Any to not exist
+    t =    68.50s     Checking `Expect predicate `existsNoRetry == 0` for object "task-editor" Any`
+    t =    68.50s         Checking existence of `"task-editor" Any`
+    t =    68.78s Waiting 2.0s for Any (First Match) to exist
+    t =    69.81s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    69.81s         Checking existence of `Any (First Match)`
+    t =    69.95s         Capturing element debug description
+    t =    70.78s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    70.78s         Checking existence of `Any (First Match)`
+    t =    70.92s         Capturing element debug description
+    t =    70.92s     Checking existence of `Any (First Match)`
+    t =    71.05s Collecting debug information to assist test failure triage
+    t =    71.05s     Requesting snapshot of accessibility hierarchy for app with pid 53749
+    t =    71.21s Type 'k' key with modifiers '⌘' (0x10)
+    t =    71.21s     Wait for com.itorah.gsd to idle
+    t =    71.21s     Find the Target Application 'com.itorah.gsd'
+    t =    71.28s     Check for interrupting elements affecting "GSD" Application
+    t =    71.35s         Wait for com.apple.springboard to idle
+    t =    71.37s     Synthesize event
+    t =    71.72s     Wait for com.itorah.gsd to idle
+    t =    72.17s Waiting 5.0s for SearchField (First Match) to exist
+    t =    73.21s     Checking `Expect predicate `existsNoRetry == 1` for object SearchField (First Match)`
+    t =    73.21s         Checking existence of `SearchField (First Match)`
+    t =    73.25s Tap SearchField (First Match)
+    t =    73.25s     Wait for com.itorah.gsd to idle
+    t =    73.26s     Find the SearchField (First Match)
+    t =    73.29s     Check for interrupting elements affecting "Search tasks, views, actions" SearchField
+    t =    73.40s         Wait for com.apple.springboard to idle
+    t =    73.41s     Synthesize event
+    t =    73.73s     Wait for com.itorah.gsd to idle
+    t =    74.63s Type 'Rich action accept...' into "Search tasks, views, actions" SearchField
+    t =    74.63s     Wait for com.itorah.gsd to idle
+    t =    74.64s     Find the "Search tasks, views, actions" SearchField
+    t =    74.69s     Check for interrupting elements affecting "Search tasks, views, actions" SearchField
+    t =    74.80s         Wait for com.apple.springboard to idle
+    t =    74.82s     Synthesize event
+    t =    75.40s     Wait for com.itorah.gsd to idle
+    t =    75.41s Waiting 5.0s for "palette-row-Rich action acceptance" Any to exist
+    t =    76.46s     Checking `Expect predicate `existsNoRetry == 1` for object "palette-row-Rich action acceptance" Any`
+    t =    76.46s         Checking existence of `"palette-row-Rich action acceptance" Any`
+    t =    76.62s Tap "palette-row-Rich action acceptance" Any
+    t =    76.62s     Wait for com.itorah.gsd to idle
+    t =    76.63s     Find the "palette-row-Rich action acceptance" Any
+    t =    76.78s     Check for interrupting elements affecting "palette-row-Rich action acceptance" Button
+    t =    76.88s         Wait for com.apple.springboard to idle
+    t =    76.92s     Synthesize event
+    t =    77.22s     Wait for com.itorah.gsd to idle
+    t =    77.71s Waiting 5.0s for "task-editor" Any to exist
+    t =    78.78s     Checking `Expect predicate `existsNoRetry == 1` for object "task-editor" Any`
+    t =    78.78s         Checking existence of `"task-editor" Any`
+    t =    78.84s Checking existence of `"task-editor" Any`
+    t =    78.89s Tear Down
+Test Case '-[GSDScreenshotTests.RichTaskContentTests testContentActionCompletesTheCanonicalTask]' passed (79.303 seconds).
+Test Suite 'RichTaskContentTests' passed at 2026-12-14 18:24:06.422.
+	 Executed 1 test, with 0 failures (0 unexpected) in 79.303 (79.308) seconds
+Test Suite 'GSDScreenshotTests.xctest' passed at 2026-12-14 18:24:06.422.
+	 Executed 1 test, with 0 failures (0 unexpected) in 79.303 (79.309) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 18:24:06.423.
+	 Executed 1 test, with 0 failures (0 unexpected) in 79.303 (79.310) seconds
+2026-12-14 18:24:06.739 xcodebuild[53592:363873] [MT] IDETestOperationsObserverDebug: 83.785 elapsed -- Testing started completed.
+2026-12-14 18:24:06.739 xcodebuild[53592:363873] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-14 18:24:06.739 xcodebuild[53592:363873] [MT] IDETestOperationsObserverDebug: 83.785 sec, +83.785 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/acceptance-rich/ipad-en/2.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

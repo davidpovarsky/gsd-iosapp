@@ -1,0 +1,52 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "04A29CCE-0689-4807-85BD-9F067A169878",
+        "deviceName" : "a6e3a837-rich-ipad-en",
+        "modelName" : "iPad Pro 13-inch (M5)",
+        "osBuildNumber" : "24A434",
+        "osVersion" : "27.0",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 1,
+      "passedTests" : 0,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "GSDScreenshots · Built with macOS 27.2.1",
+  "expectedFailures" : 0,
+  "failedTests" : 1,
+  "finishTime" : 1797268961.362,
+  "passedTests" : 0,
+  "result" : "Failed",
+  "runtimeWarnings" : [
+
+  ],
+  "skippedTests" : 0,
+  "startTime" : 1797268727.752,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "XCTAssertTrue failed",
+      "targetName" : "GSDScreenshotTests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "RichTaskContentTests/testMixedContentAndInteractiveValuesSurviveSaveAndReopen()",
+      "testIdentifierURL" : "test://com.apple.xcode/GSD/GSDScreenshotTests/RichTaskContentTests/testMixedContentAndInteractiveValuesSurviveSaveAndReopen",
+      "testName" : "testMixedContentAndInteractiveValuesSurviveSaveAndReopen()"
+    }
+  ],
+  "title" : "Test - GSDScreenshots",
+  "topInsights" : [
+
+  ],
+  "totalTestCount" : 1
+}
