@@ -1,0 +1,58 @@
+{
+  "start": "2026-12-14T19:27:50.606824+00:00",
+  "finish": "2026-12-14T19:27:53.746144+00:00",
+  "base": "cf8b3270ed8319e0c4f1b483a60254040b7e2bbf",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "cloud/gateway/bulk-tag-limit.test.mjs"
+  ],
+  "exit": 1,
+  "totals": {
+    "tests": 18,
+    "pass": 14,
+    "fail": 4,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "failures": [
+    "not ok 14 - Native tag contract: case variants of the twentieth tag keep the original capacity",
+    "not ok 15 - Native tag contract: new and retained spellings follow native lowercase first-occurrence order",
+    "not ok 16 - Native tag contract: legacy case variants consolidate before final-count validation",
+    "not ok 17 - Native tag contract: Swift canonical Unicode equality preserves the first lowercase bytes"
+  ],
+  "capacity": {
+    "disk_free_bytes": 39053860864,
+    "mem_available": "MemAvailable:    8612196 kB"
+  },
+  "peak_kib": 128156,
+  "source_sha256": {
+    "cloud/gateway/bulk-tag-limit.test.mjs": "ba9d674b9bb0888575394ccb4e76d5601a5e5326763d7da9a4176da46308383b",
+    "cloud/gateway/native-proxy-body.test.mjs": "a4d779b60e585d30db64c8fa9268c5ef3d76da46930ce3564b6bcb39577120cd",
+    "cloud/gateway/oauth-localization.test.mjs": "77c5e3080d72c02b83703900b0d712dc023474f815a9542e72b44af648b87dc8",
+    "cloud/gateway/scalar-length.test.mjs": "b947c42e0449eb549471287a8fe5adad9a6fe3d1626d72f89aa6e10e53c4f81e",
+    "cloud/gateway/request-ledger.mjs": "fb73f599af0ed14af58bb6cba9cc25ea96ef04a6c0e6b5250113471e8ac093f5",
+    "cloud/gateway/gsd-cloud-gateway.service": "5ce76af030db3b5c67e93cacca1c347bc8f1c2ea69e24a75bc00afe41175e11a",
+    "cloud/gateway/timer-legacy-null.test.mjs": "4e786da61798dacd555bbd56d0e12c3d0cd3f9bdb9ca77d9b407d375bcca502c",
+    "cloud/gateway/collection-limits.test.mjs": "087d3953c7a340d5e294427f301b9c9bc81fdff85e339be92d9bf150074d39b9",
+    "cloud/gateway/request-receipts.test.mjs": "ffb5a31e8d2ad9576f27df4da82891df6e6250a24b7ce6c88e464f7d79c11c5c",
+    "cloud/gateway/server.mjs": "b925db457812ab317c5284910608293f0ce8c3adc831524d13392afb1252fdd5",
+    "cloud/gateway/oauth-consent-lifecycle.test.mjs": "e19e218785dbbfe12ea05a3af58d5df5b0fca79c43d23e64031f28d86003145f",
+    "cloud/gateway/REQUEST_RECEIPTS.md": "6db1b3ffe91e79785c910ad4c0848307b9b4d2e2af279ef55f1126627d3220b6",
+    "cloud/gateway/live-acceptance.mjs": "4cd8719d83839ad5258d0cf3e2d84cce25dd8d3e0b4a2b77ab12f2cc5ac495ad",
+    "cloud/gateway/rich-content.mjs": "84a51b0599fc06fffbce217a3e003e243ad16141ff247e9e98c90c12dc294ac4",
+    "cloud/gateway/mcp-auth.test.mjs": "87be929d54b74a82b780d4a94ecd6a77ec17d2c3dd49e548faaedab227e00d87",
+    "cloud/gateway/rich-content.test.mjs": "fa2ca9c20c583cc07d81798c2720af81ed9cbfcc4d6a799189ef653e746428c6",
+    "cloud/gateway/oauth-refresh-lifecycle.test.mjs": "f836079216e789c474f4cb152a22a408f58134e9ed3fe12b0536b12637099cbe",
+    "cloud/gateway/rate-limit.test.mjs": "cdb3a8c98daa2cc27e84003488d609262970cea0c1783fd8770d8f63d5a6cd86",
+    "cloud/gateway/tool-catalog.json": "49421b0bb5a4f2401bb04af5d88d255fe476145e098c6682569dfb808a5989ca",
+    "cloud/gateway/planned-date.test.mjs": "240f63262cc467d3ce63ee80591e1a95254090dd310fac6fd8d47ae31d66da3e",
+    "cloud/gateway/task-domain.mjs": "206b49715546afcb8f3b7617cd65860cd101c2dd4e804a570f33070dafaedd04",
+    "cloud/gateway/timer-limit.test.mjs": "1a4b8e62ce31eb6051bda0c669ab8a411709d388c648a503b2fcbbab924605d8",
+    "cloud/gateway/gateway-security.test.mjs": "99abf28b078050e30ccebc8a640bda7ce2904d547a6e1808a3f3f09efaa5bac6"
+  },
+  "unchanged": true,
+  "log_sha256": "b60bad555d8afcea014da40d33cd73de86102b837ea357395f41dfd7850d0276"
+}

@@ -492,7 +492,18 @@ export function createGateway({
           let changes={};
           if(spec.name==='bulk_complete'){await completeRow(token,row,true);completed.push(id);continue;}
           if(spec.name==='bulk_add_tags'){
-            changes={tags:[...new Set([...(row.tags||[]),...a.tags])]};
+            const stored=row.tags??[];
+            if(!Array.isArray(stored)||stored.some(tag=>typeof tag!=='string'))
+              throw Error('Stored task tags must be an array of strings.');
+            const seen=new Set(),tags=[];
+            for(const tag of [...stored,...a.tags]){
+              // Match TaskStore.canonicalTags: scalar lowercase, canonical equality,
+              // and the first lowercase spelling. Do not rewrite reads or rich content.
+              const lower=[...tag].map(scalar=>scalar.toLowerCase()).join('');
+              const key=lower.normalize('NFC');
+              if(!seen.has(key)){seen.add(key);tags.push(lower);}
+            }
+            changes={tags};
             if(changes.tags.length>20)throw Error('A task can have at most 20 tags.');
           }
           if(spec.name==='bulk_move'){
