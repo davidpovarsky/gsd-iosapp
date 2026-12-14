@@ -275,13 +275,13 @@ test('Existing Set consolidation of a legacy duplicated array occurs before the 
   assertTagOnlyUpdate(row,original,[...unique,'new-tag']);
   assert.equal(f.writes(),before.writes+1);
 });
-test('The original case-sensitive Set and valid Unicode byte distinctions remain unchanged',async t=>{
+test('Legacy tag variants follow the original native canonical contract on an explicit bulk write',async t=>{
   const f=await fixture(t),token=await f.grant(),row=await prepared(f,token);
   row.tags=['Work','work','e\u0301','é','עברית'];
   const original=structuredClone(row);
   const response=await f.call(token,'bulk_add_tags',{ids:[row.task_id],tags:['Work','חדש 🙂','e\u0301']});
   assert.deepEqual(bulkValue(response),{completedIds:[row.task_id],failures:[],partial:false});
-  const expected=['Work','work','e\u0301','é','עברית','חדש 🙂'];
+  const expected=['work','e\u0301','עברית','חדש 🙂'];
   assertTagOnlyUpdate(row,original,expected);
   for(let i=0;i<expected.length;i++)bytesEqual(row.tags[i],expected[i]);
 });
@@ -351,3 +351,66 @@ test('Original incoming-array maximum remains 20 and rejects 21 before storage o
   assert.equal(response.isError,true);assert.equal(response.content[0].text,'Invalid tool or parameters');
   assert.deepEqual(await f.snapshot(),before);
 });
+
+const canonicalTagCases=[
+  {name:'case variants of the twentieth tag keep the original capacity',
+    stored:[...tags(19),'work'],added:['WORK','Work'],expected:[...tags(19),'work']},
+  {name:'new and retained spellings follow native lowercase first-occurrence order',
+    stored:['Keep'],added:['New','KEEP','Work','new'],expected:['keep','new','work']},
+  {name:'legacy case variants consolidate before final-count validation',
+    stored:[...tags(18),'Work','work'],added:['NEW'],expected:[...tags(18),'work','new']},
+  {name:'Swift canonical Unicode equality preserves the first lowercase bytes',
+    stored:['E\u0301','é','עברית','straße'],added:['É','STRASSE','Work','WORK'],
+    expected:['e\u0301','עברית','straße','strasse','work']}
+];
+for(const sample of canonicalTagCases)test('Native tag contract: '+sample.name,async t=>{
+  const f=await fixture(t),token=await f.grant(),row=await prepared(f,token);
+  row.tags=[...sample.stored];
+  const original=structuredClone(row),before=await f.snapshot();
+  const args={ids:[row.task_id],tags:sample.added,request_id:'canonical-tags'};
+  const response=await f.call(token,'bulk_add_tags',args);
+  assert.deepEqual(bulkValue(response),{completedIds:[row.task_id],failures:[],partial:false});
+  assertTagOnlyUpdate(row,original,sample.expected);
+  for(let i=0;i<sample.expected.length;i++)bytesEqual(row.tags[i],sample.expected[i]);
+  assert.equal(f.writes(),before.writes+1);assert.equal(f.patchAttempts(),before.patchAttempts+1);
+  await assertCompletedReplay(f,token,row.owner,args,response);
+});
+test('Tag reads preserve remote spellings without performing normalization writes',async t=>{
+  const f=await fixture(t),token=await f.grant(),row=await prepared(f,token);
+  row.tags=['Work','work','E\u0301','é'];
+  const before=await f.snapshot();
+  assert.deepEqual(value(await f.call(token,'list_tags',{})).tags,[...row.tags].sort());
+  const after=await f.snapshot();
+  assert.deepEqual(after.rows,before.rows);assert.equal(after.writes,before.writes);
+  assert.equal(after.patchAttempts,before.patchAttempts);
+});
+
+const nativeTagOracle=JSON.parse(await fs.readFile(
+  new URL('./fixtures/native-tag-canonicalization.json',import.meta.url),'utf8'));
+for(const [index,sample] of nativeTagOracle.cases.entries())
+  test('Original Swift tag oracle '+(index+1)+' survives the public write path byte-for-byte',async t=>{
+    const f=await fixture(t),token=await f.grant(),row=await prepared(f,token);
+    const split=Math.floor(sample.input.length/2);
+    row.tags=sample.input.slice(0,split);
+    const original=structuredClone(row),before=await f.snapshot();
+    const args={ids:[row.task_id],tags:sample.input.slice(split),request_id:'swift-oracle-'+index};
+    const response=await f.call(token,'bulk_add_tags',args);
+    assert.deepEqual(bulkValue(response),{completedIds:[row.task_id],failures:[],partial:false});
+    assertTagOnlyUpdate(row,original,sample.output);
+    assert.deepEqual(row.tags.map(tag=>[...Buffer.from(tag,'utf8')]),sample.utf8);
+    assert.equal(f.writes(),before.writes+1);assert.equal(f.patchAttempts(),before.patchAttempts+1);
+    await assertCompletedReplay(f,token,row.owner,args,response);
+  });
+for(const stored of [['Keep',null],'Keep'])
+  test('Malformed legacy tags are preserved with ordinary per-row partial failure: '+JSON.stringify(stored),async t=>{
+    const f=await fixture(t),token=await f.grant(),bad=await prepared(f,token),valid=await prepared(f,token);
+    bad.tags=stored;valid.tags=['Keep'];
+    const originalBad=structuredClone(bad),originalValid=structuredClone(valid),before=await f.snapshot();
+    const args={ids:[bad.task_id,valid.task_id],tags:['WORK'],request_id:'malformed-tags'};
+    const response=await f.call(token,'bulk_add_tags',args);
+    assert.deepEqual(bulkValue(response),{completedIds:[valid.task_id],failures:[
+      {id:bad.task_id,message:'Stored task tags must be an array of strings.'}],partial:true});
+    assert.deepEqual(bad,originalBad);assertTagOnlyUpdate(valid,originalValid,['keep','work']);
+    assert.equal(f.writes(),before.writes+1);assert.equal(f.patchAttempts(),before.patchAttempts+1);
+    await assertCompletedReplay(f,token,bad.owner,args,response);
+  });

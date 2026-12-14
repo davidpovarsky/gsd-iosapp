@@ -1,0 +1,37 @@
+{
+  "start": "2026-12-14T19:44:40.163415+00:00",
+  "finish": "2026-12-14T19:45:00.678421+00:00",
+  "exit": 0,
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "cloud/gateway/bulk-tag-limit.test.mjs",
+    "cloud/gateway/collection-limits.test.mjs",
+    "cloud/gateway/request-receipts.test.mjs",
+    "cloud/gateway/rich-content.test.mjs",
+    "cloud/gateway/scalar-length.test.mjs"
+  ],
+  "node": "v24.22.0",
+  "before": {
+    "cloud/gateway/bulk-tag-limit.test.mjs": "71c2b5d4e85da487de8feccf0c0aab061e8677b8958b9addde32d1e57d59ffb9",
+    "cloud/gateway/collection-limits.test.mjs": "087d3953c7a340d5e294427f301b9c9bc81fdff85e339be92d9bf150074d39b9",
+    "cloud/gateway/request-receipts.test.mjs": "ffb5a31e8d2ad9576f27df4da82891df6e6250a24b7ce6c88e464f7d79c11c5c",
+    "cloud/gateway/rich-content.test.mjs": "fa2ca9c20c583cc07d81798c2720af81ed9cbfcc4d6a799189ef653e746428c6",
+    "cloud/gateway/scalar-length.test.mjs": "b947c42e0449eb549471287a8fe5adad9a6fe3d1626d72f89aa6e10e53c4f81e",
+    "cloud/gateway/server.mjs": "08a7a8da02733268a3204085ac5c29a405a9969566afb83bd7ad7f5f20ff8d4a",
+    "cloud/gateway/fixtures/native-tag-canonicalization.json": "f448916e171ba8dde49e7158b96a09f4e4225384afcc3d73aa04f5ba8d93e49d"
+  },
+  "after": {
+    "cloud/gateway/bulk-tag-limit.test.mjs": "71c2b5d4e85da487de8feccf0c0aab061e8677b8958b9addde32d1e57d59ffb9",
+    "cloud/gateway/collection-limits.test.mjs": "087d3953c7a340d5e294427f301b9c9bc81fdff85e339be92d9bf150074d39b9",
+    "cloud/gateway/request-receipts.test.mjs": "ffb5a31e8d2ad9576f27df4da82891df6e6250a24b7ce6c88e464f7d79c11c5c",
+    "cloud/gateway/rich-content.test.mjs": "fa2ca9c20c583cc07d81798c2720af81ed9cbfcc4d6a799189ef653e746428c6",
+    "cloud/gateway/scalar-length.test.mjs": "b947c42e0449eb549471287a8fe5adad9a6fe3d1626d72f89aa6e10e53c4f81e",
+    "cloud/gateway/server.mjs": "08a7a8da02733268a3204085ac5c29a405a9969566afb83bd7ad7f5f20ff8d4a",
+    "cloud/gateway/fixtures/native-tag-canonicalization.json": "f448916e171ba8dde49e7158b96a09f4e4225384afcc3d73aa04f5ba8d93e49d"
+  },
+  "log_sha256": "cf384177a536000d4b6f03cb75979b4704d27e6a0335b47d0df9c29696448a00",
+  "peak_kib": 453768
+}
