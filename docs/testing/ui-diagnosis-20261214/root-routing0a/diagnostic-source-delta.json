@@ -1,0 +1,21 @@
+{
+  "base_source": "438231b278a950e167aa026f7a5577fe8cf98993",
+  "equivalent_merge": "c66c39e29fdd3c6973c2b37e0d5129cf51ad2cc9",
+  "payload_sha256": "afe061fe3281a69378a267a2a749d3a195aef6159977b4adc8039dfc50958e23",
+  "base_hashes": {
+    "App/ContentView.swift": "5f4a3b0a93aef17c8bec704186e643b7ebec75c7e17b703cf3242572790d95d4",
+    "App/Editor/TaskEditorView.swift": "2b7ef6f8df329926641ed7e33476fc1d63c7347d38acea6c35fe4c85506635aa",
+    "App/Palette/CommandPaletteView.swift": "d96afb11df0a8803de15b891fdc11483c86d3ee4a1586f6a9dcb97e8358e3071",
+    "App/Routing/QuickActions.swift": "58ae6db153558a3b293b75996ac17fd3997c1ef24097d878e4aa61064213e76f",
+    "App/Routing/EditorRoutingDiagnostic.swift": null,
+    "docs/testing/diagnostic-editor-routing-2026-12-14.md": null
+  },
+  "new_hashes": {
+    "App/ContentView.swift": "55cd76fcfbf22ab14954f45da7418c0edd0f2daac7791e75cc9c4c45b9a979bb",
+    "App/Editor/TaskEditorView.swift": "14964aa3601163f87b19c4d78abc20df8f7d8e3785d87718e37313c5c0403366",
+    "App/Palette/CommandPaletteView.swift": "bff86bcc32bd2d984136d539c3b808f140b33a99df17455e3f82edebf110d3b7",
+    "App/Routing/QuickActions.swift": "b3aee79c75c7894ebda5fb5f9eb158bb57a6d3f20ea9aea11f7b3ee6dd297e0b",
+    "App/Routing/EditorRoutingDiagnostic.swift": "d386fd77aa7bdbc099bee89efe5eb184f3e3ecc10950f34354144eee36fc3628",
+    "docs/testing/diagnostic-editor-routing-2026-12-14.md": "8d399d65522936d0eef95b1502cc878dacb9b2e9a3ccb35d1844354b5fa680ec"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "atUTC": "2026-12-14T19:43:51.691843+00:00",
+  "scope": "off-host original xcresult entry verification; not encrypted dev_archive proof",
+  "archivePath": "/mnt/development/projects/gsd-lorvex-v5-c82b4f9b/naama-evidence/rich-native-xcresults-438231b.tar.gz",
+  "archiveBytes": 137513518,
+  "archiveSHA256": "62cbdd759992c09d65f0c1744113a6ad50bfa97bb046f158a613ed4d4839978b",
+  "manifestPath": "/mnt/development/projects/gsd-lorvex-v5-c82b4f9b/naama-evidence/native-proof-20261214/rich-xcresult-manifest.json",
+  "manifestSHA256": "67f2e28f0e0207e2361ff1b7708c2a2678b55fc511c89427a3778ec230019657",
+  "expectedFileCount": 448,
+  "verifiedFileCount": 448,
+  "tarMemberCount": 511,
+  "missing": [],
+  "mismatches": [],
+  "extraXcresultFiles": [],
+  "passed": true,
+  "elapsedSeconds": 3.4202218479767907
+}

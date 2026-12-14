@@ -1,0 +1,116 @@
+{
+  "baseBefore": {
+    "drift": [],
+    "entries": 1837,
+    "sha": "fa54d40dc0463e52bf7c5b35144f940d9c36fc6b"
+  },
+  "baseSHA": "fa54d40dc0463e52bf7c5b35144f940d9c36fc6b",
+  "checkpoint": {
+    "path": "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/checkpoints/fa54",
+    "productsEntries": 933,
+    "productsEqual": true,
+    "productsManifestSHA256": "3e3d631255e483d2c6cc8e553390526aa609e4351bb06daded37ff3999009a4e",
+    "source": {
+      "drift": [],
+      "entries": 1837,
+      "sha": "fa54d40dc0463e52bf7c5b35144f940d9c36fc6b"
+    }
+  },
+  "diagnostic": true,
+  "elapsedSeconds": 2.115168333002657,
+  "finishedUTC": "2026-12-14T20:07:10.708414+00:00",
+  "generatedInputs": {
+    "GSD.xcodeproj/project.pbxproj": "49ba8bd30f6e1993555e8d7fae681c141fce2aa8cc998cd7692d0edae871bdf1",
+    "GSD.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "431d648b222f0040ff67ef58d0eb81ce58086f76fd03d435b071f3e649ab949d"
+  },
+  "originalProductsUnchanged": true,
+  "passed": true,
+  "priorPhysicalClosure": {
+    "bftResultSHA256": "19c6a68de2a6e116a79ae1695c1c9e2a046f2b42e93c204ebb865af30b9253dc",
+    "lease": {
+      "after_bytes": 757657669632,
+      "before_bytes": 763902394368,
+      "child_pid": 15614,
+      "derived": "/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72",
+      "ephemeral": false,
+      "estimate_incremental_bytes": 6442450944,
+      "exit_code": 0,
+      "finished": "2026-12-14T19:58:35.668455+00:00",
+      "job_key": "07cd6aabd8d020e6d88fcc72",
+      "package_key": "bc74da4c6c3c07362a3f80ae",
+      "packages": "/Users/m1/caches/managed/packages/bc74da4c6c3c07362a3f80ae",
+      "pid": 15612,
+      "profile": "root-editor-ios-simulator",
+      "project": "gsd-iosapp",
+      "sources": "/Users/m1/caches/managed/sources/07cd6aabd8d020e6d88fcc72",
+      "started": "2026-12-14T19:53:13.823620+00:00",
+      "state": "finished",
+      "workspace": "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b",
+      "workspace_lock_key": "e13e6c903abe47a1a29aafe6.workspace.lock"
+    },
+    "leasePath": "/Users/m1/.local/state/mac-storage/leases/07cd6aabd8d020e6d88fcc72.json",
+    "leaseSHA256": "0a7fea1cf662a8e74e901d8a50eed3cb9f5013ab518aeea7720bdee5ec4f1ccf",
+    "observedUTC": "2026-12-14T20:07:08.599716+00:00",
+    "pid15611Absent": true
+  },
+  "sourceAfter": {
+    "drift": [],
+    "entries": 1837,
+    "sha": "b3c25c953f7e6b657bd458195fbf801f13ad82db"
+  },
+  "sourceManifestSHA256": "dd9f6c90a8c8a00c44cf47104a6ec23c13472c84dd8460e5c172854518d9773b",
+  "sourceSHA": "b3c25c953f7e6b657bd458195fbf801f13ad82db",
+  "startedUTC": "2026-12-14T20:07:08.593239+00:00",
+  "steps": [
+    {
+      "argv": [
+        "/bin/cp",
+        "-cR",
+        "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source",
+        "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/checkpoints/fa54/source"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/bin/cp",
+        "-cR",
+        "/Users/m1/caches/managed/derived/07cd6aabd8d020e6d88fcc72/Build/Products",
+        "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/checkpoints/fa54/Products"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-path"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk\n"
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-ios18.0-simulator",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.0.sdk",
+        "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/App/Routing/EditorRoutingDiagnostic.swift"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "successorRunnerSHA256": "5c2e719ed5e80af7fd1477b406c66d6f8d4f8f0768273d0bc7007ab4184e12a5"
+}

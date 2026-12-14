@@ -1,0 +1,26 @@
+{
+  "source_sha": "0a9719c0bb5db8ce57b88dc2f908f1e2c2084068",
+  "diagnostic": true,
+  "forecast_next_300s": {
+    "ram_gib": 6,
+    "new_gib": 6
+  },
+  "measured": {
+    "memory": {
+      "exit": 0,
+      "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   868764.\nPages active:                                 508961.\nPages inactive:                               457696.\nPages speculative:                             60416.\nPages throttled:                                   0.\nPages wired down:                             133988.\nPages purgeable:                               20671.\n\"Translation faults\":                     1188550238.\nPages copy-on-write:                        35162231.\nPages zero filled:                         924250254.\nPages reactivated:                           8598888.\nPages purged:                                 607275.\nFile-backed pages:                            756989.\nAnonymous pages:                              270084.\nPages stored in compressor:                    62294.\nPages occupied by compressor:                  21060.\nDecompressions:                              2387804.\nCompressions:                               11198335.\nPageins:                                    16270990.\nPageouts:                                        399.\nSwapins:                                           0.\nSwapouts:                                          0.\n"
+    },
+    "swap": {
+      "exit": 0,
+      "stdout": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "stdout": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   971350180 145614480 801133336    16% 1617729 8011333360    0%   /System/Volumes/Data\n"
+    }
+  },
+  "original_sdk": "53492f1a3bdc837e8d507968326e5e803566cf4b",
+  "source_entries": 1836,
+  "runner_sha256": "20d8ec06c91f553127dd712385ee6863054d1829a91c5145fec963549c65cbab",
+  "at_utc": "2026-12-14T18:11:23.095820+00:00"
+}

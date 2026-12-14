@@ -1,0 +1,137 @@
+{
+  "started_utc": "2026-12-14T18:42:35.767355+00:00",
+  "source_sha": "438231b278a950e167aa026f7a5577fe8cf98993",
+  "steps": [
+    {
+      "command": [
+        "vm_stat"
+      ],
+      "exit": 0,
+      "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   200073.\nPages active:                                 406993.\nPages inactive:                               928497.\nPages speculative:                             14922.\nPages throttled:                                   0.\nPages wired down:                             154787.\nPages purgeable:                                1856.\n\"Translation faults\":                     1353119282.\nPages copy-on-write:                        43560010.\nPages zero filled:                        1037621717.\nPages reactivated:                          10440064.\nPages purged:                                 706773.\nFile-backed pages:                           1169326.\nAnonymous pages:                              181086.\nPages stored in compressor:                   746233.\nPages occupied by compressor:                 345613.\nDecompressions:                              2684726.\nCompressions:                               13877341.\nPageins:                                    18869298.\nPageouts:                                        672.\nSwapins:                                           0.\nSwapouts:                                          0.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "sysctl",
+        "vm.swapusage"
+      ],
+      "exit": 0,
+      "stdout": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "df",
+        "-k",
+        "/Users/m1/builds/gsd-calendar-naama-v5-c82b4f9b"
+      ],
+      "exit": 0,
+      "stdout": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   971350180 170186124 776561692    18% 1870971 7765616920    0%   /System/Volumes/Data\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/bin/cp",
+        "-cR",
+        "/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/source",
+        "/Users/m1/builds/gsd-calendar-naama-v5-c82b4f9b/source"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/bin/cp",
+        "-cR",
+        "/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/DD/Build/Products",
+        "/Users/m1/builds/gsd-calendar-naama-v5-c82b4f9b/DD/Build/Products"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/m1/builds/gsd-calendar-naama-v5-c82b4f9b/DD/Build/Products/Debug-iphonesimulator/GSD.app"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "/Users/m1/builds/gsd-calendar-naama-v5-c82b4f9b/DD/Build/Products/Debug-iphonesimulator/GSDScreenshotTests-Runner.app"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/builds/gsd-calendar-naama-v5-c82b4f9b/source/Vendor/HanlinSDK",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "53492f1a3bdc837e8d507968326e5e803566cf4b\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/sdk-bootstrap/Scripts/SDK/install.py",
+        "--host-root",
+        "/Users/m1/builds/gsd-calendar-naama-v5-c82b4f9b/source",
+        "--cache",
+        "/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/sdk-cache",
+        "--source-cache",
+        "/Users/m1/builds/lorvex-kit-yuval-v5-c82b4f9b/hanlin-sdk534-source.git",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"binaryTargets\": [],\n  \"checkoutMode\": \"sparse\",\n  \"generatedSHA256\": {\n    \"Package.swift\": \"9e6efc5ebf54ff4b75c08419052d860a0e763275a6f592d109b227ac94015627\",\n    \"docs/agent-sdk/unified-package-manifest.json\": \"cb7f409417b38052041e0d9ed6376d9a70ac1bb20ad51943b470b35d682bfed2\"\n  },\n  \"hostRelativePath\": \"Vendor/HanlinSDK\",\n  \"managedNativeTargets\": [],\n  \"packageName\": \"HanlinSDK\",\n  \"products\": [\n    \"HanlinAgentCore\",\n    \"HanlinHostContracts\",\n    \"HanlinPersistenceAdapters\",\n    \"HanlinPlatformContracts\",\n    \"HanlinChatCore\",\n    \"HanlinPresentationKit\",\n    \"HanlinRichUI\",\n    \"HanlinChatUI\",\n    \"HanlinChatPresentation\"\n  ],\n  \"repository\": \"https://github.com/davidpovarsky/hanlin-ai.git\",\n  \"revision\": \"53492f1a3bdc837e8d507968326e5e803566cf4b\",\n  \"schemaVersion\": 1,\n  \"sourcePaths\": [\n    \"Packages/HanlinAgentSDK/Sources/HanlinAgentCore\",\n    \"Packages/HanlinAgentSDK/Sources/HanlinHostContracts\",\n    \"Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters\",\n    \"Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON\",\n    \"Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime\",\n    \"Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema\",\n    \"Packages/HanlinPlatform/Sources/HanlinChatCore\",\n    \"Packages/HanlinPlatform/Sources/HanlinPlatformContracts\",\n    \"Packages/HanlinPresentationSDK/Sources/HanlinChatPresentation\",\n    \"Packages/HanlinPresentationSDK/Sources/HanlinChatUI\",\n    \"Packages/HanlinPresentationSDK/Sources/HanlinLocalization\",\n    \"Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit\",\n    \"Packages/HanlinPresentationSDK/Sources/HanlinRichUI\"\n  ],\n  \"sparsePatterns\": [\n    \"/.gitignore\",\n    \"/.gitattributes\",\n    \"/Package.swift\",\n    \"/Scripts/SDK/\",\n    \"/Scripts/CI/IntegrationValidation/project_graph.py\",\n    \"/Scripts/ProductSplit/extension_inventory.py\",\n    \"/Packages/*/Package.swift\",\n    \"/AI_HLY.xcodeproj/project.pbxproj\",\n    \"/AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved\",\n    \"/docs/agent-sdk/unified-package-manifest.json\",\n    \"/docs/native-artifacts.json\",\n    \"/Packages/HanlinAgentSDK/Sources/HanlinAgentCore/\",\n    \"/Packages/HanlinAgentSDK/Sources/HanlinHostContracts/\",\n    \"/Packages/HanlinAgentSDK/Sources/HanlinPersistenceAdapters/\",\n    \"/Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSON/\",\n    \"/Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONRegexRuntime/\",\n    \"/Packages/HanlinAgentSDK/Vendor/Swift-JSON/Sources/JSONSchema/\",\n    \"/Packages/HanlinPlatform/Sources/HanlinChatCore/\",\n    \"/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/\",\n    \"/Packages/HanlinPresentationSDK/Sources/HanlinChatPresentation/\",\n    \"/Packages/HanlinPresentationSDK/Sources/HanlinChatUI/\",\n    \"/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/\",\n    \"/Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/\",\n    \"/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/\"\n  ],\n  \"state\": \"installed\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "passed": true,
+  "capacity": {
+    "memory": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   200073.\nPages active:                                 406993.\nPages inactive:                               928497.\nPages speculative:                             14922.\nPages throttled:                                   0.\nPages wired down:                             154787.\nPages purgeable:                                1856.\n\"Translation faults\":                     1353119282.\nPages copy-on-write:                        43560010.\nPages zero filled:                        1037621717.\nPages reactivated:                          10440064.\nPages purged:                                 706773.\nFile-backed pages:                           1169326.\nAnonymous pages:                              181086.\nPages stored in compressor:                   746233.\nPages occupied by compressor:                 345613.\nDecompressions:                              2684726.\nCompressions:                               13877341.\nPageins:                                    18869298.\nPageouts:                                        672.\nSwapins:                                           0.\nSwapouts:                                          0.\n",
+    "swap": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n",
+    "disk": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   971350180 170186124 776561692    18% 1870971 7765616920    0%   /System/Volumes/Data\n"
+  },
+  "source_binding": {
+    "commit": "438231b278a950e167aa026f7a5577fe8cf98993",
+    "tree": "d75d5aea89c3744632166a7875bf270fd6ea2209",
+    "verifiedFiles": 1834,
+    "testSHA256": "19769cc7f487f994832749d8d6e58b7fa2f479f0192fb34b7091689971e32c2f",
+    "extraSourceInputs": [],
+    "drift": []
+  },
+  "products": {
+    "entries": 932,
+    "manifest_sha256": "342418c393de2b2a2182865fa0a712e82c2af0a4d7e2790ee83c674cbad3b9f0",
+    "original_manifest_sha256": "c088189b8a473beffe69a295e1e3e61680cc2037a40e92c21eaed6e958840def",
+    "clone_matches_original": true
+  },
+  "sdk_sha": "53492f1a3bdc837e8d507968326e5e803566cf4b",
+  "source_after": {
+    "commit": "438231b278a950e167aa026f7a5577fe8cf98993",
+    "tree": "d75d5aea89c3744632166a7875bf270fd6ea2209",
+    "verifiedFiles": 1834,
+    "testSHA256": "19769cc7f487f994832749d8d6e58b7fa2f479f0192fb34b7091689971e32c2f",
+    "extraSourceInputs": [],
+    "drift": []
+  },
+  "finished_utc": "2026-12-14T18:42:38.438748+00:00"
+}

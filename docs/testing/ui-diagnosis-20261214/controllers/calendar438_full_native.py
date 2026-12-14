@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Successor binding of original full Calendar checks to frozen GSD438 / Kit5d2 / SDK534."""
+from __future__ import annotations
+import hashlib,importlib.util,json,os,pathlib,subprocess,sys,time,traceback
+sys.dont_write_bytecode=True
+ROOT=pathlib.Path("/Users/m1/builds/gsd-calendar-naama-v5-c82b4f9b")
+SOURCE=ROOT/"source"
+EXPECTED="438231b278a950e167aa026f7a5577fe8cf98993"
+CONTROLLER=ROOT/"controller"
+sys.path.insert(0,str(CONTROLLER))
+import calendar438_adapter as base
+sys.path.insert(0,str(CONTROLLER))
+import calendar_native_driver_v1 as full
+from gsd_calendar_checkpoint_observer_v1 import CalendarDatabaseObserver
+PROFILE=sys.argv[1]
+assert PROFILE in full.PROFILES
+EVIDENCE=ROOT/("acceptance-calendar-"+PROFILE)
+def current_manifest():
+    return base.current_manifest()
+def main():
+    EVIDENCE.mkdir(mode=0o700)
+    rec={"kind":"current_product_full_calendar_native_profile","startedUTC":full.now(),
+         "sourceSHA":EXPECTED,"kitSHA":"5d2a8eb8d5fafb0797036e8dee0f9b2fcb71b381",
+         "controllerSHA256":full.sha(__file__),"profile":PROFILE,"passed":False,
+         "scope":"one_original_full_calendar_profile_not_all_visual_or_release_gates"}
+    manager=observer=None;device=None;manifest=None;products=None
+    try:
+        assert base.SHA==EXPECTED
+        rec["strictSource"]=base.actual_source()
+        hashes={"calendar_native_driver_v1.py":"762c7df52cb5c87d7feec20cb196de6f8c0d569ee05f87e1570bc944268b576e",
+                "gsd_calendar_checkpoint_observer_v1.py":"65da16f39db72559cbc403f482060e03ec7d32e5fa42ce64908d1744ca0d9dc4",
+                "gsd_native_readonly_state_v1.py":"05b6e29327ccab69b2d41b6e54d79b7dcaac84248936d4149ccd2903f93f4b81",
+                "gsd_presentation_checkpoint_observer_v1.py":"eb8c55f171689676d43cf30993f614a122038300addde32a1eb3d0dbee1d6999"}
+        assert all(full.sha(CONTROLLER/k)==v for k,v in hashes.items())
+        rec["originalControllerHashes"]=hashes
+        manifest=current_manifest();base.dump(EVIDENCE/"source-manifest.json",manifest)
+        rec["sourceBefore"]=full.source_guard(SOURCE,manifest)
+        rec["sdkBefore"]=base.sdk_state()
+        buildpath=ROOT/"original-bft-result.json"
+        built=json.loads(buildpath.read_text());assert built["exit"]==0
+        prepared=json.loads((ROOT/"preparation-result.json").read_text())
+        assert prepared["source_sha"]==EXPECTED and prepared["passed"] is True
+        rec["sourceCountScopeReceiptSHA256"]=full.sha(ROOT/"source-count-scope-receipt.json")
+        rec["originalReferenceControllerSHA256"]="e1e4be0cfef1ee86b999d21e9e842f259b24394d33bd2266b4a6103aa0912a91"
+        rec["currentBindingAdapterSHA256"]=full.sha(base.__file__)
+        rec["buildReceiptSHA256"]=full.sha(buildpath)
+        products=base.products()
+        rec["productsManifestSHA256"]=full.sha(ROOT/base.BUILD/"products-manifest.json")
+        assert rec["productsManifestSHA256"]==base.PRODUCTS_MANIFEST_SHA256
+        xctestruns=list(products.glob("*.xctestrun"));assert len(xctestruns)==1
+        rec["targetPaths"]=base.native.verify_xctestrun(xctestruns[0],products)
+        rec["toolchain"]=base.native.probe_toolchain(pathlib.Path("/Applications/Xcode.app/Contents/Developer"),base.native.DRIVER_VERSION)
+        owned=EVIDENCE/"owned-device";owned.mkdir(mode=0o700)
+        manager=base.native.OwnedDevices(owned,base.ENV)
+        runtime=base.native.required_runtime(manager.before,full.RUNTIME,"27.0","24A434")
+        family,language,typeid=full.PROFILES[PROFILE]
+        dtype=[x for x in manager.before["devicetypes"] if x["identifier"]==typeid]
+        assert len(dtype)==1 and typeid in {x["identifier"] for x in runtime["supportedDeviceTypes"]}
+        device=manager.create(runtime,dtype[0],"Naama-V5-Calendar-"+PROFILE,language)
+        rec.update(simulator=device,deviceFamily=family,language=language,runtime=runtime)
+        base.dump(EVIDENCE/"start.json",rec)
+        manager.boot_install(device,products/rec["targetPaths"]["UITargetAppPath"],language)
+        artifacts=EVIDENCE/"native-artifacts";artifacts.mkdir(mode=0o700)
+        relative="calendar-"+family+"-"+language+"/calendar-persistence.json"
+        observer=CalendarDatabaseObserver(source_sha=EXPECTED,device=device,artifacts=artifacts,
+            relative_observation=relative,evidence=EVIDENCE/"database-checkpoints",environment=base.ENV)
+        observer.start()
+        variables={"GSD_SYSTEM_SURFACE_FRESH_SIMULATOR":"1","GSD_SYSTEM_SURFACE_APP_SOURCE":EXPECTED,
+           "GSD_SYSTEM_SURFACE_SIMULATOR_UDID":device,"GSD_SYSTEM_SURFACE_ARTIFACTS":str(artifacts),
+           "GSD_TEST_LANGUAGE":language,"GSD_CALENDAR_DEVICE_FAMILY":family}
+        argv=base.test_config(EVIDENCE,products,full.METHOD,device,variables)
+        assert "--demo-" not in (EVIDENCE/"focused.xctestrun").read_text()
+        rec["xctestrunSHA256"]=full.sha(EVIDENCE/"focused.xctestrun")
+        rec["execution"]=full.run_logged(argv,EVIDENCE/"test.log",environment=base.ENV,timeout=1800)
+        observer.close();rec["databaseObserver"]=observer.summary()
+        observation=artifacts/relative
+        if observation.exists():rec["nativeObservation"]=json.loads(observation.read_text())
+        assert rec["execution"]["returncode"]==0
+        rec["databaseValidation"]=observer.validate()
+        observed=rec["nativeObservation"]
+        assert observed["passed"] is True and observed["sourceSHA"]==EXPECTED and observed["simulator"]==device
+        assert observed["checks"]==full.CHECKS and observed["deviceFamily"]==family and observed["language"]==language
+        assert all(observed[k] is False for k in ["demoSeed","inMemoryStore","personalAccount","plannedDateClaim"])
+        assert len(observed["tasks"])==3 and len({x["id"] for x in observed["tasks"]})==3
+        rec["observationSHA256"]=full.sha(observation)
+        rec["captures"]={}
+        for name in full.CAPTURES:
+            png=artifacts/pathlib.Path(relative).parent/(name+".png");ax=png.with_suffix(".accessibility.txt")
+            rec["captures"][name]={"png":base.native.png(png),"accessibilitySHA256":full.sha(ax),"accessibilityBytes":ax.stat().st_size}
+            assert ax.stat().st_size>0
+        summary_result=full.short_command(["xcrun","xcresulttool","get","test-results","summary","--path",str(EVIDENCE/"Calendar.xcresult"),"--compact"],environment=base.ENV,timeout=120)
+        base.dump(EVIDENCE/"xcresult-summary-command.json",summary_result)
+        assert summary_result["returncode"]==0
+        summary=json.loads(summary_result["stdout"]);base.dump(EVIDENCE/"xcresult-summary.json",summary)
+        rec["actualMethod"]=base.native.exact_test_summary(summary,(EVIDENCE/"test.log").read_text(errors="replace"),[full.METHOD])
+        assert full.sha(EVIDENCE/"focused.xctestrun")==rec["xctestrunSHA256"]
+        rec["passed"]=True
+    except Exception:
+        rec["exception"]=traceback.format_exc()
+    finally:
+        if observer:observer.close();rec["databaseObserverFinal"]=observer.summary()
+        try:
+            if manifest:
+                rec["sourceAfter"]=full.source_guard(SOURCE,manifest);assert current_manifest()==manifest
+                rec["sdkAfter"]=base.sdk_state();assert rec["sdkAfter"]==rec["sdkBefore"]
+            if products:
+                assert full.tree_manifest(products)==json.loads((ROOT/base.BUILD/"products-manifest.json").read_text())
+                rec["productsUnchanged"]=True
+        except Exception:
+            rec["integrityFailure"]=traceback.format_exc();rec["passed"]=False
+        rec["ownedDevicesRetained"]={}
+        if manager:
+            for owned_id in manager.devices:
+                try:
+                    assert owned_id not in manager.before_ids
+                    state=manager.inventory(cleanup=True)
+                    item=next(x for group in state["devices"].values() for x in group if x["udid"]==owned_id)
+                    if item["state"]!="Shutdown":
+                        result=base.shutdown(owned_id);assert result["returncode"]==0,result
+                    after=manager.inventory(cleanup=True)
+                    item=next(x for group in after["devices"].values() for x in group if x["udid"]==owned_id)
+                    assert item["state"]=="Shutdown"
+                    rec["ownedDevicesRetained"][owned_id]={"retained":True,"state":item["state"]}
+                except Exception:
+                    rec.setdefault("shutdownErrors",[]).append(traceback.format_exc());rec["passed"]=False
+        rec["finishedUTC"]=full.now()
+        base.dump(EVIDENCE/"result.json",rec)
+        print(json.dumps({"evidence":str(EVIDENCE),"passed":rec["passed"],"simulator":device,
+            "exception":rec.get("exception"),"nativeFailure":rec.get("nativeObservation",{}).get("failure")}),flush=True)
+    return 0 if rec["passed"] else 1
+if __name__=="__main__":sys.exit(main())
