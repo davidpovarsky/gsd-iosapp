@@ -94,6 +94,10 @@ struct ContentView: View {
         assistantContent
             .environment(palette)
             .environment(undo)
+            .onChange(of: undo.action != nil) { _, offered in
+                EditorRoutingDiagnostic.record("root-undo-availability-changed",
+                    sceneID: scene.sessionIdentifier, state: offered ? "offered" : "none")
+            }
             .onChange(of: undoAccountScope) { _, _ in
                 undo.discardOffers()
                 store.invalidateUndoReceipts()

@@ -75,6 +75,7 @@ final class UndoTaskController {
         offerID = nextID
         failure = nil
         withAnimation { action = next }
+        EditorRoutingDiagnostic.record("undo-offer-issued", routeID: nextID)
         UIAccessibility.post(
             notification: .announcement,
             argument: String(localized: "\(next.message). Undo is available."))
@@ -84,6 +85,7 @@ final class UndoTaskController {
             let seconds: Double = UIAccessibility.isVoiceOverRunning ? 12 : 6
             try? await _Concurrency.Task.sleep(for: .seconds(seconds))
             guard !_Concurrency.Task.isCancelled, let self, self.offerID == nextID else { return }
+            EditorRoutingDiagnostic.record("undo-offer-expired", routeID: nextID)
             withAnimation { self.action = nil }
         }
     }
