@@ -1,0 +1,103 @@
+{
+  "at_utc": "2026-12-14T18:48:14.431017+00:00",
+  "source_sha": "438231b278a950e167aa026f7a5577fe8cf98993",
+  "git_tree": "d75d5aea89c3744632166a7875bf270fd6ea2209",
+  "original_native_count": 1820,
+  "original_regular_files": 1817,
+  "original_symlinks": 3,
+  "complete_git_tracked_count": 1834,
+  "verified_original_git_blobs": 1820,
+  "verified_common_bytes": 73170204,
+  "original_to_clone_byte_differences": [],
+  "original_binding_file_sha256": "03f4ef7244ae6e93866b693be1ab303e74235a676460fa0080f5ec2718ca4c44",
+  "complete_manifest_canonical_sha256": "f02637c0b35cf66a028d2a8d7c7c68f5174e467f1823a0f3e4882f9b08c67f04",
+  "added_only": [
+    {
+      "path": "docs/testing/evidence/root-editor-account-20261214/admission/Package.resolved",
+      "bytes": 1384,
+      "sha256": "64ba751de309f605b92291c01e0d0ceab6bd5bbd0afd0a30b8f714766f13681b",
+      "classification": "tracked documentation/evidence; not an Xcode compile input"
+    },
+    {
+      "path": "docs/testing/evidence/root-editor-account-20261214/admission/Package.swift",
+      "bytes": 1971,
+      "sha256": "e363144cfe8a4fb334ae0f00e489d4d0f8ffb106aa3e19c5300d34a7c1cedea7",
+      "classification": "tracked documentation/evidence; not an Xcode compile input"
+    },
+    {
+      "path": "docs/testing/evidence/root-editor-account-20261214/candidate-result.json",
+      "bytes": 911,
+      "sha256": "fb98daed7efc76217f965f3a8e14248a86c5a900327a7420b907df3e7572b651",
+      "classification": "tracked documentation/evidence; not an Xcode compile input"
+    },
+    {
+      "path": "docs/testing/evidence/root-editor-account-20261214/candidate.log",
+      "bytes": 7578,
+      "sha256": "28f6a7b73b84941c2206ab5211516d8c5b01f4355c99417c3877ffe55366d3fe",
+      "classification": "tracked documentation/evidence; not an Xcode compile input"
+    },
+    {
+      "path": "docs/testing/evidence/root-editor-account-20261214/fixture-inputs.json",
+      "bytes": 11835,
+      "sha256": "a9970a51535b1be37eeba8e807b38d10afe2d7af66394a2637cd0d7634424ea0",
+      "classification": "tracked documentation/evidence; not an Xcode compile input"
+    },
+    {
+      "path": "docs/testing/evidence/root-editor-account-20261214/macro-trust-restore-receipt.json",
+      "bytes": 750,
+      "sha256": "09e7959aa7285972fff284623a71955eb74e4eaef7b9421a733b61d909f377b1",
+      "classification": "tracked documentation/evidence; not an Xcode compile input"
+    },
+    {
+      "path": "docs/testing/evidence/root-editor-account-20261214/run_admission.py",
+      "bytes": 1075,
+      "sha256": "3d6e1217d4a0437673a0f83c63e70816d4fbe2eaeb15c5bab0d88cd9ae962688",
+      "classification": "tracked documentation/evidence; not an Xcode compile input"
+    },
+    {
+      "path": "docs/testing/evidence/root-editor-account-20261214/sdk-install-result.json",
+      "bytes": 840,
+      "sha256": "00b605e33aa000fcc6bce37aa5a5f1b1963ef3c26f4f3c422c1debdeccafbeba",
+      "classification": "tracked documentation/evidence; not an Xcode compile input"
+    },
+    {
+      "path": "docs/testing/evidence/root-editor-account-20261214/swift-wrapper-invocation-result.json",
+      "bytes": 1361,
+      "sha256": "9780f3bcd66f6baa19448118331d7e5d9ce400a618f05d1d1ffc1e5a9c1f8df8",
+      "classification": "tracked documentation/evidence; not an Xcode compile input"
+    },
+    {
+      "path": "docs/testing/evidence/root-editor-account-20261214/swift-wrapper-invocation.log",
+      "bytes": 20327,
+      "sha256": "eae053be5cc8bd0294aed9a219f2fb50353fd4a431434e0b8335a2b91fbc1191",
+      "classification": "tracked documentation/evidence; not an Xcode compile input"
+    },
+    {
+      "path": "docs/testing/evidence/root-editor-account-20261214/unbound-control-result.json",
+      "bytes": 974,
+      "sha256": "88855b6297be2b843fa0c2cd015e5e5e395006f522599148159d48ada45828fa",
+      "classification": "tracked documentation/evidence; not an Xcode compile input"
+    },
+    {
+      "path": "docs/testing/evidence/root-editor-account-20261214/unbound-control.log",
+      "bytes": 32811,
+      "sha256": "82aa4f21f473188d5118c60d007c91f1c2046f32639f65e1cc6e719da6fd3c0d",
+      "classification": "tracked documentation/evidence; not an Xcode compile input"
+    },
+    {
+      "path": "docs/testing/evidence/root-editor-account-20261214/xcodegen-result.json",
+      "bytes": 117,
+      "sha256": "454413d0b3ded6244fd9b2364f48b724ec1ca40078fc35002e65320072f18b03",
+      "classification": "tracked documentation/evidence; not an Xcode compile input"
+    },
+    {
+      "path": "docs/testing/root-editor-account-admission-2026-12-14.md",
+      "bytes": 5848,
+      "sha256": "c65e5d99e02d0cf31abaf894051702528bc5282be0194b8118a8870ebbfd8eaf",
+      "classification": "tracked documentation/evidence; not an Xcode compile input"
+    }
+  ],
+  "generator_input_changes": [],
+  "runtime_product_changes": [],
+  "explanation": "Original native source intentionally excluded these 14 tracked docs/evidence. Calendar clone adds them from exact Git438. All original 1820 blobs and symlinks were independently reverified here; no generator or product source changed."
+}

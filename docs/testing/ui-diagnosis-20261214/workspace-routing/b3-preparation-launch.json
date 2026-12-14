@@ -1,0 +1,8 @@
+{
+  "pid": 22559,
+  "startedUTC": "2026-12-14T20:07:08.540729+00:00",
+  "RAMGiB": 0.5,
+  "NEWGiB": 1,
+  "scope": "preserve fa54 source/Products via COW; apply reviewed b3 gate; no BFT/native",
+  "runnerSHA256": "eb1474e5b2a0c3e80a9f0ddd130c85d6f0877fa3a101c7c6e58d61f7ca30d547"
+}

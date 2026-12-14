@@ -1,0 +1,105 @@
+--- original/full-calendar-native-v1.py
++++ successor/calendar438_full_native.py
+@@ -1,39 +1,27 @@
+ #!/usr/bin/env python3
+-"""Original full Calendar UI/SQLite acceptance on frozen 016/adaf native Products."""
++"""Successor binding of original full Calendar checks to frozen GSD438 / Kit5d2 / SDK534."""
+ from __future__ import annotations
+ import hashlib,importlib.util,json,os,pathlib,subprocess,sys,time,traceback
+ sys.dont_write_bytecode=True
+-ROOT=pathlib.Path("/Users/m1/builds/gsd-calendar-next-a81ecac4")
++ROOT=pathlib.Path("/Users/m1/builds/gsd-calendar-naama-v5-c82b4f9b")
+ SOURCE=ROOT/"source"
+-EXPECTED="016b833d81ce9192e4d262745cadfb19d2a3c430"
+-CONTROLLER=pathlib.Path("/Users/m1/builds/gsd-visual-dashboard-5ddbb-20261204/calendar-close-stage-74a9b9e/controller")
+-sys.path.insert(0,str(SOURCE/"scripts"))
+-import calendar_next_native as base
+-base.BUILD="product-inspector-layout-build-v1"
+-base.VERIFY_ORIGINAL_APP=False
+-base.APP_SHA=EXPECTED
++EXPECTED="438231b278a950e167aa026f7a5577fe8cf98993"
++CONTROLLER=ROOT/"controller"
++sys.path.insert(0,str(CONTROLLER))
++import calendar438_adapter as base
+ sys.path.insert(0,str(CONTROLLER))
+ import calendar_native_driver_v1 as full
+ from gsd_calendar_checkpoint_observer_v1 import CalendarDatabaseObserver
+-EVIDENCE=ROOT/"full-calendar-phone-en-v1"
++PROFILE=sys.argv[1]
++assert PROFILE in full.PROFILES
++EVIDENCE=ROOT/("acceptance-calendar-"+PROFILE)
+ def current_manifest():
+-    assert base.command(["git","-C",SOURCE,"rev-parse","HEAD"]).strip()==EXPECTED
+-    assert not base.command(["git","-C",SOURCE,"diff","--name-only"]).strip()
+-    assert not base.command(["git","-C",SOURCE,"diff","--cached","--name-only"]).strip()
+-    files={}
+-    for item in base.command(["git","-C",SOURCE,"ls-files","--stage","-z"]).split("\0"):
+-        if not item: continue
+-        meta,name=item.split("\t",1);mode,blob,stage=meta.split()
+-        assert stage=="0"
+-        p=SOURCE/name
+-        data=os.readlink(p).encode() if mode=="120000" else p.read_bytes()
+-        files[name]={"mode":mode,"sha256":hashlib.sha256(data).hexdigest()}
+-    return {"commit":EXPECTED,"tree":base.command(["git","-C",SOURCE,"rev-parse","HEAD^{tree}"]).strip(),"files":files}
++    return base.current_manifest()
+ def main():
+     EVIDENCE.mkdir(mode=0o700)
+-    rec={"kind":"original_full_calendar_native_profile","startedUTC":full.now(),
+-         "sourceSHA":EXPECTED,"kitSHA":"adaf2796c40172f37f2dbf789562e29f7192c4df",
+-         "controllerSHA256":full.sha(__file__),"profile":"phone-en","passed":False,
++    rec={"kind":"current_product_full_calendar_native_profile","startedUTC":full.now(),
++         "sourceSHA":EXPECTED,"kitSHA":"5d2a8eb8d5fafb0797036e8dee0f9b2fcb71b381",
++         "controllerSHA256":full.sha(__file__),"profile":PROFILE,"passed":False,
+          "scope":"one_original_full_calendar_profile_not_all_visual_or_release_gates"}
+     manager=observer=None;device=None;manifest=None;products=None
+     try:
+@@ -47,28 +35,33 @@
+         rec["originalControllerHashes"]=hashes
+         manifest=current_manifest();base.dump(EVIDENCE/"source-manifest.json",manifest)
+         rec["sourceBefore"]=full.source_guard(SOURCE,manifest)
+-        rec["sdkBefore"]=full.sdk_state(SOURCE,base.ENV)
+-        buildpath=ROOT/base.BUILD/"build-result.json"
+-        built=json.loads(buildpath.read_text());assert built["source"]==EXPECTED and built["success"] and built["productsFrozen"]
++        rec["sdkBefore"]=base.sdk_state()
++        buildpath=ROOT/"original-bft-result.json"
++        built=json.loads(buildpath.read_text());assert built["exit"]==0
++        prepared=json.loads((ROOT/"preparation-result.json").read_text())
++        assert prepared["source_sha"]==EXPECTED and prepared["passed"] is True
++        rec["sourceCountScopeReceiptSHA256"]=full.sha(ROOT/"source-count-scope-receipt.json")
++        rec["originalReferenceControllerSHA256"]="e1e4be0cfef1ee86b999d21e9e842f259b24394d33bd2266b4a6103aa0912a91"
++        rec["currentBindingAdapterSHA256"]=full.sha(base.__file__)
+         rec["buildReceiptSHA256"]=full.sha(buildpath)
+         products=base.products()
+         rec["productsManifestSHA256"]=full.sha(ROOT/base.BUILD/"products-manifest.json")
+-        assert rec["productsManifestSHA256"]=="1bdb07e358091087956da41407867d7b1e12c985afbbb2fb08b7d7ad68791cc9"
++        assert rec["productsManifestSHA256"]==base.PRODUCTS_MANIFEST_SHA256
+         xctestruns=list(products.glob("*.xctestrun"));assert len(xctestruns)==1
+         rec["targetPaths"]=base.native.verify_xctestrun(xctestruns[0],products)
+         rec["toolchain"]=base.native.probe_toolchain(pathlib.Path("/Applications/Xcode.app/Contents/Developer"),base.native.DRIVER_VERSION)
+         owned=EVIDENCE/"owned-device";owned.mkdir(mode=0o700)
+         manager=base.native.OwnedDevices(owned,base.ENV)
+         runtime=base.native.required_runtime(manager.before,full.RUNTIME,"27.0","24A434")
+-        family,language,typeid=full.PROFILES["phone-en"]
++        family,language,typeid=full.PROFILES[PROFILE]
+         dtype=[x for x in manager.before["devicetypes"] if x["identifier"]==typeid]
+         assert len(dtype)==1 and typeid in {x["identifier"] for x in runtime["supportedDeviceTypes"]}
+-        device=manager.create(runtime,dtype[0],"Next-Calendar-Full-a81ecac4",language)
++        device=manager.create(runtime,dtype[0],"Naama-V5-Calendar-"+PROFILE,language)
+         rec.update(simulator=device,deviceFamily=family,language=language,runtime=runtime)
+         base.dump(EVIDENCE/"start.json",rec)
+         manager.boot_install(device,products/rec["targetPaths"]["UITargetAppPath"],language)
+         artifacts=EVIDENCE/"native-artifacts";artifacts.mkdir(mode=0o700)
+-        relative="calendar-phone-en/calendar-persistence.json"
++        relative="calendar-"+family+"-"+language+"/calendar-persistence.json"
+         observer=CalendarDatabaseObserver(source_sha=EXPECTED,device=device,artifacts=artifacts,
+             relative_observation=relative,evidence=EVIDENCE/"database-checkpoints",environment=base.ENV)
+         observer.start()
+@@ -109,7 +102,7 @@
+         try:
+             if manifest:
+                 rec["sourceAfter"]=full.source_guard(SOURCE,manifest);assert current_manifest()==manifest
+-                rec["sdkAfter"]=full.sdk_state(SOURCE,base.ENV);assert rec["sdkAfter"]==rec["sdkBefore"]
++                rec["sdkAfter"]=base.sdk_state();assert rec["sdkAfter"]==rec["sdkBefore"]
+             if products:
+                 assert full.tree_manifest(products)==json.loads((ROOT/base.BUILD/"products-manifest.json").read_text())
+                 rec["productsUnchanged"]=True

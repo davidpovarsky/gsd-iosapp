@@ -1,0 +1,60 @@
+{
+  "at_utc": "2026-12-14T19:04:28.955388+00:00",
+  "source_sha": "438231b278a950e167aa026f7a5577fe8cf98993",
+  "profile": "phone-en",
+  "available_ram_bytes_free_inactive_speculative": 12595380224,
+  "required_joined_ram_bytes": 10468982784.0,
+  "disk_free_bytes": 783377203200,
+  "required_joined_new_bytes": 7625244672.0,
+  "named_forecasts": {
+    "Naama_Calendar": {
+      "ram_gib": 4,
+      "new_gib": 3
+    },
+    "Main_Hanlin_generator": {
+      "ram_gib": 3,
+      "new_gib": 2
+    },
+    "CoreM": {
+      "ram_gib": 0.25,
+      "new_gib": 0.0625
+    },
+    "Shira_source": {
+      "ram_gib": 0.5,
+      "new_gib": 0.0390625
+    },
+    "ordinary_reserve": {
+      "ram_gib": 2,
+      "new_gib": 2
+    }
+  },
+  "qualified_closed_scopes": {
+    "Yael_DOCX": {
+      "owner_message": "msg-97a8ea98edb24fbea6fbfa00b315148d",
+      "closure_utc": "2026-12-14T18:46:07Z",
+      "packet_sha256": "20b095132ad2589d9add9f21b598db4f4feea762fd22f65627a3400c2738bc13",
+      "pids": [
+        97243
+      ],
+      "actual_ram_new": "0/0",
+      "Ruby_proposal": "NOT_ENTERED"
+    },
+    "Noam_Rich12": {
+      "closure_utc": "2026-12-14T18:29:51Z",
+      "outer_result_sha256": "260e502a006b958d593e1f86b5207f773a3b55fcb603b4c133dd40ec7688863a",
+      "pids": [
+        92097,
+        94417
+      ],
+      "qualified_by": "Yuval and Shachar current owner handoff",
+      "actual_ram_new": "0/0"
+    }
+  },
+  "closed_pids_readback": "",
+  "concurrent_actor_changes": [],
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   141730.\nPages active:                                 627982.\nPages inactive:                               611892.\nPages speculative:                             15139.\nPages throttled:                                   0.\nPages wired down:                             204541.\nPages purgeable:                                5745.\n\"Translation faults\":                     1455739777.\nPages copy-on-write:                        50066132.\nPages zero filled:                        1109411329.\nPages reactivated:                          11904522.\nPages purged:                                 759426.\nFile-backed pages:                            569749.\nAnonymous pages:                              685264.\nPages stored in compressor:                   979496.\nPages occupied by compressor:                 449601.\nDecompressions:                              2866390.\nCompressions:                               15213020.\nPageins:                                    20535319.\nPageouts:                                        879.\nSwapins:                                           0.\nSwapouts:                                          0.\n",
+  "swap": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n",
+  "pressure": "kern.memorystatus_vm_pressure_level: 1\n",
+  "accepted": true,
+  "native_entered": false
+}

@@ -1,0 +1,12 @@
+{
+  "pid": 92400,
+  "source_sha": "0a9719c0bb5db8ce57b88dc2f908f1e2c2084068",
+  "started_at_utc": "2026-12-14T18:26:41.883582+00:00",
+  "controller": "/Users/m1/builds/gsd-editor-routing-naama-v5-c82b4f9b/diagnose-editor-routing.py",
+  "phase": "rich-routing-diagnostic",
+  "selector": "GSDScreenshotTests/RichTaskContentTests/testMixedContentAndInteractiveValuesSurviveSaveAndReopen",
+  "budget_seconds": 600,
+  "diagnostic": true,
+  "forecast_ram_gib_300s": 4,
+  "forecast_new_gib_300s": 3
+}

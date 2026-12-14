@@ -1,0 +1,35 @@
+{
+  "source_sha": "0a9719c0bb5db8ce57b88dc2f908f1e2c2084068",
+  "diagnostic": true,
+  "products_manifest_sha256": "3725ee3227f2837d5fd53c7253560c47924f706f626ba88f02c10c53520ee370",
+  "entries": 933,
+  "checks": [
+    {
+      "path": "/Users/m1/builds/gsd-editor-routing-naama-v5-c82b4f9b/DD/Build/Products/Debug-iphonesimulator/GSD.app",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "path": "/Users/m1/builds/gsd-editor-routing-naama-v5-c82b4f9b/DD/Build/Products/Debug-iphonesimulator/GSDScreenshotTests-Runner.app",
+      "exit": 0,
+      "output": ""
+    }
+  ],
+  "controller_sha256": "7f535d1b0c5bdcd242fb2938c9811365e34b94345e5602191996089c9d852438",
+  "xctestrun": "/Users/m1/builds/gsd-editor-routing-naama-v5-c82b4f9b/DD/Build/Products/GSDScreenshots_iphonesimulator27.0-arm64-x86_64.xctestrun",
+  "metrics": {
+    "memory": {
+      "exit": 0,
+      "output": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   369145.\nPages active:                                 640871.\nPages inactive:                               680570.\nPages speculative:                             29059.\nPages throttled:                                   0.\nPages wired down:                             156371.\nPages purgeable:                                3981.\n\"Translation faults\":                     1285267381.\nPages copy-on-write:                        40585656.\nPages zero filled:                         984145804.\nPages reactivated:                           9657868.\nPages purged:                                 668622.\nFile-backed pages:                            767437.\nAnonymous pages:                              583063.\nPages stored in compressor:                   373110.\nPages occupied by compressor:                 174868.\nDecompressions:                              2507125.\nCompressions:                               12607114.\nPageins:                                    18003225.\nPageouts:                                        617.\nSwapins:                                           0.\nSwapouts:                                          0.\n"
+    },
+    "swap": {
+      "exit": 0,
+      "output": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)\n"
+    },
+    "disk": {
+      "exit": 0,
+      "output": "Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on\n/dev/disk3s5   971350180 155159556 791588260    17% 1721693 7915882600    0%   /System/Volumes/Data\n"
+    }
+  },
+  "at": "2026-12-14T18:26:41.882213+00:00"
+}
