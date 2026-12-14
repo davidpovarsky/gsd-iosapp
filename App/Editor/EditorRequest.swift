@@ -1,3 +1,4 @@
+import Observation
 import GSDModel
 import GSDStore
 import HanlinHostContracts
@@ -36,4 +37,40 @@ struct TaskEditorSave {
         try await store.create(task)
         return true
     }
+}
+
+/// A root editor belongs to the account that opened it. Once the canonical
+/// session changes, even A -> unresolved -> A requires a new editor presentation.
+@MainActor
+@Observable
+final class TaskEditorAccountAdmission {
+    let identityOwner: ObjectIdentifier
+    @ObservationIgnored private let readAccount: @MainActor () -> GSDTaskWorkspacePresentationAccount?
+    @ObservationIgnored private let openingAccount: GSDTaskWorkspacePresentationAccount?
+    private var revoked = false
+
+    init(session: SessionStore) {
+        identityOwner = ObjectIdentifier(session)
+        let readAccount: @MainActor () -> GSDTaskWorkspacePresentationAccount? = { [weak session] in
+            guard let session else { return nil }
+            return GSDTaskWorkspacePresentationAccount.validated(
+                isSignedIn: session.isSignedIn, userID: session.currentUserID,
+                inProgress: session.inProgress, hasPendingAccountSwitch: session.pendingAccountSwitch != nil)
+        }
+        self.readAccount = readAccount
+        openingAccount = readAccount()
+        withObservationTracking {
+            _ = readAccount()
+        } onChange: { [weak self] in
+            // SessionStore's identity fields are MainActor-owned. Revoke on willSet,
+            // before an asynchronous preparation can return to the original Store.
+            MainActor.assumeIsolated { self?.invalidate() }
+        }
+    }
+
+    var isActive: Bool {
+        !revoked && openingAccount != nil && readAccount() == openingAccount
+    }
+
+    func invalidate() { revoked = true }
 }

@@ -246,6 +246,121 @@ final class GSDWorkspaceMutationAdmissionTests: XCTestCase {
         }
     }
 
+    func testRootEditorRejectsAccountChangeDuringPreparationForCreateAndEdit() async throws {
+        let savedDefaults = preserveDefaults()
+        defer { restoreDefaults(savedDefaults) }
+        for editing in [false, true] {
+            let fixture = try await WorkspaceDatabaseFixture(action: .complete)
+            defer { fixture.close() }
+            let (session, tokens, transport) = identity()
+            defer { transport.invalidateAndCancel() }
+            let admission = TaskEditorAccountAdmission(session: session)
+            let operation = rootEditorSave(store: fixture.store, admission: admission)
+            let original = editing ? try await fixture.store.fetchTask(id: "editable") : nil
+            let beforeRows = try await fixture.store.fetchAllTasks()
+            let beforeQueue = try await fixture.queue.all()
+            let preparation = WorkspaceEditorPreparationGate()
+            fixture.gate.arm(holdRead: false)
+            let pending = _Concurrency.Task { @MainActor () -> Error? in
+                do {
+                    _ = try await operation.save(openedAs: original) {
+                        await preparation.wait()
+                        return Self.editorDraft(original: original)
+                    }
+                    return nil
+                } catch { return error }
+            }
+            try await eventually { preparation.isHolding }
+            session.signOut()
+            tokens.save(workspaceFixtureToken(owner: "workspace-owner-a"))
+            session.enteredForeground()
+            XCTAssertEqual(session.currentUserID, "workspace-owner-a")
+            preparation.release()
+            let error = await pending.value
+            XCTAssertEqual(error as? HanlinHostError, .staleContext,
+                           "The same final account cannot revive the opening root editor")
+            XCTAssertEqual(fixture.gate.writeCount, 0)
+            let afterRows = try await fixture.store.fetchAllTasks()
+            let afterQueue = try await fixture.queue.all()
+            XCTAssertEqual(afterRows, beforeRows)
+            XCTAssertEqual(afterQueue, beforeQueue)
+        }
+    }
+
+    func testRootEditorRejectsExpiredAccountAndDismissalBeforePreparation() async throws {
+        let savedDefaults = preserveDefaults()
+        defer { restoreDefaults(savedDefaults) }
+        for accountChanged in [false, true] {
+            let fixture = try await WorkspaceDatabaseFixture(action: .complete)
+            defer { fixture.close() }
+            let (session, _, transport) = identity()
+            defer { transport.invalidateAndCancel() }
+            let admission = TaskEditorAccountAdmission(session: session)
+            let operation = rootEditorSave(store: fixture.store, admission: admission)
+            if accountChanged { session.signOut() } else { admission.invalidate() }
+            fixture.gate.arm(holdRead: false)
+            var prepared = false
+            do {
+                _ = try await operation.save(openedAs: nil) {
+                    prepared = true
+                    return Self.editorDraft(original: nil)
+                }
+                XCTFail("The closed or revoked root editor must not save")
+            } catch { XCTAssertEqual(error as? HanlinHostError, .staleContext) }
+            XCTAssertFalse(prepared)
+            XCTAssertEqual(fixture.gate.readCount, 0)
+            XCTAssertEqual(fixture.gate.writeCount, 0)
+        }
+    }
+
+    func testRootEditorCurrentAccountAndGuestPreserveCreateMergeAndOutbox() async throws {
+        let savedDefaults = preserveDefaults()
+        defer { restoreDefaults(savedDefaults) }
+        for guest in [false, true] {
+            for editing in [false, true] {
+                let fixture = try await WorkspaceDatabaseFixture(action: .complete)
+                defer { fixture.close() }
+                let (session, _, transport) = identity()
+                defer { transport.invalidateAndCancel() }
+                if guest { session.signOut() }
+                let admission = TaskEditorAccountAdmission(session: session)
+                let operation = rootEditorSave(store: fixture.store, admission: admission)
+                let original = editing ? try await fixture.store.fetchTask(id: "editable") : nil
+                if editing {
+                    try await GSDTaskWorkspaceMutations(store: fixture.store)
+                        .setCompleted(id: "editable", completed: true)
+                }
+                fixture.gate.arm(holdRead: false)
+                let saved = try await operation.save(openedAs: original) {
+                    Self.editorDraft(original: original)
+                }
+                XCTAssertTrue(saved)
+                let id = original?.id ?? "new-editor-task"
+                let stored = try await fixture.store.fetchTask(id: id)
+                let row = try XCTUnwrap(stored)
+                XCTAssertEqual(row.title, "Prepared editor title")
+                XCTAssertEqual(row.description, "Keep original context")
+                XCTAssertEqual(row.tags, ["fixture"])
+                XCTAssertEqual(row.completed, editing)
+                XCTAssertGreaterThan(fixture.gate.writeCount, 0)
+                let queued = try await fixture.queue.all()
+                XCTAssertTrue(queued.contains { $0.taskId == id && $0.payload == row })
+            }
+        }
+        XCTAssertEqual(WorkspaceRejectNetwork.requestCount, 0)
+    }
+
+    private func rootEditorSave(store: TaskStore,
+                                admission: TaskEditorAccountAdmission) -> TaskEditorSave {
+        #if GSD_ROOT_EDITOR_UNBOUND_CONTROL
+        // Reproduce the old root caller's permissive default, with the same real
+        // Store and tests. This control is not a baseline app or UI acceptance run.
+        return TaskEditorSave(store: store)
+        #else
+        return TaskEditorSave(store: store, isActive: { admission.isActive })
+        #endif
+    }
+
     private static func editorDraft(original: GSDModel.Task?) -> GSDModel.Task {
         let now = Date(timeIntervalSince1970: 1_800_000_000)
         var result = original ?? GSDModel.Task(id: "new-editor-task", title: "Untitled",

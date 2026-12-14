@@ -1,0 +1,314 @@
+Fetching https://github.com/davidpovarsky/task-visualization-kit.git
+[1/725] Fetching task-visualization-kit
+Fetched https://github.com/davidpovarsky/task-visualization-kit.git (1.13s)
+Fetching https://github.com/davidpovarsky/SwiftFlow.git
+[1/509] Fetching swiftflow
+Fetched https://github.com/davidpovarsky/SwiftFlow.git (1.10s)
+Fetching https://github.com/NerdSnipe-Inc/AdvancedKanban.git
+[1/333] Fetching advancedkanban
+Fetched https://github.com/NerdSnipe-Inc/AdvancedKanban.git (0.69s)
+Fetching https://github.com/ianleon/ForceGraph.git
+[1/167] Fetching forcegraph
+Fetched https://github.com/ianleon/ForceGraph.git (1.11s)
+Fetching https://github.com/groue/GRDB.swift
+[1/116051] Fetching grdb.swift
+Fetched https://github.com/groue/GRDB.swift (13.59s)
+Computing version for https://github.com/groue/GRDB.swift
+Computed https://github.com/groue/GRDB.swift at 7.12.0 (16.92s)
+Creating working copy for https://github.com/davidpovarsky/task-visualization-kit.git
+Working copy of https://github.com/davidpovarsky/task-visualization-kit.git resolved at 5d2a8eb8d5fafb0797036e8dee0f9b2fcb71b381
+Creating working copy for https://github.com/groue/GRDB.swift
+Working copy of https://github.com/groue/GRDB.swift resolved at 7.12.0
+Creating working copy for https://github.com/davidpovarsky/SwiftFlow.git
+Working copy of https://github.com/davidpovarsky/SwiftFlow.git resolved at b8d018fbe8a7e154bbdc4aaab0dbacfae97ec280
+Creating working copy for https://github.com/ianleon/ForceGraph.git
+Working copy of https://github.com/ianleon/ForceGraph.git resolved at 55354c76d179a3ebbe58199544442d5f5f10765c
+Creating working copy for https://github.com/NerdSnipe-Inc/AdvancedKanban.git
+Working copy of https://github.com/NerdSnipe-Inc/AdvancedKanban.git resolved at 17c093670ca6198c9b86ed22cf9c7b0d5f527df9
+Building for debugging...
+[Computing dependencies]
+[Provisioning 2 / 30]
+[Pre-planning 1 / 569]
+[Planning deferred tasks]
+[46 / 292] HanlinHostContracts
+[128 / 292] AdvancedKanban
+[149 / 292]
+[161 / 292]
+[168 / 292]
+[172 / 298] GRDB
+[174 / 354] AdvancedKanban
+[175 / 431]
+[176 / 505]
+[182 / 630]
+[188 / 630]
+[193 / 630]
+[198 / 630]
+[204 / 630]
+[210 / 630]
+[215 / 630]
+[219 / 630]
+[223 / 630]
+[227 / 630]
+[232 / 630]
+[237 / 630]
+[242 / 630]
+[245 / 630]
+[247 / 630]
+[250 / 630]
+[252 / 630]
+[255 / 630]
+[258 / 630]
+[260 / 630]
+[264 / 630]
+[268 / 630]
+[271 / 630]
+[272 / 630]
+[276 / 630]
+[279 / 630]
+[280 / 630]
+[282 / 630]
+[285 / 630]
+[288 / 630]
+[292 / 630]
+[296 / 630]
+[299 / 630]
+[304 / 630]
+[306 / 630]
+[308 / 630]
+[309 / 630]
+[312 / 630]
+[314 / 630]
+[315 / 630]
+[317 / 630]
+[319 / 630]
+[320 / 630]
+[321 / 630]
+[322 / 630]
+[324 / 630]
+[325 / 630]
+[326 / 630]
+[328 / 630]
+[329 / 630]
+[330 / 630]
+[332 / 630]
+[333 / 630]
+[334 / 630]
+[336 / 630]
+[337 / 630]
+[340 / 630] GSDModel
+[343 / 630]
+[345 / 630]
+[347 / 630] GSDModel
+[355 / 630]
+[358 / 630]
+[360 / 630]
+[361 / 630]
+[366 / 630] HanlinPlatformContracts
+[374 / 630]
+[378 / 630]
+[380 / 630]
+[382 / 630]
+[384 / 630]
+[385 / 630]
+[387 / 630]
+[389 / 630]
+[393 / 630]
+[395 / 630]
+[398 / 630]
+[400 / 630]
+[403 / 630] ForceGraph
+[411 / 630] HanlinPlatformContracts
+[413 / 630]
+[415 / 630]
+[416 / 630]
+[417 / 630]
+[418 / 630]
+[420 / 630]
+[421 / 630] AdvancedKanban
+[422 / 630]
+[424 / 630] AdvancedKanban
+[438 / 630]
+[439 / 630] HanlinPlatformContracts
+[441 / 630] HanlinPlatformContracts
+[442 / 630] HanlinPlatformContracts
+[443 / 630]
+[446 / 630]
+[449 / 630]
+[449 / 630] HanlinPlatformContracts
+[451 / 630] HanlinPlatformContracts
+[452 / 630]
+[454 / 630]
+[455 / 630]
+[458 / 630]
+[461 / 630]
+[464 / 630] GSDModel
+[466 / 630]
+[467 / 630]
+[470 / 630]
+[472 / 630] GSDModel
+[473 / 630]
+[473 / 630] GSDModel
+[474 / 630]
+[479 / 630]
+[482 / 630]
+[486 / 630]
+[487 / 630] GSDWire
+[491 / 630]
+[492 / 630] GSDModel
+[493 / 630]
+[495 / 630]
+[496 / 630]
+[498 / 630] GSDModel
+[499 / 630] GRDB
+[500 / 630] GRDB
+[501 / 630]
+[504 / 630] SwiftFlow
+[506 / 630] SwiftFlow
+[508 / 630] SwiftFlow
+[514 / 630] SwiftFlow-product
+[515 / 630] SwiftFlow-product
+[516 / 630] SwiftFlow-product
+[518 / 630] SwiftFlow
+[519 / 630] SwiftFlow
+[519 / 630] GRDB
+[520 / 630] GRDB-product
+[521 / 630] GRDB-product
+[522 / 630] GSDStore
+[523 / 630] GSDStore
+[525 / 630] SwiftFlow
+[527 / 630] GRDB
+[528 / 630] GRDB
+[529 / 630] ForceGraph
+[530 / 630] ForceGraph
+[531 / 630] ForceGraph
+[533 / 630] ForceGraph-product
+[534 / 630] ForceGraph-product
+[536 / 630] ForceGraph
+[537 / 630] AdvancedKanban
+[538 / 630] AdvancedKanban
+[539 / 630] AdvancedKanban
+[540 / 630] AdvancedKanban-product
+[541 / 630] AdvancedKanban-product
+[543 / 630] AdvancedKanban
+[544 / 630] AdvancedKanban
+[545 / 630] AdvancedKanban
+[546 / 630] AdvancedKanban
+[546 / 630]
+[547 / 630]
+[548 / 631]
+[550 / 631]
+[550 / 631] SwiftFlow-product
+[550 / 631]
+[551 / 632]
+[553 / 643] TaskVisualizationKit
+[554 / 650] HanlinHostContracts
+[555 / 650] TaskVisualizationKit
+[556 / 650] HanlinHostContracts
+[557 / 650] TaskVisualizationKit
+[569 / 650] TaskVisualizationKit
+[570 / 650] TaskVisualizationKit-product
+[571 / 650] TaskVisualizationKit-product
+[573 / 650] TaskVisualizationKit
+[574 / 650] TaskVisualizationKit
+[575 / 650] TaskVisualizationKit
+[576 / 650] HanlinHostContracts
+[578 / 650] HanlinHostContracts
+[579 / 650] HanlinHostContracts
+[581 / 650] HanlinHostContracts
+[583 / 650]
+[585 / 651]
+[589 / 651] HanlinHostContracts
+[591 / 652]
+[594 / 663] GSDWire
+[596 / 663] GSDWire
+[598 / 674] GSDWire
+[604 / 674] GSDWire
+[605 / 674] GSDWire-product
+[606 / 674] GSDWire-product
+[608 / 674] GSDWire
+[609 / 674] GSDWire
+[610 / 674] GSDStore
+[611 / 674] GSDStore
+[615 / 674] GSDStore
+[621 / 674] GSDStore
+[622 / 674] GSDSync
+[623 / 674] GSDSync
+[625 / 674] GSDStore
+/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/source/GSDKit/Sources/GSDStore/SyncQueueRepository.swift:56:48: [1;33mwarning: [1;39m'PersistenceError' is deprecated: renamed to 'RecordError'[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m54 |[0;0m         let record = try SyncQueueRecord(item)
+ [0;36m55 |[0;0m         try await dbWriter.write { db in
+ [0;36m56 |[0;0m             do { try record.update(db) } catch PersistenceError.recordNotFound { }   // removed since the caller read it
+    [0;36m|[0;0m                                                |- [1;33mwarning: [1;39m'PersistenceError' is deprecated: renamed to 'RecordError'[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+    [0;36m|[0;0m                                                `- [1;39mnote: [1;39muse 'RecordError' instead[0;0m
+ [0;36m57 |[0;0m         }
+ [0;36m58 |[0;0m     }
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[626 / 674] GSDStore
+[626 / 674] GSDModel-product
+[628 / 675] GSDStore
+[629 / 676] GSDSync
+[633 / 690] GSDSync
+[638 / 690] GSDSync
+[650 / 690] GSDWorkspaceMutationConsumer
+[653 / 690] GSDSync
+[657 / 690]
+[658 / 691] GSDStore
+[661 / 691] GSDWorkspaceMutationConsumer
+[665 / 698] GSDWorkspaceMutationConsumer
+[666 / 698] GSDWorkspaceMutationConsumer
+[673 / 698] GSDWorkspaceMutationConsumer
+[676 / 698] GSDWorkspaceMutationConsumer
+[677 / 698] GSDSync
+[688 / 699] GSDWorkspaceMutationAdmissionTests-product
+[692 / 707]
+[693 / 707]
+[696 / 707] GSDWorkspaceMutationAdmissionTests-product
+[701 / 707] GSDWorkspaceMutationAdmissionTests-product
+[703 / 707] GSDWorkspaceMutationAdmissionTests-product
+Build complete! (85,51 secs)
+Test Suite 'Selected tests' started at 2026-12-14 17:56:12.834.
+Test Suite 'GSDWorkspaceMutationAdmissionTests.xctest' started at 2026-12-14 17:56:12.835.
+Test Suite 'GSDWorkspaceMutationAdmissionTests' started at 2026-12-14 17:56:12.835.
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testAlreadyRevokedLeaseDoesNotReadOrWriteTheOriginalRepository]' started.
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testAlreadyRevokedLeaseDoesNotReadOrWriteTheOriginalRepository]' passed (0.047 seconds).
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testCapturedPresentationLeaseRejectsRootABAAndDisconnectButKeepsCanonicalRoots]' started.
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testCapturedPresentationLeaseRejectsRootABAAndDisconnectButKeepsCanonicalRoots]' passed (0.001 seconds).
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testCurrentAndDefaultCompatibleActionsPersistThroughOriginalStoreAndOutbox]' started.
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testCurrentAndDefaultCompatibleActionsPersistThroughOriginalStoreAndOutbox]' passed (0.101 seconds).
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testDelayedOriginalReadsRejectRevokedAccountLeaseBeforeEveryMutation]' started.
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testDelayedOriginalReadsRejectRevokedAccountLeaseBeforeEveryMutation]' passed (0.087 seconds).
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testEditorCurrentAndDefaultSavesUseOriginalCreateAndThreeWayMerge]' started.
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testEditorCurrentAndDefaultSavesUseOriginalCreateAndThreeWayMerge]' passed (0.048 seconds).
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testEditorSaveRejectsRevocationDuringPreparationBeforeCreateAndEdit]' started.
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testEditorSaveRejectsRevocationDuringPreparationBeforeCreateAndEdit]' passed (0.035 seconds).
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testEditorSaveRejectsRevokedLeaseWithoutPreparingOrWriting]' started.
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testEditorSaveRejectsRevokedLeaseWithoutPreparingOrWriting]' passed (0.007 seconds).
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorCurrentAccountAndGuestPreserveCreateMergeAndOutbox]' started.
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorCurrentAccountAndGuestPreserveCreateMergeAndOutbox]' passed (0.045 seconds).
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsAccountChangeDuringPreparationForCreateAndEdit]' started.
+/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/admission/Tests/GSDWorkspaceMutationAdmissionTests/GSDWorkspaceMutationAdmissionTests.swift:280: error: -[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsAccountChangeDuringPreparationForCreateAndEdit] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(HanlinHostContracts.HanlinHostError.staleContext)") - The same final account cannot revive the opening root editor
+/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/admission/Tests/GSDWorkspaceMutationAdmissionTests/GSDWorkspaceMutationAdmissionTests.swift:282: error: -[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsAccountChangeDuringPreparationForCreateAndEdit] : XCTAssertEqual failed: ("4") is not equal to ("0")
+/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/admission/Tests/GSDWorkspaceMutationAdmissionTests/GSDWorkspaceMutationAdmissionTests.swift:285: error: -[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsAccountChangeDuringPreparationForCreateAndEdit] : XCTAssertEqual failed: ("[GSDModel.Task(id: "new-editor-task", title: "Prepared editor title", description: "Keep original context", richContent: nil, urgent: false, important: true, completed: false, completedAt: nil, createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: ["fixture"], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil), GSDModel.Task(id: "editable", title: "Editable", description: "Keep original context", richContent: nil, urgent: false, important: true, completed: false, completedAt: nil, createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: ["fixture"], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil), GSDModel.Task(id: "prerequisite", title: "Prerequisite", description: "", richContent: nil, urgent: false, important: true, completed: true, completedAt: Optional(2027-01-15 08:00:00 +0000), createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: [], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil)]") is not equal to ("[GSDModel.Task(id: "editable", title: "Editable", description: "Keep original context", richContent: nil, urgent: false, important: true, completed: false, completedAt: nil, createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: ["fixture"], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil), GSDModel.Task(id: "prerequisite", title: "Prerequisite", description: "", richContent: nil, urgent: false, important: true, completed: true, completedAt: Optional(2027-01-15 08:00:00 +0000), createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: [], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil)]")
+/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/admission/Tests/GSDWorkspaceMutationAdmissionTests/GSDWorkspaceMutationAdmissionTests.swift:286: error: -[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsAccountChangeDuringPreparationForCreateAndEdit] : XCTAssertEqual failed: ("[GSDStore.SyncQueueItem(id: "THakwjA3kIv5je5tUnNHq", taskId: "prerequisite", operation: GSDStore.SyncQueueItem.Operation.create, timestamp: 1800000000000, retryCount: 0, payload: Optional(GSDModel.Task(id: "prerequisite", title: "Prerequisite", description: "", richContent: nil, urgent: false, important: true, completed: true, completedAt: Optional(2027-01-15 08:00:00 +0000), createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: [], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil)), status: GSDStore.SyncQueueItem.Status.pending, lastError: nil, lastAttemptAt: nil, failedAt: nil, serverDatasetGeneration: nil), GSDStore.SyncQueueItem(id: "wkv8KLatl4u_FZpBv4QDm", taskId: "editable", operation: GSDStore.SyncQueueItem.Operation.create, timestamp: 1800000000000, retryCount: 0, payload: Optional(GSDModel.Task(id: "editable", title: "Editable", description: "Keep original context", richContent: nil, urgent: false, important: true, completed: false, completedAt: nil, createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: ["fixture"], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil)), status: GSDStore.SyncQueueItem.Status.pending, lastError: nil, lastAttemptAt: nil, failedAt: nil, serverDatasetGeneration: nil), GSDStore.SyncQueueItem(id: "Nj_PMNOtfgsB9Dr0bDRMt", taskId: "new-editor-task", operation: GSDStore.SyncQueueItem.Operation.create, timestamp: 1800000000000, retryCount: 0, payload: Optional(GSDModel.Task(id: "new-editor-task", title: "Prepared editor title", description: "Keep original context", richContent: nil, urgent: false, important: true, completed: false, completedAt: nil, createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: ["fixture"], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil)), status: GSDStore.SyncQueueItem.Status.pending, lastError: nil, lastAttemptAt: nil, failedAt: nil, serverDatasetGeneration: nil)]") is not equal to ("[GSDStore.SyncQueueItem(id: "THakwjA3kIv5je5tUnNHq", taskId: "prerequisite", operation: GSDStore.SyncQueueItem.Operation.create, timestamp: 1800000000000, retryCount: 0, payload: Optional(GSDModel.Task(id: "prerequisite", title: "Prerequisite", description: "", richContent: nil, urgent: false, important: true, completed: true, completedAt: Optional(2027-01-15 08:00:00 +0000), createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: [], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil)), status: GSDStore.SyncQueueItem.Status.pending, lastError: nil, lastAttemptAt: nil, failedAt: nil, serverDatasetGeneration: nil), GSDStore.SyncQueueItem(id: "wkv8KLatl4u_FZpBv4QDm", taskId: "editable", operation: GSDStore.SyncQueueItem.Operation.create, timestamp: 1800000000000, retryCount: 0, payload: Optional(GSDModel.Task(id: "editable", title: "Editable", description: "Keep original context", richContent: nil, urgent: false, important: true, completed: false, completedAt: nil, createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: ["fixture"], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil)), status: GSDStore.SyncQueueItem.Status.pending, lastError: nil, lastAttemptAt: nil, failedAt: nil, serverDatasetGeneration: nil)]")
+/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/admission/Tests/GSDWorkspaceMutationAdmissionTests/GSDWorkspaceMutationAdmissionTests.swift:280: error: -[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsAccountChangeDuringPreparationForCreateAndEdit] : XCTAssertEqual failed: ("nil") is not equal to ("Optional(HanlinHostContracts.HanlinHostError.staleContext)") - The same final account cannot revive the opening root editor
+/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/admission/Tests/GSDWorkspaceMutationAdmissionTests/GSDWorkspaceMutationAdmissionTests.swift:282: error: -[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsAccountChangeDuringPreparationForCreateAndEdit] : XCTAssertEqual failed: ("3") is not equal to ("0")
+/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/admission/Tests/GSDWorkspaceMutationAdmissionTests/GSDWorkspaceMutationAdmissionTests.swift:285: error: -[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsAccountChangeDuringPreparationForCreateAndEdit] : XCTAssertEqual failed: ("[GSDModel.Task(id: "editable", title: "Prepared editor title", description: "Keep original context", richContent: nil, urgent: false, important: true, completed: false, completedAt: nil, createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: ["fixture"], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil), GSDModel.Task(id: "prerequisite", title: "Prerequisite", description: "", richContent: nil, urgent: false, important: true, completed: true, completedAt: Optional(2027-01-15 08:00:00 +0000), createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: [], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil)]") is not equal to ("[GSDModel.Task(id: "editable", title: "Editable", description: "Keep original context", richContent: nil, urgent: false, important: true, completed: false, completedAt: nil, createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: ["fixture"], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil), GSDModel.Task(id: "prerequisite", title: "Prerequisite", description: "", richContent: nil, urgent: false, important: true, completed: true, completedAt: Optional(2027-01-15 08:00:00 +0000), createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: [], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil)]")
+/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/admission/Tests/GSDWorkspaceMutationAdmissionTests/GSDWorkspaceMutationAdmissionTests.swift:286: error: -[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsAccountChangeDuringPreparationForCreateAndEdit] : XCTAssertEqual failed: ("[GSDStore.SyncQueueItem(id: "LKS0FlOy_8T8T05-Bec2L", taskId: "prerequisite", operation: GSDStore.SyncQueueItem.Operation.create, timestamp: 1800000000000, retryCount: 0, payload: Optional(GSDModel.Task(id: "prerequisite", title: "Prerequisite", description: "", richContent: nil, urgent: false, important: true, completed: true, completedAt: Optional(2027-01-15 08:00:00 +0000), createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: [], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil)), status: GSDStore.SyncQueueItem.Status.pending, lastError: nil, lastAttemptAt: nil, failedAt: nil, serverDatasetGeneration: nil), GSDStore.SyncQueueItem(id: "T2l8DNNXpoZ9iiFlmhgvN", taskId: "editable", operation: GSDStore.SyncQueueItem.Operation.create, timestamp: 1800000000000, retryCount: 0, payload: Optional(GSDModel.Task(id: "editable", title: "Editable", description: "Keep original context", richContent: nil, urgent: false, important: true, completed: false, completedAt: nil, createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: ["fixture"], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil)), status: GSDStore.SyncQueueItem.Status.pending, lastError: nil, lastAttemptAt: nil, failedAt: nil, serverDatasetGeneration: nil), GSDStore.SyncQueueItem(id: "tGrnHweiwNjl5xaZN5GZM", taskId: "editable", operation: GSDStore.SyncQueueItem.Operation.update, timestamp: 1800000000000, retryCount: 0, payload: Optional(GSDModel.Task(id: "editable", title: "Prepared editor title", description: "Keep original context", richContent: nil, urgent: false, important: true, completed: false, completedAt: nil, createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: ["fixture"], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil)), status: GSDStore.SyncQueueItem.Status.pending, lastError: nil, lastAttemptAt: nil, failedAt: nil, serverDatasetGeneration: nil)]") is not equal to ("[GSDStore.SyncQueueItem(id: "LKS0FlOy_8T8T05-Bec2L", taskId: "prerequisite", operation: GSDStore.SyncQueueItem.Operation.create, timestamp: 1800000000000, retryCount: 0, payload: Optional(GSDModel.Task(id: "prerequisite", title: "Prerequisite", description: "", richContent: nil, urgent: false, important: true, completed: true, completedAt: Optional(2027-01-15 08:00:00 +0000), createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: [], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil)), status: GSDStore.SyncQueueItem.Status.pending, lastError: nil, lastAttemptAt: nil, failedAt: nil, serverDatasetGeneration: nil), GSDStore.SyncQueueItem(id: "T2l8DNNXpoZ9iiFlmhgvN", taskId: "editable", operation: GSDStore.SyncQueueItem.Operation.create, timestamp: 1800000000000, retryCount: 0, payload: Optional(GSDModel.Task(id: "editable", title: "Editable", description: "Keep original context", richContent: nil, urgent: false, important: true, completed: false, completedAt: nil, createdAt: 2027-01-15 08:00:00 +0000, updatedAt: 2027-01-15 08:00:00 +0000, dueDate: nil, plannedDateValue: nil, recurrence: GSDModel.RecurrenceType.none, tags: ["fixture"], subtasks: [], dependencies: [], parentTaskId: nil, notifyBefore: Optional(15), notificationEnabled: true, notificationSent: false, lastNotificationAt: nil, snoozedUntil: nil, estimatedMinutes: nil, timeSpent: nil, timeEntries: [], savedAt: nil, focusDate: nil, focusRank: nil)), status: GSDStore.SyncQueueItem.Status.pending, lastError: nil, lastAttemptAt: nil, failedAt: nil, serverDatasetGeneration: nil)]")
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsAccountChangeDuringPreparationForCreateAndEdit]' failed (0.348 seconds).
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsExpiredAccountAndDismissalBeforePreparation]' started.
+/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/admission/Tests/GSDWorkspaceMutationAdmissionTests/GSDWorkspaceMutationAdmissionTests.swift:308: error: -[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsExpiredAccountAndDismissalBeforePreparation] : failed - The closed or revoked root editor must not save
+/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/admission/Tests/GSDWorkspaceMutationAdmissionTests/GSDWorkspaceMutationAdmissionTests.swift:310: error: -[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsExpiredAccountAndDismissalBeforePreparation] : XCTAssertFalse failed
+/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/admission/Tests/GSDWorkspaceMutationAdmissionTests/GSDWorkspaceMutationAdmissionTests.swift:312: error: -[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsExpiredAccountAndDismissalBeforePreparation] : XCTAssertEqual failed: ("4") is not equal to ("0")
+/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/admission/Tests/GSDWorkspaceMutationAdmissionTests/GSDWorkspaceMutationAdmissionTests.swift:308: error: -[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsExpiredAccountAndDismissalBeforePreparation] : failed - The closed or revoked root editor must not save
+/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/admission/Tests/GSDWorkspaceMutationAdmissionTests/GSDWorkspaceMutationAdmissionTests.swift:310: error: -[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsExpiredAccountAndDismissalBeforePreparation] : XCTAssertFalse failed
+/Users/m1/builds/gsd-root-editor-naama-v5-c82b4f9b/admission/Tests/GSDWorkspaceMutationAdmissionTests/GSDWorkspaceMutationAdmissionTests.swift:312: error: -[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsExpiredAccountAndDismissalBeforePreparation] : XCTAssertEqual failed: ("4") is not equal to ("0")
+Test Case '-[GSDWorkspaceMutationAdmissionTests.GSDWorkspaceMutationAdmissionTests testRootEditorRejectsExpiredAccountAndDismissalBeforePreparation]' failed (0.019 seconds).
+Test Suite 'GSDWorkspaceMutationAdmissionTests' failed at 2026-12-14 17:56:13.574.
+	 Executed 10 tests, with 14 failures (0 unexpected) in 0.738 (0.739) seconds
+Test Suite 'GSDWorkspaceMutationAdmissionTests.xctest' failed at 2026-12-14 17:56:13.574.
+	 Executed 10 tests, with 14 failures (0 unexpected) in 0.738 (0.739) seconds
+Test Suite 'Selected tests' failed at 2026-12-14 17:56:13.574.
+	 Executed 10 tests, with 14 failures (0 unexpected) in 0.738 (0.739) seconds
+Note: Some test targets reported failures:
+  - GSDWorkspaceMutationAdmissionTests (XCTest)
