@@ -680,8 +680,13 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
         let picker = app.buttons["task-workspace.connection.\(field)"].firstMatch
         XCTAssertTrue(picker.waitForExistence(timeout: 10))
         picker.tap()
-        let choice = app.buttons[title].firstMatch
-        XCTAssertTrue(choice.waitForExistence(timeout: 10))
+        let pickerOption = NSPredicate(format: "label == %@ AND NOT (identifier BEGINSWITH %@)",
+                                       title, "task-workspace.open.")
+        let choice = app.buttons.matching(pickerOption).firstMatch
+        let hittableOption = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == true AND hittable == true"), object: choice)
+        XCTAssertEqual(XCTWaiter.wait(for: [hittableOption], timeout: 10), .completed,
+                       "The connection picker must expose a hittable option for \(title)")
         choice.tap()
     }
 
