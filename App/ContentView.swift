@@ -353,11 +353,11 @@ struct ContentView: View {
     @ViewBuilder private var rootContent: some View {
         if sizeClass == .compact {
             if #available(iOS 26.1, *) {
-                compactRoot
-                    // The undo window rides the tab bar as its accessory (see UndoTaskAccessory).
-                    .tabViewBottomAccessory(isEnabled: undo.action != nil) { UndoTaskAccessory(undo: undo) }
+                compactRoot(workspaceUndoAccessory: undo)
+                    // Keep the accessory's layout stable during the Workspace task editor.
+                    .tabViewBottomAccessory(isEnabled: undo.isCompactAccessoryVisible) { UndoTaskAccessory(undo: undo) }
             } else {
-                compactRoot
+                compactRoot()
                     // iOS 26.0 has no isEnabled accessory: keep the capsule clear of the tab bar.
                     .overlay(alignment: .bottom) { UndoTaskToast(undo: undo).padding(.bottom, 72) }
             }
@@ -366,7 +366,7 @@ struct ContentView: View {
         }
     }
 
-    private var compactRoot: some View {
+    private func compactRoot(workspaceUndoAccessory: UndoTaskController? = nil) -> some View {
         TabView(selection: $palette.compactTab) {
             MatrixView()
                 .tabItem { Label(String(localized: "Matrix"), systemImage: "square.grid.2x2") }
@@ -380,7 +380,8 @@ struct ContentView: View {
             NavigationStack {
                 GSDTaskWorkspaceView(store: store,
                     isActive: { palette.compactTab == 4 },
-                    reportsHanlinBottomControls: palette.compactTab == 4)
+                    reportsHanlinBottomControls: palette.compactTab == 4,
+                    compactUndoAccessory: workspaceUndoAccessory)
                     .navigationTitle(String(localized: "Task workspace"))
                     .navigationBarTitleDisplayMode(.inline)
                     .gsdHanlinToolbar()
