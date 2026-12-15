@@ -705,20 +705,70 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
             return
         }
         // The accessibility button spans the row beyond the displayed value.
+        let currentOption = NSPredicate(format: "label == %@", value.label)
         value.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         captureConnectionPicker("\(observation)-opened", in: app)
+
+        let menus = app.collectionViews.allElementsBoundByIndex.filter { collection in
+            let selected = collection.buttons.matching(currentOption).firstMatch
+            return selected.exists && selected.isSelected
+        }
+        guard menus.count == 1, let menu = menus.first,
+              let viewport = connectionMenuViewport(menu, in: app) else {
+            captureConnectionPicker("\(observation)-menu-unresolved", in: app)
+            XCTFail("The connection picker must expose one visible menu containing its selected value for \(field)")
+            return
+        }
         let pickerOption = NSPredicate(format: "label == %@ AND NOT (identifier BEGINSWITH %@)",
                                        title, "task-workspace.open.")
-        let choice = app.buttons.matching(pickerOption).firstMatch
-        let hittableOption = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "exists == true AND hittable == true"), object: choice)
-        let selection = XCTWaiter.wait(for: [hittableOption], timeout: 10)
-        if selection != .completed {
+        let choice = menu.buttons.matching(pickerOption).firstMatch
+        guard revealConnectionOption(choice, inside: menu, viewport: viewport, observation: observation) else {
             captureConnectionPicker("\(observation)-unresolved", in: app)
+            XCTFail("The connection picker must expose a hittable option for \(title)")
+            return
         }
-        XCTAssertEqual(selection, .completed,
-                       "The connection picker must expose a hittable option for \(title)")
+        captureConnectionPicker("\(observation)-option-visible", in: app)
         choice.tap()
+    }
+
+    private func connectionMenuViewport(_ menu: XCUIElement, in app: XCUIApplication) -> CGRect? {
+        guard let snapshot = try? app.snapshot() else { return nil }
+        let menuFrame = menu.frame
+        var pending: [(any XCUIElementSnapshot, CGRect)] = [(snapshot, app.frame)]
+        while let (node, ancestorFrame) = pending.popLast() {
+            let clipped = node.frame.isEmpty ? ancestorFrame : ancestorFrame.intersection(node.frame)
+            guard !clipped.isEmpty else { continue }
+            // The collection reports its tall AX frame even where the popover clips it.
+            if node.elementType == .collectionView && node.frame == menuFrame { return clipped }
+            pending.append(contentsOf: node.children.map { ($0, clipped) })
+        }
+        return nil
+    }
+
+    private func revealConnectionOption(_ choice: XCUIElement, inside menu: XCUIElement,
+                                        viewport: CGRect, observation: String) -> Bool {
+        func isVisible() -> Bool {
+            guard choice.exists else { return false }
+            let frame = choice.frame
+            return !frame.isEmpty && viewport.contains(frame) && choice.isHittable
+        }
+        if isVisible() { return true }
+
+        let upper = CGPoint(x: viewport.midX, y: viewport.minY + viewport.height * 0.2)
+        let lower = CGPoint(x: viewport.midX, y: viewport.maxY - viewport.height * 0.2)
+        guard let upperTouch = measuredNativeCoordinate(on: menu, at: upper,
+                 observationName: "\(observation)-scroll-upper"),
+              let lowerTouch = measuredNativeCoordinate(on: menu, at: lower,
+                 observationName: "\(observation)-scroll-lower") else { return false }
+        let menuFrame = menu.frame
+        // A reopened menu may start at the previous selection. Search both directions.
+        for attempt in 0..<10 {
+            guard menu.exists, menu.frame == menuFrame else { return false }
+            let (start, end) = attempt < 5 ? (lowerTouch, upperTouch) : (upperTouch, lowerTouch)
+            start.press(forDuration: 0.05, thenDragTo: end)
+            if isVisible() { return true }
+        }
+        return false
     }
 
     private func captureConnectionPicker(_ name: String, in app: XCUIApplication) {
