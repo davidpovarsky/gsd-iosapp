@@ -13,19 +13,7 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
     }
 
     func testWorkspaceCompletionPropagatesAcrossViewsAndOpensCanonicalEditor() throws {
-        let app = XCUIApplication()
-        app.launchArguments = [
-            "--demo-seed", "-AppleLanguages", hebrew ? "(he)" : "(en)",
-            "-AppleLocale", hebrew ? "he_IL" : "en_US"
-        ]
-        app.launch()
-        let tab = app.tabBars.buttons[hebrew ? "מרחב משימות" : "Workspace"]
-        let sidebar = app.descendants(matching: .any).matching(identifier: "gsd.sidebar.workspace").firstMatch
-        let entry = tab.exists ? tab : sidebar
-        XCTAssertTrue(entry.waitForExistence(timeout: 20))
-        entry.tap()
-        let workspace = app.descendants(matching: .any).matching(identifier: "task-workspace").firstMatch
-        XCTAssertTrue(workspace.waitForExistence(timeout: 15))
+        let (app, workspace) = openDemoWorkspace()
         capture("01-live-graph")
         let graphTask = app.buttons["task-workspace.open.demo-finance"].firstMatch
         XCTAssertTrue(graphTask.waitForExistence(timeout: 10))
@@ -105,6 +93,29 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
         moveTaskToDelegate(in: app)
         exerciseDependencies(in: app)
         try exerciseOrdinaryBoardScrollWithoutReordering(in: app)
+    }
+
+    func testWorkspaceConnectionEditorRecreatesSeededDependency() {
+        let (app, _) = openDemoWorkspace()
+        tapMode("table", in: app)
+        exerciseDependencies(in: app)
+    }
+
+    private func openDemoWorkspace() -> (XCUIApplication, XCUIElement) {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "--demo-seed", "-AppleLanguages", hebrew ? "(he)" : "(en)",
+            "-AppleLocale", hebrew ? "he_IL" : "en_US"
+        ]
+        app.launch()
+        let tab = app.tabBars.buttons[hebrew ? "מרחב משימות" : "Workspace"]
+        let sidebar = app.descendants(matching: .any).matching(identifier: "gsd.sidebar.workspace").firstMatch
+        let entry = tab.exists ? tab : sidebar
+        XCTAssertTrue(entry.waitForExistence(timeout: 20))
+        entry.tap()
+        let workspace = app.descendants(matching: .any).matching(identifier: "task-workspace").firstMatch
+        XCTAssertTrue(workspace.waitForExistence(timeout: 15))
+        return (app, workspace)
     }
 
     /// Original Flow overlays must remain usable under every original Hanlin
@@ -680,14 +691,28 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
         let picker = app.buttons["task-workspace.connection.\(field)"].firstMatch
         XCTAssertTrue(picker.waitForExistence(timeout: 10))
         picker.tap()
+        let observation = "connection-picker-\(field)-\(title)"
+        captureConnectionPicker("\(observation)-opened", in: app)
         let pickerOption = NSPredicate(format: "label == %@ AND NOT (identifier BEGINSWITH %@)",
                                        title, "task-workspace.open.")
         let choice = app.buttons.matching(pickerOption).firstMatch
         let hittableOption = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "exists == true AND hittable == true"), object: choice)
-        XCTAssertEqual(XCTWaiter.wait(for: [hittableOption], timeout: 10), .completed,
+        let selection = XCTWaiter.wait(for: [hittableOption], timeout: 10)
+        if selection != .completed {
+            captureConnectionPicker("\(observation)-unresolved", in: app)
+        }
+        XCTAssertEqual(selection, .completed,
                        "The connection picker must expose a hittable option for \(title)")
         choice.tap()
+    }
+
+    private func captureConnectionPicker(_ name: String, in app: XCUIApplication) {
+        capture(name)
+        let attachment = XCTAttachment(string: app.debugDescription)
+        attachment.name = "\(name)-accessibility-tree"
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 
     private func revealTaskCompletion(_ identifier: String, in app: XCUIApplication,
