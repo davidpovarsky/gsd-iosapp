@@ -349,9 +349,10 @@ struct DashboardView: View {
                                         .lineLimit(1).layoutPriority(1)   // a long title wraps; the date and badge never do
                                 }
                             }
+                            .padding(.vertical, 10)
+                            .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
-                        .padding(.vertical, 10)
                         .accessibilityIdentifier("dashboard.deadline.open.\(task.id)")
                         if index < s.upcomingDeadlines.count - 1 {
                             Rectangle().fill(Surface.hairline).frame(height: 1)
