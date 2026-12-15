@@ -705,7 +705,9 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
             return
         }
         // The accessibility button spans the row beyond the displayed value.
-        let currentOption = NSPredicate(format: "label == %@", value.label)
+        let originalTitle = value.label
+        XCTAssertNotEqual(originalTitle, title, "The connection picker must change its displayed value")
+        let currentOption = NSPredicate(format: "label == %@", originalTitle)
         value.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         captureConnectionPicker("\(observation)-opened", in: app)
 
@@ -720,16 +722,19 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
             XCTFail("The connection picker must expose one visible menu containing its selected value for \(field)")
             return
         }
-        let pickerOption = NSPredicate(format: "label == %@ AND NOT (identifier BEGINSWITH %@)",
-                                       title, "task-workspace.open.")
-        guard let choice = revealConnectionOption(pickerOption, inside: menu, viewport: viewport,
-                                                  in: app, observation: observation) else {
+        guard selectConnectionOption(title, inside: menu, viewport: viewport,
+                                     in: app, observation: observation) else {
             captureConnectionPicker("\(observation)-unresolved", in: app)
-            XCTFail("The connection picker must expose a hittable option for \(title)")
+            XCTFail("The connection picker must expose a visible, enabled option for \(title)")
             return
         }
-        captureConnectionPicker("\(observation)-option-visible", in: app)
-        choice.tap()
+        let selectedValue = values.matching(NSPredicate(format: "label == %@", title)).firstMatch
+        XCTAssertTrue(selectedValue.waitForExistence(timeout: 8), "The picker must display the exact selected title")
+        XCTAssertEqual(values.count, 1)
+        XCTAssertEqual(value.label, title)
+        XCTAssertEqual(connectionMenus(in: app, within: viewport)?.count, 0,
+                       "The connection picker must dismiss after selecting the option")
+        captureConnectionPicker("\(observation)-selected", in: app)
     }
 
     private func connectionMenuViewport(_ menuFrame: CGRect, in snapshot: any XCUIElementSnapshot) -> CGRect? {
@@ -746,19 +751,11 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
         return nil
     }
 
-    private func revealConnectionOption(_ option: NSPredicate, inside initialMenu: XCUIElement,
+    private func selectConnectionOption(_ title: String, inside initialMenu: XCUIElement,
                                         viewport initialViewport: CGRect, in app: XCUIApplication,
-                                        observation: String) -> XCUIElement? {
+                                        observation: String) -> Bool {
         var menu = initialMenu
         var viewport = initialViewport
-        func visibleChoice() -> XCUIElement? {
-            let choice = menu.buttons.matching(option).firstMatch
-            guard choice.exists else { return nil }
-            let frame = choice.frame
-            return !frame.isEmpty && viewport.contains(frame) && choice.isHittable ? choice : nil
-        }
-        if let choice = visibleChoice() { return choice }
-
         var contents = connectionMenuContents(menu, viewport: viewport)
         var trace = ["collection=\(menu.frame) viewport=\(viewport)", "opened: \(contents)"]
         defer {
@@ -767,6 +764,45 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
             attachment.lifetime = .keepAlways
             add(attachment)
         }
+
+        func tapVisibleOption() -> Bool {
+            guard let snapshot = try? menu.snapshot() else { return false }
+            let matches = connectionMenuOptions(in: snapshot).filter {
+                $0.label == title && !$0.identifier.hasPrefix("task-workspace.open.")
+            }
+            guard matches.count == 1, let row = matches.first else {
+                trace.append("target=\(title) matching rows=\(matches.count)")
+                return false
+            }
+            let frame = row.frame
+            let visible = frame.intersection(viewport).intersection(app.frame)
+            let rowCenter = CGPoint(x: frame.midX, y: frame.midY)
+            guard row.isEnabled, !visible.isEmpty, visible.contains(rowCenter) else {
+                trace.append("target=\(title) frame=\(frame) visible=\(visible) enabled=\(row.isEnabled) tap=none")
+                return false
+            }
+            let choice = menu.buttons.matching(NSPredicate(format: "label == %@", title)).firstMatch
+            let exists = choice.exists
+            let hittable = exists && visible.contains(CGPoint(x: choice.frame.midX, y: choice.frame.midY))
+                && choice.isHittable
+            guard !exists || choice.isEnabled else {
+                trace.append("target=\(title) frame=\(frame) visible=\(visible) live button disabled tap=none")
+                return false
+            }
+            trace.append("target=\(title) frame=\(frame) visible=\(visible) enabled=true "
+                + "buttonExists=\(exists) hittable=\(hittable) tap=\(hittable ? "button" : "coordinate")")
+            captureConnectionPicker("\(observation)-option-visible", in: app)
+            if hittable {
+                choice.tap()
+                return true
+            }
+            let point = CGPoint(x: visible.midX, y: visible.midY)
+            guard let coordinate = measuredNativeCoordinate(on: app, at: point,
+                    observationName: "\(observation)-option-touch") else { return false }
+            coordinate.tap()
+            return true
+        }
+        if tapVisibleOption() { return true }
 
         // A reopened menu may start at the previous selection. Search both directions.
         for swipingUp in [true, false] {
@@ -795,44 +831,45 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
                 }
                 // The selected row may be virtualized after scrolling. Reacquire the sole
                 // collection clipped to the original popup, whose underlying form is larger.
-                let refreshed = connectionMenu(in: app, within: initialViewport)
-                guard let (currentMenu, currentViewport) = refreshed else {
+                guard let refreshed = connectionMenus(in: app, within: initialViewport), refreshed.count == 1,
+                      let (currentMenu, currentViewport) = refreshed.first else {
                     trace.append("\(direction) via \(gesture): lost the original picker viewport")
-                    return nil
+                    return false
                 }
                 menu = currentMenu
                 viewport = currentViewport
                 let after = connectionMenuContents(menu, viewport: viewport)
                 let moved = contents != after
                 contents = after
-                let choice = visibleChoice()
-                trace.append("\(direction) via \(gesture): viewport=\(viewport) changed=\(moved) "
-                    + "targetVisible=\(choice != nil) \(after)")
-                if let choice { return choice }
+                trace.append("\(direction) via \(gesture): viewport=\(viewport) changed=\(moved) \(after)")
+                if tapVisibleOption() { return true }
                 if !moved {
                     if useViewportCoordinates { break }
                     useViewportCoordinates = true
                 }
             }
         }
-        return nil
+        return false
     }
 
-    private func connectionMenu(in app: XCUIApplication, within initialViewport: CGRect) -> (XCUIElement, CGRect)? {
+    private func connectionMenus(in app: XCUIApplication, within initialViewport: CGRect) -> [(XCUIElement, CGRect)]? {
         guard let snapshot = try? app.snapshot() else { return nil }
         let originalBounds = initialViewport.insetBy(dx: -1, dy: -1)
-        let menus = app.collectionViews.allElementsBoundByIndex.compactMap { collection -> (XCUIElement, CGRect)? in
+        return app.collectionViews.allElementsBoundByIndex.compactMap { collection -> (XCUIElement, CGRect)? in
             guard let viewport = connectionMenuViewport(collection.frame, in: snapshot),
                   originalBounds.contains(viewport), initialViewport.intersects(viewport) else { return nil }
             return (collection, viewport)
         }
-        return menus.count == 1 ? menus.first : nil
+    }
+
+    private func connectionMenuOptions(in snapshot: any XCUIElementSnapshot) -> [any XCUIElementSnapshot] {
+        snapshot.children.filter { $0.elementType == .cell }
+            .flatMap { $0.children }.filter { $0.elementType == .button }
     }
 
     private func connectionMenuContents(_ menu: XCUIElement, viewport: CGRect) -> String {
         guard menu.exists, let snapshot = try? menu.snapshot() else { return "collection unavailable" }
-        let options = snapshot.children.filter { $0.elementType == .cell }
-            .flatMap { $0.children }.filter { $0.elementType == .button }
+        let options = connectionMenuOptions(in: snapshot)
         let visible = options.filter { viewport.intersects($0.frame) }
             .map { "\($0.label) @ \($0.frame.minY)" }
         let indicators = snapshot.children.compactMap { node -> String? in
