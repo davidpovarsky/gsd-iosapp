@@ -172,25 +172,27 @@ struct UndoTaskAccessory: View {
     @Environment(\.tabViewBottomAccessoryPlacement) private var placement
 
     var body: some View {
-        let action = undo.action
-        HStack(spacing: 12) {
-            if placement != .inline {
-                Text(action?.message ?? " ")
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-                    .foregroundStyle(Surface.ink)
+        if undo.isCompactAccessoryVisible {
+            let action = undo.action
+            HStack(spacing: 12) {
+                if placement != .inline {
+                    Text(action?.message ?? " ")
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                        .foregroundStyle(Surface.ink)
+                }
+                Button(String(localized: "Undo")) { undo.restore(into: store) }
+                    .accessibilityIdentifier("task.undo")
+                    .fontWeight(.bold)
+                    .foregroundStyle(Surface.tint)
             }
-            Button(String(localized: "Undo")) { undo.restore(into: store) }
-                .accessibilityIdentifier("task.undo")
-                .fontWeight(.bold)
-                .foregroundStyle(Surface.tint)
+            .font(.subheadline.weight(.medium))
+            .padding(.horizontal, 16)
+            // Retain the row's height if the offer expires underneath the editor sheet.
+            .opacity(action == nil ? 0 : 1)
+            .disabled(action == nil)
+            .allowsHitTesting(action != nil)
+            .accessibilityHidden(action == nil)
         }
-        .font(.subheadline.weight(.medium))
-        .padding(.horizontal, 16)
-        // Retain the row's height if the offer expires underneath the editor sheet.
-        .opacity(action == nil ? 0 : 1)
-        .disabled(action == nil)
-        .allowsHitTesting(action != nil)
-        .accessibilityHidden(action == nil)
     }
 }
