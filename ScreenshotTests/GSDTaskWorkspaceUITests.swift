@@ -690,8 +690,22 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
     private func chooseConnection(_ field: String, title: String, in app: XCUIApplication) {
         let picker = app.buttons["task-workspace.connection.\(field)"].firstMatch
         XCTAssertTrue(picker.waitForExistence(timeout: 10))
-        picker.tap()
         let observation = "connection-picker-\(field)-\(title)"
+        let values = picker.children(matching: .staticText)
+        let value = values.firstMatch
+        guard value.waitForExistence(timeout: 10), values.count == 1 else {
+            captureConnectionPicker("\(observation)-value-missing", in: app)
+            XCTFail("The connection picker must expose one displayed value for \(field)")
+            return
+        }
+        let valueFrame = value.frame
+        guard !valueFrame.isEmpty, picker.frame.contains(valueFrame), app.frame.contains(valueFrame) else {
+            captureConnectionPicker("\(observation)-value-outside-picker", in: app)
+            XCTFail("The displayed value must be inside the visible connection picker for \(field)")
+            return
+        }
+        // The accessibility button spans the row beyond the displayed value.
+        value.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         captureConnectionPicker("\(observation)-opened", in: app)
         let pickerOption = NSPredicate(format: "label == %@ AND NOT (identifier BEGINSWITH %@)",
                                        title, "task-workspace.open.")
