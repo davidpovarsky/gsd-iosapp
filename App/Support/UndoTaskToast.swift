@@ -44,6 +44,22 @@ final class UndoTaskController {
     private var expiry: _Concurrency.Task<Void, Never>?
     private var offerID = UUID()
     private(set) var admissionID = UUID()
+    private var compactAccessoryHold: (owner: UUID, visible: Bool)?
+
+    var isCompactAccessoryVisible: Bool {
+        compactAccessoryHold?.visible ?? (action != nil)
+    }
+
+    /// The presenting host holds only the layout. The real offer can still expire.
+    func holdCompactAccessory(for owner: UUID) {
+        guard compactAccessoryHold?.owner != owner else { return }
+        compactAccessoryHold = (owner, isCompactAccessoryVisible)
+    }
+
+    func releaseCompactAccessory(for owner: UUID) {
+        guard compactAccessoryHold?.owner == owner else { return }
+        compactAccessoryHold = nil
+    }
 
     /// Opens the window for `task` and schedules its close.
     func noteDeleted(_ task: Task, admitted: UUID? = nil) {
@@ -156,21 +172,25 @@ struct UndoTaskAccessory: View {
     @Environment(\.tabViewBottomAccessoryPlacement) private var placement
 
     var body: some View {
-        if let action = undo.action {
-            HStack(spacing: 12) {
-                if placement != .inline {
-                    Text(action.message)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                        .foregroundStyle(Surface.ink)
-                }
-                Button(String(localized: "Undo")) { undo.restore(into: store) }
-                    .accessibilityIdentifier("task.undo")
-                    .fontWeight(.bold)
-                    .foregroundStyle(Surface.tint)
+        let action = undo.action
+        HStack(spacing: 12) {
+            if placement != .inline {
+                Text(action?.message ?? " ")
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                    .foregroundStyle(Surface.ink)
             }
-            .font(.subheadline.weight(.medium))
-            .padding(.horizontal, 16)
+            Button(String(localized: "Undo")) { undo.restore(into: store) }
+                .accessibilityIdentifier("task.undo")
+                .fontWeight(.bold)
+                .foregroundStyle(Surface.tint)
         }
+        .font(.subheadline.weight(.medium))
+        .padding(.horizontal, 16)
+        // Retain the row's height if the offer expires underneath the editor sheet.
+        .opacity(action == nil ? 0 : 1)
+        .disabled(action == nil)
+        .allowsHitTesting(action != nil)
+        .accessibilityHidden(action == nil)
     }
 }

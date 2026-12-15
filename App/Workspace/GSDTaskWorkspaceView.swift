@@ -11,12 +11,14 @@ struct GSDTaskWorkspaceView: View {
     var request = GSDTaskWorkspaceRequest()
     var isActive: @MainActor () -> Bool = { true }
     var reportsHanlinBottomControls = false
+    var compactUndoAccessory: UndoTaskController? = nil
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.gsdHanlinBottomOverlayExclusionFrame) private var hanlinOverlayExclusionFrame
     @Environment(\.gsdHanlinBottomControlsReporter) private var reportHanlinBottomControls
     @Environment(SessionStore.self) private var session
     @Environment(UndoTaskController.self) private var undo: UndoTaskController?
     @State private var editor: WorkspaceEditor?
+    @State private var undoAccessoryOwner = UUID()
     @State private var presentationSession = GSDTaskWorkspacePresentationSession(
         store: GSDTaskWorkspacePresentationDefaults.store)
 
@@ -67,7 +69,7 @@ struct GSDTaskWorkspaceView: View {
                     .padding(.horizontal)
             }
         }
-        .sheet(item: $editor) { target in
+        .sheet(item: $editor, onDismiss: finishEditorPresentation) { target in
             if isActive() {
                 switch target {
                 case .task(let request, let admission):
@@ -95,6 +97,7 @@ struct GSDTaskWorkspaceView: View {
             if !reports { reportHanlinBottomControls?(bottomControlsOwner, nil) }
         }
         .onDisappear {
+            compactUndoAccessory?.releaseCompactAccessory(for: undoAccessoryOwner)
             if reportsHanlinBottomControls {
                 reportHanlinBottomControls?(bottomControlsOwner, nil)
             }
@@ -192,10 +195,10 @@ struct GSDTaskWorkspaceView: View {
                 throw GSDTaskWorkspaceError.missingTask
             }
             guard isActive() else { throw HanlinHostError.staleContext }
-            editor = task.isSaved ? .saved(.returnToMatrix(task)) : .task(.edit(task), isActive: isActive)
+            presentEditor(task.isSaved ? .saved(.returnToMatrix(task)) : .task(.edit(task), isActive: isActive))
             return
         case .createTask:
-            editor = .task(.new(.notUrgentImportant, prefill: nil), isActive: isActive)
+            presentEditor(.task(.new(.notUrgentImportant, prefill: nil), isActive: isActive))
             return
         case .setCompleted(let id, let completed):
             receipt = try await commands.setCompleted(id: id, completed: completed)
@@ -216,6 +219,19 @@ struct GSDTaskWorkspaceView: View {
         // No-op, failed and stale presentations never create an Undo offer. This
         // controller belongs to the presenting window, not a global notification.
         if let receipt, isActive() { undo?.noteCommitted(receipt) }
+    }
+
+    private func presentEditor(_ target: WorkspaceEditor) {
+        if case .task = target {
+            compactUndoAccessory?.holdCompactAccessory(for: undoAccessoryOwner)
+        }
+        editor = target
+    }
+
+    private func finishEditorPresentation() {
+        if editor == nil {
+            compactUndoAccessory?.releaseCompactAccessory(for: undoAccessoryOwner)
+        }
     }
 
     private func tone(for quadrant: Quadrant) -> TaskVisualTone {
