@@ -714,16 +714,16 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
             return selected.exists && selected.isSelected
         }
         guard menus.count == 1, let menu = menus.first,
-              let viewport = connectionMenuViewport(menu, in: app) else {
+              let snapshot = try? app.snapshot(),
+              let viewport = connectionMenuViewport(menu.frame, in: snapshot) else {
             captureConnectionPicker("\(observation)-menu-unresolved", in: app)
             XCTFail("The connection picker must expose one visible menu containing its selected value for \(field)")
             return
         }
         let pickerOption = NSPredicate(format: "label == %@ AND NOT (identifier BEGINSWITH %@)",
                                        title, "task-workspace.open.")
-        let choice = menu.buttons.matching(pickerOption).firstMatch
-        guard revealConnectionOption(choice, inside: menu, viewport: viewport,
-                                     in: app, observation: observation) else {
+        guard let choice = revealConnectionOption(pickerOption, inside: menu, viewport: viewport,
+                                                  in: app, observation: observation) else {
             captureConnectionPicker("\(observation)-unresolved", in: app)
             XCTFail("The connection picker must expose a hittable option for \(title)")
             return
@@ -732,32 +732,35 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
         choice.tap()
     }
 
-    private func connectionMenuViewport(_ menu: XCUIElement, in app: XCUIApplication) -> CGRect? {
-        guard let snapshot = try? app.snapshot() else { return nil }
-        let menuFrame = menu.frame
-        var pending: [(any XCUIElementSnapshot, CGRect)] = [(snapshot, app.frame)]
+    private func connectionMenuViewport(_ menuFrame: CGRect, in snapshot: any XCUIElementSnapshot) -> CGRect? {
+        var pending: [(any XCUIElementSnapshot, CGRect)] = [(snapshot, snapshot.frame)]
         while let (node, ancestorFrame) = pending.popLast() {
             let clipped = node.frame.isEmpty ? ancestorFrame : ancestorFrame.intersection(node.frame)
             guard !clipped.isEmpty else { continue }
             // The collection reports its tall AX frame even where the popover clips it.
-            if node.elementType == .collectionView && node.frame == menuFrame { return clipped }
+            if node.elementType == .collectionView,
+               node.frame.insetBy(dx: -1, dy: -1).contains(menuFrame),
+               menuFrame.insetBy(dx: -1, dy: -1).contains(node.frame) { return clipped }
             pending.append(contentsOf: node.children.map { ($0, clipped) })
         }
         return nil
     }
 
-    private func revealConnectionOption(_ choice: XCUIElement, inside menu: XCUIElement,
-                                        viewport: CGRect, in app: XCUIApplication, observation: String) -> Bool {
-        func isVisible() -> Bool {
-            guard choice.exists else { return false }
+    private func revealConnectionOption(_ option: NSPredicate, inside initialMenu: XCUIElement,
+                                        viewport initialViewport: CGRect, in app: XCUIApplication,
+                                        observation: String) -> XCUIElement? {
+        var menu = initialMenu
+        var viewport = initialViewport
+        func visibleChoice() -> XCUIElement? {
+            let choice = menu.buttons.matching(option).firstMatch
+            guard choice.exists else { return nil }
             let frame = choice.frame
-            return !frame.isEmpty && viewport.contains(frame) && choice.isHittable
+            return !frame.isEmpty && viewport.contains(frame) && choice.isHittable ? choice : nil
         }
-        if isVisible() { return true }
+        if let choice = visibleChoice() { return choice }
 
-        let menuFrame = menu.frame
         var contents = connectionMenuContents(menu, viewport: viewport)
-        var trace = ["collection=\(menuFrame) viewport=\(viewport)", "opened: \(contents)"]
+        var trace = ["collection=\(menu.frame) viewport=\(viewport)", "opened: \(contents)"]
         defer {
             let attachment = XCTAttachment(string: trace.joined(separator: "\n"))
             attachment.name = "\(observation)-swipe-trace"
@@ -765,22 +768,20 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
             add(attachment)
         }
 
-        let upper = CGPoint(x: viewport.midX, y: viewport.minY + viewport.height * 0.2)
-        let lower = CGPoint(x: viewport.midX, y: viewport.maxY - viewport.height * 0.2)
-        let appOrigin = app.coordinate(withNormalizedOffset: .zero)
-        let upperTouch = appOrigin.withOffset(CGVector(dx: upper.x - app.frame.minX, dy: upper.y - app.frame.minY))
-        let lowerTouch = appOrigin.withOffset(CGVector(dx: lower.x - app.frame.minX, dy: lower.y - app.frame.minY))
         // A reopened menu may start at the previous selection. Search both directions.
         for swipingUp in [true, false] {
             let direction = swipingUp ? "up" : "down"
             var useViewportCoordinates = false
             for _ in 0..<5 {
-                guard menu.exists, menu.frame == menuFrame else {
-                    trace.append("\(direction): picker collection closed or changed frame")
-                    return false
-                }
                 let gesture: String
                 if useViewportCoordinates {
+                    let appFrame = app.frame
+                    let origin = app.coordinate(withNormalizedOffset: .zero)
+                    let touchX = viewport.midX - appFrame.minX
+                    let upperTouch = origin.withOffset(CGVector(dx: touchX,
+                        dy: viewport.minY + viewport.height * 0.2 - appFrame.minY))
+                    let lowerTouch = origin.withOffset(CGVector(dx: touchX,
+                        dy: viewport.maxY - viewport.height * 0.2 - appFrame.minY))
                     let (start, end) = swipingUp ? (lowerTouch, upperTouch) : (upperTouch, lowerTouch)
                     gesture = "viewport (\(start.screenPoint) to \(end.screenPoint))"
                     start.press(forDuration: 0, thenDragTo: end, withVelocity: .fast, thenHoldForDuration: 0)
@@ -792,19 +793,40 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
                         menu.swipeDown(velocity: .slow)
                     }
                 }
+                // The selected row may be virtualized after scrolling. Reacquire the sole
+                // collection clipped to the original popup, whose underlying form is larger.
+                let refreshed = connectionMenu(in: app, within: initialViewport)
+                guard let (currentMenu, currentViewport) = refreshed else {
+                    trace.append("\(direction) via \(gesture): lost the original picker viewport")
+                    return nil
+                }
+                menu = currentMenu
+                viewport = currentViewport
                 let after = connectionMenuContents(menu, viewport: viewport)
                 let moved = contents != after
                 contents = after
-                let found = isVisible()
-                trace.append("\(direction) via \(gesture): changed=\(moved) targetVisible=\(found) \(after)")
-                if found { return true }
+                let choice = visibleChoice()
+                trace.append("\(direction) via \(gesture): viewport=\(viewport) changed=\(moved) "
+                    + "targetVisible=\(choice != nil) \(after)")
+                if let choice { return choice }
                 if !moved {
                     if useViewportCoordinates { break }
                     useViewportCoordinates = true
                 }
             }
         }
-        return false
+        return nil
+    }
+
+    private func connectionMenu(in app: XCUIApplication, within initialViewport: CGRect) -> (XCUIElement, CGRect)? {
+        guard let snapshot = try? app.snapshot() else { return nil }
+        let originalBounds = initialViewport.insetBy(dx: -1, dy: -1)
+        let menus = app.collectionViews.allElementsBoundByIndex.compactMap { collection -> (XCUIElement, CGRect)? in
+            guard let viewport = connectionMenuViewport(collection.frame, in: snapshot),
+                  originalBounds.contains(viewport), initialViewport.intersects(viewport) else { return nil }
+            return (collection, viewport)
+        }
+        return menus.count == 1 ? menus.first : nil
     }
 
     private func connectionMenuContents(_ menu: XCUIElement, viewport: CGRect) -> String {
