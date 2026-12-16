@@ -13,19 +13,7 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
     }
 
     func testWorkspaceCompletionPropagatesAcrossViewsAndOpensCanonicalEditor() throws {
-        let app = XCUIApplication()
-        app.launchArguments = [
-            "--demo-seed", "-AppleLanguages", hebrew ? "(he)" : "(en)",
-            "-AppleLocale", hebrew ? "he_IL" : "en_US"
-        ]
-        app.launch()
-        let tab = app.tabBars.buttons[hebrew ? "מרחב משימות" : "Workspace"]
-        let sidebar = app.descendants(matching: .any).matching(identifier: "gsd.sidebar.workspace").firstMatch
-        let entry = tab.exists ? tab : sidebar
-        XCTAssertTrue(entry.waitForExistence(timeout: 20))
-        entry.tap()
-        let workspace = app.descendants(matching: .any).matching(identifier: "task-workspace").firstMatch
-        XCTAssertTrue(workspace.waitForExistence(timeout: 15))
+        let (app, workspace) = openDemoWorkspace()
         capture("01-live-graph")
         let graphTask = app.buttons["task-workspace.open.demo-finance"].firstMatch
         XCTAssertTrue(graphTask.waitForExistence(timeout: 10))
@@ -105,6 +93,29 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
         moveTaskToDelegate(in: app)
         exerciseDependencies(in: app)
         try exerciseOrdinaryBoardScrollWithoutReordering(in: app)
+    }
+
+    func testWorkspaceConnectionEditorRecreatesSeededDependency() {
+        let (app, _) = openDemoWorkspace()
+        tapMode("table", in: app)
+        exerciseDependencies(in: app)
+    }
+
+    private func openDemoWorkspace() -> (XCUIApplication, XCUIElement) {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "--demo-seed", "-AppleLanguages", hebrew ? "(he)" : "(en)",
+            "-AppleLocale", hebrew ? "he_IL" : "en_US"
+        ]
+        app.launch()
+        let tab = app.tabBars.buttons[hebrew ? "מרחב משימות" : "Workspace"]
+        let sidebar = app.descendants(matching: .any).matching(identifier: "gsd.sidebar.workspace").firstMatch
+        let entry = tab.exists ? tab : sidebar
+        XCTAssertTrue(entry.waitForExistence(timeout: 20))
+        entry.tap()
+        let workspace = app.descendants(matching: .any).matching(identifier: "task-workspace").firstMatch
+        XCTAssertTrue(workspace.waitForExistence(timeout: 15))
+        return (app, workspace)
     }
 
     /// Original Flow overlays must remain usable under every original Hanlin
@@ -679,10 +690,203 @@ final class GSDTaskWorkspaceUITests: XCTestCase {
     private func chooseConnection(_ field: String, title: String, in app: XCUIApplication) {
         let picker = app.buttons["task-workspace.connection.\(field)"].firstMatch
         XCTAssertTrue(picker.waitForExistence(timeout: 10))
-        picker.tap()
-        let choice = app.buttons[title].firstMatch
-        XCTAssertTrue(choice.waitForExistence(timeout: 10))
-        choice.tap()
+        let observation = "connection-picker-\(field)-\(title)"
+        let values = picker.children(matching: .staticText)
+        let value = values.firstMatch
+        guard value.waitForExistence(timeout: 10), values.count == 1 else {
+            captureConnectionPicker("\(observation)-value-missing", in: app)
+            XCTFail("The connection picker must expose one displayed value for \(field)")
+            return
+        }
+        let valueFrame = value.frame
+        guard !valueFrame.isEmpty, picker.frame.contains(valueFrame), app.frame.contains(valueFrame) else {
+            captureConnectionPicker("\(observation)-value-outside-picker", in: app)
+            XCTFail("The displayed value must be inside the visible connection picker for \(field)")
+            return
+        }
+        // The accessibility button spans the row beyond the displayed value.
+        let originalTitle = value.label
+        XCTAssertNotEqual(originalTitle, title, "The connection picker must change its displayed value")
+        let currentOption = NSPredicate(format: "label == %@", originalTitle)
+        value.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        captureConnectionPicker("\(observation)-opened", in: app)
+
+        let menus = app.collectionViews.allElementsBoundByIndex.filter { collection in
+            let selected = collection.buttons.matching(currentOption).firstMatch
+            return selected.exists && selected.isSelected
+        }
+        guard menus.count == 1, let menu = menus.first,
+              let snapshot = try? app.snapshot(),
+              let viewport = connectionMenuViewport(menu.frame, in: snapshot) else {
+            captureConnectionPicker("\(observation)-menu-unresolved", in: app)
+            XCTFail("The connection picker must expose one visible menu containing its selected value for \(field)")
+            return
+        }
+        guard selectConnectionOption(title, inside: menu, viewport: viewport,
+                                     in: app, observation: observation) else {
+            captureConnectionPicker("\(observation)-unresolved", in: app)
+            XCTFail("The connection picker must expose a visible, enabled option for \(title)")
+            return
+        }
+        let selectedValue = values.matching(NSPredicate(format: "label == %@", title)).firstMatch
+        XCTAssertTrue(selectedValue.waitForExistence(timeout: 8), "The picker must display the exact selected title")
+        XCTAssertEqual(values.count, 1)
+        XCTAssertEqual(value.label, title)
+        XCTAssertEqual(connectionMenus(in: app, within: viewport)?.count, 0,
+                       "The connection picker must dismiss after selecting the option")
+        captureConnectionPicker("\(observation)-selected", in: app)
+    }
+
+    private func connectionMenuViewport(_ menuFrame: CGRect, in snapshot: any XCUIElementSnapshot) -> CGRect? {
+        var pending: [(any XCUIElementSnapshot, CGRect)] = [(snapshot, snapshot.frame)]
+        while let (node, ancestorFrame) = pending.popLast() {
+            let clipped = node.frame.isEmpty ? ancestorFrame : ancestorFrame.intersection(node.frame)
+            guard !clipped.isEmpty else { continue }
+            // The collection reports its tall AX frame even where the popover clips it.
+            if node.elementType == .collectionView,
+               node.frame.insetBy(dx: -1, dy: -1).contains(menuFrame),
+               menuFrame.insetBy(dx: -1, dy: -1).contains(node.frame) { return clipped }
+            pending.append(contentsOf: node.children.map { ($0, clipped) })
+        }
+        return nil
+    }
+
+    private func selectConnectionOption(_ title: String, inside initialMenu: XCUIElement,
+                                        viewport initialViewport: CGRect, in app: XCUIApplication,
+                                        observation: String) -> Bool {
+        var menu = initialMenu
+        var viewport = initialViewport
+        var contents = connectionMenuContents(menu, viewport: viewport)
+        var trace = ["collection=\(menu.frame) viewport=\(viewport)", "opened: \(contents)"]
+        defer {
+            let attachment = XCTAttachment(string: trace.joined(separator: "\n"))
+            attachment.name = "\(observation)-swipe-trace"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+
+        func tapVisibleOption() -> Bool {
+            guard let snapshot = try? menu.snapshot() else { return false }
+            let matches = connectionMenuOptions(in: snapshot).filter {
+                $0.label == title && !$0.identifier.hasPrefix("task-workspace.open.")
+            }
+            guard matches.count == 1, let row = matches.first else {
+                trace.append("target=\(title) matching rows=\(matches.count)")
+                return false
+            }
+            let frame = row.frame
+            let visible = frame.intersection(viewport).intersection(app.frame)
+            let rowCenter = CGPoint(x: frame.midX, y: frame.midY)
+            guard row.isEnabled, !visible.isEmpty, visible.contains(rowCenter) else {
+                trace.append("target=\(title) frame=\(frame) visible=\(visible) enabled=\(row.isEnabled) tap=none")
+                return false
+            }
+            let choice = menu.buttons.matching(NSPredicate(format: "label == %@", title)).firstMatch
+            let exists = choice.exists
+            let hittable = exists && visible.contains(CGPoint(x: choice.frame.midX, y: choice.frame.midY))
+                && choice.isHittable
+            guard !exists || choice.isEnabled else {
+                trace.append("target=\(title) frame=\(frame) visible=\(visible) live button disabled tap=none")
+                return false
+            }
+            trace.append("target=\(title) frame=\(frame) visible=\(visible) enabled=true "
+                + "buttonExists=\(exists) hittable=\(hittable) tap=\(hittable ? "button" : "coordinate")")
+            captureConnectionPicker("\(observation)-option-visible", in: app)
+            if hittable {
+                choice.tap()
+                return true
+            }
+            let point = CGPoint(x: visible.midX, y: visible.midY)
+            guard let coordinate = measuredNativeCoordinate(on: app, at: point,
+                    observationName: "\(observation)-option-touch") else { return false }
+            coordinate.tap()
+            return true
+        }
+        if tapVisibleOption() { return true }
+
+        // A reopened menu may start at the previous selection. Search both directions.
+        for swipingUp in [true, false] {
+            let direction = swipingUp ? "up" : "down"
+            var useViewportCoordinates = false
+            for _ in 0..<5 {
+                let gesture: String
+                if useViewportCoordinates {
+                    let appFrame = app.frame
+                    let origin = app.coordinate(withNormalizedOffset: .zero)
+                    let touchX = viewport.midX - appFrame.minX
+                    let upperTouch = origin.withOffset(CGVector(dx: touchX,
+                        dy: viewport.minY + viewport.height * 0.2 - appFrame.minY))
+                    let lowerTouch = origin.withOffset(CGVector(dx: touchX,
+                        dy: viewport.maxY - viewport.height * 0.2 - appFrame.minY))
+                    let (start, end) = swipingUp ? (lowerTouch, upperTouch) : (upperTouch, lowerTouch)
+                    gesture = "viewport (\(start.screenPoint) to \(end.screenPoint))"
+                    start.press(forDuration: 0, thenDragTo: end, withVelocity: .fast, thenHoldForDuration: 0)
+                } else {
+                    gesture = "collection"
+                    if swipingUp {
+                        menu.swipeUp(velocity: .slow)
+                    } else {
+                        menu.swipeDown(velocity: .slow)
+                    }
+                }
+                // The selected row may be virtualized after scrolling. Reacquire the sole
+                // collection clipped to the original popup, whose underlying form is larger.
+                guard let refreshed = connectionMenus(in: app, within: initialViewport), refreshed.count == 1,
+                      let (currentMenu, currentViewport) = refreshed.first else {
+                    trace.append("\(direction) via \(gesture): lost the original picker viewport")
+                    return false
+                }
+                menu = currentMenu
+                viewport = currentViewport
+                let after = connectionMenuContents(menu, viewport: viewport)
+                let moved = contents != after
+                contents = after
+                trace.append("\(direction) via \(gesture): viewport=\(viewport) changed=\(moved) \(after)")
+                if tapVisibleOption() { return true }
+                if !moved {
+                    if useViewportCoordinates { break }
+                    useViewportCoordinates = true
+                }
+            }
+        }
+        return false
+    }
+
+    private func connectionMenus(in app: XCUIApplication, within initialViewport: CGRect) -> [(XCUIElement, CGRect)]? {
+        guard let snapshot = try? app.snapshot() else { return nil }
+        let originalBounds = initialViewport.insetBy(dx: -1, dy: -1)
+        return app.collectionViews.allElementsBoundByIndex.compactMap { collection -> (XCUIElement, CGRect)? in
+            guard let viewport = connectionMenuViewport(collection.frame, in: snapshot),
+                  originalBounds.contains(viewport), initialViewport.intersects(viewport) else { return nil }
+            return (collection, viewport)
+        }
+    }
+
+    private func connectionMenuOptions(in snapshot: any XCUIElementSnapshot) -> [any XCUIElementSnapshot] {
+        snapshot.children.filter { $0.elementType == .cell }
+            .flatMap { $0.children }.filter { $0.elementType == .button }
+    }
+
+    private func connectionMenuContents(_ menu: XCUIElement, viewport: CGRect) -> String {
+        guard menu.exists, let snapshot = try? menu.snapshot() else { return "collection unavailable" }
+        let options = connectionMenuOptions(in: snapshot)
+        let visible = options.filter { viewport.intersects($0.frame) }
+            .map { "\($0.label) @ \($0.frame.minY)" }
+        let indicators = snapshot.children.compactMap { node -> String? in
+            guard node.elementType == .other, let value = node.value as? String,
+                  value.contains("%") else { return nil }
+            return "\(node.label)=\(value)"
+        }
+        return "options=\(options.count) first=\(options.first?.label ?? "none") "
+            + "last=\(options.last?.label ?? "none") visible=\(visible) indicators=\(indicators)"
+    }
+
+    private func captureConnectionPicker(_ name: String, in app: XCUIApplication) {
+        capture(name)
+        let attachment = XCTAttachment(string: app.debugDescription)
+        attachment.name = "\(name)-accessibility-tree"
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 
     private func revealTaskCompletion(_ identifier: String, in app: XCUIApplication,
