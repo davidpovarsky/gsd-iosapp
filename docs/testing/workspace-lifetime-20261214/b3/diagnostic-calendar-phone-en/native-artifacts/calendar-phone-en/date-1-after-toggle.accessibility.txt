@@ -1,0 +1,199 @@
+Attributes: Application, 0x10fee17c0, pid: 30462, label: 'GSD'
+Element subtree:
+ →Application, 0x10fee17c0, pid: 30462, label: 'GSD'
+    Window (Main), 0x10fee0500, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10fee0640, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10fee0780, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10fee08c0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10fee0a00, {{-402.0, -874.0}, {1206.0, 2622.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+          Other, 0x10fee0b40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10fee0c80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x10fee0dc0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'gsd.scene.F756D3D6-7524-48DF-9C77-35BA7A7F8B80'
+                Other, 0x10fee0f00, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10fee1040, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10fee1180, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x10fee12c0, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x10fee1400, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x10fee1540, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x10fee1680, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10fee2800, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x10fee2940, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x10fee2a80, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x10fee2bc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x10fee2d00, {{0.0, 0.0}, {402.0, 874.0}}
+                                        NavigationBar, 0x10fee2e40, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'Task workspace'
+                                          StaticText, 0x10fee2f80, {{135.3, 73.7}, {131.3, 20.7}}, label: 'Task workspace'
+                                        Other, 0x10fee30c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x10fee3200, {{0.0, 0.0}, {402.0, 874.0}}
+                                            Other, 0x10fee3340, {{0.0, 0.0}, {402.0, 874.0}}
+                                              Other, 0x10fee3480, {{0.0, 0.0}, {402.0, 874.0}}
+                                                Other, 0x10fee35c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'task-workspace'
+                                                  StaticText, 0x10fee3700, {{16.0, 130.8}, {151.0, 24.0}}, label: 'Task workspace'
+                                                  Button, 0x10fee3840, {{282.0, 129.0}, {36.0, 44.0}}, identifier: 'task-workspace.options', label: 'Workspace options'
+                                                    Button, 0x10fee3980, {{282.0, 129.0}, {36.0, 44.0}}
+                                                      Image, 0x10fee3ac0, {{290.0, 141.0}, {20.0, 20.0}}, identifier: 'ellipsis.circle', label: 'More'
+                                                  Button, 0x10fee3c00, {{330.0, 128.0}, {56.0, 46.0}}, identifier: 'task-workspace.create', label: 'New task'
+                                                  StaticText, 0x10fee3d40, {{17.0, 157.9}, {58.0, 13.3}}, label: '1 ready'
+                                                  Image, 0x10fee3e80, {{17.0, 158.7}, {11.0, 11.0}}, identifier: 'play.circle', label: 'Play'
+                                                  StaticText, 0x106f2f200, {{88.7, 157.9}, {68.7, 13.3}}, label: '0 blocked'
+                                                  Image, 0x106f2f340, {{88.7, 158.7}, {7.3, 10.7}}, identifier: 'lock', label: 'Lock'
+                                                  StaticText, 0x106f2f5c0, {{170.3, 157.9}, {56.7, 13.3}}, label: '0 done'
+                                                  Image, 0x106f2f700, {{170.3, 158.7}, {11.0, 11.0}}, identifier: 'checkmark.circle', label: 'Selected', Selected
+                                                  ScrollView, 0x106f2f980, {{0.0, 182.0}, {402.0, 36.0}}
+                                                    Other, 0x106f2fac0, {{-168.7, 182.0}, {570.7, 36.0}}
+                                                      Button, 0x106f2fc00, {{-138.7, 191.0}, {57.3, 18.0}}, identifier: 'task-workspace.tab.graph', label: 'Flow'
+                                                        StaticText, 0x106f2fd40, {{-138.7, 191.0}, {57.3, 18.0}}, label: 'Flow'
+                                                        Image, 0x106f2fe80, {{-138.7, 193.3}, {15.7, 13.0}}, identifier: 'point.3.connected.trianglepath.dotted', label: 'Three Connected Points With A Dotted Triangular Path'
+                                                      Button, 0x106f2f840, {{-49.3, 191.0}, {68.0, 18.0}}, identifier: 'task-workspace.tab.board', label: 'Board'
+                                                        Image, 0x106f2f480, {{-49.3, 193.0}, {17.3, 13.7}}, identifier: 'rectangle.split.3x1', label: 'Column View'
+                                                        StaticText, 0x106de2580, {{-49.3, 191.0}, {68.0, 18.0}}, label: 'Board'
+                                                      Button, 0x106de35c0, {{50.7, 191.0}, {82.3, 18.0}}, identifier: 'task-workspace.tab.timeline', label: 'Timeline'
+                                                        Image, 0x106de3840, {{50.7, 193.0}, {14.7, 13.7}}, identifier: 'calendar', label: 'Calendar'
+                                                        StaticText, 0x1037f8780, {{50.7, 191.0}, {82.3, 18.0}}, label: 'Timeline'
+                                                      Button, 0x107737200, {{164.3, 191.0}, {111.3, 18.0}}, identifier: 'task-workspace.tab.network', label: 'Connections'
+                                                        StaticText, 0x107736e40, {{164.3, 191.0}, {111.3, 18.0}}, label: 'Connections'
+                                                        Image, 0x107736f80, {{164.3, 192.7}, {15.7, 14.7}}, identifier: 'circle.hexagongrid', label: 'Circle With Circles In A Hexagonal Grid'
+                                                      Button, 0x1077370c0, {{293.7, 182.0}, {92.3, 36.0}}, identifier: 'task-workspace.tab.table', label: 'Table', Selected
+                                                        StaticText, 0x10772abc0, {{307.7, 191.0}, {66.3, 18.0}}, label: 'Table'
+                                                        Image, 0x1035a7700, {{307.7, 193.0}, {17.7, 14.0}}, identifier: 'tablecells', label: 'Table'
+                                                  Button, 0x106dd5cc0, {{350.0, 226.0}, {36.0, 44.0}}, label: 'Filter tasks'
+                                                    Button, 0x106dd6800, {{350.0, 226.0}, {36.0, 44.0}}
+                                                      Image, 0x106dd5680, {{358.0, 238.0}, {20.0, 20.0}}, identifier: 'line.3.horizontal.decrease.circle', label: 'Filter'
+                                                  Image, 0x106dd57c0, {{27.0, 239.7}, {16.3, 16.7}}, identifier: 'magnifyingglass', label: 'Search'
+                                                  TextField, 0x106dd5900, {{51.3, 237.0}, {281.7, 22.0}}, identifier: 'task-workspace.search', placeholderValue: 'Find a task'
+                                                  ScrollView, 0x106dd5a40, {{0.0, 278.3}, {402.0, 595.7}}, identifier: 'task-workspace.table'
+                                                    Other, 0x106dd5b80, {{0.0, 278.3}, {402.0, 188.0}}
+                                                      Other, 0x10fef4000, {{15.5, 293.8}, {371.0, 151.8}}
+                                                        Other, 0x10fef4140, {{15.5, 293.8}, {371.0, 100.3}}, identifier: 'task-workspace.card.OOLdlqPuyUgX99dRG3Ljg'
+                                                          Button, 0x10fef4280, {{28.0, 306.3}, {44.0, 44.0}}, identifier: 'task-workspace.complete.OOLdlqPuyUgX99dRG3Ljg', label: 'Complete task'
+                                                          Button, 0x10fef43c0, {{82.0, 306.3}, {292.0, 44.0}}, identifier: 'task-workspace.open.OOLdlqPuyUgX99dRG3Ljg', label: 'Calendar acceptance A EE1F050A'
+                                                          StaticText, 0x10fef4500, {{35.0, 364.3}, {50.0, 13.3}}, label: 'Schedule'
+                                                        Button, 0x10fef4640, {{16.0, 401.7}, {52.7, 44.0}}, identifier: 'task-workspace.lane.OOLdlqPuyUgX99dRG3Ljg', label: 'Schedule'
+                                                          Button, 0x10fef4780, {{16.0, 401.7}, {52.7, 44.0}}
+                                                            StaticText, 0x10fef48c0, {{16.0, 401.7}, {52.7, 44.0}}, label: 'Schedule'
+                                                        Button, 0x10fef4a00, {{315.7, 401.7}, {70.3, 44.0}}, identifier: 'task-workspace.date.OOLdlqPuyUgX99dRG3Ljg', label: 'Set date'
+                                                          StaticText, 0x10fef4b40, {{315.7, 401.7}, {70.3, 44.0}}, label: 'Set date'
+                                                          Image, 0x10fef4c80, {{317.0, 417.3}, {15.0, 13.0}}, identifier: 'calendar.badge.plus', label: 'Add To Calendar'
+                                                    Other, 0x10fef4dc0, {{0.0, 278.3}, {402.0, 595.7}}
+                                                      Other, 0x10fef4f00, {{0.0, 741.0}, {402.0, 133.0}}
+                                                    Other, 0x10fef5040, {{0.0, 278.3}, {402.0, 595.7}}
+                                                    Other, 0x10fef5180, {{369.0, 278.3}, {30.0, 512.7}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                      Other, 0x10fef52c0, {{396.0, 606.0}, {3.0, 182.0}}
+                                                    Other, 0x10fef5400, {{369.0, 278.3}, {30.0, 512.7}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                                      Other, 0x10fef5540, {{396.0, 606.0}, {3.0, 182.0}}
+                                        Toolbar, 0x10fef5680, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                                          Other, 0x10fef57c0, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x10fef5900, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x10fef5a40, {{0.0, 791.0}, {402.0, 83.0}}
+                                Other, 0x10fef5b80, {{0.0, 0.0}, {402.0, 874.0}}
+                                  TabBar, 0x10fef5cc0, {{0.0, 791.0}, {402.0, 83.0}}, label: 'Tab Bar'
+                                    Other, 0x10fef5e00, {{21.0, 791.0}, {360.0, 62.0}}
+                                      Other, 0x10fef5f40, {{21.0, 791.0}, {95.2, 54.0}}
+                                      Other, 0x10fef6080, {{21.0, 791.0}, {360.0, 62.0}}
+                                        Button, 0x10fef61c0, {{25.0, 795.0}, {80.9, 54.0}}, identifier: 'square.grid.2x2', label: 'Matrix'
+                                          Image, 0x10fef6300, {{52.0, 802.3}, {27.0, 25.0}}, identifier: 'square.grid.2x2.fill', label: 'grid 2x2'
+                                        Button, 0x10fef6440, {{85.9, 795.0}, {80.9, 54.0}}, identifier: 'line.3.horizontal.decrease.circle', label: 'Browse'
+                                          Image, 0x10fef6580, {{112.6, 801.3}, {27.3, 27.3}}, identifier: 'line.3.horizontal.decrease.circle.fill', label: 'filter'
+                                        Button, 0x10fef66c0, {{146.8, 795.0}, {94.1, 54.0}}, identifier: 'chart.bar.xaxis', label: 'Dashboard'
+                                          Image, 0x10fef6800, {{178.2, 802.3}, {31.7, 25.3}}, identifier: 'chart.bar.xaxis', label: 'Bar chart with an X axis'
+                                        Button, 0x10fef6940, {{220.9, 795.0}, {95.2, 54.0}}, identifier: 'point.3.connected.trianglepath.dotted', label: 'Workspace', Selected
+                                          Image, 0x10fef6a80, {{253.2, 802.7}, {30.7, 24.3}}, identifier: 'point.3.filled.connected.trianglepath.dotted', label: 'Three filled connected points with a dotted triangular path'
+                                        Button, 0x10fef6bc0, {{296.1, 795.0}, {80.9, 54.0}}, identifier: 'gearshape', label: 'Settings'
+                                          Image, 0x10fef6d00, {{322.4, 801.0}, {28.0, 28.0}}, identifier: 'gearshape.fill', label: 'Gear shape, filled'
+                                      Other, 0x10fef6e40, {{21.0, 791.0}, {360.0, 62.0}}
+                                      Other, 0x10fef6f80, {{220.9, 795.0}, {95.2, 54.0}}
+                                        Other, 0x10fef70c0, {{220.9, 795.0}, {95.0, 54.0}}
+                                          Other, 0x10fef7200, {{220.9, 795.0}, {95.0, 54.0}}
+                                          Other, 0x10fef7340, {{220.9, 795.0}, {95.0, 54.0}}
+                                            Other, 0x10fef7480, {{220.9, 795.0}, {95.0, 54.0}}
+                                              Other, 0x10fef75c0, {{220.9, 795.0}, {95.0, 54.0}}
+                                                Other, 0x10fef7700, {{220.9, 795.0}, {95.0, 54.0}}
+                                              Other, 0x10fef7840, {{220.9, 795.0}, {95.0, 54.0}}
+                                            Other, 0x10fef7980, {{220.9, 795.0}, {95.0, 54.0}}
+                                Other, 0x10fef7ac0, {{0.0, 791.0}, {402.0, 83.0}}
+                                  Other, 0x10fef7c00, {{0.0, 791.0}, {402.0, 83.0}}
+                                    Other, 0x10fef7d40, {{0.0, 791.0}, {402.0, 83.0}}
+                                      Other, 0x10fef7e80, {{0.0, 791.0}, {402.0, 83.0}}
+                                        Other, 0x10fefc000, {{0.0, 791.0}, {402.0, 83.0}}
+                                          Other, 0x10fefc140, {{0.0, 791.0}, {402.0, 83.0}}
+                          Button, 0x10fefc280, {{239.3, 692.0}, {144.7, 48.0}}, identifier: 'hanlin-launcher-floating', label: 'Ask Hanlin'
+                            Image, 0x10fefc3c0, {{259.3, 704.7}, {18.7, 22.7}}, identifier: 'sparkles', label: 'Sparkle'
+                            StaticText, 0x10fefc500, {{290.0, 707.0}, {76.0, 18.0}}, label: 'Ask Hanlin'
+                    Toolbar, 0x10fefc640, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                      Other, 0x10fefc780, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10fefc8c0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10fefca00, {{0.0, 0.0}, {402.0, 874.0}}
+              Button, 0x10fefcb40, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'gsd.scene.F756D3D6-7524-48DF-9C77-35BA7A7F8B80'
+                StaticText, 0x10fefcc80, {{0.0, 0.0}, {0.0, 0.0}}
+              Button, 0x10fefcdc0, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'gsd.scene.F756D3D6-7524-48DF-9C77-35BA7A7F8B80'
+                StaticText, 0x10fefcf00, {{0.0, 0.0}, {0.0, 0.0}}
+              Button, 0x10fefd040, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'gsd.scene.F756D3D6-7524-48DF-9C77-35BA7A7F8B80'
+                StaticText, 0x10fefd180, {{0.0, 0.0}, {0.0, 0.0}}
+              Button, 0x10fefd2c0, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'gsd.scene.F756D3D6-7524-48DF-9C77-35BA7A7F8B80'
+                StaticText, 0x10fefd400, {{0.0, 0.0}, {0.0, 0.0}}
+              Button, 0x10fefd540, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'gsd.scene.F756D3D6-7524-48DF-9C77-35BA7A7F8B80'
+                StaticText, 0x10fefd680, {{0.0, 0.0}, {0.0, 0.0}}
+              Button, 0x10fefd7c0, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'gsd.scene.F756D3D6-7524-48DF-9C77-35BA7A7F8B80'
+                StaticText, 0x10fefd900, {{0.0, 0.0}, {0.0, 0.0}}
+              Button, 0x10fefda40, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'gsd.scene.F756D3D6-7524-48DF-9C77-35BA7A7F8B80'
+                StaticText, 0x10fefdb80, {{0.0, 0.0}, {0.0, 0.0}}
+              Button, 0x10fefdcc0, {{0.0, 0.0}, {0.0, 0.0}}, identifier: 'gsd.scene.F756D3D6-7524-48DF-9C77-35BA7A7F8B80'
+                StaticText, 0x10fefde00, {{0.0, 0.0}, {0.0, 0.0}}
+      Other, 0x10fefdf40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10fefe080, {{-402.0, -874.0}, {1206.0, 2622.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+        Other, 0x10fefe1c0, {{8.0, 415.0}, {386.0, 451.0}}
+          Button, 0x10fefe300, {{153.0, 411.2}, {96.0, 23.0}}, label: 'Sheet Grabber', value: Half screen
+          Other, 0x10fefe440, {{8.0, 415.0}, {386.0, 451.0}}
+            Other, 0x10fefe580, {{8.0, 415.0}, {386.0, 451.0}}
+              Other, 0x10fefe6c0, {{8.0, 415.0}, {386.0, 451.0}}
+                Other, 0x10fefe800, {{8.0, 415.0}, {386.0, 451.0}}
+                  NavigationBar, 0x10fefe940, {{8.0, 430.4}, {386.0, 101.8}}, identifier: 'Due date'
+                    Other, 0x10fefea80, {{27.2, 434.2}, {73.6, 34.6}}
+                      Other, 0x10fefebc0, {{27.2, 434.2}, {73.6, 34.6}}
+                        Button, 0x10fefed00, {{27.2, 434.2}, {73.6, 34.6}}, identifier: 'task-workspace.date.cancel', label: 'Cancel'
+                    Other, 0x10fefee40, {{314.9, 434.2}, {59.9, 34.6}}
+                      Other, 0x10fefef80, {{314.9, 434.2}, {59.9, 34.6}}
+                        Button, 0x10feff0c0, {{314.9, 434.2}, {59.9, 34.6}}, identifier: 'task-workspace.date.save', label: 'Save'
+                    StaticText, 0x10feff200, {{23.4, 485.8}, {136.7, 39.0}}, label: 'Due date'
+                  Other, 0x10feff340, {{8.0, 415.0}, {386.0, 451.0}}
+                    Other, 0x10feff480, {{8.0, 415.0}, {386.0, 451.0}}
+                      Other, 0x10feff5c0, {{8.0, 415.0}, {386.0, 451.0}}
+                        Other, 0x10feff700, {{8.0, 415.0}, {386.0, 451.0}}
+                          ScrollView, 0x10feff840, {{8.0, 415.0}, {386.0, 451.0}}
+                            Other, 0x10feff980, {{8.0, 415.0}, {386.0, 451.0}}
+                              Other, 0x10feffac0, {{8.0, 415.0}, {386.0, 105.6}}
+                            Other, 0x10feffc00, {{8.0, 415.0}, {386.0, 451.0}}
+                            Other, 0x10feffd40, {{8.0, 532.2}, {386.0, 196.2}}
+                              StaticText, 0x10feffe80, {{42.6, 566.7}, {258.6, 19.5}}, label: 'Calendar acceptance A EE1F050A'
+                              Switch, 0x10ff00000, {{42.6, 601.6}, {316.9, 42.2}}, identifier: 'task-workspace.date.toggle', label: 'Has due date', value: 1
+                                StaticText, 0x10ff00140, {{46.4, 613.0}, {97.0, 19.5}}, label: 'Has due date'
+                                Switch, 0x10ff00280, {{297.0, 609.3}, {60.5, 26.9}}, value: 1
+                              StaticText, 0x10ff003c0, {{42.6, 666.8}, {34.6, 19.5}}, label: 'Date'
+                              DatePicker, 0x10ff00500, {{152.3, 659.2}, {207.1, 34.6}}, identifier: 'task-workspace.date.picker'
+                                Button, 0x10ff00640, {{152.3, 659.2}, {207.1, 34.6}}, label: 'Date and Time Picker', value: 9:32 PM, Dec 14, 2...
+                                  Button, 0x10ff00780, {{152.3, 659.2}, {120.3, 34.6}}, label: 'Dec 14, 2026'
+                                  Button, 0x10ff008c0, {{276.5, 659.2}, {82.9, 34.6}}, label: '9:32 PM'
+                            Other, 0x10ff00a00, {{362.3, 482.2}, {28.8, 331.9}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x10ff00b40, {{388.2, 640.0}, {2.9, 171.2}}
+                            Other, 0x10ff00c80, {{362.3, 482.2}, {28.8, 331.9}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                              Other, 0x10ff00dc0, {{388.2, 640.0}, {2.9, 171.2}}
+                  Toolbar, 0x10ff00f00, {{8.0, 415.0}, {386.0, 451.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                    Other, 0x10ff01040, {{8.0, 415.0}, {386.0, 451.0}}
+          Other, 0x10ff01180, {{8.0, 415.0}, {386.0, 451.0}}
+            Other, 0x10ff012c0, {{8.0, 415.0}, {386.0, 451.0}}
+              Other, 0x10ff01400, {{8.0, 415.0}, {386.0, 451.0}}
+                Other, 0x10ff01540, {{8.0, 415.0}, {386.0, 451.0}}
+                  Other, 0x10ff01680, {{8.0, 415.0}, {386.0, 451.0}}
+                    Other, 0x10ff017c0, {{8.0, 415.0}, {386.0, 451.0}}
+                Other, 0x10ff01900, {{8.0, 415.0}, {386.0, 451.0}}
+                  Other, 0x10ff01a40, {{8.0, 415.0}, {386.0, 451.0}}
+    Window, 0x10ff01b80, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10ff01cc0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10ff01e00, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10fee17c0, pid: 30462, label: 'GSD'
+Query chain:
+ →Find: Target Application 'com.itorah.gsd'
+  Output: {
+    Application, 0x10ff01f40, pid: 30462, label: 'GSD'
+  }

@@ -1,0 +1,46 @@
+{
+  "baseSHA": "b3c25c953f7e6b657bd458195fbf801f13ad82db",
+  "diagnostic": true,
+  "elapsedSeconds": 1.1595198750001146,
+  "finishedUTC": "2026-12-14T20:47:53.305399+00:00",
+  "generatedInputs": {
+    "GSD.xcodeproj/project.pbxproj": "49ba8bd30f6e1993555e8d7fae681c141fce2aa8cc998cd7692d0edae871bdf1",
+    "GSD.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "431d648b222f0040ff67ef58d0eb81ce58086f76fd03d435b071f3e649ab949d"
+  },
+  "originalNativeArchive": {
+    "bytes": 26273398,
+    "entries": 105,
+    "path": "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/calendar-b3-diagnostic-20261214.tar.gz",
+    "sha256": "79e9d337c7925eb63e6e17eeb79c756c8fa890e4606f540dba1eecdd79b68557"
+  },
+  "passed": true,
+  "preservedProducts": {
+    "bindingSHA256": "47ab857c1aad2d3de48881b6a28650abcff2dab7daee7c8b86b73aef6923356c",
+    "manifestSHA256": "68a14d1d5881c032d4cb75b45a7707dc81497efc3602567b5bc3d3dbf7119076",
+    "path": "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/Products-b3"
+  },
+  "preservedSource": {
+    "differences": [],
+    "entries": 1837,
+    "sourceSHA": "b3c25c953f7e6b657bd458195fbf801f13ad82db"
+  },
+  "runnerSHA256": "fb9a2a26735c4dd86bb1ec4a1fe8d80aff676f4f266544de5545abef5acc5c8f",
+  "sourceAfter": {
+    "differences": [],
+    "entries": 1837,
+    "sourceSHA": "18cd386cc2571ca745eb2759f8b781932dda48f0"
+  },
+  "sourceBefore": {
+    "differences": [],
+    "entries": 1837,
+    "sourceSHA": "b3c25c953f7e6b657bd458195fbf801f13ad82db"
+  },
+  "sourceManifestSHA256": "83140b3575a091f8bc930437d5d6e7400040d16694afd74bc16af701dbe3b702",
+  "sourceSHA": "18cd386cc2571ca745eb2759f8b781932dda48f0",
+  "startedUTC": "2026-12-14T20:47:52.145893+00:00",
+  "swiftParse": {
+    "exit": 0,
+    "stderr": "",
+    "stdout": ""
+  }
+}

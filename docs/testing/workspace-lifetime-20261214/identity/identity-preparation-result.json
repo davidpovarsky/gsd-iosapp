@@ -1,0 +1,45 @@
+{
+  "baseSHA": "18cd386cc2571ca745eb2759f8b781932dda48f0",
+  "diagnosticCandidate": true,
+  "elapsedSeconds": 0.19460508299999998,
+  "finishedUTC": "2026-12-14T21:14:45.792416+00:00",
+  "generatedInputs": {
+    "GSD.xcodeproj/project.pbxproj": "49ba8bd30f6e1993555e8d7fae681c141fce2aa8cc998cd7692d0edae871bdf1",
+    "GSD.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "431d648b222f0040ff67ef58d0eb81ce58086f76fd03d435b071f3e649ab949d"
+  },
+  "passed": true,
+  "runnerSHA256": "5846b73f7941299ae8d861e23b8a84f3ee2b325744afbaff5e11cb9311b09b35",
+  "sourceAfter": {
+    "differences": [],
+    "entries": 1837,
+    "sourceSHA": "8edfce7db09d80a73ea3abb6b04d2ba71b3eae2c"
+  },
+  "sourceBefore": {
+    "differences": [],
+    "entries": 1837,
+    "sourceSHA": "18cd386cc2571ca745eb2759f8b781932dda48f0"
+  },
+  "sourceManifestSHA256": "0a741f0979b8e6552279e95a766bd59bec6629043e32ec9b35b78e51af89ead5",
+  "sourceOnlyFit": {
+    "NEWGiB": 1,
+    "RAMGiB": 0.5,
+    "availableBytes": 27202371584,
+    "freeDiskBytes": 736140939264,
+    "ledger": {
+      "CoreMHeld": 0.25,
+      "DanielManifestIfActive": 1,
+      "GiladHeld": 2,
+      "OS": 2,
+      "own": 0.5
+    },
+    "pressure": "1",
+    "requiredBytes": 6174015488.0
+  },
+  "sourceSHA": "8edfce7db09d80a73ea3abb6b04d2ba71b3eae2c",
+  "startedUTC": "2026-12-14T21:14:45.597821+00:00",
+  "swiftParse": {
+    "exit": 0,
+    "stderr": "",
+    "stdout": ""
+  }
+}

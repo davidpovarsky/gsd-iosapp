@@ -1,0 +1,249 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -xctestrun /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/diagnostic-calendar-context-phone-en/focused.xctestrun -destination "platform=iOS Simulator,id=71BD70FB-765E-4395-BC55-0ADC89BA7A85" -destination-timeout 90 -parallel-testing-enabled NO -collect-test-diagnostics never -resultBundlePath /Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/diagnostic-calendar-context-phone-en/Calendar.xcresult -testLanguage en -testRegion US "-only-testing:GSDScreenshotTests/GSDCalendarPersistenceUITests/testCalendarLiveTaskActionsAndPreferencesSurviveColdRelaunch"
+
+Writing result bundle at path:
+	/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/diagnostic-calendar-context-phone-en/Calendar.xcresult
+
+2026-12-14 22:04:53.559477+0100 GSDScreenshotTests-Runner[37047:1028843] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-14 22:04:56.582.
+Test Suite 'GSDScreenshotTests.xctest' started at 2026-12-14 22:04:56.583.
+Test Suite 'GSDCalendarPersistenceUITests' started at 2026-12-14 22:04:56.583.
+Test Case '-[GSDScreenshotTests.GSDCalendarPersistenceUITests testCalendarLiveTaskActionsAndPreferencesSurviveColdRelaunch]' started.
+    t =     0.01s Start Test at 2026-12-14 22:04:56.596
+    t =     0.14s Set Up
+    t =     0.14s Setting device orientation to Portrait
+    t =     0.14s     Device orientation changed to Portrait
+    t =     0.18s     Wait for com.apple.springboard to idle
+    t =     0.26s Open com.itorah.gsd
+    t =     0.27s     Launch com.itorah.gsd
+2026-12-14 22:04:57.233 xcodebuild[37008:1028320] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+2026-12-14 22:04:57.234 xcodebuild[37008:1028320] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[37047]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.Klc5xS/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x1062b4398) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.Klc5xS/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109fa8310). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.90s         Setting up automation session
+    t =     4.27s         Wait for com.itorah.gsd to idle
+    t =     6.36s Waiting 3.0s for "Skip" Button to exist
+    t =     7.41s     Checking `Expect predicate `existsNoRetry == 1` for object "Skip" Button`
+    t =     7.41s         Checking existence of `"Skip" Button`
+    t =     7.57s Find the "Skip" Button
+    t =     7.64s Tap "Skip" Button
+    t =     7.64s     Wait for com.itorah.gsd to idle
+    t =     7.65s     Find the "Skip" Button
+    t =     7.68s     Check for interrupting elements affecting "Skip" Button
+    t =     7.72s     Synthesize event
+    t =     8.13s     Wait for com.itorah.gsd to idle
+    t =     8.85s Waiting 10.0s for "Skip" Button to not exist
+    t =     9.92s     Checking `Expect predicate `existsNoRetry == 0` for object "Skip" Button`
+    t =     9.92s         Checking existence of `"Skip" Button`
+    t =     9.95s Checking existence of `"Workspace" Button`
+    t =     9.99s Waiting 25.0s for "Workspace" Button to exist
+    t =    11.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Workspace" Button`
+    t =    11.06s         Checking existence of `"Workspace" Button`
+    t =    11.10s Find the "Workspace" Button
+    t =    11.14s Tap "point.3.connected.trianglepath.dotted" Button
+    t =    11.14s     Wait for com.itorah.gsd to idle
+    t =    11.14s     Find the "point.3.connected.trianglepath.dotted" Button
+    t =    11.18s     Check for interrupting elements affecting "point.3.connected.trianglepath.dotted" Button
+    t =    11.22s     Synthesize event
+    t =    11.51s     Wait for com.itorah.gsd to idle
+    t =    13.48s Waiting 15.0s for "task-workspace" Any to exist
+    t =    14.56s     Checking `Expect predicate `existsNoRetry == 1` for object "task-workspace" Any`
+    t =    14.56s         Checking existence of `"task-workspace" Any`
+    t =    14.64s Find the Target Application 'com.itorah.gsd'
+    t =    14.66s Waiting 10.0s for "task-workspace.tab.table" Button to exist
+    t =    15.73s     Checking `Expect predicate `existsNoRetry == 1` for object "task-workspace.tab.table" Button`
+    t =    15.73s         Checking existence of `"task-workspace.tab.table" Button`
+    t =    15.80s Get all elements bound by index for: Elements containing elements matching type Button with identifier 'task-workspace.tab.table'
+    t =    15.82s Find the ScrollView (Element at index 0)
+    t =    15.86s Find the ScrollView at {{0.0, 182.0}, {402.0, 36.0}}
+    t =    15.91s Find the Target Application 'com.itorah.gsd'
+    t =    15.93s Find the "task-workspace.tab.table" Button
+    t =    15.99s Find the "task-workspace.tab.table" Button
+    t =    16.06s Find the "task-workspace.tab.table" Button
+    t =    16.14s Swipe left ScrollView at {{0.0, 182.0}, {402.0, 36.0}}
+    t =    16.14s     Wait for com.itorah.gsd to idle
+    t =    16.15s     Find the ScrollView at {{0.0, 182.0}, {402.0, 36.0}}
+    t =    16.18s     Check for interrupting elements affecting ScrollView
+    t =    16.21s     Synthesize event
+    t =    16.66s     Wait for com.itorah.gsd to idle
+    t =    17.13s Find the ScrollView at {{0.0, 182.0}, {402.0, 36.0}}
+    t =    17.16s Find the Target Application 'com.itorah.gsd'
+    t =    17.17s Find the "task-workspace.tab.table" Button
+    t =    17.23s Find the "task-workspace.tab.table" Button
+    t =    17.28s Find the "task-workspace.tab.table" Button
+    t =    17.34s Find the ScrollView at {{0.0, 182.0}, {402.0, 36.0}}
+    t =    17.36s Find the Target Application 'com.itorah.gsd'
+    t =    17.38s Find the "task-workspace.tab.table" Button
+    t =    17.44s Find the "task-workspace.tab.table" Button
+    t =    17.50s Tap "task-workspace.tab.table" Button
+    t =    17.50s     Wait for com.itorah.gsd to idle
+    t =    17.51s     Find the "task-workspace.tab.table" Button
+    t =    17.56s     Check for interrupting elements affecting "task-workspace.tab.table" Button
+    t =    17.58s     Synthesize event
+    t =    17.88s     Wait for com.itorah.gsd to idle
+    t =    17.88s Waiting 10.0s for "task-workspace.create" Button to exist
+    t =    18.95s     Checking `Expect predicate `existsNoRetry == 1` for object "task-workspace.create" Button`
+    t =    18.95s         Checking existence of `"task-workspace.create" Button`
+    t =    19.00s Find the "task-workspace.create" Button
+    t =    19.05s Find the "task-workspace.create" Button
+    t =    19.10s Tap "task-workspace.create" Button
+    t =    19.10s     Wait for com.itorah.gsd to idle
+    t =    19.10s     Find the "task-workspace.create" Button
+    t =    19.14s     Check for interrupting elements affecting "task-workspace.create" Button
+    t =    19.17s     Synthesize event
+    t =    19.46s     Wait for com.itorah.gsd to idle
+    t =    19.55s Waiting 10.0s for "editor-title" TextField to exist
+    t =    20.62s     Checking `Expect predicate `existsNoRetry == 1` for object "editor-title" TextField`
+    t =    20.62s         Checking existence of `"editor-title" TextField`
+    t =    20.67s Find the "editor-title" TextField
+    t =    20.72s Tap "editor-title" TextField
+    t =    20.72s     Wait for com.itorah.gsd to idle
+    t =    20.72s     Find the "editor-title" TextField
+    t =    20.76s     Check for interrupting elements affecting "editor-title" TextField
+    t =    20.79s     Synthesize event
+    t =    21.08s     Wait for com.itorah.gsd to idle
+    t =    22.39s Type 'Calendar acceptanc...' into "editor-title" TextField
+    t =    22.39s     Wait for com.itorah.gsd to idle
+    t =    22.39s     Find the "editor-title" TextField
+    t =    22.47s     Check for interrupting elements affecting "editor-title" TextField
+    t =    22.52s     Synthesize event
+    t =    23.23s     Wait for com.itorah.gsd to idle
+    t =    23.23s Waiting 10.0s for "editor-save" Button to exist
+    t =    24.30s     Checking `Expect predicate `existsNoRetry == 1` for object "editor-save" Button`
+    t =    24.30s         Checking existence of `"editor-save" Button`
+    t =    24.35s Find the "editor-save" Button
+    t =    24.39s Find the "editor-save" Button
+    t =    24.45s Tap "editor-save" Button
+    t =    24.45s     Wait for com.itorah.gsd to idle
+    t =    24.45s     Find the "editor-save" Button
+    t =    24.50s     Check for interrupting elements affecting "editor-save" Button
+    t =    24.54s     Synthesize event
+    t =    24.83s     Wait for com.itorah.gsd to idle
+    t =    25.57s Waiting 10.0s for "editor-title" TextField to not exist
+    t =    26.64s     Checking `Expect predicate `existsNoRetry == 0` for object "editor-title" TextField`
+    t =    26.64s         Checking existence of `"editor-title" TextField`
+    t =    26.67s Waiting 15.0s for Button (First Match) to exist
+    t =    27.74s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    27.74s         Checking existence of `Button (First Match)`
+    t =    27.83s Get all elements bound by index for: Elements matching predicate 'identifier BEGINSWITH "task-workspace.open." AND label == "Calendar acceptance A 4F0AB7B0"'
+    t =    27.85s Find the Button (Element at index 0)
+    t =    27.88s Find the Target Application 'com.itorah.gsd'
+    t =    27.90s Get all elements bound by index for: Descendants matching type TabBar
+    t =    27.92s Find the TabBar (Element at index 0)
+    t =    27.94s Find the "Tab Bar" TabBar
+    t =    27.96s Checking existence of `"task-workspace.date.96wuDiaepVhXYayuf-o_N" Button`
+    t =    27.99s Find the "task-workspace.date.96wuDiaepVhXYayuf-o_N" Button
+    t =    28.01s Find the "task-workspace.date.96wuDiaepVhXYayuf-o_N" Button
+    t =    28.04s Find the "task-workspace.date.96wuDiaepVhXYayuf-o_N" Button
+    t =    28.08s Tap "task-workspace.date.96wuDiaepVhXYayuf-o_N" Button
+    t =    28.08s     Wait for com.itorah.gsd to idle
+    t =    28.08s     Find the "task-workspace.date.96wuDiaepVhXYayuf-o_N" Button
+    t =    28.11s     Check for interrupting elements affecting "task-workspace.date.96wuDiaepVhXYayuf-o_N" Button
+    t =    28.13s     Synthesize event
+    t =    28.43s     Wait for com.itorah.gsd to idle
+    t =    28.86s Waiting 10.0s for "task-workspace.date.toggle" Switch to exist
+    t =    29.93s     Checking `Expect predicate `existsNoRetry == 1` for object "task-workspace.date.toggle" Switch`
+    t =    29.93s         Checking existence of `"task-workspace.date.toggle" Switch`
+    t =    29.97s Waiting 5.0s for Switch (First Match) to exist
+    t =    31.01s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    31.01s         Checking existence of `Switch (First Match)`
+    t =    31.04s Find the Switch (First Match)
+    t =    31.08s Find the "task-workspace.date.toggle" Switch
+    t =    31.11s Find the "0" Switch
+    t =    32.22s Checking `Expect predicate `exists == 1 AND hittable == 1 AND enabled == 1 AND value == "0"` for object "0" Switch`
+    t =    32.23s     Checking existence of `"0" Switch`
+    t =    32.28s     Find the "0" Switch
+    t =    32.33s     Find the "0" Switch
+    t =    32.36s     Find the "0" Switch
+    t =    32.39s Find the "task-workspace.date.toggle" Switch
+    t =    32.42s Find the "0" Switch
+    t =    32.45s Find the "task-workspace.date.toggle" Switch
+    t =    32.48s Find the "task-workspace.date.toggle" Switch
+    t =    32.52s Find the Target Application 'com.itorah.gsd'
+    t =    32.54s Find the "task-workspace.date.96wuDiaepVhXYayuf-o_N" Button
+    t =    32.66s Requesting snapshot of accessibility hierarchy for app with pid 37074
+    t =    32.84s Requesting snapshot of accessibility hierarchy for app with pid 37074
+    t =    32.89s Added attachment named 'date-1-before-toggle'
+    t =    32.89s Tap "0" Switch
+    t =    32.89s     Wait for com.itorah.gsd to idle
+    t =    32.90s     Find the "0" Switch
+    t =    32.93s     Check for interrupting elements affecting "0" Switch
+    t =    32.96s     Synthesize event
+    t =    33.26s     Wait for com.itorah.gsd to idle
+    t =    35.62s Checking `Expect predicate `value == "1"` for object "0" Switch`
+    t =    35.62s     Find the "0" Switch
+    t =    35.67s Find the "1" Switch
+    t =    35.78s Requesting snapshot of accessibility hierarchy for app with pid 37074
+    t =    35.96s Requesting snapshot of accessibility hierarchy for app with pid 37074
+    t =    36.01s Added attachment named 'date-1-after-toggle'
+    t =    36.01s Checking existence of `"task-workspace.date.picker" Any`
+    t =    36.07s Waiting 10.0s for "task-workspace.date.save" Button to exist
+    t =    37.14s     Checking `Expect predicate `existsNoRetry == 1` for object "task-workspace.date.save" Button`
+    t =    37.14s         Checking existence of `"task-workspace.date.save" Button`
+    t =    37.20s Find the "task-workspace.date.save" Button
+    t =    37.23s Find the "task-workspace.date.save" Button
+    t =    37.26s Tap "task-workspace.date.save" Button
+    t =    37.26s     Wait for com.itorah.gsd to idle
+    t =    37.27s     Find the "task-workspace.date.save" Button
+    t =    37.29s     Check for interrupting elements affecting "task-workspace.date.save" Button
+    t =    37.32s     Synthesize event
+    t =    37.62s     Wait for com.itorah.gsd to idle
+    t =    38.21s Waiting 10.0s for "task-workspace.date.toggle" Switch to not exist
+    t =    39.27s     Checking `Expect predicate `existsNoRetry == 0` for object "task-workspace.date.toggle" Switch`
+    t =    39.27s         Checking existence of `"task-workspace.date.toggle" Switch`
+    t =    39.35s Waiting 10.0s for "task-workspace.create" Button to exist
+    t =    40.40s     Checking `Expect predicate `existsNoRetry == 1` for object "task-workspace.create" Button`
+    t =    40.40s         Checking existence of `"task-workspace.create" Button`
+    t =    40.47s Find the "task-workspace.create" Button
+    t =    40.52s Find the "task-workspace.create" Button
+    t =    40.57s Tap "task-workspace.create" Button
+    t =    40.57s     Wait for com.itorah.gsd to idle
+    t =    40.57s     Find the "task-workspace.create" Button
+    t =    40.62s     Check for interrupting elements affecting "task-workspace.create" Button
+    t =    40.64s     Synthesize event
+    t =    40.94s     Wait for com.itorah.gsd to idle
+    t =    41.39s Waiting 10.0s for "editor-title" TextField to exist
+    t =    42.43s     Checking `Expect predicate `existsNoRetry == 1` for object "editor-title" TextField`
+    t =    42.43s         Checking existence of `"editor-title" TextField`
+    t =    42.50s Find the "editor-title" TextField
+    t =    42.55s Tap "editor-title" TextField
+    t =    42.55s     Wait for com.itorah.gsd to idle
+    t =    42.55s     Find the "editor-title" TextField
+    t =    42.59s     Check for interrupting elements affecting "editor-title" TextField
+    t =    42.63s     Synthesize event
+    t =    42.93s     Wait for com.itorah.gsd to idle
+    t =    43.32s Type 'Calendar acceptanc...' into "editor-title" TextField
+    t =    43.32s     Wait for com.itorah.gsd to idle
+    t =    43.33s     Find the "editor-title" TextField
+    t =    43.38s     Check for interrupting elements affecting "editor-title" TextField
+    t =    43.42s     Synthesize event
+    t =    44.13s     Wait for com.itorah.gsd to idle
+    t =    44.14s Waiting 10.0s for "editor-save" Button to exist
+    t =    45.19s     Checking `Expect predicate `existsNoRetry == 1` for object "editor-save" Button`
+    t =    45.19s         Checking existence of `"editor-save" Button`
+    t =    45.25s Find the "editor-save" Button
+    t =    45.36s Requesting snapshot of accessibility hierarchy for app with pid 37074
+    t =    45.56s Requesting snapshot of accessibility hierarchy for app with pid 37074
+    t =    45.62s Added attachment named 'failure-calendar-native-state'
+/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/source/ScreenshotTests/GSDCalendarPersistenceUITests.swift:40: error: -[GSDScreenshotTests.GSDCalendarPersistenceUITests testCalendarLiveTaskActionsAndPreferencesSurviveColdRelaunch] : failed - Calendar acceptance failed: condition("The original native action must be enabled and touchable: editor-save.")
+    t =    45.84s Tear Down
+Test Case '-[GSDScreenshotTests.GSDCalendarPersistenceUITests testCalendarLiveTaskActionsAndPreferencesSurviveColdRelaunch]' failed (46.111 seconds).
+Test Suite 'GSDCalendarPersistenceUITests' failed at 2026-12-14 22:05:42.708.
+	 Executed 1 test, with 1 failure (0 unexpected) in 46.111 (46.125) seconds
+Test Suite 'GSDScreenshotTests.xctest' failed at 2026-12-14 22:05:42.708.
+	 Executed 1 test, with 1 failure (0 unexpected) in 46.111 (46.125) seconds
+Test Suite 'Selected tests' failed at 2026-12-14 22:05:42.709.
+	 Executed 1 test, with 1 failure (0 unexpected) in 46.111 (46.126) seconds
+2026-12-14 22:05:43.168 xcodebuild[37008:1028320] [MT] IDETestOperationsObserverDebug: 52.367 elapsed -- Testing started completed.
+2026-12-14 22:05:43.168 xcodebuild[37008:1028320] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-14 22:05:43.168 xcodebuild[37008:1028320] [MT] IDETestOperationsObserverDebug: 52.367 sec, +52.367 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/diagnostic-calendar-context-phone-en/Calendar.xcresult
+
+Failing tests:
+	GSDCalendarPersistenceUITests.testCalendarLiveTaskActionsAndPreferencesSurviveColdRelaunch()
+
+** TEST EXECUTE FAILED **
+
+Testing started

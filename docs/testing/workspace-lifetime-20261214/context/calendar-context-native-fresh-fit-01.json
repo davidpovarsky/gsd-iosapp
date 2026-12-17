@@ -1,0 +1,34 @@
+{
+  "atUTC": "2026-12-14T21:03:38.718672+00:00",
+  "sourceSHA": "18cd386cc2571ca745eb2759f8b781932dda48f0",
+  "profile": "phone-en",
+  "controllerBudgetSeconds": 1800,
+  "declaredOwnRAMGiB": 4,
+  "declaredOwnNEWGiB": 3,
+  "availableBytes": 26938916864,
+  "requiredBytes": 8858370048.0,
+  "freeDiskBytes": 744516079616,
+  "requiredNEWBytes": 147102629888,
+  "pressure": "1",
+  "swap": "vm.swapusage: total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+  "ledger": {
+    "ownCalendarGiB": 4,
+    "GiladHeldGiB": 2,
+    "CoreMHeldGiB": 0.25,
+    "OSMarginGiB": 2
+  },
+  "namespaces": {
+    "niv-shani-language-e7c1ae98": [],
+    "cherri-roni-v5-e7c1ae98": [],
+    "pinkha-yael-v5-56df3cb9-export": [],
+    "lorvex-quick": [],
+    "pinkha-noam": []
+  },
+  "knownClosedPidsReadback": "",
+  "binaryBindingSHA256": "1709f5210f92691d7e8257f18c0671d7267a54c07113e44ebb3e788ae7d733d6",
+  "routeProbeUTC": "2026-12-14T21:03:02.898051+00:00",
+  "routeChoice": "M4 existing exact source and frozen binary; larger capacity; Mac2 independent QA preserved",
+  "peerClosureReceipt": "calendar-context-binary-fresh-fit.json includes original Yuval closure276b; peer-context-preflight.json includes original Niv closure6deb; Roni and Yael qualified raw peer-roni-yael-2047",
+  "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   747705.\nPages active:                                 262913.\nPages inactive:                               879145.\nPages speculative:                             17371.\nPages throttled:                                   0.\nPages wired down:                             120451.\nPages purgeable:                                2307.\n\"Translation faults\":                     1965166363.\nPages copy-on-write:                        70244441.\nPages zero filled:                        1499560524.\nPages reactivated:                          16957554.\nPages purged:                                 903897.\nFile-backed pages:                           1100969.\nAnonymous pages:                               58460.\nPages stored in compressor:                    64786.\nPages occupied by compressor:                  23300.\nDecompressions:                              4611083.\nCompressions:                               21785467.\nPageins:                                    29184594.\nPageouts:                                       1581.\nSwapins:                                           0.\nSwapouts:                                          0.\n",
+  "passed": true
+}

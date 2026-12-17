@@ -1,0 +1,57 @@
+{
+  "atUTC": "2026-12-14T21:30:51.555750+00:00",
+  "sourceSHA": "8edfce7db09d80a73ea3abb6b04d2ba71b3eae2c",
+  "resultSHA256": "46ea32e5eb22df519dae98bc1a3b8befa7c141f5b0853da719783c8e63861bec",
+  "finishedUTC": "2026-12-14T21:26:14.895323+00:00",
+  "executionReturncode": 65,
+  "executionSeconds": 71.17665645799934,
+  "knownPids": [
+    43163,
+    43551,
+    43625
+  ],
+  "knownPidsReadback": "",
+  "simulator": "778DB014-F168-4CD4-8E2B-E6920D9B11E6",
+  "deviceState": "Shutdown",
+  "sourceAfter": {
+    "commit": "8edfce7db09d80a73ea3abb6b04d2ba71b3eae2c",
+    "tree": "d337094ce68da8a57056a7dd9573c90a1a78a280",
+    "verifiedFiles": 1837,
+    "testSHA256": "19769cc7f487f994832749d8d6e58b7fa2f479f0192fb34b7091689971e32c2f",
+    "extraSourceInputs": [],
+    "drift": []
+  },
+  "sdkAfter": {
+    "head": "53492f1a3bdc837e8d507968326e5e803566cf4b",
+    "originalInstallerSHA256": "a3d48015fe40ac67c3e375fbfdf0404cd77c83ae17fdb6e01f975d5c868b4463",
+    "originalInstallerCheckExit": 0,
+    "changedPaths": [
+      "Package.swift",
+      "docs/agent-sdk/unified-package-manifest.json"
+    ],
+    "generatedFiles": {
+      "Package.swift": "9e6efc5ebf54ff4b75c08419052d860a0e763275a6f592d109b227ac94015627",
+      "docs/agent-sdk/unified-package-manifest.json": "cb7f409417b38052041e0d9ed6376d9a70ac1bb20ad51943b470b35d682bfed2"
+    }
+  },
+  "productsUnchanged": true,
+  "databaseObserverStopped": true,
+  "trace": {
+    "diagnosticOnly": true,
+    "simulator": "778DB014-F168-4CD4-8E2B-E6920D9B11E6",
+    "files": [
+      {
+        "path": "/Users/m1/builds/gsd-workspace-routing-naama-v5-c82b4f9b/diagnostic-calendar-identity-phone-en/routing-trace/trace-43625.jsonl",
+        "sha256": "657679b96ecc0ae6b5b1fbf38e25d1ee45a08ae0bd609e0aa4e6361bcfbbdf91",
+        "bytes": 7468,
+        "events": 31,
+        "pid": 43625
+      }
+    ],
+    "events": 31,
+    "applicationArgumentsUnchanged": true
+  },
+  "physicalReturn": true,
+  "RAMGiB": 0,
+  "NEWGiB": 0
+}

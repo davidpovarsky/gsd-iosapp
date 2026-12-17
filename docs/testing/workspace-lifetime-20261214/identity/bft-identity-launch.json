@@ -1,0 +1,13 @@
+{
+  "entered": true,
+  "pid": 41917,
+  "atUTC": "2026-12-14T21:20:22.999925+00:00",
+  "sourceSHA": "8edfce7db09d80a73ea3abb6b04d2ba71b3eae2c",
+  "runnerSHA256": "5846b73f7941299ae8d861e23b8a84f3ee2b325744afbaff5e11cb9311b09b35",
+  "admissionSourceSHA256": "50bca060264ad0c9186f2692064c389fbd6b6f99235033adfe95f45b651ab81d",
+  "RAMGiB": 6,
+  "NEWGiB": 6,
+  "jobs": 3,
+  "candidate": true,
+  "simulatorStarted": false
+}

@@ -1,0 +1,34 @@
+{
+  "atUTC": "2026-12-14T20:33:33.180859+00:00",
+  "resultSHA256": "dc6e58d127866853694a9be6cf2f2d2962b797a53c50286d5b2a9b3aa4391f8c",
+  "controllerResultFinishedUTC": "2026-12-14T20:32:25.837726+00:00",
+  "passed": false,
+  "knownPids": "",
+  "ownedDevice": [
+    {
+      "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/78AECA7A-C23A-4726-B838-FA6479107449/data",
+      "dataPathSize": 2669871104,
+      "logPath": "/Users/m1/Library/Logs/CoreSimulator/78AECA7A-C23A-4726-B838-FA6479107449",
+      "udid": "78AECA7A-C23A-4726-B838-FA6479107449",
+      "lastUsedAt": "2026-12-14T20:30:25Z",
+      "isAvailable": true,
+      "logPathSize": 245760,
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro",
+      "state": "Shutdown",
+      "name": "GSD-Supplemental-Naama-V5-Calendar-b3-phone-en-5ae990406d5d46f2afedffb93e9124b8"
+    }
+  ],
+  "sourceAfter": {
+    "commit": "b3c25c953f7e6b657bd458195fbf801f13ad82db",
+    "tree": "9d5151f57f08b0a9d3c45bda04a5c9a45305720e",
+    "verifiedFiles": 1837,
+    "testSHA256": "19769cc7f487f994832749d8d6e58b7fa2f479f0192fb34b7091689971e32c2f",
+    "extraSourceInputs": [],
+    "drift": []
+  },
+  "sdkUnchanged": true,
+  "productsUnchanged": true,
+  "traceSHA256": "4a1deb682d5ac1f491a1e0a73619b50b519db155e13b0742ab104149552d5bfb",
+  "ownRAMGiB": 0,
+  "ownNEWGiB": 0
+}

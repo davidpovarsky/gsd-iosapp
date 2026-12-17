@@ -1,0 +1,38 @@
+{
+  "appFrame" : "{{0, 0}, {402, 874}}",
+  "dateInteractions" : [
+    {
+      "actionID" : "task-workspace.date.OOLdlqPuyUgX99dRG3Ljg",
+      "index" : 1,
+      "nativeAfter" : "1",
+      "nativeBefore" : "0",
+      "nativeFrame" : "{{297.01990049751242, 609.30679933664999}, {60.492537313432763, 26.885572139303463}}",
+      "rowFrame" : "{{42.567164179104481, 601.62520729684911}, {316.8656716417911, 42.248756218905442}}",
+      "save" : true,
+      "touchTarget" : "native_switch_tap",
+      "wantedDate" : true
+    }
+  ],
+  "demoSeed" : false,
+  "deviceFamily" : "phone",
+  "failure" : "condition(\"The original native action must be enabled and touchable: editor-save.\")",
+  "inMemoryStore" : false,
+  "language" : "en",
+  "passed" : false,
+  "personalAccount" : false,
+  "plannedDateClaim" : false,
+  "schemaVersion" : 1,
+  "scope" : "new_calendar_ordinary_tasks_native_actions_and_cold_relaunch",
+  "simulator" : "78AECA7A-C23A-4726-B838-FA6479107449",
+  "sourceSHA" : "b3c25c953f7e6b657bd458195fbf801f13ad82db",
+  "startedAt" : 1797280293.6263461,
+  "systemVersion" : "27.0",
+  "taskMutationRoute" : "original_ui_actions",
+  "tasks" : [
+    {
+      "id" : "OOLdlqPuyUgX99dRG3Ljg",
+      "title" : "Calendar acceptance A EE1F050A"
+    }
+  ],
+  "timeZone" : "Europe\/Paris"
+}

@@ -1,0 +1,14 @@
+{
+  "entered": true,
+  "pid": 43163,
+  "atUTC": "2026-12-14T21:24:12.198134+00:00",
+  "sourceSHA": "8edfce7db09d80a73ea3abb6b04d2ba71b3eae2c",
+  "controllerSHA256": "e30aa3300340e09368339a0529413c1cb904da4353b7a58864745cb2fce6cb51",
+  "adapterSHA256": "b2027bb1ae258b93f7caef3e087c8dcf74e20acd813237811f42d353ae87a06d",
+  "RAMGiB": 4,
+  "NEWGiB": 3,
+  "profile": "phone-en",
+  "originalDeadlineSeconds": 1800,
+  "originalTestSHA256": "19769cc7f487f994832749d8d6e58b7fa2f479f0192fb34b7091689971e32c2f",
+  "diagnostic": true
+}
