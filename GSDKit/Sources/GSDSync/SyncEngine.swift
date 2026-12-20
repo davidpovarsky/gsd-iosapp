@@ -470,6 +470,7 @@ public actor SyncEngine {
         }
         let start = now()
         do {
+            cursor.adopt(owner: owner)                                              // another account's cursor is forgotten first
             try await dropSignedOutDeletesIfOwed()                                  // resurrect on sight: before anything else
             if cursor.load() == nil { try await seedExistingTasks(owner: owner) }      // first-sync seed BEFORE pull/reconcile
             // Revive `.failed` items so the push loop drains them again. Done on any user-app-open
@@ -547,6 +548,7 @@ public actor SyncEngine {
         }
         let start = now()
         do {
+            cursor.adopt(owner: owner)               // as in sync(): the drop below decides by the cursor
             try await dropSignedOutDeletesIfOwed()   // a push-only drain may be the first run after sign-in
             let (pushed, failed) = try await push(token: token, owner: owner)
             result.pushed = pushed; result.failed = failed
@@ -701,7 +703,12 @@ public actor SyncEngine {
     /// push-only drain, then drops the deletes queued while signed out before anything else. Marking
     /// it here rather than at the sign-in moment closes every window between the token landing and the
     /// drop: a debounced push, a foreground sync as OAuth returns, or a background refresh.
-    public func beginSignIn() { cursor.markSignInDropOwed() }
+    /// `previousOwner` is the account the app last signed in as. A cursor an older build left with
+    /// no owner takes it here, for the same reason: before any run can read that cursor.
+    public func beginSignIn(previousOwner: String? = nil) {
+        if let previousOwner { cursor.claimIfUnstamped(for: previousOwner) }
+        cursor.markSignInDropOwed()
+    }
 
     /// The first run after `beginSignIn`, inside the single-flight, before the seed, pull, or push.
     /// The mark clears only once the drop succeeds, so a failed queue read tries again next run.
@@ -715,8 +722,9 @@ public actor SyncEngine {
     /// server. A Trash or Replace delete carries no payload, and its task is remembered so it comes
     /// back when the account lists it. An archive's delete carries the task and is dropped without
     /// being remembered, so the archive stands (rule 6). Runs only with a nil cursor, meaning a
-    /// sign-out or a device that never synced. A rejected token keeps the cursor, so a re-sign-in
-    /// after one drops nothing and its deletes still push (section 7). It runs once per sign-in,
+    /// sign-out, a device that never synced, or a cursor `adopt` forgot because another account
+    /// signed in. A rejected token keeps the cursor, so the same account's re-sign-in after one
+    /// drops nothing and its deletes still push (section 7). It runs once per sign-in,
     /// never per sync, so a failed first sync can't swallow a delete made while signed in.
     func dropSignedOutDeletes() async throws {
         guard cursor.load() == nil else { return }
