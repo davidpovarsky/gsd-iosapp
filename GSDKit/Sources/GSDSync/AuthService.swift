@@ -10,15 +10,22 @@ public struct AuthService: Sendable {
     private let config: AuthConfig
     private let refreshSkew: TimeInterval
     private let now: @Sendable () -> Date
+    private let onSessionRefused: @Sendable () -> Void
 
     /// `refreshSkew` defaults to 7 days: PocketBase auth tokens live ~14 days, so any sync in the
     /// back half of the lifetime extends the session. (A seconds-scale skew means an active user's
     /// token silently expires — refresh would only fire if a sync landed inside that tiny window.)
+    ///
+    /// `onSessionRefused` runs each time this service forgets a token because the server refused
+    /// it, whoever asked: a sync, the realtime connection, or a health read. The App marks the
+    /// ended session there, so the notice doesn't depend on the caller.
     public init(client: PocketBaseClient, presenter: WebAuthPresenting, tokenStore: TokenStore,
                 config: AuthConfig, refreshSkew: TimeInterval = 7 * 24 * 60 * 60,
-                now: @escaping @Sendable () -> Date = { Date() }) {
+                now: @escaping @Sendable () -> Date = { Date() },
+                onSessionRefused: @escaping @Sendable () -> Void = {}) {
         self.client = client; self.presenter = presenter; self.tokenStore = tokenStore
         self.config = config; self.refreshSkew = refreshSkew; self.now = now
+        self.onSessionRefused = onSessionRefused
     }
 
     /// ONE auth-methods fetch; hold `{state, codeVerifier}` locally; present; validate state; exchange; store.
@@ -39,6 +46,16 @@ public struct AuthService: Sendable {
     }
 
     public func signOut() { tokenStore.clear() }
+
+    /// Forget a token the server refused, so the device reads as signed out and Settings offers
+    /// sign-in again. Only that token goes: a sign-in may have stored a newer one while the refusal
+    /// was on its way (web `forgetRefusedToken`). If the store is already empty, the user signed
+    /// out first, and there's no ended session to report.
+    public func forget(refusedToken: String) {
+        guard tokenStore.load() == refusedToken else { return }
+        tokenStore.clear()
+        onSessionRefused()
+    }
 
     /// The signed-in PocketBase user id from the STORED token (no validation, no refresh) —
     /// the App's account-switch guard records this as the last-known owner. nil when signed
@@ -98,8 +115,11 @@ public struct AuthService: Sendable {
     }
 
     /// Extend a still-valid JWT (no refresh-token). The Keychain is cleared ONLY when the server
-    /// rejects the token itself (401/403) — a transient network/server failure must not sign the
-    /// user out (offline-first: airplane mode during a refresh is routine, not a session loss).
+    /// refuses the token itself, with a 401. A transient network or server failure must not sign
+    /// the user out (offline-first: airplane mode during a refresh is routine, not a session loss).
+    /// A 403 counts as transient too: PocketBase answers a refused token with a 401, so a 403 more
+    /// likely comes from something in front of the server. The web's `refreshAuthOutcome` keeps the
+    /// token on a 403 as well, though it stops that run.
     ///
     /// The session can change while the request is out: a sign-out, another account's sign-in, or
     /// a second refresh of the same session that answers first. The answer belongs to the token it
@@ -118,7 +138,7 @@ public struct AuthService: Sendable {
             result = try await client.authRefresh(token: token)
         } catch {
             guard tokenStore.load() == token else { throw sessionChange() }
-            if Self.isAuthRejection(error) { tokenStore.clear() }
+            if Self.isSessionRefusal(error) { tokenStore.clear(); onSessionRefused() }
             throw error
         }
         guard tokenStore.load() == token else { throw sessionChange() }
@@ -131,12 +151,20 @@ public struct AuthService: Sendable {
         tokenStore.load() == nil ? .notSignedIn : .sessionChanged
     }
 
+    /// Account deletion's rule: a 401 or a 403 means this session can't delete anything.
     private static func isAuthRejection(_ error: Error) -> Bool {
+        status(of: error) == 401 || status(of: error) == 403
+    }
+
+    /// The refresh call's rule: only a 401 says the server refused this token.
+    private static func isSessionRefusal(_ error: Error) -> Bool {
+        status(of: error) == 401
+    }
+
+    private static func status(of error: Error) -> Int? {
         switch error {
-        case PocketBaseError.http(let status, _), PocketBaseError.pocketBase(let status, _):
-            status == 401 || status == 403
-        default:
-            false
+        case PocketBaseError.http(let status, _), PocketBaseError.pocketBase(let status, _): status
+        default: nil
         }
     }
 
