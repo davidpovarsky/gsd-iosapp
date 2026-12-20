@@ -1,3 +1,24 @@
+# Release: GSD 4.1.0 (51) to App Store Connect (2026-12-20)
+
+Branch `chore/release-4.1.0-build-50`, off `main` at `de8db7e`. The owner asked for a build and an upload to the iOS and Mac App Stores. Standard tier: the build number through `scripts/bump-version.sh set 4.1.0 50`, then the two `release.sh` runs.
+
+- [x] App Store Connect already holds 4.1.0 builds 48 (iOS) and 49 (Mac). The owner uploaded them on Nov. 27 from a bump that was never committed. Build 47 from #126 is lower than both, so the release is build 50 on both platforms. No 4.1.0 store version exists yet, and 4.0.0 (44) is live on both.
+- [x] The owner's `git pull` left a half-applied autostash, with 47 against 49 in `project.yml` and `project.pbxproj`. Both files went back to the commit, and the bump is `22ec423`. The owner's other stashed edits, `whatsnew.txt` and three schemes, are uncommitted in the tree again, byte for byte. `stash@{0}` still holds the original.
+- [x] `cd GSDKit && swift test` passes 1,430 tests.
+- [x] Release builds with signing off succeed for iOS devices and Mac Catalyst, with no errors. Both apps report 4.1.0 (50). The iOS app embeds the widgets, the share extension, and the watch app. Logs: `build/verify-4.1.0-50-ios.log` and `build/verify-4.1.0-50-mac.log`.
+- [x] iOS upload. The owner ran it from a terminal with keychain access, because a Rex pane can't code-sign (`tasks/lessons.md`). The command was typed `--nobump`, which `release.sh` ignores, so the script bumped the build to 51 and uploaded 4.1.0 (51).
+- [x] Mac upload: `scripts/release.sh --mac --no-bump`, after the iOS run. It reused 51.
+- [x] App Store Connect shows 4.1.0 (51) as VALID on iOS and on the Mac. Build 50 never uploaded. No source file differed from the branch head at build time, and `528f480` records build 51.
+
+## Resuming From Here
+
+- **Done:** both uploads. App Store Connect holds 4.1.0 (51), VALID, on iOS and the Mac. The branch records build 51 in `528f480`.
+- **Next (owner):** review and merge #127, and tag `v4.1.0` on the merged `main`. In App Store Connect, create the 4.1.0 version, attach build 51, paste the What's New text, and submit.
+- **Blocked:** nothing. Code signing from a Rex pane still fails with `errSecInternalComponent`, so the next release needs the same handoff.
+- **Open:** no simulator ran the app, because this Mac has no iOS simulator runtime installed, only watchOS 27.0. `whatsnew.txt` still holds the 4.0 store text. The store never got 4.0.1, so the 4.1.0 store copy should cover its iPad column fix too. The newest tag on the remote is `v3.9.0`: `v4.0` exists only in this clone, and `v4.0.1` doesn't exist.
+- **Changed from the plan:** the Nov. 27 archive and export are renamed to `build/GSD-4.1.0-49-mac.xcarchive` and `build/export-4.1.0-49-mac`, so the release script's cleanup deleted nothing. The build is 51, where the plan said 50.
+- **Assumption:** the marketing version stays 4.1.0, because the in-app What's New notes name it. Builds 48 and 49 never ship. `release.sh` skips a flag it doesn't know, and a one-line check would make it stop on a typo.
+
 # Release prep: GSD 4.1.0 (47) (2026-12-20)
 
 Branch `chore/release-4.1.0`, off `main` at `a448af9`. Standard tier: the version through `scripts/bump-version.sh set 4.1.0 47`, and the What's New copy. The web side is `chore/release-15.4.0` in `gsd-taskmanager`.

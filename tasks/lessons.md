@@ -1,5 +1,48 @@
 # Lessons
 
+## `release.sh` ignores a flag it doesn't know (2026-12-20)
+
+The owner typed `--nobump` for the iOS run. The script's argument loop skips anything it doesn't
+recognize, so the default applied and the build went from 50 to 51. The Mac run used
+`--no-bump` and reused 51. Both uploads carried a build number the commit didn't have.
+
+**Rule:** after a release run, read the build from App Store Connect and from
+`scripts/bump-version.sh`, and commit the number that uploaded. Don't assume the run used the
+number in the commit.
+
+## Read App Store Connect's builds before choosing a build number (2026-12-20)
+
+`release.sh` bumps the build, uploads, and doesn't commit the bump. On Nov. 27 the owner uploaded
+4.1.0 builds 48 (iOS) and 49 (Mac) that way, so `main` still said 4.0.1 (46). The 4.1.0 release
+pull request read `main` and chose build 47, which is lower than both uploads. App Store Connect
+rejects a build number that didn't increase. The owner's next `git pull` then stopped on a
+version conflict between that commit and the autostashed bump.
+
+**Rule:** before a bump, list the app's builds through the App Store Connect API and choose a
+number above the highest one on either platform. Commit the bump first, then upload with
+`release.sh --no-bump`, so every uploaded build maps to a commit.
+
+## A Rex pane can't use the login keychain (2026-12-20)
+
+Since Nov. 29, the Rex server runs as a LaunchDaemon
+(`/Library/LaunchDaemons/dev.vinny.rex-server.plist`). Its panes run as the owner but in
+launchd's `system` domain, outside the desktop login session, so the login keychain stays locked
+to them. The 4.1.0 (50) archive failed at its first `CodeSign` step with
+`errSecInternalComponent`. Signing a scratch binary failed the same way with every identity,
+which ruled out the certificates.
+
+The archive stops at that first signing step, before the app target compiles. A failed archive
+is no evidence that the app builds.
+
+`git push` over HTTPS fails there for the same reason: both credential helpers read the
+keychain. The GitHub CLI keeps its login in a file, so it can stand in for one push:
+`git -c credential.helper= -c credential.helper='!gh auth git-credential' push`.
+
+**Rule:** run `launchctl managername` before a release. `Aqua` can sign, and anything else
+can't. From a Rex pane, do the bump, the tests, and the commit, then verify the compile with
+`xcodebuild ... CODE_SIGNING_ALLOWED=NO build`. The owner runs the two `release.sh` uploads from
+Terminal.app or iTerm.
+
 ## Copy uncommitted files under `GSD.xcodeproj` before a version bump (2026-11-15)
 
 `scripts/bump-version.sh` runs `xcodegen generate`, which rewrites every scheme. The owner had an
