@@ -16,6 +16,10 @@ public enum ImportError: Error, Equatable {
 public struct ImportResult: Equatable, Sendable {
     public let tasks: [Task]
     public let skipped: Int
+    /// Ids of tasks the backup lists, as live, archived, or trashed, but the parse skipped. A
+    /// Replace must not read such a task as left out of the backup and delete this device's copy,
+    /// whichever table holds it.
+    public let skippedTaskIDs: Set<String>
     public let archivedTasks: [ArchivedTask]?
     public let deletedTasks: [ArchivedTask]?
     public let smartViews: [SmartViewWire]?
@@ -24,6 +28,7 @@ public struct ImportResult: Equatable, Sendable {
     public let pinnedSmartViewIds: [String]?
 
     public init(tasks: [Task], skipped: Int,
+                skippedTaskIDs: Set<String> = [],
                 archivedTasks: [ArchivedTask]? = nil,
                 deletedTasks: [ArchivedTask]? = nil,
                 smartViews: [SmartViewWire]? = nil,
@@ -32,6 +37,7 @@ public struct ImportResult: Equatable, Sendable {
                 pinnedSmartViewIds: [String]? = nil) {
         self.tasks = tasks
         self.skipped = skipped
+        self.skippedTaskIDs = skippedTaskIDs
         self.archivedTasks = archivedTasks
         self.deletedTasks = deletedTasks
         self.smartViews = smartViews
@@ -41,7 +47,7 @@ public struct ImportResult: Equatable, Sendable {
     }
 
     public static func == (a: ImportResult, b: ImportResult) -> Bool {
-        a.tasks == b.tasks && a.skipped == b.skipped
+        a.tasks == b.tasks && a.skipped == b.skipped && a.skippedTaskIDs == b.skippedTaskIDs
             && a.archivedTasks == b.archivedTasks && a.deletedTasks == b.deletedTasks
             && a.smartViews == b.smartViews && a.notificationSettings == b.notificationSettings
             && a.archiveSettings?.autoEnabled == b.archiveSettings?.autoEnabled
@@ -59,8 +65,12 @@ public enum TaskImporter {
     public static let maxImportBytes = 10 * 1024 * 1024   // ~10 MB
 
     /// Replace-mode parse: validate limits + lenient-decode; return the set as-is.
+    ///
+    /// A file that lists rows and yields none isn't a backup this app can restore, such as another
+    /// app's export. Replace deletes every task the file doesn't name, here and on the server, so
+    /// it's refused as an unreadable file. An empty list is still a backup of nothing.
     public static func replace(from data: Data) throws -> ImportResult {
-        try parse(data)
+        try parse(data, refusingWhenNothingImports: true)
     }
 
     /// Merge-mode parse: as `replace`, then two-phase id-remap of any task whose id
@@ -90,6 +100,7 @@ public enum TaskImporter {
             return t
         }
         return ImportResult(tasks: remapped, skipped: parsed.skipped,
+                            skippedTaskIDs: parsed.skippedTaskIDs,
                             archivedTasks: parsed.archivedTasks, deletedTasks: parsed.deletedTasks,
                             smartViews: parsed.smartViews,
                             notificationSettings: parsed.notificationSettings,
@@ -101,7 +112,7 @@ public enum TaskImporter {
 
     /// Decode the envelope leniently: read `tasks` as raw JSON values, decode each task
     /// independently (skip+count failures), enforce the byte + count limits.
-    private static func parse(_ data: Data) throws -> ImportResult {
+    private static func parse(_ data: Data, refusingWhenNothingImports: Bool = false) throws -> ImportResult {
         guard data.count <= maxImportBytes else { throw ImportError.payloadTooLarge(bytes: data.count) }
 
         // Decode the envelope structurally, leaving `tasks` as opaque per-task containers
@@ -124,6 +135,7 @@ public enum TaskImporter {
 
         var tasks: [Task] = []
         var skipped = 0
+        var skippedTaskIDs: Set<String> = []
         for raw in envelope.tasks {
             // Imported files are untrusted: a task must satisfy the same `TaskValidator`
             // invariants every other write path enforces (else import becomes a back door
@@ -132,6 +144,7 @@ public enum TaskImporter {
                 tasks.append(task)
             } else {
                 skipped += 1
+                if let id = raw.id { skippedTaskIDs.insert(id) }
             }
         }
         // Companion stores are restored directly by the store, so validate their tasks
@@ -140,6 +153,7 @@ public enum TaskImporter {
             rows?.compactMap { raw in
                 guard let row = raw.decoded, (try? TaskValidator.validate(row.task)) != nil else {
                     skipped += 1
+                    if let id = raw.id { skippedTaskIDs.insert(id) }   // the backup lists it here too
                     return nil
                 }
                 return row
@@ -147,9 +161,19 @@ public enum TaskImporter {
         }
         let archived = validated(envelope.archivedTasks)
         let deleted = validated(envelope.deletedTasks)
+        // An archived or trashed row whose id the file also lists unreadable doesn't count. Replace
+        // keeps this device's copy of that task, and the kept copy wins over the row.
+        func landing(_ rows: [ArchivedTask]?) -> Int {
+            rows?.count { !skippedTaskIDs.contains($0.task.id) } ?? 0
+        }
+        let imported = tasks.count + landing(archived) + landing(deleted)
+        if refusingWhenNothingImports, totalTaskRecords > 0, imported == 0 {
+            throw ImportError.malformed("none of the \(totalTaskRecords) task rows could be read")
+        }
         let (views, droppedViewIDs) = admittedSmartViews(envelope.smartViews, skipped: &skipped)
         return ImportResult(
             tasks: tasks, skipped: skipped,
+            skippedTaskIDs: skippedTaskIDs,
             archivedTasks: archived,
             deletedTasks: deleted,
             smartViews: views,
@@ -202,15 +226,25 @@ public enum TaskImporter {
     /// Per-row isolation for an archived/trashed entry, mirroring `LenientTask`.
     private struct LenientArchived: Decodable {
         let decoded: ArchivedTask?
-        init(from decoder: Decoder) throws { decoded = try? ArchivedTask(from: decoder) }
+        /// Read on its own, as `LenientTask.id` is.
+        let id: String?
+        private enum IDKey: String, CodingKey { case id }
+        init(from decoder: Decoder) throws {
+            decoded = try? ArchivedTask(from: decoder)
+            id = decoded?.task.id ?? (try? decoder.container(keyedBy: IDKey.self).decode(String.self, forKey: .id))
+        }
     }
     /// Wraps a per-task decode attempt. `Task` already defaults its optional fields and
     /// `Codable` ignores unknown keys, so a missing-key or extra-key task decodes fine;
     /// only a structurally-broken task (wrong value type) yields `nil`.
     private struct LenientTask: Decodable {
         let decoded: Task?
+        /// Read on its own, so a task that doesn't decode still says which id the backup listed.
+        let id: String?
+        private enum IDKey: String, CodingKey { case id }
         init(from decoder: Decoder) throws {
             decoded = try? Task(from: decoder)
+            id = decoded?.id ?? (try? decoder.container(keyedBy: IDKey.self).decode(String.self, forKey: .id))
         }
     }
 }
