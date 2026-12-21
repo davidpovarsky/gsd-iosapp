@@ -33,6 +33,12 @@ public enum EditorMerge {
         merged.dependencies = pick(\.dependencies)
         merged.estimatedMinutes = pick(\.estimatedMinutes)
         merged.snoozedUntil = pick(\.snoozedUntil)
+        // An unread legacy snapshot cannot clear a current planned date.
+        if edited.hasReadPlannedDate
+            && (edited.hasReadPlannedDate != original.hasReadPlannedDate
+                || edited.plannedDate != original.plannedDate) {
+            merged.plannedDate = edited.plannedDate
+        }
         // The due date and its reminder move as one group. The editor shows the reminder only
         // with a due date and turns it off without one, so a save writes all three or none.
         let reminderGroupChanged = edited.dueDate != original.dueDate

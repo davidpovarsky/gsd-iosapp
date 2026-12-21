@@ -34,6 +34,7 @@ public enum ValidationError: Error, Equatable {
     case tooManyDependencies
     case estimateOutOfRange
     case tooManyTimeEntries
+    case plannedDateInvalid
 }
 
 extension ValidationError: LocalizedError {
@@ -55,6 +56,7 @@ extension ValidationError {
         case .tooManyDependencies: String(localized: "A task can depend on at most 50 tasks.")
         case .estimateOutOfRange:  String(localized: "Estimate must be between 1 minute and 7 days.")
         case .tooManyTimeEntries:  String(localized: "Too many time entries on this task.")
+        case .plannedDateInvalid: String(localized: "Planned date is not a valid timestamp.")
         }
     }
 }
@@ -71,6 +73,9 @@ public enum TaskValidator {
         guard task.timeEntries.count <= FieldLimits.maxTimeEntries else { throw ValidationError.tooManyTimeEntries }
         if let estimate = task.estimatedMinutes, estimate != 0 {
             guard FieldLimits.estimatedMinutesRange.contains(estimate) else { throw ValidationError.estimateOutOfRange }
+        }
+        if let plannedDate = task.plannedDate {
+            guard TaskExport.isRepresentablePlannedDate(plannedDate) else { throw ValidationError.plannedDateInvalid }
         }
     }
 }

@@ -798,3 +798,107 @@ Current scoped work and acceptance: [GSD completion](../docs/ai-agent/GSD_COMPLE
 - Mandatory native auth/account/sync/deletion gate: 119/119 PASS, zero skips, at f5277f4. Its GuardedServer test double now allows exactly the new rich_content field, matching the real guarded backend; all existing version, conflict and session assertions remain intact. The opted-in cloud test used disposable accounts on the existing production baseline and does not prove rich production deployment.
 - Real iPhone evidence identified a nested-sheet lifetime defect. Rich presentation now belongs to the stable TaskEditor/SavedEditor roots, and the reserved new-task identity is State. The original SDK renderer was unchanged. The actual canonical action UI case passes after this fix; mixed-component and all four device/language lanes remain coordinator gates.
 - The simulator build and both existing compiled bundle/runtime entitlement audits pass for all five bundles at f5277f4, build 51, version 4.1.0. Receipts are retained under compiled-audit-f5277f4. Distribution archive, production rich cloud activation/readback, complete UI acceptance and TestFlight are still separate coordinator gates at this checkpoint.
+
+## Dependency traversal performance — 2026-12-04
+
+- Owner: gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c, isolated branch perf/gsd-dependency-queue-20261204 from 0f9797b6.
+- Reproduce wide shared-prerequisite queue amplification before changing the original graph. Keep API and cycle/missing/duplicate behavior unchanged.
+- Add focused semantics regressions; retain existing package/native evidence without replay. Linux probe compiles the exact graph source with a task-value fixture; it cannot claim native GSDModel or UI acceptance.
+- Resuming: baseline measurement first, then one queue correction and final comparison. Native/rich/release scope remains with conv-03e23d. No shared SDK, cloud, package/lock or app UI edits.
+
+- Completed: queue cursor + visited-on-enqueue in the original graph. Exact-source Linux 5k query 23109.08 ->44.59 ms, 10k90.34 ms. Original GSDKit native DependencyGraphTests18/18 PASS on isolated Mac2; hashes/commands/logs under docs/ai-agent/evidence/dependency-queue-20261204. No UI/release completion claimed.
+
+## Dependency mutation snapshots — 2026-12-04
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c. Isolated branch fix/gsd-dependency-current-row-20261204 from4072c795.
+- Reproduce stale caller overwrites, duplicate no-op queues and deleted-row resurrection using the actual GRDB repository/queue.
+- Limit product change to TaskStore.addDependency/removeDependency; original graph/queue APIs remain. Separate-store simultaneous transactions and native UI are outside this patch.
+- Native RED then GREEN using the original GSDKit package on owned Mac2 path with exact delta hashes; do not rerun accepted app/soak suites.
+
+- Completed focused patch: six real GRDB/outbox cases RED (18 assertions), then nine native cases GREEN (six new plus three existing). Only add/remove dependency use current stored rows; no-op duplicates/deletions do not enqueue. Original raw receipts under docs/ai-agent/evidence/dependency-current-row-20261204. Simultaneous post-read writes remain a separately scoped transaction boundary.
+
+## Atomic dependency transactions — 2026-12-04
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-atomic-dependency-20261204 from4066dc80.
+- Deterministic RED: capture two original GRDB snapshots and release the second only after the first whole action, for one store, two stores/one writer, and separate pools/one SQLite file.
+- Reuse existing GRDB IMMEDIATE write transaction for current-row/graph validation and outbox update. Preserve generation binding, unbound best effort, Noop queue and original busy policy. Unknown/mismatched queue must fail clearly.
+- Scope TaskRepository.swift, existing Store dependency methods and one read-only writer-identity helper in SyncQueueRepository.swift. No schema, app UI, general upsert, global timeout or engine rewrite.
+
+- Completed atomic gate: original six race cases all failed (18 assertions, zero busy retries); corrected native21 tests/25cases PASS, including transaction rollback, queue binding/failure/noop/identity and prior affected9. Raw logs/manifest/commands at docs/ai-agent/evidence/atomic-dependency-20261204. Separate pools observed one SQLITE_BUSY retry in each scenario via explicit testclient; application automatic retry remains unclaimed. No schema/globaltimeout/generalupsert change.
+
+## Dependency-only SQLite contention retry — 2026-12-04
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-dependency-busy-retry-20261204 from928e341.
+- Four total atomic transaction attempts with cancellable10/20/40ms backoff; BUSY/LOCKED only, re-read graph/row/generation each time, no postcommit cancellation check.
+- Native actual-held-writer tests use GRDB BEGIN trace, originalimmediateError and no testclientretry: eventualsuccess, exhaustion, cancellation/no delayedwrites, graph/generation revalidation, no duplicatequeue/callback.
+- Existing network retry policy is unrelated and not reused. Scope only atomic dependency repository path and focusedtests/evidence; no globaltimeouts/schema/generalupsert/UI.
+
+
+- Completed: original held-writer RED returned SQLite5; product retry GREEN passed 26 tests / 30 cases in five native suites. All calls use no test-client retry. Success and fresh graph/generation validation took three attempts, cancellation two, exhaustion four with no partial writes. Exact commands, hashes and raw logs in docs/ai-agent/evidence/dependency-busy-retry-20261204. Independent read-only review found no blocking defect.
+
+## Current-row subtask mutations — 2026-12-04
+
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-subtask-current-row-20261204 from 1a6ad83. Fresh Asana, Heartbeat, worktree and core-file status checked at 06:39–06:41 UTC.
+- Scope addSubtask, toggleSubtask and deleteSubtask using stable child IDs and the existing domain-neutral atomic task/outbox seam. Preserve unrelated current row content, avoid deleted-row resurrection and duplicate no-op writes.
+- Generate each new child ID once per action before the retryable transform. Move/reorder, UI, Hanlin host, schema and general upsert remain outside this patch.
+- Original native RED then focused GREEN on reserved Mac2 only after its resource check. Preserve raw failures and exact source proofs.
+
+- Native RED reproduced all 17 new cases (44 issues); GREEN passed 10 test functions / 23 cases, including six original affected methods. Only TaskStore product source changed, repository remains byte-identical. Full source hashes, raw logs and commands are under docs/ai-agent/evidence/subtask-current-row-20261204.
+
+## Existing collection limits at the atomic write boundary — 2026-12-04
+
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-collection-limits-20261204 from 5c68955. Fresh ownership checked 06:50 UTC.
+- Scope only Store addSubtask/addDependency guards using existing FieldLimits and ValidationError. Hanlin already validates title schema; current collection counts are the shipped gap. Editor applies its own trim/truncation; Store retains its existing exact input and Swift grapheme semantics.
+- Validate inside current transaction; preserve missing-row no-op, duplicate-before-cap, and original graph-error ordering. Actual GRDB/outbox RED then GREEN includes competing 49-to-50 additions, no mutation on rejected inputs and Unicode boundaries.
+- No Validation, Repository, Hanlin, SDK, UI, general validation, schema or global timeout changes.
+
+- Completed: original RED 10 failing / 11 passing parameter cases (52 issues); seven-line current-state guard GREEN 8 test functions / 21 cases PASS. All six 49-to-50 writer races retain exactly one successful addition and one outbox/callback. Original no-op/graph-error ordering and Unicode preserved. Independent review found no blocking defect. Full raw receipts: docs/ai-agent/evidence/collection-limits-20261204.
+
+## Atomic quadrant move — 2026-12-04
+
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-quadrant-current-row-20261204 from f7038b4. Fresh ownership/caller audit completed 07:02–07:08 UTC.
+- Only Store.move(quadrant) uses unchanged atomic current-row seam; preserve same-quadrant write, Saved state, generation, unrelated fields and no reminder effects. Missing parent becomes no-op.
+- Live callers: Matrix, Undo, Watch coordinator, native rich actions and workspace. Only product constructor uses same AppDatabase GRDB task+queue; no production custom wrapper found.
+- One ordinary-move generation test fixture may use its real GRDB queue directly; failure-injection tests stay untouched. New explicit unsupported custom queue test fails closed.
+- Deterministic native RED/GREEN uses real snapshot scheduling with child-add/delete actions across store/writer modes. No UI/host/Repository edits; timers and unused moveSubtask are deferred.
+
+- Completed: deterministic RED 8 failing / 3 passing cases, 16 issues; original package GREEN 8 functions / 13 cases / 3 suites PASS. Both generation and Saved regressions pass. All six split-read gaps removed without test-client retry; exact native logs and unchanged-repository proof retained in docs/ai-agent/evidence/quadrant-current-row-20261204.
+
+## Atomic timer actions — 2026-12-04
+
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-timer-current-row-20261204 from06a4. Live ownership audit07:28:55 UTC, coordinator scope approved.
+- Only startTimer/stopTimer and private timestamp-stamping option plus focused actual GRDB tests. Current running entry/Saved guard, one captured new entry ID, one timestamp shared with row, original errors, absent row no-op.
+- Repository, TimeTracking, UI/host/reminders unchanged. Saved-transition concurrency and original maxTimeEntries1000 guard remain explicitly OPEN follow-ups.
+- Native RED then GREEN only for affected timer/current-state behavior and original regressions, no accepted long-suite replay.
+
+- Completed: original RED11 failing/2 passing cases,44 issues; original native GREEN10 functions/17 cases/3 suites PASS. Duplicate start/stop now has one success and one existing refusal in all3 writer modes; actual held writer succeeds3 attempts with one interval/outbox/callback. Exact raw receipts retained in docs/ai-agent/evidence/timer-current-row-20261204. Saved-transition race and max1000 remain OPEN.
+
+## Original time-entry count limit — 2026-12-04
+
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-time-entry-limit-20261204 from83dbeb. Asana/Git refreshed07:48:12 and live Heartbeat/process ownership07:48:30 UTC; coordinator approved.
+- Only startTimer count guard using FieldLimits.maxTimeEntries and original ValidationError, after original TimeTracking.start so existing Saved/alreadyRunning priority stays.
+- Actual GRDB regression: current1000 rejection without effects, stale caller,999-to1000 acceptance, error priority, stop nil/empty/visible-note behavior. Repository, TimeTracking, UI and Saved transition methods stay unchanged.
+
+- Completed: clean original RED one failing / six passing cases, four assertions; GREEN four functions / seven cases PASS. Three-line guard uses current persisted history and existing error ordering. Initial fixture-only compile error is preserved separately and excluded from product RED. Exact native commands, source transfer and logs: docs/ai-agent/evidence/time-entry-limit-20261204. Saved-transition concurrency remains OPEN.
+
+## Atomic Saved transitions — 2026-12-04
+
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-saved-atomic-20261204 from52cd549. Live Heartbeat, Asana, Git and process ownership refreshed08:12:23 UTC; exact scope coordinated with parent.
+- Only shipped moveToSaved/returnToMatrix/undoMoveToSaved, private helper return and same-transaction committed-row return from existing repository seam. Preserve public protocol, original errors/no-op/equality, queue payload/generation and bounded retry.
+- Prove actual stale races and Undo token corruption RED, normalized snapshot precision, alreadySaved/no-write, deletion refusal, timer interaction, queue rollback and once-only effects. No UI/saveEdits/updateSavedNotes or notification-order redesign.
+
+- Scoped atomic correctness completed: clean original RED 33 failed / 6 passed; first candidate full gate remains FAIL at 45/46 with explicit bounded SQLITE_BUSY; unchanged isolated diagnostic3/3 PASS; one test-only traced follow-up17 functions/46 cases PASS. Product, assertions, parallel callers and retry policy unchanged across candidate phases. Trace measures successful recovery after a95.258ms writer interval, without attributing the earlier untraced failure.
+- Preserve all distinct raw logs and sources under docs/ai-agent/evidence/saved-atomic-20261204. Explicit bounded contention, general load acceptance, cross-store async reminder ordering and UI/release remain OPEN. No timeout increase or repeated run-until-pass.
+
+## Atomic current-row snooze — 2026-12-04
+
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-snooze-current-row-20261204 from6950deb8. Exact Store-only scope approved after fresh ownership/caller/fixture audit.
+- Preserve original interval clamp and Saved/completed semantics; no missing-row resurrection or stale child overwrite. One timestamp and atomic outbox with postcommit effects. Repository, handlers, UI/Watch/general save/focus remain unchanged.
+- Focused actual GRDB RED/GREEN including original delete tombstone, advancing clock, queue/row abort and minimal original fixture substitutions. Prior Saved contention limitation remains open.
+
+- Completed Snooze: original RED13/14 failed with24 issues; candidate original-package GREEN15 functions/23 cases PASS. Real-deletion tombstone, child/Saved preservation, one-clock identity and bound queue/row abort with zero effects are proven. Repository unchanged; exact phases and minimal fixture substitutions are documented in docs/ai-agent/evidence/snooze-current-row-20261204. Prior Saved contention and cross-store reminder ordering limits remain open.
+
+## Preserve recovery data on repeated delete — 2026-12-04
+
+- Owner gsd_product / conv-ffe07ff435bd42b8822960d4fe2aed3c; isolated fix/gsd-trash-repeat-preserve-20261204 from7192. Root scope approved; ownership and processes refreshed09:31:28 UTC.
+- Only queued GRDBTrashRepository.trash: live row wins, existing recovery row and deletedAt remain byte-identical if no live row, original both-absent caller fallback remains. Queue/generation/Store callbacks/reminders and public protocol unchanged.
+- Original-product RED before edit; focused real Store/delete/restore and retention/rollback controls. No recurrence/completion, retry expansion, UI or duplicate-tombstone claim.
+
+- Completed repeated Trash: original RED4/8 cases failed with24 issues; candidate original-package GREEN10 functions/14 cases PASS. Three real Store/writer histories preserve exact recovery bytes and restore latest content; original deletion stamp survives repeat and day31 purge, while live/fallback and queue rollback controls pass. Store/TaskRepository/SyncQueue and all original tests remain unchanged. Exact evidence: docs/ai-agent/evidence/trash-repeat-preserve-20261204.

@@ -10,7 +10,7 @@ function domainTask(row) {
     timeEntries:(row.time_entries||[]).map(t=>{
       const started=stamp(t.startedAt)||0;
       const result={id:t.id,startedAt:started};
-      if(t.endedAt===undefined)result.endedAt=started+(t.minutes||0)*60000;
+      if(t.endedAt===undefined||t.endedAt===null)result.endedAt=started+(t.minutes||0)*60000;
       else if(t.endedAt)result.endedAt=stamp(t.endedAt);
       if(t.notes)result.notes=t.notes;
       return result;

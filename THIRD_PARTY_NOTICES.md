@@ -914,11 +914,11 @@ License: Apache-2.0 with Swift.org runtime library exception
 ## Local SDK and vendored components
 
 These components are included through the local Hanlin SDK checkout, separately
-from the external SwiftPM packages above. SDK revision: `018981a3af55f4e524c3c3886003991eb243e7c3`.
+from the external SwiftPM packages above. SDK revision: `d65bb9a3c69bd78b0ed4da7279029019ea66726a`.
 
 ## Hanlin SDK
 
-Source: https://github.com/davidpovarsky/hanlin-ai/blob/018981a3af55f4e524c3c3886003991eb243e7c3/LICENSE
+Source: https://github.com/davidpovarsky/hanlin-ai/blob/d65bb9a3c69bd78b0ed4da7279029019ea66726a/LICENSE
 
 License: MIT
 
@@ -948,7 +948,7 @@ SOFTWARE.
 
 ## Swift-JSON, including RhoeJSON
 
-Source: https://github.com/davidpovarsky/hanlin-ai/tree/018981a3af55f4e524c3c3886003991eb243e7c3/Packages/HanlinAgentSDK/Vendor/Swift-JSON
+Source: https://github.com/davidpovarsky/hanlin-ai/tree/d65bb9a3c69bd78b0ed4da7279029019ea66726a/Packages/HanlinAgentSDK/Vendor/Swift-JSON
 
 License: Apache-2.0
 
@@ -1158,7 +1158,7 @@ Apache License
 
 ### RhoeJSON NOTICE
 
-Source: https://github.com/davidpovarsky/hanlin-ai/blob/018981a3af55f4e524c3c3886003991eb243e7c3/Packages/HanlinAgentSDK/Vendor/Swift-JSON/Licenses/RhoeJSON/NOTICE
+Source: https://github.com/davidpovarsky/hanlin-ai/blob/d65bb9a3c69bd78b0ed4da7279029019ea66726a/Packages/HanlinAgentSDK/Vendor/Swift-JSON/Licenses/RhoeJSON/NOTICE
 
 ```
 RhoeJSON
@@ -1170,9 +1170,9 @@ for the full license text and attribution terms.
 ```
 
 
-## TaskVisualizationKit 6aebe22f8b0d9764083628cd26c76442e23d8e64
+## TaskVisualizationKit e11b142e561158e9a8a6e7693eb0d128772560ac
 
-Source: https://github.com/davidpovarsky/task-visualization-kit/tree/6aebe22f8b0d9764083628cd26c76442e23d8e64
+Source: https://github.com/davidpovarsky/task-visualization-kit/tree/e11b142e561158e9a8a6e7693eb0d128772560ac
 
 License: MIT
 
@@ -1202,7 +1202,7 @@ SOFTWARE.
 
 ### Original visualization libraries
 
-Source: https://github.com/davidpovarsky/task-visualization-kit/blob/6aebe22f8b0d9764083628cd26c76442e23d8e64/Sources/TaskVisualizationKit/Resources/ThirdPartyNotices.txt
+Source: https://github.com/davidpovarsky/task-visualization-kit/blob/e11b142e561158e9a8a6e7693eb0d128772560ac/Sources/TaskVisualizationKit/Resources/ThirdPartyNotices.txt
 
 The following notice is reproduced from TaskVisualizationKit at the revision above. The original packages are consumed without upstream source modifications:
 

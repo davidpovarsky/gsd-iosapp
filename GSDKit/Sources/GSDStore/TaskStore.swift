@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import Synchronization
 import os
 import GSDModel
 
@@ -20,6 +21,12 @@ public enum SnoozePreset: Equatable, Sendable {
         case .custom(let seconds): seconds
         }
     }
+}
+
+/// Lifecycle of the task snapshot stream. A failed or stopped observer retains
+/// its last snapshot and can be explicitly restarted without mutating tasks.
+public enum TaskObservationState: Equatable, Sendable {
+    case idle, observing, stopped, failed
 }
 
 public struct BulkActionFailure: Equatable, Sendable {
@@ -53,8 +60,8 @@ public enum TaskStoreError: Error, LocalizedError, Equatable {
     /// pull resurrect the task (a deleted row is gone, so the next sync's seed cannot re-enqueue the
     /// lost delete). Surfaced so the user can retry, instead of a silent delete-then-resurrect.
     case deleteNotRecorded
-    /// An archive's server delete could not be queued. The task is put back to active when that
-    /// write succeeds, rather than left archived here with a server copy other devices keep showing.
+    /// An archive's server delete could not be queued. The whole archive transaction rolls back,
+    /// preserving the live task, any previous recovery row, and the original queue.
     case archiveNotRecorded
     case completedTaskCannotBeSaved
     case stopTimerBeforeSaving
@@ -81,6 +88,48 @@ public enum TaskStoreError: Error, LocalizedError, Equatable {
     }
 }
 
+/// Carries a transaction-current successful no-op without changing the repository contract.
+private enum SavedTransitionNoop: Error, Sendable {
+    case alreadySaved(Task)
+}
+
+/// Ends only an auto-archive candidate that became ineligible before its write.
+private enum AutoArchiveEligibilitySkip: Error, Sendable {
+    case noLongerEligible
+}
+
+/// Stops a matching desired completion before any clock, identity or queue evaluation.
+private enum CompletionMutationNoop: Error, Sendable {
+    case alreadyDesiredState
+}
+
+/// One action keeps the original successor/checklist identities across transaction retries.
+private final class CompletionMutationIDs: Sendable {
+    private struct State: Sendable {
+        var successor: String?
+        var subtasks: [String] = []
+    }
+    private let state = Mutex(State())
+
+    func successor(using makeID: @Sendable () -> String) -> String {
+        state.withLock { state in
+            if let id = state.successor { return id }
+            let id = makeID()
+            state.successor = id
+            return id
+        }
+    }
+
+    func subtask(at index: Int) -> String {
+        state.withLock { state in
+            while state.subtasks.count <= index {
+                state.subtasks.append(IDGenerator.generate(size: IDGenerator.Size.task))
+            }
+            return state.subtasks[index]
+        }
+    }
+}
+
 /// The single mutation path and observable task snapshot for the UI. Bridges
 /// `TaskRepository.observeAll()` into `tasks`, and stamps `updatedAt` (via an
 /// injected clock) on every PRIMARY mutation — satisfying the §3.3 invariant at
@@ -93,6 +142,7 @@ public final class TaskStore {
     /// True once the task observer has delivered its first snapshot. Lets the UI tell
     /// "loaded, and empty" apart from "not loaded yet" — `tasks` starts empty either way.
     public private(set) var hasLoadedTasks = false
+    public private(set) var taskObservationState: TaskObservationState = .idle
     public private(set) var customViews: [SmartView] = []
     public private(set) var archivedTasks: [Task] = []
     public var matrixTasks: [Task] { tasks.filter { !$0.isSaved } }
@@ -163,6 +213,12 @@ public final class TaskStore {
         startArchiveObserver()
     }
 
+    /// Retry only the task snapshot stream. Active observation, including its
+    /// original bounded error backoff, makes this call a no-op.
+    public func retryTaskObservation() {
+        startTaskObserver()
+    }
+
     /// Observation streams retry on error (bounded): a transient I/O failure must not freeze
     /// the UI for the session (design 2026-06-10 Fix D). The failure counter resets on any
     /// successful emission; on final give-up the last good snapshot stays visible. Each
@@ -175,6 +231,8 @@ public final class TaskStore {
         let repository = self.repository
         observerTask = _Concurrency.Task { [weak self] in
             var failures = 0
+            var terminalState = TaskObservationState.stopped
+            defer { self?.finishTaskObservation(terminalState) }
             while !_Concurrency.Task.isCancelled && failures < Self.observerMaxConsecutiveFailures {
                 do {
                     for try await snapshot in repository.observeAll() {
@@ -189,7 +247,22 @@ public final class TaskStore {
                     try? await _Concurrency.Task.sleep(for: .seconds(1))
                 }
             }
+            if !_Concurrency.Task.isCancelled && failures >= Self.observerMaxConsecutiveFailures {
+                terminalState = .failed
+            }
         }
+        // A synchronous Observation callback may retry here. Install the active
+        // handle first, so that callback cannot start a second subscription.
+        taskObservationState = .observing
+    }
+
+    private func finishTaskObservation(_ terminalState: TaskObservationState) {
+        observerTask = nil
+        taskObservationState = terminalState
+        // Observation notifies before a property is written. A terminal-state
+        // callback can already have installed a replacement; retain its handle
+        // and restore its state after the older terminal publication unwinds.
+        if observerTask != nil { taskObservationState = .observing }
     }
     private func startSmartViewObserver() {
         guard smartViewObserverTask == nil else { return }
@@ -246,21 +319,29 @@ public final class TaskStore {
 
     @discardableResult
     public func moveToSaved(_ task: Task) async throws -> Task {
-        guard var current = try await repository.fetch(id: task.id) else { throw TaskStoreError.savedItemUnavailable }
-        switch SavedPlacement.refusal(for: current) {
-        case .completed: throw TaskStoreError.completedTaskCannotBeSaved
-        case .timerRunning: throw TaskStoreError.stopTimerBeforeSaving
-        case nil: break
+        let mutationClock = clock
+        do {
+            let result = try await mutateCurrentTask(
+                id: task.id, includingTaskGraph: false, stampUpdatedAt: false
+            ) { current, _ in
+                switch SavedPlacement.refusal(for: current) {
+                case .completed: throw TaskStoreError.completedTaskCannotBeSaved
+                case .timerRunning: throw TaskStoreError.stopTimerBeforeSaving
+                case nil: break
+                }
+                if current.isSaved { throw SavedTransitionNoop.alreadySaved(current) }
+                var updated = current
+                let now = mutationClock()
+                updated.savedAt = now
+                updated.updatedAt = now
+                return updated
+            }
+            guard let saved = result else { throw TaskStoreError.savedItemUnavailable }
+            await reminders.cancel(taskID: saved.id)
+            return saved
+        } catch SavedTransitionNoop.alreadySaved(let current) {
+            return current
         }
-        if current.isSaved { return current }
-        let now = clock()
-        current.savedAt = now
-        current.updatedAt = now
-        try await upsertEnqueued(current, op: .update)
-        // SQLite normalizes fractional dates; Undo must compare the committed snapshot.
-        let saved = try await repository.fetch(id: current.id) ?? current
-        await reminders.cancel(taskID: current.id)
-        return saved
     }
 
     public func updateSavedNotes(id: String, notes: String) async throws {
@@ -277,29 +358,31 @@ public final class TaskStore {
     }
 
     public func returnToMatrix(id: String, quadrant: Quadrant, dueDate: Date?) async throws {
-        guard var current = try await repository.fetch(id: id), current.isSaved else {
-            throw TaskStoreError.savedItemUnavailable
+        let result = try await mutateCurrentTask(id: id, includingTaskGraph: false) { current, _ in
+            guard current.isSaved else { throw TaskStoreError.savedItemUnavailable }
+            var updated = current
+            updated.savedAt = nil
+            updated.urgent = quadrant.isUrgent
+            updated.important = quadrant.isImportant
+            updated.dueDate = dueDate
+            updated.notificationSent = false
+            updated.lastNotificationAt = nil
+            updated.snoozedUntil = nil
+            return updated
         }
-        current.savedAt = nil
-        current.urgent = quadrant.isUrgent
-        current.important = quadrant.isImportant
-        current.dueDate = dueDate
-        current.notificationSent = false
-        current.lastNotificationAt = nil
-        current.snoozedUntil = nil
-        current.updatedAt = clock()
-        try await upsertEnqueued(current, op: .update)
-        await refreshReminder(current)
+        guard let returned = result else { throw TaskStoreError.savedItemUnavailable }
+        await refreshReminder(returned)
     }
 
     public func undoMoveToSaved(_ saved: Task) async throws {
-        guard var current = try await repository.fetch(id: saved.id), current.isSaved, current == saved else {
-            throw TaskStoreError.savedItemUnavailable
+        let result = try await mutateCurrentTask(id: saved.id, includingTaskGraph: false) { current, _ in
+            guard current.isSaved, current == saved else { throw TaskStoreError.savedItemUnavailable }
+            var updated = current
+            updated.savedAt = nil
+            return updated
         }
-        current.savedAt = nil
-        current.updatedAt = clock()
-        try await upsertEnqueued(current, op: .update)
-        await refreshReminder(current)
+        guard let restored = result else { throw TaskStoreError.savedItemUnavailable }
+        await refreshReminder(restored)
     }
 
     // MARK: Mutations (all stamp updatedAt via the injected clock)
@@ -323,7 +406,7 @@ public final class TaskStore {
     /// Enforced here on the single mutation path so editor edits of legacy/mixed-case tags and
     /// bulk adds all converge. Sync-pulled rows go through `repository.upsert` directly and are
     /// intentionally left as the remote sent them, to avoid last-write-wins churn.
-    static func canonicalTags(_ tags: [String]) -> [String] {
+    nonisolated static func canonicalTags(_ tags: [String]) -> [String] {
         var seen = Set<String>()
         return tags.compactMap { tag in
             let lower = tag.lowercased()
@@ -411,43 +494,123 @@ public final class TaskStore {
     /// nothing when the task is no longer live (deleted, trashed, or archived meanwhile).
     @discardableResult
     public func saveEdits(_ edited: Task, openedAs original: Task) async throws -> Bool {
-        guard let current = try await repository.fetch(id: original.id) else { return false }
-        try await save(EditorMerge.merge(current: current, original: original, edited: edited))
+        let id = original.id
+        let result: (task: Task, enqueued: Bool)?
+        do {
+            await beginQueuedMutation()
+            defer { finishQueuedMutation() }
+            try _Concurrency.Task<Never, Never>.checkCancellation()
+            let mutationClock = clock
+            // Capture settings when this queued command begins. Each retry rereads
+            // the current task and its queued generation inside the transaction.
+            let defaultReminder = notificationSettings.defaultReminder
+            result = try await repository.mutateTaskAndEnqueue(
+                id: id, includingTaskGraph: false, queue: syncQueue,
+                transform: { current, _ in
+                    var merged = EditorMerge.merge(current: current, original: original, edited: edited)
+                    guard !(merged.isSaved && merged.completed) else {
+                        throw TaskStoreError.savedItemRequiresReturn
+                    }
+                    merged.tags = Self.canonicalTags(merged.tags)
+                    merged.notifyBefore = merged.notifyBefore ?? defaultReminder
+                    merged.updatedAt = mutationClock()
+                    try TaskValidator.validate(merged)
+                    return merged
+                },
+                makeQueueItem: { updated, queued in
+                    let generation = try SyncQueueItem.resolvedServerDatasetGeneration(for: id, in: queued)
+                    // Preserve save's independent queue-clock reading after validation/binding.
+                    return Self.makeQueueItem(
+                        id, .update, payload: updated, at: mutationClock(),
+                        serverDatasetGeneration: generation)
+                }
+            )
+        }
+        guard let result else { return false }
+        if result.enqueued { onMutation?() }
+        await refreshReminder(result.task)
         return true
     }
 
     public func toggleComplete(_ task: Task) async throws {
-        let now = clock()
-        // Decide the completion transition from the PERSISTED row, not the
-        // (async-lagging) snapshot the caller holds — otherwise a double-fired
-        // complete spawns duplicate recurrence instances (mirrors addDependency's
-        // ground-truth read).
-        let persisted = try await repository.fetch(id: task.id)
-        guard !(persisted ?? task).isSaved else { throw TaskStoreError.savedItemRequiresReturn }
-        let willComplete = !(persisted?.completed ?? task.completed)
+        try await mutateCompletion(id: task.id, desired: nil)
+    }
 
-        var t = persisted ?? task
-        t.completed = willComplete
-        t.completedAt = willComplete ? now : nil
-        t.updatedAt = now
-        try await upsertEnqueued(t, op: .update)
+    /// Set the transaction-current completion state. An already matching state
+    /// is a successful no-op, with no timestamp, queue entry, successor or effects.
+    public func setCompleted(id: String, completed: Bool) async throws {
+        try await mutateCompletion(id: id, desired: completed)
+    }
 
-        if willComplete { await reminders.cancel(taskID: t.id) }
-        else { await refreshReminder(t) }
+    private func mutateCompletion(id: String, desired: Bool?) async throws {
+        let mutationClock = clock
+        let makeID = newID
+        let recurrenceCalendar = calendar
+        let ids = CompletionMutationIDs()
+        let result: (task: Task, enqueued: Bool, successor: Task?, successorEnqueued: Bool)?
+        await beginQueuedMutation()
+        do {
+            defer { finishQueuedMutation() }
+            try _Concurrency.Task<Never, Never>.checkCancellation()
+            result = try await repository.mutateTaskAndInsertSuccessor(
+                id: id, queue: syncQueue,
+                transform: { current in
+                    if let desired, current.completed == desired {
+                        throw CompletionMutationNoop.alreadyDesiredState
+                    }
+                    // Preserve the original task clock read, including a Saved refusal.
+                    let now = mutationClock()
+                    guard !current.isSaved else { throw TaskStoreError.savedItemRequiresReturn }
+                    var updated = current
+                    updated.completed.toggle()
+                    updated.completedAt = updated.completed ? now : nil
+                    updated.updatedAt = now
 
-        // Completing a recurring task spawns the next instance (product spec §6.5).
-        guard willComplete,
-              let next = RecurrenceEngine.spawnNext(from: t, now: now, newID: newID(), calendar: calendar)
-        else { return }
-        try await upsertEnqueued(next, op: .create)   // spawned recurrence instance is a NEW local task
-        await refreshReminder(next)
+                    var successor: Task?
+                    if updated.completed {
+                        // The original factory is evaluated even for nonrecurring completion.
+                        let successorID = ids.successor(using: makeID)
+                        var subtaskIndex = 0
+                        successor = RecurrenceEngine.spawnNext(
+                            from: updated, now: now, newID: successorID, calendar: recurrenceCalendar,
+                            subtaskID: {
+                                defer { subtaskIndex += 1 }
+                                return ids.subtask(at: subtaskIndex)
+                            })
+                    }
+                    return (task: updated, successor: successor)
+                },
+                makeQueueItem: { updated, operation, queued in
+                    let generation = try SyncQueueItem.resolvedServerDatasetGeneration(
+                        for: updated.id, in: queued)
+                    // Keep the original separate queue clock for each admitted row.
+                    return Self.makeQueueItem(
+                        updated.id, operation, payload: updated, at: mutationClock(),
+                        serverDatasetGeneration: generation)
+                })
+        } catch CompletionMutationNoop.alreadyDesiredState {
+            return
+        }
+        guard let result else { return }
+
+        // Both rows/outboxes are committed before any callback or asynchronous reminder.
+        // Do not suppress these effects if cancellation arrives after the commit.
+        if result.enqueued { onMutation?() }
+        if result.task.completed { await reminders.cancel(taskID: result.task.id) }
+        else { await refreshReminder(result.task) }
+        if let successor = result.successor {
+            if result.successorEnqueued { onMutation?() }
+            await refreshReminder(successor)
+        }
     }
 
     public func move(_ task: Task, to quadrant: Quadrant) async throws {
-        var t = try await repository.fetch(id: task.id) ?? task
-        t.urgent = quadrant.isUrgent; t.important = quadrant.isImportant
-        t.updatedAt = clock()
-        try await upsertEnqueued(t, op: .update)
+        try await mutateCurrentTask(id: task.id, includingTaskGraph: false) { current, _ in
+            var updated = current
+            updated.urgent = quadrant.isUrgent
+            updated.important = quadrant.isImportant
+            return updated
+        }
     }
 
     /// Soft delete: the row moves to the trash, recoverable for `TrashRetention.days`.
@@ -542,34 +705,49 @@ public final class TaskStore {
 
     /// Set `snoozedUntil = now + preset`, clamped to the 1-year max (product spec §6.7).
     public func snooze(_ task: Task, by preset: SnoozePreset) async throws {
-        var t = try await repository.fetch(id: task.id) ?? task
-        let now = clock()
+        let mutationClock = clock
         let interval = min(preset.interval, FieldLimits.maxSnoozeInterval)
-        t.snoozedUntil = now.addingTimeInterval(interval)
-        t.updatedAt = now
-        try await upsertEnqueued(t, op: .update)
-        await refreshReminder(t)   // live impl schedules at snoozedUntil
+        let updated = try await mutateCurrentTask(
+            id: task.id, includingTaskGraph: false, stampUpdatedAt: false
+        ) { current, _ in
+            var updated = current
+            let now = mutationClock()
+            updated.snoozedUntil = now.addingTimeInterval(interval)
+            updated.updatedAt = now
+            return updated
+        }
+        guard let updated else { return }
+        await refreshReminder(updated)   // live impl schedules at snoozedUntil
     }
 
     /// Start a time-tracking entry; rejects a second concurrent timer (product spec §6.9).
     public func startTimer(_ task: Task) async throws {
-        var t = try await repository.fetch(id: task.id) ?? task
-        guard !t.isSaved else { throw TaskStoreError.savedItemRequiresReturn }
-        let now = clock()
-        t.timeEntries = try TimeTracking.start(t.timeEntries, now: now,
-                                               newID: newID(size: IDGenerator.Size.timeEntry))
-        t.updatedAt = now
-        try await upsertEnqueued(t, op: .update)
+        let entryID = newID(size: IDGenerator.Size.timeEntry)
+        let mutationClock = clock
+        try await mutateCurrentTask(id: task.id, includingTaskGraph: false, stampUpdatedAt: false) { current, _ in
+            guard !current.isSaved else { throw TaskStoreError.savedItemRequiresReturn }
+            var updated = current
+            let now = mutationClock()
+            updated.timeEntries = try TimeTracking.start(current.timeEntries, now: now, newID: entryID)
+            guard updated.timeEntries.count <= FieldLimits.maxTimeEntries else {
+                throw ValidationError.tooManyTimeEntries
+            }
+            updated.updatedAt = now
+            return updated
+        }
     }
 
     /// Stop the running entry and recalculate `timeSpent` (product spec §6.9).
     public func stopTimer(_ task: Task, notes: String? = nil) async throws {
-        var t = try await repository.fetch(id: task.id) ?? task
-        let now = clock()
-        t.timeEntries = try TimeTracking.stop(t.timeEntries, now: now, notes: notes)
-        t.timeSpent = TimeTracking.timeSpentMinutes(t.timeEntries)
-        t.updatedAt = now
-        try await upsertEnqueued(t, op: .update)
+        let mutationClock = clock
+        try await mutateCurrentTask(id: task.id, includingTaskGraph: false, stampUpdatedAt: false) { current, _ in
+            var updated = current
+            let now = mutationClock()
+            updated.timeEntries = try TimeTracking.stop(current.timeEntries, now: now, notes: notes)
+            updated.timeSpent = TimeTracking.timeSpentMinutes(updated.timeEntries)
+            updated.updatedAt = now
+            return updated
+        }
     }
 
     private func newID(size: Int) -> String {
@@ -579,23 +757,35 @@ public final class TaskStore {
     // MARK: Subtasks (product spec §6.6)
 
     public func addSubtask(to task: Task, title: String) async throws {
-        var t = task
-        t.subtasks.append(Subtask(id: newID(), title: title, completed: false))
-        try await persist(t)
+        // Allocate once per action: a contention retry must append the same child.
+        let child = Subtask(id: newID(), title: title, completed: false)
+        try await mutateCurrentTask(id: task.id, includingTaskGraph: false) { current, _ in
+            guard current.subtasks.count < FieldLimits.maxSubtasks else { throw ValidationError.tooManySubtasks }
+            guard FieldLimits.subtaskTitleRange.contains(child.title.count) else {
+                throw ValidationError.subtaskTitleLength
+            }
+            var updated = current
+            updated.subtasks.append(child)
+            return updated
+        }
     }
 
     public func toggleSubtask(in task: Task, subtaskID: String) async throws {
-        var t = task
-        guard let index = t.subtasks.firstIndex(where: { $0.id == subtaskID }) else { return }
-        t.subtasks[index].completed.toggle()
-        try await persist(t)
+        try await mutateCurrentTask(id: task.id, includingTaskGraph: false) { current, _ in
+            guard let index = current.subtasks.firstIndex(where: { $0.id == subtaskID }) else { return nil }
+            var updated = current
+            updated.subtasks[index].completed.toggle()
+            return updated
+        }
     }
 
     public func deleteSubtask(in task: Task, subtaskID: String) async throws {
-        var t = task
-        guard t.subtasks.contains(where: { $0.id == subtaskID }) else { return }
-        t.subtasks.removeAll { $0.id == subtaskID }
-        try await persist(t)
+        try await mutateCurrentTask(id: task.id, includingTaskGraph: false) { current, _ in
+            guard current.subtasks.contains(where: { $0.id == subtaskID }) else { return nil }
+            var updated = current
+            updated.subtasks.removeAll { $0.id == subtaskID }
+            return updated
+        }
     }
 
     public func moveSubtask(in task: Task, fromOffsets: IndexSet, toOffset: Int) async throws {
@@ -615,23 +805,60 @@ public final class TaskStore {
 
     // MARK: Dependencies (product spec §6.8)
 
-    /// Add a dependency edge after validating it against the live graph (no
-    /// self-reference, the id must exist, no cycle). Throws `DependencyError` on rejection.
+    /// Validate and add an edge in the same transaction as its task row and outbox write.
+    /// The original graph rejects self-reference, missing prerequisites and cycles.
+    /// A removed target or already applied edge is a no-op.
     public func addDependency(_ dependencyID: String, to task: Task) async throws {
-        let allTasks = try await repository.fetchAll()
-        let graph = DependencyGraph(tasks: allTasks)
-        try graph.validateAdd(dependency: dependencyID, to: task.id)
-        var t = task
-        guard !t.dependencies.contains(dependencyID) else { return }
-        t.dependencies.append(dependencyID)
-        try await persist(t)
+        try await mutateCurrentTask(id: task.id, includingTaskGraph: true) { current, snapshot in
+            try DependencyGraph(tasks: snapshot).validateAdd(dependency: dependencyID, to: current.id)
+            guard !current.dependencies.contains(dependencyID) else { return nil }
+            guard current.dependencies.count < FieldLimits.maxDependencies else {
+                throw ValidationError.tooManyDependencies
+            }
+            var updated = current
+            updated.dependencies.append(dependencyID)
+            return updated
+        }
     }
 
+    /// Remove only this edge from the transaction-current row. A removed edge or task is a no-op.
     public func removeDependency(_ dependencyID: String, from task: Task) async throws {
-        var t = task
-        guard t.dependencies.contains(dependencyID) else { return }
-        t.dependencies.removeAll { $0 == dependencyID }
-        try await persist(t)
+        try await mutateCurrentTask(id: task.id, includingTaskGraph: false) { current, _ in
+            guard current.dependencies.contains(dependencyID) else { return nil }
+            var updated = current
+            updated.dependencies.removeAll { $0 == dependencyID }
+            return updated
+        }
+    }
+
+    @discardableResult
+    private func mutateCurrentTask(
+        id: String, includingTaskGraph: Bool, stampUpdatedAt: Bool = true,
+        transform: @Sendable (Task, [Task]) throws -> Task?
+    ) async throws -> Task? {
+        // Coordinate with this store's queued writes/imports; the repository transaction
+        // also protects independent stores/connections using the same SQLite database.
+        await beginQueuedMutation()
+        defer { finishQueuedMutation() }
+        try _Concurrency.Task<Never, Never>.checkCancellation()
+        let mutationClock = clock
+        let result = try await repository.mutateTaskAndEnqueue(
+            id: id, includingTaskGraph: includingTaskGraph, queue: syncQueue,
+            transform: { current, snapshot in
+                guard var updated = try transform(current, snapshot) else { return nil }
+                // Timer transforms share one clock reading with their interval boundary.
+                if stampUpdatedAt { updated.updatedAt = mutationClock() }
+                return updated
+            },
+            makeQueueItem: { updated, queued in
+                let generation = try SyncQueueItem.resolvedServerDatasetGeneration(for: id, in: queued)
+                return Self.makeQueueItem(
+                    id, .update, payload: updated, at: updated.updatedAt,
+                    serverDatasetGeneration: generation)
+            }
+        )
+        if result?.enqueued == true { onMutation?() }
+        return result?.task
     }
 
     /// Shared write path: stamp `updatedAt` and upsert. (Subtask/dependency edits do
@@ -809,54 +1036,76 @@ public final class TaskStore {
 
     // MARK: Archive
 
-    /// Move a task into the archive (removed from active). Goes through the archive
-    /// repository's single-transaction move; the observers refresh `tasks`/`archivedTasks`.
-    /// Archiving also deletes the server copy, as web and Android do and product spec §6.12 says
-    /// (parity B-43): the archive row lives on this device only, other devices drop the task, and
-    /// `restore` re-uploads it. Until 2026-10-13 archive was device-local, which left an archived
-    /// task active on every other client.
-    ///
-    /// Unlike `delete`, the row moves BEFORE the delete is queued. The two are separate writes, and
-    /// the database can be suspended between them in the background. Moving first means a failure
-    /// can at worst leave an archived task whose server copy survives. Queuing first could leave a
-    /// delete pending for a task that is still live, and once it pushed, deletion reconcile would
-    /// remove that task with no archive or trash copy. If the queue write fails, the task goes
-    /// back to active and nothing changes on the server.
+    /// Move the transaction-current task into the archive and record its server delete
+    /// in the same write (B-43/B-47). The device-local archive and full delete payload
+    /// preserve that task together; a failed write leaves live/recovery/queue rows intact.
+    /// Missing live rows are no-ops. Explicit backup imports use archive(_:at:) separately.
     public func archive(_ task: Task) async throws {
+        try await archive(task, isEligible: { _ in true })
+    }
+
+    private func archive(
+        _ task: Task, isEligible: @escaping @Sendable (Task) -> Bool
+    ) async throws {
+        let archived: Task?
         do {
             await beginQueuedMutation()
             defer { finishQueuedMutation() }
             try _Concurrency.Task<Never, Never>.checkCancellation()
-            let task = try await repository.fetch(id: task.id) ?? task
-            let generation = try await resolvedGeneration(for: task.id)
-            // Preserve the original move-before-delete order and one clock reading (B-47).
-            let archivedAt = clock()
-            try await archiveRepository.archive(task, at: archivedAt)
+            let mutationClock = clock
             do {
-                guard try await enqueue(
-                    task.id, .delete, payload: task, at: archivedAt, clearingWrites: true,
-                    serverDatasetGeneration: generation) != nil else {
-                    throw TaskStoreError.archiveNotRecorded
-                }
-            } catch {
-                try? await archiveRepository.restore(id: task.id)
+                archived = try await archiveRepository.archiveLiveTaskAndEnqueue(
+                    id: task.id, queue: syncQueue,
+                    makeArchive: { current, queued in
+                        guard isEligible(current) else {
+                            throw AutoArchiveEligibilitySkip.noLongerEligible
+                        }
+                        let generation = try SyncQueueItem.resolvedServerDatasetGeneration(
+                            for: current.id, in: queued)
+                        let stamp = mutationClock()
+                        return (archivedAt: stamp, item: Self.makeQueueItem(
+                            current.id, .delete, payload: current, at: stamp,
+                            serverDatasetGeneration: generation))
+                    })
+            } catch AtomicArchiveMutationError.queueNotRecorded {
                 throw TaskStoreError.archiveNotRecorded
             }
+        } catch AutoArchiveEligibilitySkip.noLongerEligible {
+            return
         }
-        await reminders.cancel(taskID: task.id)   // an archived task must not fire a reminder
+        guard let archived else { return }
+        onMutation?()
+        await reminders.cancel(taskID: archived.id)
     }
 
-    /// Restore an archived task to active, stamping `updatedAt` so it sorts fresh.
-    /// Two writes: the repository re-inserts the stored row, then we upsert the freshened
-    /// `updatedAt` (the active observer coalesces both into one snapshot). The task is active again,
-    /// so it enqueues `.update`, which re-uploads it after archiving deleted the server copy and
-    /// keeps deletion-reconcile from removing it. The archive membership itself never syncs.
+    /// Restore the current archived row and its update in one transaction. The caller
+    /// supplies only the identity; a missing archive is a no-op. Only updatedAt changes,
+    /// with the original separate domain/queue clocks and unbound best-effort policy.
+    /// The archive membership itself never syncs.
     public func restore(_ task: Task) async throws {
-        var t = task
-        t.updatedAt = clock()
-        try await upsertEnqueued(t, op: .update, beforeUpsert: {
-            try await self.archiveRepository.restore(id: task.id)
-        })
+        let restored: (task: Task, enqueued: Bool)?
+        do {
+            await beginQueuedMutation()
+            defer { finishQueuedMutation() }
+            try _Concurrency.Task<Never, Never>.checkCancellation()
+            let mutationClock = clock
+            restored = try await archiveRepository.restoreArchivedTaskAndEnqueue(
+                id: task.id, queue: syncQueue,
+                transform: { current in
+                    var updated = current
+                    updated.updatedAt = mutationClock()
+                    return updated
+                },
+                makeQueueItem: { current, queued in
+                    let generation = try SyncQueueItem.resolvedServerDatasetGeneration(
+                        for: current.id, in: queued)
+                    return Self.makeQueueItem(
+                        current.id, .update, payload: current, at: mutationClock(),
+                        serverDatasetGeneration: generation)
+                })
+        }
+        guard let restored else { return }
+        if restored.enqueued { onMutation?() }
     }
 
     public func deletePermanently(_ task: Task) async throws {
@@ -872,12 +1121,18 @@ public final class TaskStore {
         try _Concurrency.Task<Never, Never>.checkCancellation()
         let allTasks = try await repository.fetchAll()
         try _Concurrency.Task<Never, Never>.checkCancellation()
+        let selectionTime = clock()
+        let selectionCalendar = calendar
         let toArchive = AutoArchive.tasksToArchive(allTasks, afterDays: settings.afterDays,
-                                                   now: clock(), calendar: calendar)
+                                                   now: selectionTime, calendar: selectionCalendar)
         for task in toArchive {
             // Finish one domain archive consistently; cancellation prevents starting the next.
             try _Concurrency.Task<Never, Never>.checkCancellation()
-            try await archive(task)
+            try await archive(task, isEligible: { current in
+                !AutoArchive.tasksToArchive(
+                    [current], afterDays: settings.afterDays,
+                    now: selectionTime, calendar: selectionCalendar).isEmpty
+            })
         }
     }
 
@@ -1017,9 +1272,7 @@ public final class TaskStore {
     @discardableResult
     public func bulkComplete(ids: Set<String>) async throws -> BulkActionResult {
         await bulkApply(ids: ids) { task in
-            if !task.completed {
-                try await toggleComplete(task)   // stamps completedAt/updatedAt + spawns recurrence
-            }
+            try await setCompleted(id: task.id, completed: true)
         }
     }
     @discardableResult

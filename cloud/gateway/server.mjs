@@ -29,6 +29,16 @@ for(const tool of catalog)if(tool.writes)tool.inputSchema={...tool.inputSchema,
 const byName = new Map(catalog.map(x=>[x.name,x]));
 if (byName.size !== 24) throw Error('Unexpected GSD Hanlin catalog shape');
 
+// The original Hanlin JSON Schema validator counts ordinary text in Unicode code points.
+const scalarTextArguments = new Set(['title','description','query','notes','tags']);
+function validArgumentStringLength(key,value,schema) {
+  const minimum=schema?.minLength||0, maximum=schema?.maxLength||10000;
+  if(!scalarTextArguments.has(key))return value.length>=minimum&&value.length<=maximum;
+  let length=0;
+  for(const _ of value)if(++length>maximum)return false;
+  return length>=minimum;
+}
+
 function filterValidArgs(schema,args) {
   if (!args || typeof args !== 'object' || Array.isArray(args)) return false;
   if (Object.keys(args).some(k=>!(k in schema.properties))) return false;
@@ -37,7 +47,7 @@ function filterValidArgs(schema,args) {
     const def=schema.properties[k];
     if (!def) return false;
     if (def.type==='string') {
-      if(typeof v!=='string'||v.length<(def.minLength||0)||v.length>(def.maxLength||10000) ||
+      if(typeof v!=='string'||!validArgumentStringLength(k,v,def) ||
         (def.enum&&!def.enum.includes(v)))return false;
     } else if (def.type==='boolean') {
       if(typeof v!=='boolean')return false;
@@ -45,7 +55,7 @@ function filterValidArgs(schema,args) {
       if(!Number.isInteger(v)||v<(def.minimum??Number.MIN_SAFE_INTEGER)||v>(def.maximum??Number.MAX_SAFE_INTEGER))return false;
     } else if (def.type==='array') {
       if(!Array.isArray(v)||v.length>(def.maxItems||100)||!v.every(y=>
-        typeof y==='string'&&y.length>=(def.items?.minLength||0)&&y.length<=(def.items?.maxLength||10000)))return false;
+        typeof y==='string'&&validArgumentStringLength(k,y,def.items)))return false;
     } else return false;
   }
   return true;
@@ -433,6 +443,7 @@ export function createGateway({
     case 'add_subtask':{
       const row=await getRow(token,a.id);
       const subtasks=Array.isArray(row.subtasks)?[...row.subtasks]:[];
+      if(subtasks.length>=50)throw Object.assign(Error('A task can have at most 50 subtasks.'),{http:400});
       subtasks.push({id:localId(),title:a.title,completed:false});
       return updateRow(token,row,{subtasks});
     }
@@ -451,6 +462,8 @@ export function createGateway({
       if(spec.name==='add_dependency'){
         if(!data.some(t=>t.task_id===a.dependency_id))throw Error('Dependency not found in this account');
         if(dependencyWouldCycle(data,a.id,a.dependency_id))throw Error('Dependency would create a cycle');
+        if(!set.has(a.dependency_id)&&set.size>=50)
+          throw Object.assign(Error('A task can depend on at most 50 tasks.'),{http:400});
         set.add(a.dependency_id);
       }
       else set.delete(a.dependency_id);
@@ -473,7 +486,10 @@ export function createGateway({
           const row=await getRow(token,id);
           let changes={};
           if(spec.name==='bulk_complete'){await completeRow(token,row,true);completed.push(id);continue;}
-          if(spec.name==='bulk_add_tags')changes={tags:[...new Set([...(row.tags||[]),...a.tags])]};
+          if(spec.name==='bulk_add_tags'){
+            changes={tags:[...new Set([...(row.tags||[]),...a.tags])]};
+            if(changes.tags.length>20)throw Error('A task can have at most 20 tags.');
+          }
           if(spec.name==='bulk_move'){
             changes={
               urgent:['do_first','delegate'].includes(a.quadrant),
@@ -493,6 +509,7 @@ export function createGateway({
       if(saved(row))throw Error('Return this saved item to a quadrant before starting a timer');
       const entries=[...(row.time_entries||[])];
       if(entries.some(t=>t.endedAt===''))throw Error('A timer is already running');
+      if(entries.length>=1000)throw Object.assign(Error('A task can have at most 1000 time entries.'),{http:400});
       entries.push({id:localId(),startedAt:iso(),endedAt:'',minutes:0});
       await updateRow(token,row,{time_entries:entries});
       return {taskId:a.id,started:true};
@@ -506,7 +523,7 @@ export function createGateway({
       if(a.notes!==undefined)running.notes=a.notes;
       const milliseconds=entries.reduce((sum,t)=>sum+(t.endedAt
         ?Math.max(0,Date.parse(t.endedAt)-Date.parse(t.startedAt))
-        :(t.endedAt===undefined?(Number(t.minutes)||0)*60000:0)),0);
+        :((t.endedAt===undefined||t.endedAt===null)?(Number(t.minutes)||0)*60000:0)),0);
       const minutes=Math.floor(milliseconds/60000);
       await updateRow(token,row,{time_entries:entries,time_spent:minutes});
       return {taskId:a.id,stopped:true,totalMinutes:minutes};
@@ -666,7 +683,7 @@ export function createGateway({
           return renderOAuthError(res,429,pageLanguage,'rateLimit');
         if((languageOnly||req.headers.origin)&&req.headers.origin!==new URL(base).origin)
           return renderOAuthError(res,403,pageLanguage,'invalidOrigin');
-        if(!pending||pending.expires<clock())return renderOAuthError(res,400,pageLanguage,'expired');
+        if(!pending||pending.expires<=clock())return renderOAuthError(res,400,pageLanguage,'expired');
         if(languageOnly){
           if(pending.expires<=clock())return renderOAuthError(res,400,pageLanguage,'expired');
           const language=form.get('language');
@@ -683,6 +700,9 @@ export function createGateway({
           pending.failures+=1;save();
           return renderLogin(res,id,String(e.message).slice(0,150),pageLanguage);
         }
+        // Account authentication may outlive this consent or another successful submission.
+        if(store.pending[id]!==pending||pending.expires<=clock())
+          return renderOAuthError(res,400,pageLanguage,'expired');
         const code=rand(32);
         store.codes[sha(code)]={...pending,type:'code',
           userId:result.record.id,pbToken:seal(result.token),expires:clock()+authTTL};
@@ -700,7 +720,7 @@ export function createGateway({
         const type=form.get('grant_type'),clientId=form.get('client_id');
         const resource=form.get('resource');
         if(resource && resource!==base+'/mcp')return json(res,400,{error:'invalid_target'});
-        let record;
+        let record,refreshedScopes;
         if(type==='authorization_code'){
           const key=sha(form.get('code')||''),stored=store.codes[key];
           const verifier=form.get('code_verifier')||'';
@@ -713,19 +733,27 @@ export function createGateway({
         }else if(type==='refresh_token'){
           const key=sha(form.get('refresh_token')||'');
           const stored=store.refresh[key];
-          if(!stored||stored.expires<=clock()||stored.clientId!==clientId)
+          if(!stored||stored.expires<=clock()||stored.clientId!==clientId||stored.rotating)
             return json(res,400,{error:'invalid_grant'});
+          const granted=stored.scopes||['gsd.read','gsd.write','offline_access'];
+          refreshedScopes=form.has('scope')?[...new Set(form.get('scope').trim().split(/\s+/).filter(Boolean))]:granted;
+          if(!refreshedScopes.length||refreshedScopes.some(scope=>!granted.includes(scope)))
+            return json(res,400,{error:'invalid_scope'});
           record=stored;
-          // Claim the refresh credential before network I/O. Concurrent replays cannot both rotate it.
-          delete store.refresh[key];save();
+          // Keep the spent credential addressable for revocation while account renewal is pending.
+          record.rotating=true;save();
           try{
             const renewed=await pb('/api/collections/users/auth-refresh',{method:'POST',token:open(record.pbToken)});
-            if(renewed.record.id!==record.userId)throw Error('Identity changed');
+            if(renewed.record.id!==record.userId||store.refresh[key]!==record||record.expires<=clock())
+              throw Error('Grant no longer valid');
             record.pbToken=seal(renewed.token);
-          }catch{return json(res,400,{error:'invalid_grant'});}
+          }catch{
+            if(store.refresh[key]===record)delete store.refresh[key];
+            save();return json(res,400,{error:'invalid_grant'});
+          }
           delete store.refresh[key];
         }else return json(res,400,{error:'unsupported_grant_type'});
-        const access=rand(32),refresh=rand(32),scope=record.scopes||['gsd.read','gsd.write','offline_access'];
+        const access=rand(32),refresh=rand(32),scope=refreshedScopes||record.scopes||['gsd.read','gsd.write','offline_access'];
         const session={userId:record.userId,pbToken:record.pbToken,
           family:record.family||rand(20),clientId,scopes:scope,expires:clock()+tokenTTL};
         store.access[sha(access)]=session;

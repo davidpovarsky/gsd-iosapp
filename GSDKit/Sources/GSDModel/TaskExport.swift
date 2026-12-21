@@ -264,6 +264,19 @@ extension TaskExport {
         return f
     }
 
+    /// New planned dates must survive the existing four-digit, millisecond ISO codec.
+    /// This adds no ordering or planning-horizon restriction and changes no old date field.
+    static func isRepresentablePlannedDate(_ date: Date) -> Bool {
+        guard date.timeIntervalSinceReferenceDate.isFinite else { return false }
+        let formatter = makeFormatter()
+        let encoded = formatter.string(from: date)
+        guard encoded.utf8.count == 24,
+              encoded.utf8.prefix(4).allSatisfy({ (48...57).contains($0) }),
+              let decoded = formatter.date(from: encoded) else { return false }
+        // The original codec intentionally normalizes fractional time to milliseconds.
+        return abs(decoded.timeIntervalSince(date)) < 0.001
+    }
+
     public static func encode(_ export: TaskExport) throws -> Data {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]

@@ -43,6 +43,14 @@ extension AppDatabase {
                 }
             }
         }
+        migrator.registerMigration("v12-planned-task-date") { db in
+            for table in ["tasks", "archivedTasks", "deletedTasks"] {
+                try db.alter(table: table) { definition in
+                    definition.add(column: "plannedDate", .datetime)
+                    definition.add(column: "plannedDateKnown", .boolean).notNull().defaults(to: false)
+                }
+            }
+        }
         return migrator
     }
 

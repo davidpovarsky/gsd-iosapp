@@ -37,6 +37,8 @@ struct TaskRecord: Codable, FetchableRecord, PersistableRecord {
     var focusDate: String? = nil
     var focusRank: Int? = nil
     var richContent: String? = nil
+    var plannedDate: Date? = nil
+    var plannedDateKnown: Bool = false
 }
 
 extension TaskRecord {
@@ -45,6 +47,8 @@ extension TaskRecord {
         title = task.title
         description = task.description
         richContent = task.richContent
+        plannedDate = task.plannedDate
+        plannedDateKnown = task.hasReadPlannedDate
         urgent = task.urgent
         important = task.important
         quadrant = task.quadrant.rawValue
@@ -72,7 +76,7 @@ extension TaskRecord {
     }
 
     func toDomain() throws -> Task {
-        Task(
+        var task = Task(
             id: id, title: title, description: description,
             urgent: urgent, important: important,
             completed: completed, completedAt: completedAt,
@@ -98,5 +102,9 @@ extension TaskRecord {
             focusRank: focusRank,
             richContent: richContent
         )
+        if plannedDateKnown || plannedDate != nil {
+            task.plannedDate = plannedDate
+        }
+        return task
     }
 }

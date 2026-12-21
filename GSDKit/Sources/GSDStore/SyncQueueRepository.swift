@@ -30,6 +30,11 @@ public final class GRDBSyncQueueRepository: SyncQueueRepository {
         self.dbWriter = database.writer
     }
 
+    /// Internal identity check for atomic task/outbox writes; does not expose the writer.
+    func usesSameWriter(as writer: any DatabaseWriter) -> Bool {
+        ObjectIdentifier(dbWriter) == ObjectIdentifier(writer)
+    }
+
     public func enqueue(_ item: SyncQueueItem) async throws {
         let record = try SyncQueueRecord(item)
         try await dbWriter.write { db in try record.save(db) }

@@ -43,7 +43,7 @@ struct MigrationTests {
             #expect(columns.contains("archivedAt"))
             #expect(columns.contains("id"))
             #expect(columns.contains("completedAt"))
-            #expect(columns.count == 28)
+            #expect(columns.count == 31)
             let indexed = Set(try d.indexes(on: "archivedTasks").flatMap(\.columns))
             #expect(indexed.contains("archivedAt"))
         }
@@ -84,6 +84,9 @@ struct MigrationTests {
                 "savedAt",
                 "focusDate",
                 "focusRank",
+                "richContent",
+                "plannedDate",
+                "plannedDateKnown",
             ]
             for expected in expectedColumns.sorted() {
                 #expect(columns.contains(expected), "missing column: \(expected)")

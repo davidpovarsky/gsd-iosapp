@@ -1,5 +1,6 @@
 import Testing
 import Foundation
+import GRDB
 import GSDModel
 @testable import GSDStore
 
@@ -165,36 +166,56 @@ struct TaskStoreWriteOrderTests {
         #expect(queue.items.isEmpty)
     }
 
-    /// Archive is the reverse of delete: the row moves first, then the delete is queued. A
-    /// failure between the two can then at worst leave an archived task whose server copy
-    /// survives. Queuing first could leave a delete pending for a task that is still live, and
-    /// after it pushed, deletion reconcile would remove that task with no archive or trash copy.
-    @Test func archiveMovesTheRowBeforeQueuingTheDelete() async throws {
-        let log = EventLog()
-        let queue = LoggingQueue(log: log)
-        let store = try makeStore(repo: LoggingRepository(log: log), queue: queue)
-        try await store.archive(task("a"))
-        #expect(log.events == ["archive", "enqueue"])
-        #expect(queue.items.map(\.operation) == [.delete])
+    /// The live move and server delete now share one original GRDB transaction.
+    /// The successful callback must only see the committed archive and queue together.
+    @Test func archiveMovesTheRowAndQueuesTheDeleteAtomically() async throws {
+        let f = try CompletionAtomicFixture.make()
+        defer { f.close() }
+        let original = task("a")
+        try await f.repository.upsert(original)
+        try await f.stores[0].archive(original)
+        #expect(try await f.repository.fetch(id: original.id) == nil)
+        #expect(try await GRDBArchiveRepository(f.databases[0]).fetchAll() == [original])
+        #expect(try await f.queue.all().map(\.operation) == [.delete])
+        #expect(f.effects.events == ["mutation", "cancel:a"])
     }
 
-    @Test func archivePutsTheTaskBackWhenTheDeleteCannotBeQueued() async throws {
-        let log = EventLog()
-        let queue = LoggingQueue(log: log); queue.failEnqueue = true
-        let store = try makeStore(repo: LoggingRepository(log: log), queue: queue)
-        await #expect(throws: TaskStoreError.archiveNotRecorded) { try await store.archive(self.task("a")) }
-        #expect(log.events == ["archive", "restore"])                 // live again, server copy untouched
-        #expect(queue.items.isEmpty)
+    @Test func archiveKeepsLiveAndRecoveryRowsWhenTheDeleteCannotBeQueued() async throws {
+        let f = try CompletionAtomicFixture.make()
+        defer { f.close() }
+        let original = task("a")
+        var recovery = original; recovery.title = "Previous recovery"
+        try await GRDBArchiveRepository(f.databases[0]).archive(recovery, at: Date(timeIntervalSince1970: 5))
+        try await f.repository.upsert(original)
+        let before = try await LiveArchiveAtomicSupport.snapshot(f)
+        try await f.databases[0].writer.write { db in
+            try db.execute(sql: """
+                CREATE TRIGGER archive_queue_failure BEFORE INSERT ON syncQueue
+                BEGIN SELECT RAISE(ABORT, 'synthetic archive queue failure'); END
+                """)
+        }
+        await #expect(throws: TaskStoreError.archiveNotRecorded) { try await f.stores[0].archive(original) }
+        #expect(try await LiveArchiveAtomicSupport.snapshot(f) == before)
+        #expect(try await f.queue.all().isEmpty)
+        #expect(f.effects.events.isEmpty)
     }
 
     @Test func aFailedArchiveQueuesNothing() async throws {
-        let log = EventLog()
-        let archive = LoggingArchive(log: log); archive.failArchive = true
-        let queue = LoggingQueue(log: log)
-        let store = try makeStore(repo: LoggingRepository(log: log), queue: queue, archive: archive)
-        await #expect(throws: LoggingArchive.Boom.self) { try await store.archive(self.task("a")) }
-        #expect(queue.items.isEmpty)                                  // the task stayed live, so no delete
-        #expect(log.events == ["archive"])
+        let f = try CompletionAtomicFixture.make()
+        defer { f.close() }
+        let original = task("a")
+        try await f.repository.upsert(original)
+        let before = try await LiveArchiveAtomicSupport.snapshot(f)
+        try await f.databases[0].writer.write { db in
+            try db.execute(sql: """
+                CREATE TRIGGER archive_row_failure BEFORE INSERT ON archivedTasks
+                BEGIN SELECT RAISE(ABORT, 'synthetic archive row failure'); END
+                """)
+        }
+        await #expect(throws: DatabaseError.self) { try await f.stores[0].archive(original) }
+        #expect(try await f.queue.all().isEmpty)
+        #expect(try await LiveArchiveAtomicSupport.snapshot(f) == before)
+        #expect(f.effects.events.isEmpty)
     }
 
     @Test func failedUpsertRemovesTheOrphanedQueueItem() async throws {

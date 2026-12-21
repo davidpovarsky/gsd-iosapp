@@ -62,7 +62,9 @@ struct EditorMergeTests {
         edited.dependencies = ["b"]; edited.notificationEnabled = false; edited.notifyBefore = 30
         edited.estimatedMinutes = 45; edited.snoozedUntil = t0
         let merged = EditorMerge.merge(current: opened, original: opened, edited: edited)
-        #expect(merged == edited)
+        var expected = edited
+        expected.richContent = "" // A plain-text edit explicitly clears the rich document.
+        #expect(merged == expected)
     }
 
     // MARK: The editor's tidy-ups are not edits

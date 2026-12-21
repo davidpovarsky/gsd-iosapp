@@ -42,17 +42,66 @@ public protocol TaskRepository: Sendable {
     /// repository and the sync queue must therefore share one database, which `App/GSDApp.swift` does.
     func replaceAll(_ tasks: [Task], queueing items: [SyncQueueItem],
                     deletingLeftOut makeDelete: @Sendable (String) -> SyncQueueItem) async throws
+    /// Mutate an existing row from a transaction-current snapshot and enqueue its update
+    /// in the same write. The closures contain domain policy; the repository supplies isolation.
+    /// Supported queues must share this writer, or be the explicit no-op implementation.
+    /// A missing row or nil transform result does not call makeQueueItem or write anything.
+    func mutateTaskAndEnqueue(
+        id: String, includingTaskGraph: Bool, queue: any SyncQueueRepository,
+        transform: @Sendable (Task, [Task]) throws -> Task?,
+        makeQueueItem: @Sendable (Task, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> (task: Task, enqueued: Bool)?
+    /// Update a current row and optionally insert its new recurrence successor in one write.
+    /// Both outboxes use their own retained per-ID generation policy. The successor is inserted,
+    /// never upserted, so an active ID collision rolls the entire transaction back.
+    /// Results are read back inside the transaction before callers emit postcommit effects.
+    func mutateTaskAndInsertSuccessor(
+        id: String, queue: any SyncQueueRepository,
+        transform: @Sendable (Task) throws -> (task: Task, successor: Task?),
+        makeQueueItem: @Sendable (Task, SyncQueueItem.Operation, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> (task: Task, enqueued: Bool, successor: Task?, successorEnqueued: Bool)?
     func observeAll() -> AsyncThrowingStream<[Task], Error>
+}
+
+/// Configuration or contract failures for the atomic task/queue mutation boundary.
+public enum AtomicTaskMutationError: Error, Equatable, Sendable {
+    case unsupportedRepository
+    case unsupportedQueue
+    case mismatchedQueue
+    case invalidMutation
+}
+
+public extension TaskRepository {
+    /// Existing custom repositories must explicitly provide transaction isolation before
+    /// supporting this operation; a sequence of separate writes is not a safe fallback.
+    func mutateTaskAndEnqueue(
+        id: String, includingTaskGraph: Bool, queue: any SyncQueueRepository,
+        transform: @Sendable (Task, [Task]) throws -> Task?,
+        makeQueueItem: @Sendable (Task, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> (task: Task, enqueued: Bool)? {
+        throw AtomicTaskMutationError.unsupportedRepository
+    }
+    /// Custom repositories must opt into the complete multi-row transaction contract.
+    func mutateTaskAndInsertSuccessor(
+        id: String, queue: any SyncQueueRepository,
+        transform: @Sendable (Task) throws -> (task: Task, successor: Task?),
+        makeQueueItem: @Sendable (Task, SyncQueueItem.Operation, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> (task: Task, enqueued: Bool, successor: Task?, successorEnqueued: Bool)? {
+        throw AtomicTaskMutationError.unsupportedRepository
+    }
+
 }
 
 public final class GRDBTaskRepository: TaskRepository {
     private let dbWriter: any DatabaseWriter
     private let now: @Sendable () -> Date
+    private let taskWriteAdmissionKey: TaskWriteAdmission.Key
     private let observerQueue = DispatchQueue(label: "com.itorah.gsd.task-observer")
 
     public init(_ database: AppDatabase, now: @escaping @Sendable () -> Date = { Date() }) {
         self.dbWriter = database.writer
         self.now = now
+        self.taskWriteAdmissionKey = TaskWriteAdmission.Key(database.writer)
     }
 
     public func upsert(_ task: Task) async throws {
@@ -149,6 +198,176 @@ public final class GRDBTaskRepository: TaskRepository {
             _ = try SyncQueueRecord.writes(of: leftOut).deleteAll(db)
             _ = try TaskRecord.deleteAll(db)
             for record in records { try record.insert(db) }
+        }
+    }
+
+    public func mutateTaskAndEnqueue(
+        id: String, includingTaskGraph: Bool, queue: any SyncQueueRepository,
+        transform: @Sendable (Task, [Task]) throws -> Task?,
+        makeQueueItem: @Sendable (Task, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> (task: Task, enqueued: Bool)? {
+        let usesNoopQueue = queue is NoopSyncQueueRepository
+        if !usesNoopQueue {
+            guard let persistedQueue = queue as? GRDBSyncQueueRepository else {
+                throw AtomicTaskMutationError.unsupportedQueue
+            }
+            guard persistedQueue.usesSameWriter(as: dbWriter) else {
+                throw AtomicTaskMutationError.mismatchedQueue
+            }
+        }
+
+        // GRDB's write uses an IMMEDIATE transaction. Another connection cannot change
+        // a prerequisite after validation but before this row and its outbox commit.
+        return try await withAtomicTaskTransaction {
+            try await self.dbWriter.write { db in
+                guard let record = try TaskRecord.fetchOne(db, key: id) else { return nil }
+                let current = try record.toDomain()
+                let snapshot = includingTaskGraph
+                    ? try TaskRecord.fetchAll(db).map { try $0.toDomain() }
+                    : [current]
+                guard let updated = try transform(current, snapshot) else { return nil }
+                guard updated.id == id else { throw AtomicTaskMutationError.invalidMutation }
+
+                let queued = usesNoopQueue ? [] : try SyncQueueRecord
+                    .filter(Column("taskId") == id)
+                    .order(Column("timestamp"))
+                    .fetchAll(db)
+                    .map { try $0.toDomain() }
+                let item = try makeQueueItem(updated, queued)
+                guard item.taskId == id, item.operation == .update,
+                      let payload = item.payload, payload == updated,
+                      payload.richContent.map({ Array($0.utf8) }) == updated.richContent.map({ Array($0.utf8) }) else {
+                    throw AtomicTaskMutationError.invalidMutation
+                }
+
+                // Noop enqueue succeeds and still emits the store's mutation callback, as before.
+                var enqueued = usesNoopQueue
+                if !usesNoopQueue {
+                    do {
+                        try SyncQueueRecord(item).save(db)
+                        enqueued = true
+                    } catch {
+                        // Keep the original unbound best-effort contract. Bound writes fail closed.
+                        if item.serverDatasetGeneration != nil { throw error }
+                    }
+                }
+                // update, rather than upsert: this transaction never recreates a removed target.
+                // A failed row write rolls back the newly inserted queue item automatically.
+                try TaskRecord(updated).update(db)
+                // Capture storage-normalized dates before another writer can change the Undo snapshot.
+                guard let persisted = try TaskRecord.fetchOne(db, key: id) else {
+                    throw AtomicTaskMutationError.invalidMutation
+                }
+                return (task: try persisted.toDomain(), enqueued: enqueued)
+            }
+        }
+    }
+
+    public func mutateTaskAndInsertSuccessor(
+        id: String, queue: any SyncQueueRepository,
+        transform: @Sendable (Task) throws -> (task: Task, successor: Task?),
+        makeQueueItem: @Sendable (Task, SyncQueueItem.Operation, [SyncQueueItem]) throws -> SyncQueueItem
+    ) async throws -> (task: Task, enqueued: Bool, successor: Task?, successorEnqueued: Bool)? {
+        let usesNoopQueue = queue is NoopSyncQueueRepository
+        if !usesNoopQueue {
+            guard let persistedQueue = queue as? GRDBSyncQueueRepository else {
+                throw AtomicTaskMutationError.unsupportedQueue
+            }
+            guard persistedQueue.usesSameWriter(as: dbWriter) else {
+                throw AtomicTaskMutationError.mismatchedQueue
+            }
+        }
+
+        return try await withAtomicTaskTransaction {
+            try await self.dbWriter.write { db in
+                guard let record = try TaskRecord.fetchOne(db, key: id) else { return nil }
+                let mutation = try transform(record.toDomain())
+                guard mutation.task.id == id, mutation.successor?.id != id else {
+                    throw AtomicTaskMutationError.invalidMutation
+                }
+
+                func enqueue(_ task: Task, operation: SyncQueueItem.Operation) throws -> Bool {
+                    let queued = usesNoopQueue ? [] : try SyncQueueRecord
+                        .filter(Column("taskId") == task.id)
+                        .order(Column("timestamp"))
+                        .fetchAll(db)
+                        .map { try $0.toDomain() }
+                    let item = try makeQueueItem(task, operation, queued)
+                    guard item.taskId == task.id, item.operation == operation,
+                          let payload = item.payload, payload == task,
+                          payload.richContent.map({ Array($0.utf8) }) == task.richContent.map({ Array($0.utf8) }) else {
+                        throw AtomicTaskMutationError.invalidMutation
+                    }
+                    if usesNoopQueue { return true }
+                    do {
+                        try SyncQueueRecord(item).save(db)
+                        return true
+                    } catch {
+                        // Preserve the original per-row unbound best-effort policy. GRDB's
+                        // transaction guard prevents a swallowed automatic rollback from
+                        // allowing later statements to persist outside this write.
+                        if item.serverDatasetGeneration != nil { throw error }
+                        return false
+                    }
+                }
+
+                let enqueued = try enqueue(mutation.task, operation: .update)
+                try TaskRecord(mutation.task).update(db)
+                var successorEnqueued = false
+                if let successor = mutation.successor {
+                    successorEnqueued = try enqueue(successor, operation: .create)
+                    try TaskRecord(successor).insert(db)
+                }
+
+                guard let parent = try TaskRecord.fetchOne(db, key: id) else {
+                    throw AtomicTaskMutationError.invalidMutation
+                }
+                var successor: Task?
+                if let successorID = mutation.successor?.id {
+                    guard let persisted = try TaskRecord.fetchOne(db, key: successorID) else {
+                        throw AtomicTaskMutationError.invalidMutation
+                    }
+                    successor = try persisted.toDomain()
+                }
+                return (task: try parent.toDomain(), enqueued: enqueued,
+                        successor: successor, successorEnqueued: successorEnqueued)
+            }
+        }
+    }
+
+    private func withAtomicTaskTransaction<Value: Sendable>(
+        _ operation: @Sendable () async throws -> Value
+    ) async throws -> Value {
+        try await TaskWriteAdmission.shared.withPermit(for: taskWriteAdmissionKey) {
+            try await Self.retryDependencyTransaction(operation)
+        }
+    }
+
+    /// Short, dependency-only contention recovery. Each attempt executes a new transaction.
+    /// The original connection busy policy and all other repository writes stay unchanged.
+    private static let dependencyRetryPauses: [Duration] = [
+        .milliseconds(10), .milliseconds(20), .milliseconds(40)
+    ]
+
+    private static func retryDependencyTransaction<T: Sendable>(
+        _ operation: @Sendable () async throws -> T
+    ) async throws -> T {
+        var failedAttempts = 0
+        while true {
+            try _Concurrency.Task<Never, Never>.checkCancellation()
+            do {
+                return try await operation()
+            } catch {
+                try _Concurrency.Task<Never, Never>.checkCancellation()
+                guard let databaseError = error as? DatabaseError,
+                      databaseError.resultCode == .SQLITE_BUSY || databaseError.resultCode == .SQLITE_LOCKED,
+                      failedAttempts < dependencyRetryPauses.count else {
+                    throw error
+                }
+                let pause = dependencyRetryPauses[failedAttempts]
+                failedAttempts += 1
+                try await _Concurrency.Task.sleep(for: pause)
+            }
         }
     }
 
