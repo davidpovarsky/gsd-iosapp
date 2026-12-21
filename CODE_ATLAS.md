@@ -1,5 +1,74 @@
 # GSD · ניהול משימות
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`main`)
+
+- **מאגר:** `davidpovarsky/gsd-iosapp` · **ענף:** `main` · **בסיס מסונכרן:** `31347bcd97a8` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `824` · **תיקיות קוד:** `61`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (main)
+
+```text
+  .agents/  (3)
+  .claude/  (3)
+  .github/  (4)
+  .gitignore
+  .impeccable/  (1)
+  AGENTS.md
+  App/  (115)
+  CLAUDE.md
+  CODE_ATLAS.md
+  DEMOS.md
+  Design/  (57)
+  EVIDENCE_ARCHIVE.md
+  ExportOptions-Mac.plist
+  ExportOptions.plist
+  GSD.xcodeproj/  (6)
+  GSDKit/  (325)
+  HanlinSDK.lock.json
+  LICENSE
+  PRODUCT.md
+  Packages/  (11)
+  README.md
+  ScreenshotTests/  (14)
+  ShareExtension/  (7)
+  THIRD_PARTY_NOTICES.md
+  Watch/  (14)
+  WatchShared/  (1)
+  WatchWidgets/  (8)
+  Widgets/  (10)
+  bridge/  (4)
+  cloud/  (23)
+  coding-standards.md
+  docs/  (85)
+  plugins/  (5)
+  project.yml
+  screenshots/  (39)
+  scripts/  (38)
+  skills-lock.json
+  social-posts-2.1.0.txt
+  spec.md
+  tasks/  (4)
+  video/  (28)
+  whatsnew.txt
+```
+
+### התפלגות נתיבים (main)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| בדיקות | 218 | `GSDKit/Tests/GSDModelTests/AnalyticsEngineTests.swift` · `GSDKit/Tests/GSDModelTests/AppGroupTests.swift` |
+| מימוש | 171 | `App/Auth/AppleSignInButtonLabel.swift` · `App/Auth/LiveWebAuthPresenter.swift` |
+| משאבים ונכסים | 119 | `.claude/skills/build-feature` · `.claude/skills/explore-recipes` |
+| תיעוד | 105 | `.agents/skills/add-component/SKILL.md` · `.agents/skills/build-feature/SKILL.md` |
+| מסכים וממשק | 86 | `.claude/skills/add-component` · `App/Archive/ArchiveListView.swift` |
+| מודלים וחוזים | 50 | `GSDKit/Sources/GSDModel/AnalyticsEngine.swift` · `GSDKit/Sources/GSDModel/AnalyticsSummary.swift` |
+| שירותים וליבה | 49 | `App/Auth/KeychainTokenStore.swift` · `App/Auth/ProviderSignInButtonLabel.swift` |
+| בנייה וכלים | 26 | `.github/workflows/evidence-hygiene-guard.yml` · `.github/workflows/gsd-apple-readiness.yml` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `main`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
