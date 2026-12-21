@@ -11,14 +11,14 @@ path	size	category
 .github/workflows/gsd-mcp-bridge-tests.yml	1493	בנייה וכלים
 .gitignore	1390	משאבים ונכסים
 .impeccable/critique/2026-07-02T23-41-51Z__app.md	11071	תיעוד
-AGENTS.md	9380	תיעוד
-Acceptance/GSDHanlinConversationAdmissionSyncFixture.swift	1112	מימוש
+AGENTS.md	10076	תיעוד
+Acceptance/GSDHanlinConversationAdmissionSyncFixture.swift	1134	מימוש
 Acceptance/GSDHanlinConversationAdmissionTests.swift	19550	בדיקות
 Acceptance/GSDHanlinLauncherPlacementTests.swift	10073	בדיקות
 Acceptance/GSDWorkspaceCalendarPreferencesTests.swift	5124	בדיקות
 Acceptance/GSDWorkspaceMutationAdmissionBaselineFixture.swift	625	מימוש
 Acceptance/GSDWorkspaceMutationAdmissionTests.swift	29850	בדיקות
-Acceptance/NotificationScope/NotificationScopeAcceptance.swift	29402	מימוש
+Acceptance/NotificationScope/NotificationScopeAcceptance.swift	29448	מימוש
 Acceptance/ShareAccountGeneration/SeedPendingCapture.swift	3304	מימוש
 App/AppIcon.icon/Assets/check.svg	233	משאבים ונכסים
 App/AppIcon.icon/Assets/tile-ochre.svg	177	משאבים ונכסים
@@ -45,7 +45,7 @@ App/Auth/CloudAccountSignInView.swift	4433	מסכים וממשק
 App/Auth/KeychainTokenStore.swift	4060	שירותים וליבה
 App/Auth/LiveWebAuthPresenter.swift	3766	מימוש
 App/Auth/ProviderSignInButtonLabel.swift	1044	שירותים וליבה
-App/Auth/SessionStore.swift	14523	שירותים וליבה
+App/Auth/SessionStore.swift	16142	שירותים וליבה
 App/Auth/SignedOutTokenStore.swift	659	שירותים וליבה
 App/Background/BackgroundRefresh.swift	5298	מימוש
 App/Browse/FilteredTaskListView.swift	4858	מסכים וממשק
@@ -75,7 +75,7 @@ App/Effects/ConfettiView.swift	3133	מסכים וממשק
 App/Effects/SkeletonShimmer.swift	2555	מימוש
 App/GSD-Catalyst.entitlements	849	בנייה וכלים
 App/GSD.entitlements	312	בנייה וכלים
-App/GSDApp.swift	23009	מימוש
+App/GSDApp.swift	23867	מימוש
 App/GSDHanlinAssistantView.swift	40053	מסכים וממשק
 App/GSDHanlinComposer.swift	6213	מימוש
 App/GSDHanlinConversationAdmission.swift	3969	מימוש
@@ -113,9 +113,9 @@ App/Routing/QuickActions.swift	3990	מימוש
 App/Routing/SpotlightIndexer.swift	2135	מימוש
 App/Saved/SavedEditorView.swift	9845	מסכים וממשק
 App/Saved/SavedListView.swift	7251	מסכים וממשק
-App/Settings/DataStorageView.swift	7790	מסכים וממשק
+App/Settings/DataStorageView.swift	8012	מסכים וממשק
 App/Settings/FeedbackView.swift	10551	מסכים וממשק
-App/Settings/SettingsView.swift	28433	מסכים וממשק
+App/Settings/SettingsView.swift	28721	מסכים וממשק
 App/Settings/ThirdPartyNoticesView.swift	1245	מסכים וממשק
 App/Settings/TrashListView.swift	6785	מסכים וממשק
 App/Sharing/PageTitleFetcher.swift	1325	מימוש
@@ -137,7 +137,7 @@ App/Support/TaskShareText.swift	540	מימוש
 App/Support/UndoTaskToast.swift	8399	מימוש
 App/Sweep/SweepEntryLine.swift	1727	מימוש
 App/Sweep/SweepView.swift	13181	מסכים וממשק
-App/Sync/SyncCoordinator.swift	15155	מימוש
+App/Sync/SyncCoordinator.swift	16928	מימוש
 App/Sync/SyncHistoryView.swift	3656	מסכים וממשק
 App/Sync/SyncStatusChip.swift	2636	מימוש
 App/Theme/QuadrantStyle.swift	2842	מימוש
@@ -152,8 +152,8 @@ App/Workspace/GSDTaskWorkspacePresentationStore.swift	8494	שירותים ולי
 App/Workspace/GSDTaskWorkspaceView.swift	13302	מסכים וממשק
 App/en.lproj/InfoPlist.strings	144	משאבים ונכסים
 App/he.lproj/InfoPlist.strings	203	משאבים ונכסים
-CLAUDE.md	10907	תיעוד
-CODE_ATLAS.md	13324	תיעוד
+CLAUDE.md	11603	תיעוד
+CODE_ATLAS.md	16239	תיעוד
 DEMOS.md	13258	תיעוד
 Design/GSD-Design-Reference.html	35422	משאבים ונכסים
 Design/gsd-brand/gsd-appicon-1024.png	29672	משאבים ונכסים
@@ -212,7 +212,7 @@ Design/icon/README.md	1637	תיעוד
 Design/icon/app-icon-dark.svg	1047	משאבים ונכסים
 Design/icon/app-icon.svg	1134	משאבים ונכסים
 Design/icon/launch-mark.svg	982	משאבים ונכסים
-EVIDENCE_ARCHIVE.md	1894	תיעוד
+EVIDENCE_ARCHIVE.md	2155	תיעוד
 ExportOptions-Mac.plist	946	בנייה וכלים
 ExportOptions.plist	949	בנייה וכלים
 GSD.xcodeproj/project.pbxproj	134053	בנייה וכלים
@@ -248,7 +248,7 @@ GSDKit/Sources/GSDModel/RecurrenceEngine.swift	3283	מודלים וחוזים
 GSDKit/Sources/GSDModel/RecurrenceType.swift	197	מודלים וחוזים
 GSDKit/Sources/GSDModel/ReminderAction.swift	588	מודלים וחוזים
 GSDKit/Sources/GSDModel/ReminderMath.swift	7489	מודלים וחוזים
-GSDKit/Sources/GSDModel/Resources/whats-new.json	28442	מודלים וחוזים
+GSDKit/Sources/GSDModel/Resources/whats-new.json	32184	מודלים וחוזים
 GSDKit/Sources/GSDModel/SavedPlacement.swift	692	מודלים וחוזים
 GSDKit/Sources/GSDModel/SmartView.swift	2497	מסכים וממשק
 GSDKit/Sources/GSDModel/SmartViewLimits.swift	1215	מסכים וממשק
@@ -258,7 +258,7 @@ GSDKit/Sources/GSDModel/SwipeRevealMetrics.swift	1456	מודלים וחוזים
 GSDKit/Sources/GSDModel/Task.swift	8932	מודלים וחוזים
 GSDKit/Sources/GSDModel/TaskExport.swift	14429	מודלים וחוזים
 GSDKit/Sources/GSDModel/TaskFilter.swift	3667	מודלים וחוזים
-GSDKit/Sources/GSDModel/TaskImporter.swift	11891	מודלים וחוזים
+GSDKit/Sources/GSDModel/TaskImporter.swift	14137	מודלים וחוזים
 GSDKit/Sources/GSDModel/TidyOfferState.swift	672	מודלים וחוזים
 GSDKit/Sources/GSDModel/TimeEntry.swift	629	מודלים וחוזים
 GSDKit/Sources/GSDModel/TimeTracking.swift	2316	מודלים וחוזים
@@ -324,18 +324,18 @@ GSDKit/Sources/GSDStore/SyncQueueRepository.swift	4816	שירותים וליבה
 GSDKit/Sources/GSDStore/TaskDatasetTransaction.swift	2687	שירותים וליבה
 GSDKit/Sources/GSDStore/TaskMutationReceipt.swift	5899	שירותים וליבה
 GSDKit/Sources/GSDStore/TaskRecord.swift	4130	שירותים וליבה
-GSDKit/Sources/GSDStore/TaskRepository.swift	41578	שירותים וליבה
-GSDKit/Sources/GSDStore/TaskStore.swift	86463	שירותים וליבה
+GSDKit/Sources/GSDStore/TaskRepository.swift	42863	שירותים וליבה
+GSDKit/Sources/GSDStore/TaskStore.swift	86830	שירותים וליבה
 GSDKit/Sources/GSDStore/TaskWriteAdmission.swift	3113	שירותים וליבה
 GSDKit/Sources/GSDStore/TombstoneRepository.swift	6023	שירותים וליבה
 GSDKit/Sources/GSDStore/TrashRepository.swift	7185	שירותים וליבה
 GSDKit/Sources/GSDStore/WeeklySweepSettings.swift	2601	שירותים וליבה
 GSDKit/Sources/GSDSync/AccountDeleter.swift	4505	מימוש
-GSDKit/Sources/GSDSync/AccountSwitch.swift	978	מימוש
+GSDKit/Sources/GSDSync/AccountSwitch.swift	2000	מימוש
 GSDKit/Sources/GSDSync/AppleIdentity.swift	2029	מודלים וחוזים
 GSDKit/Sources/GSDSync/AuthModels.swift	1543	מודלים וחוזים
-GSDKit/Sources/GSDSync/AuthSeams.swift	1483	מימוש
-GSDKit/Sources/GSDSync/AuthService.swift	12488	שירותים וליבה
+GSDKit/Sources/GSDSync/AuthSeams.swift	1686	מימוש
+GSDKit/Sources/GSDSync/AuthService.swift	15047	שירותים וליבה
 GSDKit/Sources/GSDSync/FeedbackClient.swift	2929	שירותים וליבה
 GSDKit/Sources/GSDSync/LWW.swift	3312	מימוש
 GSDKit/Sources/GSDSync/PocketBaseClient+Auth.swift	2702	שירותים וליבה
@@ -343,9 +343,9 @@ GSDKit/Sources/GSDSync/PocketBaseRealtime.swift	4229	מימוש
 GSDKit/Sources/GSDSync/RealtimeEvent.swift	801	מימוש
 GSDKit/Sources/GSDSync/SSEParser.swift	1816	מימוש
 GSDKit/Sources/GSDSync/SyncBackfill.swift	3164	מימוש
-GSDKit/Sources/GSDSync/SyncCursor.swift	5708	מימוש
-GSDKit/Sources/GSDSync/SyncEngine.swift	74507	שירותים וליבה
-GSDKit/Sources/GSDSync/SyncHealth.swift	2074	מימוש
+GSDKit/Sources/GSDSync/SyncCursor.swift	7465	מימוש
+GSDKit/Sources/GSDSync/SyncEngine.swift	81274	שירותים וליבה
+GSDKit/Sources/GSDSync/SyncHealth.swift	2444	מימוש
 GSDKit/Sources/GSDWire/DirectTaskPush.swift	5165	מימוש
 GSDKit/Sources/GSDWire/JWT.swift	1752	מימוש
 GSDKit/Sources/GSDWire/PocketBaseClient.swift	3774	שירותים וליבה
@@ -405,7 +405,7 @@ GSDKit/Tests/GSDModelTests/SwipeRevealMetricsTests.swift	2616	בדיקות
 GSDKit/Tests/GSDModelTests/TaskExportEnvelopeTests.swift	8799	בדיקות
 GSDKit/Tests/GSDModelTests/TaskExportTests.swift	2096	בדיקות
 GSDKit/Tests/GSDModelTests/TaskFilterTests.swift	6561	בדיקות
-GSDKit/Tests/GSDModelTests/TaskImporterTests.swift	7413	בדיקות
+GSDKit/Tests/GSDModelTests/TaskImporterTests.swift	14068	בדיקות
 GSDKit/Tests/GSDModelTests/TaskLenientDecodeTests.swift	3150	בדיקות
 GSDKit/Tests/GSDModelTests/TaskPlannedDateTests.swift	17764	בדיקות
 GSDKit/Tests/GSDModelTests/TaskTests.swift	1620	בדיקות
@@ -447,16 +447,16 @@ GSDKit/Tests/GSDStoreTests/AppDatabaseRecoveryTests.swift	2263	בדיקות
 GSDKit/Tests/GSDStoreTests/ArchiveRepositoryLiveContractTests.swift	9563	בדיקות
 GSDKit/Tests/GSDStoreTests/ArchiveRepositoryRestoreContractTests.swift	17233	בדיקות
 GSDKit/Tests/GSDStoreTests/ArchiveRepositoryTests.swift	3103	בדיקות
-GSDKit/Tests/GSDStoreTests/AutoArchiveEligibilityTestSupport.swift	7964	בדיקות
+GSDKit/Tests/GSDStoreTests/AutoArchiveEligibilityTestSupport.swift	8010	בדיקות
 GSDKit/Tests/GSDStoreTests/BackgroundDatabaseWindowTests.swift	1914	בדיקות
-GSDKit/Tests/GSDStoreTests/BackgroundReminderResyncTests.swift	3234	בדיקות
+GSDKit/Tests/GSDStoreTests/BackgroundReminderResyncTests.swift	3263	בדיקות
 GSDKit/Tests/GSDStoreTests/CloudLibrarySyncTests.swift	4636	בדיקות
 GSDKit/Tests/GSDStoreTests/CompletionAtomicTestSupport.swift	7799	בדיקות
 GSDKit/Tests/GSDStoreTests/CrossPlatformBackupTests.swift	10909	בדיקות
 GSDKit/Tests/GSDStoreTests/DatabaseSuspensionConfigTests.swift	1244	בדיקות
 GSDKit/Tests/GSDStoreTests/DatasetResetRepositoryTests.swift	7853	בדיקות
 GSDKit/Tests/GSDStoreTests/DemoFixturesTests.swift	3969	בדיקות
-GSDKit/Tests/GSDStoreTests/DependencyReadBarrierRepository.swift	3184	בדיקות
+GSDKit/Tests/GSDStoreTests/DependencyReadBarrierRepository.swift	3230	בדיקות
 GSDKit/Tests/GSDStoreTests/DeviceIdentityTests.swift	1811	בדיקות
 GSDKit/Tests/GSDStoreTests/EditorSaveAtomicTestSupport.swift	1486	בדיקות
 GSDKit/Tests/GSDStoreTests/EscalationWindowStoreTests.swift	1471	בדיקות
@@ -466,10 +466,12 @@ GSDKit/Tests/GSDStoreTests/Fixtures/web-saved-14.2.0.json	1097	בדיקות
 GSDKit/Tests/GSDStoreTests/Fixtures/web-top-three-2.2.0.json	3342	בדיקות
 GSDKit/Tests/GSDStoreTests/GSDJSONConcurrencyTests.swift	1562	בדיקות
 GSDKit/Tests/GSDStoreTests/HarnessLaunchTests.swift	2017	בדיקות
+GSDKit/Tests/GSDStoreTests/ImportLifecycleTests.swift	12964	בדיקות
+GSDKit/Tests/GSDStoreTests/ImportSkippedTaskTests.swift	7049	בדיקות
 GSDKit/Tests/GSDStoreTests/IntentQueryDatabaseSuspensionTests.swift	12087	בדיקות
 GSDKit/Tests/GSDStoreTests/LibraryPlannedDatePreservationTests.swift	16147	בדיקות
 GSDKit/Tests/GSDStoreTests/LiveArchiveAtomicTestSupport.swift	2153	בדיקות
-GSDKit/Tests/GSDStoreTests/LiveRestoreAtomicTestSupport.swift	6457	בדיקות
+GSDKit/Tests/GSDStoreTests/LiveRestoreAtomicTestSupport.swift	6503	בדיקות
 GSDKit/Tests/GSDStoreTests/MigrationTests.swift	5000	בדיקות
 GSDKit/Tests/GSDStoreTests/NotificationSettingsStoreTests.swift	2149	בדיקות
 GSDKit/Tests/GSDStoreTests/NotifyBeforeStoreTests.swift	5371	בדיקות
@@ -478,10 +480,10 @@ GSDKit/Tests/GSDStoreTests/PlannedDatePreservationTestSupport.swift	6754	בדי�
 GSDKit/Tests/GSDStoreTests/PlannedDateSentinelStoreTests.swift	1864	בדיקות
 GSDKit/Tests/GSDStoreTests/ReminderActionHandlerTests.swift	10099	בדיקות
 GSDKit/Tests/GSDStoreTests/RichContentPersistenceTests.swift	7987	בדיקות
-GSDKit/Tests/GSDStoreTests/SavedAtomicTestSupport.swift	11304	בדיקות
+GSDKit/Tests/GSDStoreTests/SavedAtomicTestSupport.swift	11350	בדיקות
 GSDKit/Tests/GSDStoreTests/SavedPersistenceTests.swift	4662	בדיקות
 GSDKit/Tests/GSDStoreTests/SavedTransitionTests.swift	9755	בדיקות
-GSDKit/Tests/GSDStoreTests/ShareGenerationQueueTests.swift	24704	בדיקות
+GSDKit/Tests/GSDStoreTests/ShareGenerationQueueTests.swift	24750	בדיקות
 GSDKit/Tests/GSDStoreTests/SmartViewPinningTests.swift	951	בדיקות
 GSDKit/Tests/GSDStoreTests/SmartViewRecordTests.swift	907	בדיקות
 GSDKit/Tests/GSDStoreTests/SmartViewRepositoryTests.swift	1914	בדיקות
@@ -489,42 +491,42 @@ GSDKit/Tests/GSDStoreTests/StoreLocationTests.swift	268	בדיקות
 GSDKit/Tests/GSDStoreTests/SweepReminderResyncTests.swift	2683	בדיקות
 GSDKit/Tests/GSDStoreTests/SyncHistoryRepositoryTests.swift	2043	בדיקות
 GSDKit/Tests/GSDStoreTests/SyncQueueRepositoryTests.swift	5361	בדיקות
-GSDKit/Tests/GSDStoreTests/TaskDatasetAtomicityTests.swift	20415	בדיקות
-GSDKit/Tests/GSDStoreTests/TaskDatasetExportTests.swift	18431	בדיקות
+GSDKit/Tests/GSDStoreTests/TaskDatasetAtomicityTests.swift	21965	בדיקות
+GSDKit/Tests/GSDStoreTests/TaskDatasetExportTests.swift	18477	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskMutationUndoTests.swift	31718	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskPlannedDatePreservationTests.swift	22167	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskRecordTests.swift	2250	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskRepositoryReplaceTests.swift	1007	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskRepositoryTests.swift	3380	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreAnalyticsTests.swift	2319	בדיקות
-GSDKit/Tests/GSDStoreTests/TaskStoreArchiveTests.swift	8546	בדיקות
+GSDKit/Tests/GSDStoreTests/TaskStoreArchiveTests.swift	8575	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreAtomicDependencyTests.swift	6173	בדיקות
-GSDKit/Tests/GSDStoreTests/TaskStoreAtomicDependencyTransactionTests.swift	11320	בדיקות
+GSDKit/Tests/GSDStoreTests/TaskStoreAtomicDependencyTransactionTests.swift	11366	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreAutoArchiveEligibilityTests.swift	18339	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreBulkAtomicTests.swift	10985	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreBulkTests.swift	6869	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreCollectionLimitTests.swift	12369	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreCompletionAtomicFailureTests.swift	13570	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreCompletionAtomicTests.swift	14396	בדיקות
-GSDKit/Tests/GSDStoreTests/TaskStoreDataTests.swift	18102	בדיקות
+GSDKit/Tests/GSDStoreTests/TaskStoreDataTests.swift	18177	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreDeletePayloadTests.swift	2780	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreDependencyBusyRetryTests.swift	12367	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreDependencyMutationTests.swift	5709	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreDepthTests.swift	13298	בדיקות
-GSDKit/Tests/GSDStoreTests/TaskStoreDesiredCompletionTests.swift	30976	בדיקות
+GSDKit/Tests/GSDStoreTests/TaskStoreDesiredCompletionTests.swift	31022	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreEditorSaveAtomicFailureTests.swift	7421	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreEditorSaveAtomicTests.swift	14558	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreEnqueueTests.swift	8922	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreFilterTests.swift	3493	בדיקות
-GSDKit/Tests/GSDStoreTests/TaskStoreFocusAtomicTests.swift	13749	בדיקות
+GSDKit/Tests/GSDStoreTests/TaskStoreFocusAtomicTests.swift	13795	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreLiveArchiveAtomicFailureTests.swift	6222	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreLiveArchiveAtomicTests.swift	13034	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreLiveRestoreAtomicFailureTests.swift	6771	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreLiveRestoreAtomicTests.swift	12862	בדיקות
-GSDKit/Tests/GSDStoreTests/TaskStoreLoadStateTests.swift	1399	בדיקות
-GSDKit/Tests/GSDStoreTests/TaskStoreObservationRecoveryTests.swift	24534	בדיקות
-GSDKit/Tests/GSDStoreTests/TaskStoreObserverRetryTests.swift	2732	בדיקות
-GSDKit/Tests/GSDStoreTests/TaskStoreQuadrantMutationTests.swift	14004	בדיקות
+GSDKit/Tests/GSDStoreTests/TaskStoreLoadStateTests.swift	4692	בדיקות
+GSDKit/Tests/GSDStoreTests/TaskStoreObservationRecoveryTests.swift	24580	בדיקות
+GSDKit/Tests/GSDStoreTests/TaskStoreObserverRetryTests.swift	2761	בדיקות
+GSDKit/Tests/GSDStoreTests/TaskStoreQuadrantMutationTests.swift	14050	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreQueueClearingTests.swift	13990	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreReminderHooksTests.swift	13011	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreRepeatedDeleteTests.swift	9597	בדיקות
@@ -537,10 +539,10 @@ GSDKit/Tests/GSDStoreTests/TaskStoreSnoozeMutationTests.swift	10241	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreSubtaskMutationTests.swift	9932	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreTests.swift	7452	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreTimeEntryLimitTests.swift	6926	בדיקות
-GSDKit/Tests/GSDStoreTests/TaskStoreTimerMutationTests.swift	19032	בדיקות
+GSDKit/Tests/GSDStoreTests/TaskStoreTimerMutationTests.swift	19078	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreTrashTests.swift	7156	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskStoreUndoTests.swift	4306	בדיקות
-GSDKit/Tests/GSDStoreTests/TaskStoreWriteOrderTests.swift	12276	בדיקות
+GSDKit/Tests/GSDStoreTests/TaskStoreWriteOrderTests.swift	12305	בדיקות
 GSDKit/Tests/GSDStoreTests/TaskWriteAdmissionTests.swift	6924	בדיקות
 GSDKit/Tests/GSDStoreTests/TombstoneRepositoryTests.swift	4840	בדיקות
 GSDKit/Tests/GSDStoreTests/TopThreeBackupTests.swift	4205	בדיקות
@@ -548,15 +550,17 @@ GSDKit/Tests/GSDStoreTests/TopThreePersistenceTests.swift	3374	בדיקות
 GSDKit/Tests/GSDStoreTests/WeeklySweepSettingsTests.swift	3715	בדיקות
 GSDKit/Tests/GSDSyncTests/AccountDeleterTests.swift	6228	בדיקות
 GSDKit/Tests/GSDSyncTests/AccountDeletionRecoveryTests.swift	3723	בדיקות
-GSDKit/Tests/GSDSyncTests/AccountSwitchTests.swift	938	בדיקות
+GSDKit/Tests/GSDSyncTests/AccountSwitchTests.swift	3030	בדיקות
 GSDKit/Tests/GSDSyncTests/AppleIdentityTests.swift	2169	בדיקות
 GSDKit/Tests/GSDSyncTests/AuthModelsTests.swift	1290	בדיקות
+GSDKit/Tests/GSDSyncTests/AuthServiceRefreshRaceTests.swift	8253	בדיקות
 GSDKit/Tests/GSDSyncTests/AuthServiceSessionFenceTests.swift	20412	בדיקות
-GSDKit/Tests/GSDSyncTests/AuthServiceTests.swift	13735	בדיקות
+GSDKit/Tests/GSDSyncTests/AuthServiceSessionRefusedTests.swift	5395	בדיקות
+GSDKit/Tests/GSDSyncTests/AuthServiceTests.swift	14173	בדיקות
 GSDKit/Tests/GSDSyncTests/CloudAccountAuthTests.swift	3312	בדיקות
-GSDKit/Tests/GSDSyncTests/CloudLibraryOrderingTests.swift	6183	בדיקות
-GSDKit/Tests/GSDSyncTests/CloudNativeSystemTests.swift	5833	בדיקות
-GSDKit/Tests/GSDSyncTests/DatasetResetRecoveryTests.swift	16684	בדיקות
+GSDKit/Tests/GSDSyncTests/CloudLibraryOrderingTests.swift	6215	בדיקות
+GSDKit/Tests/GSDSyncTests/CloudNativeSystemTests.swift	5865	בדיקות
+GSDKit/Tests/GSDSyncTests/DatasetResetRecoveryTests.swift	16716	בדיקות
 GSDKit/Tests/GSDSyncTests/DatasetResetRegressionTests.swift	8044	בדיקות
 GSDKit/Tests/GSDSyncTests/FeedbackClientTests.swift	3835	בדיקות
 GSDKit/Tests/GSDSyncTests/Fixtures/auth_methods.json	1084	בדיקות
@@ -568,48 +572,52 @@ GSDKit/Tests/GSDSyncTests/Fixtures/task_list_with_malformed.json	244	בדיקו�
 GSDKit/Tests/GSDSyncTests/Fixtures/task_missing_fields.json	94	בדיקות
 GSDKit/Tests/GSDSyncTests/Fixtures/task_well_formed.json	832	בדיקות
 GSDKit/Tests/GSDSyncTests/JWTTests.swift	1313	בדיקות
-GSDKit/Tests/GSDSyncTests/LWWTests.swift	11281	בדיקות
-GSDKit/Tests/GSDSyncTests/NotifyBeforeWireTests.swift	9580	בדיקות
-GSDKit/Tests/GSDSyncTests/PlannedDateSyncTests.swift	24642	בדיקות
+GSDKit/Tests/GSDSyncTests/LWWTests.swift	11313	בדיקות
+GSDKit/Tests/GSDSyncTests/NotifyBeforeWireTests.swift	9626	בדיקות
+GSDKit/Tests/GSDSyncTests/PlannedDateSyncTests.swift	24674	בדיקות
 GSDKit/Tests/GSDSyncTests/PocketBaseClientTests.swift	3056	בדיקות
 GSDKit/Tests/GSDSyncTests/PocketBaseTaskListTests.swift	7922	בדיקות
 GSDKit/Tests/GSDSyncTests/PocketBaseTaskRecordTests.swift	3159	בדיקות
 GSDKit/Tests/GSDSyncTests/PocketBaseTaskWriteTests.swift	5766	בדיקות
 GSDKit/Tests/GSDSyncTests/RealtimeEventTests.swift	2548	בדיקות
-GSDKit/Tests/GSDSyncTests/ResurrectOnSightTests.swift	44825	בדיקות
-GSDKit/Tests/GSDSyncTests/RichContentBackfillTests.swift	24037	בדיקות
+GSDKit/Tests/GSDSyncTests/ResurrectOnSightTests.swift	44857	בדיקות
+GSDKit/Tests/GSDSyncTests/RichContentBackfillTests.swift	24069	בדיקות
 GSDKit/Tests/GSDSyncTests/SSEParserTests.swift	2137	בדיקות
 GSDKit/Tests/GSDSyncTests/SavedAtUnreadPushTests.swift	18170	בדיקות
 GSDKit/Tests/GSDSyncTests/SavedPocketBaseSystemTests.swift	3017	בדיקות
 GSDKit/Tests/GSDSyncTests/SavedSyncLifecycleTests.swift	6161	בדיקות
 GSDKit/Tests/GSDSyncTests/SavedWireTests.swift	5262	בדיקות
-GSDKit/Tests/GSDSyncTests/ShareGenerationPushTests.swift	8882	בדיקות
+GSDKit/Tests/GSDSyncTests/ShareGenerationPushTests.swift	8914	בדיקות
 GSDKit/Tests/GSDSyncTests/SyncBackfillTests.swift	4145	בדיקות
-GSDKit/Tests/GSDSyncTests/SyncCursorTests.swift	5519	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncCursorTests.swift	7356	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncEngineAccountChoiceTests.swift	12930	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncEngineAccountSwitchTests.swift	9456	בדיקות
 GSDKit/Tests/GSDSyncTests/SyncEngineBackfillTests.swift	6066	בדיקות
-GSDKit/Tests/GSDSyncTests/SyncEngineClockSkewTests.swift	17815	בדיקות
-GSDKit/Tests/GSDSyncTests/SyncEngineEraseTests.swift	10640	בדיקות
-GSDKit/Tests/GSDSyncTests/SyncEngineGuardedWriteTests.swift	45573	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncEngineClockSkewTests.swift	17879	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncEngineEraseTests.swift	10968	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncEngineGuardedWriteTests.swift	45637	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncEngineGuestListingTests.swift	7531	בדיקות
 GSDKit/Tests/GSDSyncTests/SyncEngineHealthTests.swift	2463	בדיקות
 GSDKit/Tests/GSDSyncTests/SyncEngineHistoryTests.swift	2451	בדיקות
 GSDKit/Tests/GSDSyncTests/SyncEngineInFlightRemovalTests.swift	5352	בדיקות
 GSDKit/Tests/GSDSyncTests/SyncEngineListingSafetyTests.swift	7637	בדיקות
 GSDKit/Tests/GSDSyncTests/SyncEnginePullTests.swift	3981	בדיקות
-GSDKit/Tests/GSDSyncTests/SyncEnginePushIdentityTests.swift	12298	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncEnginePushIdentityTests.swift	12362	בדיקות
 GSDKit/Tests/GSDSyncTests/SyncEnginePushNowTests.swift	4363	בדיקות
-GSDKit/Tests/GSDSyncTests/SyncEnginePushTests.swift	21712	בדיקות
-GSDKit/Tests/GSDSyncTests/SyncEngineQueueWindowTests.swift	5410	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncEnginePushTests.swift	21744	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncEngineQueueWindowTests.swift	5442	בדיקות
 GSDKit/Tests/GSDSyncTests/SyncEngineRealtimeTests.swift	8589	בדיקות
 GSDKit/Tests/GSDSyncTests/SyncEngineReconcileTests.swift	10007	בדיקות
-GSDKit/Tests/GSDSyncTests/SyncEngineRemoteAbsenceTests.swift	16203	בדיקות
-GSDKit/Tests/GSDSyncTests/SyncEngineReplaceLeftoversTests.swift	5161	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncEngineRemoteAbsenceTests.swift	16313	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncEngineReplaceLeftoversTests.swift	5193	בדיקות
 GSDKit/Tests/GSDSyncTests/SyncEngineReviewFixTests.swift	8992	בדיקות
 GSDKit/Tests/GSDSyncTests/SyncEngineSessionConfirmTests.swift	6316	בדיקות
-GSDKit/Tests/GSDSyncTests/SyncEngineSessionFenceTests.swift	22274	בדיקות
-GSDKit/Tests/GSDSyncTests/SyncEngineStaleDeleteTests.swift	15867	בדיקות
-GSDKit/Tests/GSDSyncTests/SyncEngineTombstoneTests.swift	11533	בדיקות
-GSDKit/Tests/GSDSyncTests/SyncEngineUndoAfterFailedDeleteTests.swift	7727	בדיקות
-GSDKit/Tests/GSDSyncTests/SyncHealthTests.swift	2035	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncEngineSessionFenceTests.swift	22384	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncEngineSessionRejectedTests.swift	16455	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncEngineStaleDeleteTests.swift	15899	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncEngineTombstoneTests.swift	11565	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncEngineUndoAfterFailedDeleteTests.swift	7759	בדיקות
+GSDKit/Tests/GSDSyncTests/SyncHealthTests.swift	2507	בדיקות
 GSDKit/Tests/GSDSyncTests/TaskWireMapperTests.swift	11275	בדיקות
 GSDKit/Tests/GSDSyncTests/TopThreeContract4Tests.swift	9925	בדיקות
 GSDKit/Tests/GSDSyncTests/TopThreeWireTests.swift	3552	בדיקות
@@ -675,7 +683,7 @@ ScreenshotTests/GSDNetworkGestureAcceptanceUITests.swift	20531	בדיקות
 ScreenshotTests/GSDSystemSurfaceUITests.swift	39866	בדיקות
 ScreenshotTests/GSDTaskWorkspaceUITests.swift	61601	בדיקות
 ScreenshotTests/GSDWindowResizeNativeAcceptanceUITests.swift	19594	בדיקות
-ScreenshotTests/GSDWorkspacePresentationPersistenceUITests.swift	68443	בדיקות
+ScreenshotTests/GSDWorkspacePresentationPersistenceUITests.swift	68465	בדיקות
 ScreenshotTests/GlassSetting.swift	6133	בדיקות
 ScreenshotTests/NativeCoordinateObservation.swift	2665	בדיקות
 ScreenshotTests/PreviewChoreography.swift	2770	בדיקות
@@ -802,11 +810,11 @@ docs/2026-10-25-iphone-duo-matrix-rows-and-large-widget.md	4603	תיעוד
 docs/2026-10-25-iphone-duo-screenshot-harness.md	8091	תיעוד
 docs/2026-10-25-iphone-duo-upside-down.md	3656	תיעוד
 docs/2026-10-26-saved-ios.md	5481	תיעוד
-docs/2026-10-27-synced-field-backfill.md	3571	תיעוד
+docs/2026-10-27-synced-field-backfill.md	3690	תיעוד
 docs/2026-10-28-matrix-card-stretch.md	4132	תיעוד
 docs/2026-11-01-editor-save-shortcut.md	3372	תיעוד
 docs/2026-11-05-matrix-adaptive-columns.md	6291	תיעוד
-docs/2026-11-07-resurrect-on-sight.md	7252	תיעוד
+docs/2026-11-07-resurrect-on-sight.md	7421	תיעוד
 docs/2026-11-07-saved-at-unread-push.md	4092	תיעוד
 docs/2026-11-07-top-three-contract-4.md	3060	תיעוד
 docs/2026-11-15-ipad-narrower-columns.md	9847	תיעוד
@@ -831,6 +839,11 @@ docs/2026-11-27-watch-canonical-payload-races.md	4126	תיעוד
 docs/2026-11-27-watch-scope-admission.md	5971	תיעוד
 docs/2026-11-27-workspace-presentation-persistence.md	10997	תיעוד
 docs/2026-11-29-rich-content-backfill.md	13576	תיעוד
+docs/2026-12-19-account-choice-hold.md	6971	תיעוד
+docs/2026-12-19-cursor-follows-account.md	4258	תיעוד
+docs/2026-12-19-guest-listing.md	2892	תיעוד
+docs/2026-12-19-import-safety.md	7297	תיעוד
+docs/2026-12-19-rejected-session.md	7402	תיעוד
 docs/adr/0001-saved-placement-parity.md	2033	תיעוד
 docs/adr/20261129-rich-task-content.md	5790	תיעוד
 docs/ai-agent/GSD_COMPLETION_20261124.md	5403	תיעוד
@@ -918,6 +931,10 @@ screenshots/appstore-ipad/05-settings.png	430183	מסכים וממשק
 screenshots/appstore-ipad/dark-01-matrix.png	563431	מסכים וממשק
 screenshots/appstore-ipad/dark-04-dashboard.png	479609	מסכים וממשק
 screenshots/appstore-preview/gsd-preview-iphone-886x1920.mp4	1730227	מסכים וממשק
+screenshots/appstore-watch/01-today.png	34578	מסכים וממשק
+screenshots/appstore-watch/02-do-first.png	29123	מסכים וממשק
+screenshots/appstore-watch/03-coming-up.png	76238	מסכים וממשק
+screenshots/appstore-watch/04-swipe.png	79531	מסכים וממשק
 screenshots/appstore/01-matrix.png	629037	מסכים וממשק
 screenshots/appstore/02-capture.png	681614	מסכים וממשק
 screenshots/appstore/03-editor.png	290946	מסכים וממשק
@@ -941,7 +958,7 @@ screenshots/raw/ipad-04-dashboard.png	1625535	מסכים וממשק
 screenshots/raw/ipad-05-settings.png	469735	מסכים וממשק
 screenshots/raw/ipad-dark-01-matrix.png	629112	מסכים וממשק
 screenshots/raw/ipad-dark-04-dashboard.png	573794	מסכים וממשק
-scripts/app_intent_scope_probe.swift	19339	מימוש
+scripts/app_intent_scope_probe.swift	19385	מימוש
 scripts/assets/outro-card.svg.tmpl	1865	משאבים ונכסים
 scripts/audit_hebrew_localization.py	8399	מימוש
 scripts/build-demo.sh	5559	מימוש
@@ -954,13 +971,13 @@ scripts/capture-video-clips.sh	6699	מימוש
 scripts/check_app_intent_scopes.py	8527	מימוש
 scripts/check_notification_scopes.py	7499	מימוש
 scripts/check_reminder_scopes.py	7453	מימוש
-scripts/check_session_observation.py	15314	מימוש
+scripts/check_session_observation.py	17315	מימוש
 scripts/check_share_dataset_generation.py	6288	מימוש
 scripts/check_share_extension_scopes.py	7049	מימוש
 scripts/check_share_processes.py	5414	מימוש
 scripts/check_share_retry.py	8683	מימוש
 scripts/check_share_scopes.py	10302	מימוש
-scripts/check_sync_connectivity.py	16652	מימוש
+scripts/check_sync_connectivity.py	16772	מימוש
 scripts/check_watch_capture_replay.py	4806	מימוש
 scripts/check_watch_gate.py	7074	מימוש
 scripts/check_watch_scopes.py	7614	מימוש
@@ -981,7 +998,7 @@ scripts/prepare_gsd_signing.py	4565	מימוש
 scripts/record-demo.sh	1548	מימוש
 scripts/record-demos.sh	5142	מימוש
 scripts/release.sh	8205	מימוש
-scripts/reminder_scope_probe.swift	16004	מימוש
+scripts/reminder_scope_probe.swift	16050	מימוש
 scripts/resolve_gsd_dependencies.py	4129	מימוש
 scripts/resume_gsd_native_acceptance.py	22176	מימוש
 scripts/sanitize_gsd_native_diagnostics.py	3063	מימוש
@@ -990,7 +1007,7 @@ scripts/share_extension_scope_probe.swift	18271	מימוש
 scripts/share_input_extraction_regressions.swift	5054	מימוש
 scripts/share_process_probe.swift	15266	מימוש
 scripts/share_retry_probe.swift	3985	מימוש
-scripts/share_scope_probe.swift	35383	מימוש
+scripts/share_scope_probe.swift	35429	מימוש
 scripts/source_integrity/watch_outbox/run.py	6635	מימוש
 scripts/test_compose_gsd_native_profiles.py	5586	מימוש
 scripts/test_gsd_local_supplemental_validation.py	7821	מימוש
@@ -1006,18 +1023,18 @@ scripts/verify-saved-sync.mjs	5411	מימוש
 scripts/verify_gsd_package_evidence.py	9200	מימוש
 scripts/verify_gsd_release_bundle.py	6421	מימוש
 scripts/watch_capture_replay_probe.swift	4325	מימוש
-scripts/watch_gate_probe.swift	19254	מימוש
+scripts/watch_gate_probe.swift	19300	מימוש
 scripts/watch_scope_probe.swift	24560	מימוש
 scripts/watch_systems_fixture_scope.swift	3087	מימוש
 scripts/watch_systems_probe.swift	30399	מימוש
 skills-lock.json	764	משאבים ונכסים
 social-posts-2.1.0.txt	2203	תיעוד
-spec.md	76786	תיעוד
+spec.md	78089	תיעוד
 tasks/implementation-notes.md	4038	תיעוד
-tasks/lessons.md	24566	תיעוד
+tasks/lessons.md	27057	תיעוד
 tasks/make-video.md	4539	תיעוד
 tasks/spec.md	23964	תיעוד
-tasks/todo.md	110040	תיעוד
+tasks/todo.md	114557	תיעוד
 video/.gitignore	245	משאבים ונכסים
 video/.prettierrc	66	משאבים ונכסים
 video/README.md	1878	תיעוד

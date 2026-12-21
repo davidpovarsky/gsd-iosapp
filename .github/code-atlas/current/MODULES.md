@@ -1,12 +1,12 @@
-# gsd-iosapp · מפת תיקיות מימוש חיה (integration/gsd-history-sync-20261211-a6e3a837)
+# gsd-iosapp · מפת תיקיות מימוש חיה (upstream-sync/gsd-iosapp-20261222)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `integration/gsd-history-sync-20261211-a6e3a837` · גרסה `fa5ece9081` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `upstream-sync/gsd-iosapp-20261222` · גרסה `5a025ec79d` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
-| `GSDKit/Tests/GSDStoreTests` | 99 | בדיקות | `GSDKit/Tests/GSDStoreTests/AppDatabaseRecoveryTests.swift` |
+| `GSDKit/Tests/GSDStoreTests` | 101 | בדיקות | `GSDKit/Tests/GSDStoreTests/AppDatabaseRecoveryTests.swift` |
 | `scripts` | 67 | מימוש · מסכים וממשק · שירותים וליבה | `scripts/app_intent_scope_probe.swift` |
-| `GSDKit/Tests/GSDSyncTests` | 60 | בדיקות | `GSDKit/Tests/GSDSyncTests/AccountDeleterTests.swift` |
+| `GSDKit/Tests/GSDSyncTests` | 66 | בדיקות | `GSDKit/Tests/GSDSyncTests/AccountDeleterTests.swift` |
 | `GSDKit/Tests/GSDModelTests` | 55 | בדיקות | `GSDKit/Tests/GSDModelTests/AnalyticsEngineTests.swift` |
 | `GSDKit/Sources/GSDModel` | 45 | מודלים וחוזים · מסכים וממשק | `GSDKit/Sources/GSDModel/AnalyticsEngine.swift` |
 | `GSDKit/Sources/GSDStore` | 35 | מודלים וחוזים · מסכים וממשק · שירותים וליבה | `GSDKit/Sources/GSDStore/AppDatabase.swift` |

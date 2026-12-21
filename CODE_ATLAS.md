@@ -1,14 +1,14 @@
 # GSD · ניהול משימות
 
 <!-- code-atlas-live-sync-20261221 -->
-## קטלוג חי לענף הנוכחי (`integration/gsd-history-sync-20261211-a6e3a837`)
+## קטלוג חי לענף הנוכחי (`upstream-sync/gsd-iosapp-20261222`)
 
-- **מאגר:** `davidpovarsky/gsd-iosapp` · **ענף:** `integration/gsd-history-sync-20261211-a6e3a837` · **בסיס מסונכרן:** `fa5ece9081b6` · **תאריך סנכרון:** `2026-12-21`
-- **סה״כ נתיבים במעקב (אחרי ניקיון):** `1,048` · **תיקיות קוד:** `70`
+- **מאגר:** `davidpovarsky/gsd-iosapp` · **ענף:** `upstream-sync/gsd-iosapp-20261222` · **בסיס מסונכרן:** `5a025ec79d08` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `1,065` · **תיקיות קוד:** `70`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
 
-### עץ ברמה העליונה (integration/gsd-history-sync-20261211-a6e3a837)
+### עץ ברמה העליונה (upstream-sync/gsd-iosapp-20261222)
 
 ```text
   .agents/  (3)
@@ -27,7 +27,7 @@
   ExportOptions-Mac.plist
   ExportOptions.plist
   GSD.xcodeproj/  (6)
-  GSDKit/  (400)
+  GSDKit/  (408)
   HanlinSDK.lock.json
   LICENSE
   PRODUCT.md
@@ -43,10 +43,10 @@
   bridge/  (4)
   cloud/  (57)
   coding-standards.md
-  docs/  (110)
+  docs/  (115)
   plugins/  (5)
   project.yml
-  screenshots/  (39)
+  screenshots/  (43)
   scripts/  (69)
   skills-lock.json
   social-posts-2.1.0.txt
@@ -56,15 +56,15 @@
   whatsnew.txt
 ```
 
-### התפלגות נתיבים (integration/gsd-history-sync-20261211-a6e3a837)
+### התפלגות נתיבים (upstream-sync/gsd-iosapp-20261222)
 
 | סוג משוער | כמות | דוגמאות |
 |---|---:|---|
-| בדיקות | 308 | `Acceptance/GSDHanlinConversationAdmissionTests.swift` · `Acceptance/GSDHanlinLauncherPlacementTests.swift` |
+| בדיקות | 316 | `Acceptance/GSDHanlinConversationAdmissionTests.swift` · `Acceptance/GSDHanlinLauncherPlacementTests.swift` |
 | מימוש | 260 | `Acceptance/GSDHanlinConversationAdmissionSyncFixture.swift` · `Acceptance/GSDWorkspaceMutationAdmissionBaselineFixture.swift` |
-| תיעוד | 131 | `.agents/skills/add-component/SKILL.md` · `.agents/skills/build-feature/SKILL.md` |
+| תיעוד | 136 | `.agents/skills/add-component/SKILL.md` · `.agents/skills/build-feature/SKILL.md` |
 | משאבים ונכסים | 125 | `.claude/skills/build-feature` · `.claude/skills/explore-recipes` |
-| מסכים וממשק | 88 | `.claude/skills/add-component` · `App/Archive/ArchiveListView.swift` |
+| מסכים וממשק | 92 | `.claude/skills/add-component` · `App/Archive/ArchiveListView.swift` |
 | שירותים וליבה | 58 | `App/Auth/KeychainTokenStore.swift` · `App/Auth/ProviderSignInButtonLabel.swift` |
 | מודלים וחוזים | 52 | `GSDKit/Sources/GSDModel/AnalyticsEngine.swift` · `GSDKit/Sources/GSDModel/AnalyticsSummary.swift` |
 | בנייה וכלים | 26 | `.github/workflows/evidence-hygiene-guard.yml` · `.github/workflows/gsd-apple-readiness.yml` |
