@@ -78,7 +78,7 @@ struct CloudLibraryOrderingTests {
             client: PocketBaseClient(baseURL: "https://ordering.test", executor: executor),
             tasks: repo, queue: queue, tombstones: GRDBTombstoneRepository(db),
             cursor: cursor, deviceId: "ios", tokenProvider: { Self.token }, rawToken: { Self.token },
-            now: { Self.now }, throttleMs: 0, library: GRDBCloudLibraryRepository(db))
+            now: { Self.now }, throttleMs: 0, library: GRDBCloudLibraryRepository(db), accountAccepted: { _ in true })
         let store = TaskStore(repository: repo, smartViewRepository: GRDBSmartViewRepository(db),
                               archiveRepository: archive, trashRepository: trash, defaults: defaults,
                               clock: { Self.now }, syncQueue: queue)

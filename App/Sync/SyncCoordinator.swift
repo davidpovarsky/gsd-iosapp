@@ -17,6 +17,9 @@ final class SyncCoordinator {
     private(set) var pendingCount = 0
     private(set) var lastSync: SyncResult?
     private(set) var health = SyncHealth(level: .ok, message: nil)
+    /// The server ended the session, and nobody has signed in or out since. Settings says so
+    /// beside the sign-in buttons.
+    private(set) var sessionEnded = false
 
     private let engine: SyncEngine
     private let realtime: PocketBaseRealtime
@@ -59,17 +62,46 @@ final class SyncCoordinator {
     /// Launch / after-sign-in: begin cadence + reachability + SSE and run an initial sync.
     func start(trigger: SyncTrigger = .launch) {
         if case .signIn = trigger { heldForSignIn = false }
-        guard signedIn(), !heldForSignIn, !heldForAccountDeletion else { return }
+        guard !heldForSignIn, !heldForAccountDeletion else { return }
+        guard signedIn() else {
+            // No token means no sync to report it, so a session the server ended is read here.
+            _Concurrency.Task { await self.showEndedSessionIfAny() }
+            return
+        }
+        clearEndedSession()
         resume(trigger: trigger)
+    }
+
+    // MARK: Ended session (docs/2026-12-19-rejected-session.md)
+
+    /// The server refused the token and it's been forgotten. Nothing here can run without one, so
+    /// everything stops, and the chip and Settings say why. The cursor stays: this isn't a sign-out.
+    private func endSession() {
+        stop()
+        sessionEnded = true
+        _Concurrency.Task { await self.refreshHealth() }
+    }
+
+    private func showEndedSessionIfAny() async {
+        guard await engine.sessionEnded() else { return }
+        sessionEnded = true
+        await refreshHealth()
+    }
+
+    private func clearEndedSession() {
+        guard sessionEnded else { return }
+        sessionEnded = false
+        health = SyncHealth(level: .ok, message: nil)
     }
 
     /// The user is starting to sign in, and no token exists yet. The engine's next run, whatever
     /// triggers it, drops the deletes queued while signed out before anything else (resurrect on
-    /// sight, spec section 5).
-    func beginSignIn() async {
+    /// sight, spec section 5). `previousOwner` lets a cursor from an older build learn whose it is
+    /// (docs/2026-12-19-cursor-follows-account.md).
+    func beginSignIn(previousOwner: String?) async {
         stop()
         heldForSignIn = true
-        await watchMutationGate.withPaused { await engine.beginSignIn() }
+        await watchMutationGate.withPaused { await engine.beginSignIn(previousOwner: previousOwner) }
     }
 
     func cancelSignIn() {
@@ -103,6 +135,7 @@ final class SyncCoordinator {
     func signedOut() {
         heldForAccountDeletion = false
         heldForSignIn = false
+        clearEndedSession()
         stop()
         _Concurrency.Task { await engine.resetCursor() }
     }
@@ -331,6 +364,7 @@ final class SyncCoordinator {
 
     private func apply(_ result: SyncResult) {
         if result.skipped { return }                  // a concurrent in-flight sync owns the phase
+        if result.sessionRejected { endSession(); return }
         if !result.notSignedIn { lastSync = result }  // a no-op (no token) isn't a successful sync
         phase = result.error != nil ? .error : .idle
         _Concurrency.Task { await self.refreshStatus() }
@@ -341,7 +375,11 @@ final class SyncCoordinator {
         await refreshHealth()
     }
 
+    /// Any token read can be the one the server refuses: a sync's, the realtime connection's, a
+    /// replace flush's, or this health read's own. The engine knows whichever it was, so the
+    /// session ends here too, and the notice doesn't depend on a sync being the caller.
     private func refreshHealth() async {
         health = await engine.health(online: online)
+        if !sessionEnded, await engine.sessionEnded() { endSession() }
     }
 }

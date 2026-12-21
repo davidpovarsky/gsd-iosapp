@@ -78,6 +78,7 @@ enum SyncTrigger: Sendable, Equatable {
 struct SyncResult: Sendable {
     var skipped = false
     var notSignedIn = false
+    var sessionRejected = false
     var error: String?
 }
 struct SyncHealth: Sendable {
@@ -101,7 +102,8 @@ struct SyncHealth: Sendable {
         return SyncHealth(level: online ? .ok : .warning, message: nil)
     }
     func pendingCount() async -> Int { 0 }
-    func beginSignIn() async { signInCount += 1 }
+    func beginSignIn(previousOwner: String?) async { signInCount += 1 }
+    func sessionEnded() async -> Bool { false }
     func resetCursor() async { resetCount += 1 }
     func pushNow() async -> SyncResult { SyncResult() }
     func eraseAllRemote() async -> SyncResult { SyncResult() }
@@ -246,7 +248,7 @@ struct ProbeFailure: Error, CustomStringConvertible {
             let f = Fixture(); defer { f.coordinator.stop() }
             let monitor = try await f.start()
             try await f.emit(.unsatisfied, via: monitor)
-            await f.coordinator.beginSignIn()
+            await f.coordinator.beginSignIn(previousOwner: nil)
             try await f.emit(.satisfied, via: monitor, queued: true)
             // Keep signedIn true deliberately: the decision hold must be its own guard.
             f.coordinator.start(); f.coordinator.enteredForeground(); await f.coordinator.syncNow()

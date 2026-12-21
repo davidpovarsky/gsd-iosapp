@@ -28,7 +28,8 @@ final class SessionStore {
     private(set) var accountNote: AppleIdentity.AccountNote?
 
     /// Set when a DIFFERENT account signed in while local tasks exist (design 2026-06-10
-    /// Fix C); the ContentView dialog resolves it. Sync stays parked until resolved.
+    /// Fix C); the ContentView dialog resolves it. Sync stays parked until resolved: the engine
+    /// moves no task as an account that isn't accepted (docs/2026-12-19-account-choice-hold.md).
     struct PendingAccountSwitch: Equatable {
         let newOwnerId: String
         let newEmail: String?
@@ -44,7 +45,8 @@ final class SessionStore {
     private let coordinator: SyncCoordinator?
     private let emailKey = "gsd.accountEmail"
     private let providerKey = "gsd.accountProvider"
-    private let lastOwnerKey = "gsd.lastOwnerId"
+    /// Reads the database when the task list hasn't loaded, so "not loaded yet" never passes for
+    /// "no tasks" (`TaskStore.hasStoredTasks`).
     private let hasLocalActiveTasks: @MainActor () async -> Bool
     private let eraseLocal: @MainActor () async throws -> Void
 
@@ -72,9 +74,8 @@ final class SessionStore {
                 email: cached)
             // Backfill the owner baseline for installs that signed in before Fix C shipped —
             // without it, the first account switch after upgrading couldn't be detected.
-            if UserDefaults.standard.string(forKey: lastOwnerKey) == nil,
-               let id = auth.currentUserId() {
-                UserDefaults.standard.set(id, forKey: lastOwnerKey)
+            if AccountSwitch.acceptedOwner() == nil, let id = auth.currentUserId() {
+                AccountSwitch.accept(id)
             }
         }
     }
@@ -104,7 +105,7 @@ final class SessionStore {
         inProgress = true; lastError = nil
         defer { refreshIdentity(); inProgress = false }
         // Before the token exists, so no sync or push can run ahead of the sign-in drop.
-        await coordinator?.beginSignIn()
+        await coordinator?.beginSignIn(previousOwner: AccountSwitch.acceptedOwner())
         do {
             let result = try await auth.signIn(provider: provider)
             email = result.record.email
@@ -128,7 +129,7 @@ final class SessionStore {
         inProgress = true
         lastError = nil
         defer { refreshIdentity(); inProgress = false }
-        await coordinator?.beginSignIn()
+        await coordinator?.beginSignIn(previousOwner: AccountSwitch.acceptedOwner())
         do {
             let result: AuthResult
             if createAccount {
@@ -158,7 +159,7 @@ final class SessionStore {
         pendingAccountToken = nil
         UserDefaults.standard.removeObject(forKey: emailKey)
         UserDefaults.standard.removeObject(forKey: providerKey)
-        // lastOwnerKey is deliberately KEPT — remembering the previous owner is what lets the
+        // The accepted owner is deliberately KEPT. Remembering the previous owner is what lets the
         // next sign-in detect an account switch (Fix C).
         coordinator?.signedOut()   // tear down + reset cursor; local tasks kept
     }
@@ -225,19 +226,47 @@ final class SessionStore {
     /// Same/first account → record owner + start sync (today's behavior). Different account
     /// with local tasks → park sync and let the dialog decide.
     private func routeAfterSignIn(_ result: AuthResult) async {
-        let last = UserDefaults.standard.string(forKey: lastOwnerKey)
-        switch AccountSwitch.evaluate(lastOwnerId: last, newOwnerId: result.record.id,
-                                      hasLocalActiveTasks: await hasLocalActiveTasks()) {
+        let hasTasks = await hasLocalActiveTasks()
+        switch AccountSwitch.evaluate(lastOwnerId: AccountSwitch.acceptedOwner(), newOwnerId: result.record.id,
+                                      hasLocalActiveTasks: hasTasks) {
         case .proceed:
-            UserDefaults.standard.set(result.record.id, forKey: lastOwnerKey)
+            AccountSwitch.accept(result.record.id)
             coordinator?.start(trigger: .signIn)
         case .prompt:
             // A pending account must not survive relaunch as an active session.
-            pendingAccountToken = result.token
-            auth.signOut()
-            refreshIdentity()
-            pendingAccountSwitch = PendingAccountSwitch(newOwnerId: result.record.id,
-                                                        newEmail: result.record.email)
+            holdPendingAccount(token: result.token, owner: result.record.id, email: result.record.email)
+        }
+    }
+
+    /// Take the token out of the store until the user answers, and ask.
+    private func holdPendingAccount(token: String, owner: String, email: String?) {
+        pendingAccountToken = token
+        auth.signOut()
+        refreshIdentity()
+        pendingAccountSwitch = PendingAccountSwitch(newOwnerId: owner, newEmail: email)
+    }
+
+    /// The stored session's account, when the app hasn't accepted it for this device's tasks.
+    private var unacceptedOwner: String? {
+        guard let owner = auth.currentUserId(), !AccountSwitch.isAccepted(owner) else { return nil }
+        return owner
+    }
+
+    /// Launch only, before the launch sync. Sign-in accepts or asks as soon as the token lands, so
+    /// an unaccepted account here means the app quit in between, on this build or an older one.
+    /// It asks again when this device holds tasks, and accepts the account when it holds none.
+    func resumeAccountChoice() async {
+        guard pendingAccountSwitch == nil, unacceptedOwner != nil else { return }
+        let hasTasks = await hasLocalActiveTasks()
+        // Checked again after the read: a sign-out or a sign-in can land while it runs.
+        guard pendingAccountSwitch == nil, !inProgress, let token = tokenStore.load(),
+              let owner = unacceptedOwner else { return }
+        switch AccountSwitch.evaluate(lastOwnerId: AccountSwitch.acceptedOwner(), newOwnerId: owner,
+                                      hasLocalActiveTasks: hasTasks) {
+        case .proceed:
+            AccountSwitch.accept(owner)
+        case .prompt:
+            holdPendingAccount(token: token, owner: owner, email: email)
         }
     }
 
@@ -270,7 +299,7 @@ final class SessionStore {
             pendingAccountToken = nil
             auth.adoptSessionToken(token)
             refreshIdentity()
-            UserDefaults.standard.set(pending.newOwnerId, forKey: lastOwnerKey)
+            AccountSwitch.accept(pending.newOwnerId)
             coordinator?.start(trigger: .signIn)
         case .fresh:
             do {
@@ -284,7 +313,7 @@ final class SessionStore {
             pendingAccountToken = nil
             auth.adoptSessionToken(token)
             refreshIdentity()
-            UserDefaults.standard.set(pending.newOwnerId, forKey: lastOwnerKey)
+            AccountSwitch.accept(pending.newOwnerId)
             coordinator?.start(trigger: .signIn)
         case .cancel:
             signOut()   // no half-signed-in limbo (signed-in UI, parked sync)

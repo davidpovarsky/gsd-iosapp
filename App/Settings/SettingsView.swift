@@ -194,6 +194,11 @@ struct SettingsView: View {
                 }
                 .disabled(session.inProgress)
             } else {
+                if sync.sessionEnded {
+                    Text(String(localized: "Your session ended. Sign in again to keep syncing. Your tasks are still on this device."))
+                        .font(.footnote)
+                        .foregroundStyle(Surface.ink3)
+                }
                 Button {
                     showCloudAccountLogin = true
                 } label: {

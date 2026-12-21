@@ -100,11 +100,15 @@ struct GSDApp: App {
         _store = State(initialValue: store)
         // Auth + transport (Phase 5b). Live seams; the pure AuthService logic is unit-tested.
         let tokenStore: any TokenStore = isolated ? SignedOutTokenStore() : KeychainTokenStore()
+        // One cursor for both: the auth service marks a session the server ended, and the
+        // engine reads the mark, whichever token read met the refusal.
+        let syncCursor = SyncCursor()
         let authService = AuthService(
             client: PocketBaseClient(baseURL: AuthConfig.live.baseURL),
             presenter: LiveWebAuthPresenter(),
             tokenStore: tokenStore,
-            config: .live)
+            config: .live,
+            onSessionRefused: { syncCursor.markSessionEnded() })
         // Sync engine (Phase 5c). Writes the shared repos directly; tokenProvider proxies to
         // AuthService.validToken (nil ⇒ no-op). deviceName read here on the main-actor init.
         let deviceName = UIDevice.current.name
@@ -112,14 +116,17 @@ struct GSDApp: App {
             client: PocketBaseClient(baseURL: AuthConfig.live.baseURL),
             tasks: taskRepo, queue: queueRepo,
             tombstones: GRDBTombstoneRepository(database),   // archive + trash block stale remote copies
-            cursor: SyncCursor(),
+            cursor: syncCursor,
             deviceId: DeviceIdentity.current(nameProvider: { deviceName }).deviceId,
             tokenProvider: { try await authService.validToken() },
-            rawToken: { tokenStore.load() },   // health-only: lets an expired session say so
+            rawToken: { tokenStore.load() },   // no refresh: an expired or ended session can still say so
+            forgetRefusedToken: { authService.forget(refusedToken: $0) },   // a 401 ends the session
             history: historyRepo,
-            reminders: scheduler,
+            reminders: scheduler,              // reconcile cancels as it removes a task
             library: GRDBCloudLibraryRepository(database),
-            resetRequests: GRDBDatasetResetRepository(database)) // exact reset intent survives process death
+            resetRequests: GRDBDatasetResetRepository(database), // exact reset intent survives process death
+            // Nothing runs as an account SessionStore hasn't accepted for this device's tasks.
+            accountAccepted: { AccountSwitch.isAccepted($0) })
         _syncEngine = State(initialValue: syncEngine)
         // SyncCoordinator (Phase 5d) owns when sync fires (cadence/foreground/network/debounced push/SSE)
         // and the status surface; SessionStore delegates start/stop to it on sign-in/out.
@@ -288,6 +295,9 @@ struct GSDApp: App {
                         defer { databaseLease.finish() }
                         #endif
                         store.start()
+                        // The app quit between a sign-in and its account choice, so the stored session
+                        // is an account nobody accepted. Ask before any capture or sync runs as it.
+                        await session.resumeAccountChoice()
                         await DemoSeed.seedIfRequested(store, now: demoClock ?? .now)
                         await shareDrainer.drain()
                         // Drain the instant a share lands while the app is already running. On Mac

@@ -125,7 +125,7 @@ struct DatasetResetRecoveryTests {
             tombstones: GRDBTombstoneRepository(database),
             cursor: SyncCursor(defaults: UserDefaults(suiteName: "reset-recovery.\(UUID().uuidString)")!),
             deviceId: "device-A", tokenProvider: { token.read() }, rawToken: { token.read() },
-            throttleMs: 0, resetRequests: GRDBDatasetResetRepository(database))
+            throttleMs: 0, resetRequests: GRDBDatasetResetRepository(database), accountAccepted: { _ in true })
     }
 
     private func seed(_ database: AppDatabase) async throws -> [SyncQueueItem] {

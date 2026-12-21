@@ -65,8 +65,8 @@ struct SyncEngineSessionFenceTests {
         func restampIfUnchanged(id: String, from: Date, to: Date) async throws -> Bool { try await base.restampIfUnchanged(id: id, from: from, to: to) }
         func delete(id: String) async throws { try await base.delete(id: id); session.token = nil }
         func replaceAll(_ tasks: [Task]) async throws { try await base.replaceAll(tasks) }
-        func replaceAll(_ tasks: [Task], queueing items: [SyncQueueItem], deletingLeftOut makeDelete: @Sendable (String) -> SyncQueueItem) async throws {
-            try await base.replaceAll(tasks, queueing: items, deletingLeftOut: makeDelete)
+        func replaceAll(_ tasks: [Task], queueing items: [SyncQueueItem], sparing spared: Set<String>, deletingLeftOut makeDelete: @Sendable (String) -> SyncQueueItem) async throws {
+            try await base.replaceAll(tasks, queueing: items, sparing: spared, deletingLeftOut: makeDelete)
         }
         func observeAll() -> AsyncThrowingStream<[Task], Error> { base.observeAll() }
     }
@@ -84,7 +84,7 @@ struct SyncEngineSessionFenceTests {
                    tombstones: GRDBTombstoneRepository(db), cursor: cursor ?? self.cursor(),
                    deviceId: "dev-A", tokenProvider: tokenProvider ?? { session.token },
                    rawToken: { session.token }, now: { Date(timeIntervalSince1970: 2_000_000_000) },
-                   throttleMs: 0, history: GRDBSyncHistoryRepository(db))
+                   throttleMs: 0, history: GRDBSyncHistoryRepository(db), accountAccepted: { _ in true })
     }
     private func task(_ id: String = "a") -> Task {
         Task(id: id, title: "local", urgent: false, important: false,
@@ -341,7 +341,7 @@ struct SyncEngineSessionFenceTests {
                    tasks: GRDBTaskRepository(db), queue: GRDBSyncQueueRepository(db),
                    tombstones: GRDBTombstoneRepository(db), cursor: cursor(), deviceId: "dev-A",
                    tokenProvider: { session.token }, rawToken: { session.token }, throttleMs: 0,
-                   history: GRDBSyncHistoryRepository(db))
+                   history: GRDBSyncHistoryRepository(db), accountAccepted: { _ in true })
     }
 
     @Test func aRunStoppedBySignOutLeavesNoHistoryRow() async throws {

@@ -5,7 +5,7 @@ import GSDSync
 /// A call traps; no sync execution or replacement task engine is represented here.
 @MainActor
 final class SyncCoordinator {
-    func beginSignIn() async { fatalError("Unexpected fixture coordinator") }
+    func beginSignIn(previousOwner: String?) async { fatalError("Unexpected fixture coordinator") }
     func cancelSignIn() { fatalError("Unexpected fixture coordinator") }
     func start(trigger: SyncTrigger) { fatalError("Unexpected fixture coordinator") }
     func signedOut() { fatalError("Unexpected fixture coordinator") }

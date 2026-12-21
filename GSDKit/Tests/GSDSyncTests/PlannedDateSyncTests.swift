@@ -180,7 +180,7 @@ struct PlannedDateSyncTests {
         let engine = SyncEngine(client: PocketBaseClient(baseURL: "https://planned-sync.test", executor: server),
             tasks: repo, queue: queue, tombstones: GRDBTombstoneRepository(db), cursor: cursor, deviceId: "ios",
             tokenProvider: { Self.token }, rawToken: { Self.token }, now: { Self.now }, throttleMs: 0,
-            library: libraryEnabled ? library : nil)
+            library: libraryEnabled ? library : nil, accountAccepted: { _ in true })
         return Stack(db: db, repo: repo, queue: queue, archive: archive, trash: trash, library: library,
                      cursor: cursor, engine: engine, defaults: defaults, suite: suite)
     }

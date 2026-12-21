@@ -49,7 +49,7 @@ struct ShareGenerationPushTests {
             tombstones: GRDBTombstoneRepository(database),
             cursor: SyncCursor(defaults: UserDefaults(suiteName: "share-generation-push.\(UUID().uuidString)")!),
             deviceId: "device-A", tokenProvider: { credential }, rawToken: { credential },
-            now: { Date(timeIntervalSince1970: 2_000_000_000) }, throttleMs: 0)
+            now: { Date(timeIntervalSince1970: 2_000_000_000) }, throttleMs: 0, accountAccepted: { _ in true })
     }
 
     private func item(_ id: String, generation: String?, status: SyncQueueItem.Status = .pending,

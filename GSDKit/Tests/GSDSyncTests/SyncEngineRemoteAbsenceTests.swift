@@ -53,7 +53,7 @@ struct SyncEngineRemoteAbsenceTests {
                           tasks: GRDBTaskRepository(db), queue: GRDBSyncQueueRepository(db),
                           tombstones: GRDBTombstoneRepository(db), cursor: cursor,
                           deviceId: "dev-A", tokenProvider: { Self.jwt }, rawToken: { Self.jwt },
-                          now: { Self.now }, throttleMs: 0, reminders: reminders)
+                          now: { Self.now }, throttleMs: 0, reminders: reminders, accountAccepted: { _ in true })
     }
     private func task(_ id: String = "a") -> Task {
         Task(id: id, title: id, urgent: false, important: false,
@@ -172,8 +172,8 @@ struct SyncEngineRemoteAbsenceTests {
         func restampIfUnchanged(id: String, from: Date, to: Date) async throws -> Bool { try await base.restampIfUnchanged(id: id, from: from, to: to) }
         func delete(id: String) async throws { try await base.delete(id: id) }
         func replaceAll(_ tasks: [Task]) async throws { try await base.replaceAll(tasks) }
-        func replaceAll(_ tasks: [Task], queueing items: [SyncQueueItem], deletingLeftOut makeDelete: @Sendable (String) -> SyncQueueItem) async throws {
-            try await base.replaceAll(tasks, queueing: items, deletingLeftOut: makeDelete)
+        func replaceAll(_ tasks: [Task], queueing items: [SyncQueueItem], sparing spared: Set<String>, deletingLeftOut makeDelete: @Sendable (String) -> SyncQueueItem) async throws {
+            try await base.replaceAll(tasks, queueing: items, sparing: spared, deletingLeftOut: makeDelete)
         }
         func observeAll() -> AsyncThrowingStream<[Task], Error> { base.observeAll() }
     }
@@ -186,7 +186,7 @@ struct SyncEngineRemoteAbsenceTests {
         let cursor = SyncCursor(defaults: UserDefaults(suiteName: "t.\(UUID().uuidString)")!)
         let eng = SyncEngine(client: PocketBaseClient(baseURL: "https://api.vinny.io", executor: Executor()),
                              tasks: tasks, queue: queue, tombstones: GRDBTombstoneRepository(db), cursor: cursor,
-                             deviceId: "dev-A", tokenProvider: { Self.jwt }, rawToken: { Self.jwt }, now: { Self.now }, throttleMs: 0)
+                             deviceId: "dev-A", tokenProvider: { Self.jwt }, rawToken: { Self.jwt }, now: { Self.now }, throttleMs: 0, accountAccepted: { _ in true })
         let deleted = try await eng.reconcileDeletions(token: Self.jwt, owner: "u1")
         #expect(deleted == 0)
         #expect(try await base.fetch(id: "new-task") != nil)

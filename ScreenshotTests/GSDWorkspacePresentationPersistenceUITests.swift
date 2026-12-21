@@ -654,7 +654,7 @@ private final class FixtureHeldDeleteAdmissionProtocol: URLProtocol, @unchecked 
 /// Every method traps so this fixture cannot accidentally replace or claim sync behavior.
 @MainActor
 final class SyncCoordinator {
-    func beginSignIn() async { fatalError("Unexpected coordinator") }
+    func beginSignIn(previousOwner: String?) async { fatalError("Unexpected coordinator") }
     func cancelSignIn() { fatalError("Unexpected coordinator") }
     func start(trigger: SyncTrigger) { fatalError("Unexpected coordinator") }
     func signedOut() { fatalError("Unexpected coordinator") }

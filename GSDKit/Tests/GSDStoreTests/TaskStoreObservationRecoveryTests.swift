@@ -99,10 +99,10 @@ struct TaskStoreObservationRecoveryTests {
         func delete(id: String) async throws { try await base.delete(id: id) }
         func replaceAll(_ tasks: [ModelTask]) async throws { try await base.replaceAll(tasks) }
         func replaceAll(
-            _ tasks: [ModelTask], queueing items: [SyncQueueItem],
+            _ tasks: [ModelTask], queueing items: [SyncQueueItem], sparing spared: Set<String>,
             deletingLeftOut makeDelete: @Sendable (String) -> SyncQueueItem
         ) async throws {
-            try await base.replaceAll(tasks, queueing: items, deletingLeftOut: makeDelete)
+            try await base.replaceAll(tasks, queueing: items, sparing: spared, deletingLeftOut: makeDelete)
         }
     }
 

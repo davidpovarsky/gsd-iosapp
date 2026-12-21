@@ -267,9 +267,9 @@ extension TaskDatasetExportTests {
         }
         func delete(id: String) async throws { try await base.delete(id: id) }
         func replaceAll(_ tasks: [GSDModel.Task]) async throws { try await base.replaceAll(tasks) }
-        func replaceAll(_ tasks: [GSDModel.Task], queueing items: [SyncQueueItem],
+        func replaceAll(_ tasks: [GSDModel.Task], queueing items: [SyncQueueItem], sparing spared: Set<String>,
                         deletingLeftOut makeDelete: @Sendable (String) -> SyncQueueItem) async throws {
-            try await base.replaceAll(tasks, queueing: items, deletingLeftOut: makeDelete)
+            try await base.replaceAll(tasks, queueing: items, sparing: spared, deletingLeftOut: makeDelete)
         }
         func readDataset(stores: TaskDatasetStores, isCurrent: @Sendable () -> Bool) async throws -> TaskDatasetSnapshot {
             let snapshot = try await base.readDataset(stores: stores, isCurrent: isCurrent)

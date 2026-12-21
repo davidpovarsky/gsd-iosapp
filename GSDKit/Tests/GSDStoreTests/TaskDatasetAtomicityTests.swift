@@ -319,6 +319,31 @@ extension TaskDatasetAtomicityTests {
         }
     }
 
+    /// A task the backup lists but this build can't read isn't left out of the backup, so Replace
+    /// keeps this device's copy in its own table, queues no delete for it, and drops a backup row
+    /// that would put the same id in a second table.
+    @Test(arguments: F.Place.allCases)
+    func replaceKeepsTheLocalCopyOfAnUnreadableTask(_ place: F.Place) async throws {
+        let f = try await fixture()
+        let kept = F.task(.value, id: "unreadable")
+        try await F.seed(kept, at: place, in: f.app)
+        let incoming = F.task(.value, id: "readable")
+        let data = try TaskExport.encode(TaskExport(tasks: [incoming], exportedAt: F.stamp,
+            archivedTasks: [ArchivedTask(task: kept, stampedAt: F.moveStamp)], deletedTasks: []))
+        var root = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        var rows = try #require(root["tasks"] as? [[String: Any]])
+        rows.append(["id": kept.id, "title": 7])
+        root["tasks"] = rows
+        let result = try await f.store.importTasks(JSONSerialization.data(withJSONObject: root), mode: .replace)
+        #expect(result.skippedTaskIDs == [kept.id])
+        for table in F.Place.allCases {
+            let ids = try await F.fetch(table, in: f.app, id: kept.id).map(\.id)
+            #expect(ids == (table == place ? kept.id : nil))
+        }
+        #expect(try await F.fetch(.live, in: f.app, id: incoming.id) != nil)
+        #expect(try await f.queue.all().contains { $0.taskId == kept.id && $0.operation == .delete } == false)
+    }
+
     @Test func conflictingImportedPlacementRefusesWithoutDeletingExistingData() async throws {
         let f = try await fixture()
         let shared = F.task(.value, id: "contradictory")

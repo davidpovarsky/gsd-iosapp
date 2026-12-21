@@ -14,7 +14,7 @@ struct CloudNativeSystemTests {
                    tombstones: GRDBTombstoneRepository(db),
                    cursor: SyncCursor(defaults: UserDefaults(suiteName: "gsd.cloud-test.\(UUID().uuidString)")!),
                    deviceId: UUID().uuidString, tokenProvider: { try await auth.validToken() },
-                   rawToken: { tokens.load() }, throttleMs: 0, library: GRDBCloudLibraryRepository(db))
+                   rawToken: { tokens.load() }, throttleMs: 0, library: GRDBCloudLibraryRepository(db), accountAccepted: { _ in true })
     }
 
     @MainActor

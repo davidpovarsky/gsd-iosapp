@@ -6,6 +6,26 @@ import Foundation
 public enum AccountSwitch {
     public enum Decision: Equatable, Sendable { case proceed, prompt }
 
+    /// Where the app keeps the account it has accepted for this device's tasks. `SessionStore`
+    /// writes it through `accept` when a sign-in proceeds or the user chooses, and the engine reads
+    /// it through `isAccepted` before every run (docs/2026-12-19-account-choice-hold.md).
+    public static let acceptedOwnerKey = "gsd.lastOwnerId"
+
+    /// The account accepted for this device's tasks, if any.
+    public static func acceptedOwner(in defaults: UserDefaults = .standard) -> String? {
+        defaults.string(forKey: acceptedOwnerKey)
+    }
+
+    /// Record `owner` as the account accepted for this device's tasks.
+    public static func accept(_ owner: String, in defaults: UserDefaults = .standard) {
+        defaults.set(owner, forKey: acceptedOwnerKey)
+    }
+
+    /// Whether `owner` is the account the app has accepted. No stored account accepts none.
+    public static func isAccepted(_ owner: String, in defaults: UserDefaults = .standard) -> Bool {
+        acceptedOwner(in: defaults) == owner
+    }
+
     /// `.prompt` only when a previous owner is known, the new owner differs, and there are
     /// local account data to upload. The caller includes active tasks, archives, trash and custom views.
     /// First-ever sign-in (no recorded owner) and same-account

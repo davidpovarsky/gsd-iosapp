@@ -149,7 +149,7 @@ struct RichContentBackfillTests {
         let engine = SyncEngine(client: PocketBaseClient(baseURL: "https://rich-backfill.test", executor: server),
             tasks: repo, queue: queue, tombstones: GRDBTombstoneRepository(db), cursor: cursor, deviceId: "ios",
             tokenProvider: { Self.token }, rawToken: { Self.token }, now: { Self.now }, throttleMs: 0,
-            library: withLibrary ? library : nil)
+            library: withLibrary ? library : nil, accountAccepted: { _ in true })
         return Stack(db: db, repo: repo, queue: queue, archive: archive, trash: trash, library: library,
                      cursor: cursor, engine: engine)
     }

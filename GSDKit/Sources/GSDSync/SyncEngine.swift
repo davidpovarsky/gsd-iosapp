@@ -12,6 +12,14 @@ public struct SyncResult: Equatable, Sendable {
     public var failed = 0
     public var skipped = false       // a concurrent sync was in-flight (dropped)
     public var notSignedIn = false
+    /// The server ended the session and nobody has signed in since: this run's token was refused,
+    /// or an earlier refusal left this run no token. The user has to sign in again.
+    public var sessionRejected = false
+    /// The token belongs to an account the app hasn't accepted for this device's tasks, so the run
+    /// moved no task either way (docs/2026-12-19-account-choice-hold.md). A sync or a push also sets
+    /// `notSignedIn`, so a caller that knows nothing of this flag reads the run as one with no
+    /// session. An erase sets `error` instead: "not signed in" there means nothing to erase.
+    public var awaitingAccountChoice = false
     public var error: String?
     /// A durable acknowledgement awaiting the caller's local reset completion; contains no credential.
     public var datasetReset: DatasetResetRequest?
@@ -68,6 +76,12 @@ public actor SyncEngine {
     private let throttleMs: Int
     private let history: any SyncHistoryRepository
     private let reminders: any ReminderScheduling
+    private let forgetRefusedToken: @Sendable (String) -> Void
+    /// Whether the app has accepted this account for the tasks on this device. Sign-in saves the
+    /// token before the app decides, and before the user answers when another account's tasks are
+    /// here. Until then no entry point uploads, deletes, or stores a task as that account. The
+    /// token may still be refreshed first (docs/2026-12-19-account-choice-hold.md).
+    private let accountAccepted: @Sendable (String) -> Bool
     /// This device's Default reminder, for a task whose offset is still null at push time (D-10).
     private let defaultReminder: @Sendable () -> Int
     private var isSyncing = false
@@ -86,17 +100,21 @@ public actor SyncEngine {
                 cursor: SyncCursor, deviceId: String,
                 tokenProvider: @escaping @Sendable () async throws -> String?,
                 rawToken: @escaping @Sendable () -> String?,
+                forgetRefusedToken: @escaping @Sendable (String) -> Void = { _ in },
                 now: @escaping @Sendable () -> Date = { Date() },
                 throttleMs: Int = 100,
                 history: any SyncHistoryRepository = NoopSyncHistoryRepository(),
                 reminders: any ReminderScheduling = NoopReminderScheduler(),
                 defaultReminder: @escaping @Sendable () -> Int = SyncEngine.deviceDefaultReminder,
                 library: (any CloudLibraryRepository)? = nil,
-                resetRequests: any DatasetResetRepository = MemoryDatasetResetRepository()) {
+                resetRequests: any DatasetResetRepository = MemoryDatasetResetRepository(),
+                accountAccepted: @escaping @Sendable (String) -> Bool) {
         self.init(client: client, tasks: tasks, queue: queue, tombstones: tombstones, cursor: cursor,
-                  deviceId: deviceId, tokenProvider: tokenProvider, rawToken: rawToken, fenced: true,
+                  deviceId: deviceId, tokenProvider: tokenProvider, rawToken: rawToken,
+                  forgetRefusedToken: forgetRefusedToken, fenced: true,
                   now: now, throttleMs: throttleMs, history: history, reminders: reminders,
-                  defaultReminder: defaultReminder, library: library, resetRequests: resetRequests)
+                  defaultReminder: defaultReminder, library: library, resetRequests: resetRequests,
+                  accountAccepted: accountAccepted)
     }
 
     /// Test seam for the many engine tests that never archive or trash a task or end a session.
@@ -109,26 +127,33 @@ public actor SyncEngine {
          throttleMs: Int = 100,
          history: any SyncHistoryRepository = NoopSyncHistoryRepository(),
          defaultReminder: @escaping @Sendable () -> Int = SyncEngine.deviceDefaultReminder,
-         resetRequests: any DatasetResetRepository = MemoryDatasetResetRepository()) {
+         resetRequests: any DatasetResetRepository = MemoryDatasetResetRepository(),
+         accountAccepted: @escaping @Sendable (String) -> Bool = { _ in true }) {
         self.init(client: client, tasks: tasks, queue: queue, tombstones: NoTombstones(), cursor: cursor,
-                  deviceId: deviceId, tokenProvider: tokenProvider, rawToken: rawToken, fenced: false,
+                  deviceId: deviceId, tokenProvider: tokenProvider, rawToken: rawToken,
+                  forgetRefusedToken: { _ in }, fenced: false,
                   now: now, throttleMs: throttleMs, history: history, reminders: NoopReminderScheduler(),
-                  defaultReminder: defaultReminder, resetRequests: resetRequests)
+                  defaultReminder: defaultReminder, resetRequests: resetRequests,
+                  accountAccepted: accountAccepted)
     }
 
     private init(client: PocketBaseClient, tasks: any TaskRepository, queue: any SyncQueueRepository,
                  tombstones: any TombstoneRepository, cursor: SyncCursor, deviceId: String,
                  tokenProvider: @escaping @Sendable () async throws -> String?,
-                 rawToken: @escaping @Sendable () -> String?, fenced: Bool,
+                 rawToken: @escaping @Sendable () -> String?,
+                 forgetRefusedToken: @escaping @Sendable (String) -> Void, fenced: Bool,
                  now: @escaping @Sendable () -> Date, throttleMs: Int,
                  history: any SyncHistoryRepository, reminders: any ReminderScheduling,
                  defaultReminder: @escaping @Sendable () -> Int, library: (any CloudLibraryRepository)? = nil,
-                 resetRequests: any DatasetResetRepository) {
+                 resetRequests: any DatasetResetRepository,
+                 accountAccepted: @escaping @Sendable (String) -> Bool) {
         self.client = client; self.tasks = tasks; self.queue = queue; self.tombstones = tombstones
         self.library = library
         self.resetRequests = resetRequests
+        self.accountAccepted = accountAccepted
         self.cursor = cursor
         self.deviceId = deviceId; self.tokenProvider = tokenProvider; self.rawToken = rawToken
+        self.forgetRefusedToken = forgetRefusedToken
         self.fenced = fenced
         self.now = now; self.throttleMs = throttleMs; self.history = history; self.reminders = reminders
         self.defaultReminder = defaultReminder
@@ -137,6 +162,18 @@ public actor SyncEngine {
     /// The App-Group Default reminder, read when a push needs it.
     public static let deviceDefaultReminder: @Sendable () -> Int = {
         TaskStore.readNotificationSettings(from: AppGroupDefaults.shared).defaultReminder
+    }
+
+    // MARK: Account choice (docs/2026-12-19-account-choice-hold.md)
+
+    /// A sync or a push for an account the app hasn't accepted. It reads as "no session" to a
+    /// caller that doesn't know the flag, so nothing counts it as a clean sync. The run touched no
+    /// mark, cursor, queue row, or history, so the accepted run starts from the same state.
+    private static var heldForAccountChoice: SyncResult {
+        var result = SyncResult()
+        result.notSignedIn = true
+        result.awaitingAccountChoice = true
+        return result
     }
 
     // MARK: Session fence (B-14)
@@ -601,8 +638,8 @@ public actor SyncEngine {
     }
 
     /// Clear the pull cursor (sign-out) so the next sign-in re-seeds + full-pulls. Local tasks are
-    /// NOT wiped (offline-first).
-    public func resetCursor() { cursor.clear() }
+    /// NOT wiped (offline-first). A sign-out the user chose also spends an ended session's notice.
+    public func resetCursor() { cursor.clear(); cursor.clearSessionEnded() }
 
     /// Single-flight bidirectional sync (§7.4–7.7). A concurrent trigger is DROPPED (`skipped`),
     /// not queued. Sequence: token → seed-if-first → pull → push → deletion-reconcile → advance cursor.
@@ -615,12 +652,17 @@ public actor SyncEngine {
         var result = SyncResult()
         let token: String
         do {
-            guard let t = try await tokenProvider() else { result.notSignedIn = true; return result }
+            guard let t = try await tokenProvider() else {
+                result.notSignedIn = true
+                noteEndedSession(into: &result)   // another caller's token read may have met the refusal
+                return result
+            }
             token = t
         } catch {
             // A throwing provider is NOT "signed out" — a session exists but couldn't be validated
             // (expired + refresh unavailable). Surface it; a silent no-op hides a dead session.
             result.error = Self.failureMessage(error)
+            noteEndedSession(into: &result)
             return result
         }
 
@@ -628,9 +670,12 @@ public actor SyncEngine {
             result.error = "Could not derive owner from auth token"   // malformed token → fail fast (don't push owner:"")
             return result
         }
+        guard accountAccepted(owner) else { return Self.heldForAccountChoice }
         let start = now()
         do {
             try await requireNoPendingReset(owner: owner)
+            cursor.clearSessionEnded()                                              // a session exists, so an ended one's notice is spent
+            cursor.adopt(owner: owner)                                              // another account's cursor is forgotten first
             try await dropSignedOutDeletesIfOwed()                                  // resurrect on sight: before anything else
             if library != nil { try await confirmIdentity(token: token, owner: owner) }
             if cursor.load() == nil { try await seedExistingTasks(owner: owner) }      // first-sync seed BEFORE pull/reconcile
@@ -668,16 +713,20 @@ public actor SyncEngine {
             try await syncLibrary(token: token, owner: owner)
             let (pushed, failed) = try await push(token: token, owner: owner)
             try fence(owner)
-            if backfill { cursor.markBackfilled() }
             result.pushed = pushed; result.failed = failed
             result.deleted = try await reconcileDeletions(token: token, owner: owner)    // destructive — last
             try fence(owner)                                               // sign-out cleared the cursor; keep it clear
             cursor.advance(maxApplied: maxApplied)
+            // The full pull is spent only by a run that finished. A refused token lists as an empty
+            // account, and that run can't get this far: with rows to repair, reconcile asks
+            // auth-refresh and stops. Stamped after the pull, a guest's empty listing spent it.
+            if backfill { cursor.markBackfilled() }
             await record(trigger: trigger, result: result, conflicts: conflicts, start: start)
         } catch is StaleSyncSession {
             result.notSignedIn = true   // the session ended, so there's no sync outcome to report or record
         } catch {
             result.error = Self.failureMessage(error)
+            endSessionIfRefused(error, token: token, into: &result)
             await record(trigger: trigger, result: result, conflicts: 0, start: start)
         }
         return result
@@ -703,18 +752,26 @@ public actor SyncEngine {
         var result = SyncResult()
         let token: String
         do {
-            guard let t = try await tokenProvider() else { result.notSignedIn = true; return result }
+            guard let t = try await tokenProvider() else {
+                result.notSignedIn = true
+                noteEndedSession(into: &result)   // as in sync()
+                return result
+            }
             token = t
         } catch {
             result.error = Self.failureMessage(error)   // dead session ≠ signed out (see sync())
+            noteEndedSession(into: &result)
             return result
         }
         guard let owner = JWT.userId(token) else {
             result.error = "Could not derive owner from auth token"; return result
         }
+        guard accountAccepted(owner) else { return Self.heldForAccountChoice }
         let start = now()
         do {
             try await requireNoPendingReset(owner: owner)
+            cursor.clearSessionEnded()               // as in sync()
+            cursor.adopt(owner: owner)               // as in sync(): the drop below decides by the cursor
             try await dropSignedOutDeletesIfOwed()   // a push-only drain may be the first run after sign-in
             let (pushed, failed) = try await push(token: token, owner: owner)
             result.pushed = pushed; result.failed = failed
@@ -723,6 +780,7 @@ public actor SyncEngine {
             result.notSignedIn = true   // see sync()
         } catch {
             result.error = Self.failureMessage(error)
+            endSessionIfRefused(error, token: token, into: &result)
             await record(trigger: trigger, result: result, conflicts: 0, start: start)
         }
         return result
@@ -749,6 +807,13 @@ public actor SyncEngine {
         }
         guard let owner = JWT.userId(token) else {
             result.error = "Could not derive owner from auth token"; return result
+        }
+        // Held as an error, never as "not signed in": the App wipes the device on that answer, and
+        // account deletion reads it as an account with nothing to erase.
+        guard accountAccepted(owner) else {
+            result.awaitingAccountChoice = true
+            result.error = "This account isn't accepted for this device's tasks yet"
+            return result
         }
         let start = now()
         do {
@@ -841,6 +906,9 @@ public actor SyncEngine {
         // write, because the awaits below can outlast a sign-out.
         var sessionAtStart = sessionOwner()
         if fenced && sessionAtStart == nil { return }
+        // An account the app hasn't accepted writes nothing here. Events missed while it waits
+        // arrive with the first sync after the choice.
+        if let sessionAtStart, !accountAccepted(sessionAtStart) { return }
         if !record.owner.isEmpty {
             guard let token = try? await tokenProvider(),
                   let owner = JWT.userId(token),
@@ -915,7 +983,12 @@ public actor SyncEngine {
     /// push-only drain, then drops the deletes queued while signed out before anything else. Marking
     /// it here rather than at the sign-in moment closes every window between the token landing and the
     /// drop: a debounced push, a foreground sync as OAuth returns, or a background refresh.
-    public func beginSignIn() { cursor.markSignInDropOwed() }
+    /// `previousOwner` is the account the app last signed in as. A cursor an older build left with
+    /// no owner takes it here, for the same reason: before any run can read that cursor.
+    public func beginSignIn(previousOwner: String? = nil) {
+        if let previousOwner { cursor.claimIfUnstamped(for: previousOwner) }
+        cursor.markSignInDropOwed()
+    }
 
     /// The first run after `beginSignIn`, inside the single-flight, before the seed, pull, or push.
     /// The mark clears only once the drop succeeds, so a failed queue read tries again next run.
@@ -929,8 +1002,9 @@ public actor SyncEngine {
     /// server. A Trash or Replace delete carries no payload, and its task is remembered so it comes
     /// back when the account lists it. An archive's delete carries the task and is dropped without
     /// being remembered, so the archive stands (rule 6). Runs only with a nil cursor, meaning a
-    /// sign-out or a device that never synced. A rejected token keeps the cursor, so a re-sign-in
-    /// after one drops nothing and its deletes still push (section 7). It runs once per sign-in,
+    /// sign-out, a device that never synced, or a cursor `adopt` forgot because another account
+    /// signed in. A rejected token keeps the cursor, so the same account's re-sign-in after one
+    /// drops nothing and its deletes still push (section 7). It runs once per sign-in,
     /// never per sync, so a failed first sync can't swallow a delete made while signed in.
     func dropSignedOutDeletes() async throws {
         guard cursor.load() == nil else { return }
@@ -964,6 +1038,35 @@ public actor SyncEngine {
         // may have remembered another id, and this run never looked for it.
         cursor.forgetRememberedDeletes(remembered.subtracting(waiting))
         return brought
+    }
+
+    // MARK: Rejected session (docs/2026-12-19-rejected-session.md)
+
+    private static func status(of error: Error) -> Int? {
+        switch error {
+        case PocketBaseError.http(let status, _), PocketBaseError.pocketBase(let status, _): status
+        default: nil
+        }
+    }
+
+    /// A 401 is the server refusing this run's token, so the session is over. Only that token is
+    /// forgotten: the cursor, the queue, and the tasks wait for the next sign-in. A 403 isn't read
+    /// this way. It more likely comes from something in front of the server (web `isSessionRefusal`).
+    ///
+    /// `AuthService` writes the mark as it forgets the token, and only then. A sign-in that landed
+    /// while the request was out stored a newer token, and a sign-out emptied the store. Neither
+    /// is a session the server ended, so neither is marked.
+    private func endSessionIfRefused(_ error: Error, token: String, into result: inout SyncResult) {
+        guard Self.status(of: error) == 401 else { return }
+        forgetRefusedToken(token)
+        noteEndedSession(into: &result)
+    }
+
+    /// Tell the caller when the server has ended the session and nobody has signed in since. Any
+    /// token read can be the one that meets the refusal: this run's, the realtime connection's, or
+    /// a health read's. So a run that finds no token reports it as well.
+    private func noteEndedSession(into result: inout SyncResult) {
+        if rawToken() == nil, cursor.sessionEnded() { result.sessionRejected = true }
     }
 
     /// A step error that must still stop the run before the push: an ended session, a token confirmed
@@ -1195,6 +1298,13 @@ public actor SyncEngine {
         }
         let expiry = token.flatMap { JWT.expiry($0) }
         return SyncHealth.evaluate(oldestPendingMs: oldestPendingMs, failedCount: failedCount,
-                                   tokenExpiry: expiry, online: online, now: now())
+                                   tokenExpiry: expiry, online: online, now: now(),
+                                   sessionEnded: token == nil && cursor.sessionEnded())
+    }
+
+    /// The server ended the last session and nobody has signed in since. The App asks at launch,
+    /// when no token is left to start a sync that would say so.
+    public func sessionEnded() -> Bool {
+        rawToken() == nil && cursor.sessionEnded()
     }
 }

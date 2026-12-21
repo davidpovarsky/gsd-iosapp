@@ -71,6 +71,9 @@ enum AccountSwitch {
     static func evaluate(lastOwnerId: String?, newOwnerId: String, hasLocalActiveTasks: Bool) -> Decision {
         lastOwnerId != nil && lastOwnerId != newOwnerId && hasLocalActiveTasks ? .prompt : .proceed
     }
+    static func acceptedOwner() -> String? { UserDefaults.standard.string(forKey: "gsd.lastOwnerId") }
+    static func accept(_ owner: String) { UserDefaults.standard.set(owner, forKey: "gsd.lastOwnerId") }
+    static func isAccepted(_ owner: String) -> Bool { acceptedOwner() == owner }
 }
 struct EraseReport: Sendable { static let empty = EraseReport() }
 struct AccountDeleter: Sendable {
@@ -87,7 +90,7 @@ struct AccountDeleter: Sendable {
 }
 @MainActor final class SyncCoordinator {
     enum Trigger { case signIn }
-    func beginSignIn() async {}
+    func beginSignIn(previousOwner: String?) async {}
     func cancelSignIn() {}
     func signedOut() {}
     func start(trigger: Trigger) {}
@@ -255,6 +258,30 @@ final class NoticeRecorder: Sendable {
             session.resolveAccountSwitch(.fresh)
             await settle()
             check("accepted account decision publishes the new owner", observed.count > 0 && session.currentUserID == "owner-b" && session.isSignedIn)
+            check("accepted account decision records the owner the engine may sync as", AccountSwitch.isAccepted("owner-b"))
+        }
+        for resolution in [SessionStore.AccountSwitchResolution.merge, .cancel] {
+            await reset()
+            UserDefaults.standard.set("owner-a", forKey: "gsd.lastOwnerId")
+            KeychainTokenStore().save("owner-b|quit-before-choice")
+            let session = makeSession(localTasks: true)
+            await session.resumeAccountChoice()
+            check("relaunch before the choice asks again with the token held: \(resolution)", session.pendingAccountSwitch?.newOwnerId == "owner-b" && KeychainTokenStore().load() == nil && AccountSwitch.isAccepted("owner-a"))
+            session.resolveAccountSwitch(resolution)
+            await settle()
+            if resolution == .merge {
+                check("resumed merge signs in as the chosen account", KeychainTokenStore().load() == "owner-b|quit-before-choice" && AccountSwitch.isAccepted("owner-b") && session.isSignedIn)
+            } else {
+                check("resumed cancel stays signed out with the old owner accepted", KeychainTokenStore().load() == nil && AccountSwitch.isAccepted("owner-a") && !session.isSignedIn)
+            }
+        }
+        await reset()
+        do {
+            UserDefaults.standard.set("owner-a", forKey: "gsd.lastOwnerId")
+            KeychainTokenStore().save("owner-b|no-local-data")
+            let session = makeSession()
+            await session.resumeAccountChoice()
+            check("relaunch with no local data accepts the stored account", session.pendingAccountSwitch == nil && AccountSwitch.isAccepted("owner-b") && session.isSignedIn)
         }
         await reset()
         do {

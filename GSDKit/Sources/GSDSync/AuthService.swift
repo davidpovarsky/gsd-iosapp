@@ -12,6 +12,7 @@ public struct AuthService: Sendable {
     private let refreshSkew: TimeInterval
     private let now: @Sendable () -> Date
     private let sessionState: SessionState
+    private let onSessionRefused: @Sendable () -> Void
 
     private final class SessionState: Sendable {
         let value: Mutex<Session>
@@ -32,12 +33,18 @@ public struct AuthService: Sendable {
     }
 
     /// Refresh proactively while a PocketBase token still has days of validity left.
+    ///
+    /// `onSessionRefused` runs each time this service forgets a token because the server refused
+    /// it, whoever asked: a sync, the realtime connection, or a health read. The App marks the
+    /// ended session there, so the notice doesn't depend on the caller.
     public init(client: PocketBaseClient, presenter: WebAuthPresenting, tokenStore: TokenStore,
                 config: AuthConfig, refreshSkew: TimeInterval = 7 * 24 * 60 * 60,
-                now: @escaping @Sendable () -> Date = { Date() }) {
+                now: @escaping @Sendable () -> Date = { Date() },
+                onSessionRefused: @escaping @Sendable () -> Void = {}) {
         self.client = client; self.presenter = presenter; self.tokenStore = tokenStore
         self.config = config; self.refreshSkew = refreshSkew; self.now = now
         sessionState = SessionState(token: tokenStore.load())
+        self.onSessionRefused = onSessionRefused
     }
 
     public func signIn(provider: String) async throws -> AuthResult {
@@ -105,11 +112,30 @@ public struct AuthService: Sendable {
         }
     }
 
+    /// Forget a token the server refused, so the device reads as signed out and Settings offers
+    /// sign-in again. Only that token goes: a sign-in may have stored a newer one while the refusal
+    /// was on its way. If the store is already empty, the user signed out first, and there's no
+    /// ended session to report. The revision advances with it, so no captured lease outlives it.
+    public func forget(refusedToken: String) {
+        let forgotten = sessionState.value.withLock { state -> Bool in
+            guard tokenStore.load() == refusedToken else { return false }
+            state.revision &+= 1
+            state.token = nil; state.renewal = nil
+            tokenStore.clear()
+            return true
+        }
+        if forgotten { onSessionRefused() }
+    }
+
+    /// The signed-in PocketBase user id from the STORED token (no validation, no refresh).
     public func currentUserId() -> String? {
         tokenStore.load().flatMap { JWT.userId($0) }
     }
 
     /// Transient renewal failure may use the old token only while its exact session is still current.
+    /// A sign-out during the renewal reads as signed out (nil). A token this service didn't renew
+    /// itself throws `sessionChanged`: a caller never receives another session's token mid-request,
+    /// and its next request starts from the new session.
     public func validToken() async throws -> String? {
         try await validToken(for: captureSession())
     }
@@ -121,6 +147,8 @@ public struct AuthService: Sendable {
         guard JWT.expiresWithin(refreshSkew, of: token, now: now()) else { return token }
         do {
             return try await refresh(for: lease).token
+        } catch AuthError.notSignedIn {
+            return nil
         } catch {
             try _Concurrency.Task.checkCancellation()
             if error is CancellationError || error is AuthError { throw error }
@@ -161,6 +189,9 @@ public struct AuthService: Sendable {
     }
 
     /// A renewal belongs to the session used for its request, including its rejection path.
+    /// Only a 401 ends the session. A 403 more likely comes from something in front of the server,
+    /// so it's transient here, as a network failure is. When the session changed while the request
+    /// was out, this throws what the store says now: `notSignedIn` or `sessionChanged`.
     @discardableResult
     public func refresh() async throws -> AuthResult {
         try await refresh(for: captureSession())
@@ -179,11 +210,14 @@ public struct AuthService: Sendable {
             return try commitRenewal(result, expecting: lease)
         } catch {
             if error is AuthError || error is CancellationError {
-                try requireCurrent(lease)
+                _ = try currentRenewal(for: lease)
                 throw error
             }
             if let renewed = try currentRenewal(for: lease) { return renewed }
-            if Self.isAuthRejection(error) { try replaceToken(nil, expecting: lease) }
+            if Self.isSessionRefusal(error) {
+                try replaceToken(nil, expecting: lease)
+                onSessionRefused()
+            }
             throw error
         }
     }
@@ -204,12 +238,12 @@ public struct AuthService: Sendable {
     /// Only this service's authenticated renewals can advance a captured lease. The current
     /// token must still match that proven result; an external write is never accepted by owner ID.
     private func renewal(for lease: SessionLease, in state: Session) throws -> AuthResult? {
-        guard state.revision == lease.revision, tokenStore.load() == state.token else { throw AuthError.cancelled }
+        guard state.revision == lease.revision, tokenStore.load() == state.token else { throw sessionChange() }
         if state.renewalSequence != lease.renewalSequence {
-            guard let result = state.renewal, result.token == state.token else { throw AuthError.cancelled }
+            guard let result = state.renewal, result.token == state.token else { throw sessionChange() }
             return result
         }
-        guard state.token == lease.token else { throw AuthError.cancelled }
+        guard state.token == lease.token else { throw sessionChange() }
         return nil
     }
 
@@ -248,12 +282,25 @@ public struct AuthService: Sendable {
         }
     }
 
+    /// What the store says once it no longer holds the token a request was sent with.
+    private func sessionChange() -> AuthError {
+        tokenStore.load() == nil ? .notSignedIn : .sessionChanged
+    }
+
+    /// Account deletion's rule: a 401 or a 403 means this session can't delete anything.
     private static func isAuthRejection(_ error: Error) -> Bool {
+        status(of: error) == 401 || status(of: error) == 403
+    }
+
+    /// The refresh call's rule: only a 401 says the server refused this token.
+    private static func isSessionRefusal(_ error: Error) -> Bool {
+        status(of: error) == 401
+    }
+
+    private static func status(of error: Error) -> Int? {
         switch error {
-        case PocketBaseError.http(let status, _), PocketBaseError.pocketBase(let status, _):
-            status == 401 || status == 403
-        default:
-            false
+        case PocketBaseError.http(let status, _), PocketBaseError.pocketBase(let status, _): status
+        default: nil
         }
     }
 

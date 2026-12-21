@@ -58,9 +58,9 @@ final class IntentRepository: TaskRepository, Sendable {
     }
     func delete(id: String) async throws { try await base.delete(id: id) }
     func replaceAll(_ tasks: [GSDModel.Task]) async throws { try await base.replaceAll(tasks) }
-    func replaceAll(_ tasks: [GSDModel.Task], queueing items: [SyncQueueItem],
+    func replaceAll(_ tasks: [GSDModel.Task], queueing items: [SyncQueueItem], sparing spared: Set<String>,
                     deletingLeftOut makeDelete: @Sendable (String) -> SyncQueueItem) async throws {
-        try await base.replaceAll(tasks, queueing: items, deletingLeftOut: makeDelete)
+        try await base.replaceAll(tasks, queueing: items, sparing: spared, deletingLeftOut: makeDelete)
     }
     // Forward each complete original transaction; never reconstruct it from separate writes.
     func mutateTaskAndEnqueue(

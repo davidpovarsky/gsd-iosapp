@@ -40,7 +40,10 @@ public protocol TaskRepository: Sendable {
     /// write, so it only builds the item. If the write fails, the tasks and the queue stay exactly as
     /// they were. This writes the queue rows through the task repository's own database writer. The task
     /// repository and the sync queue must therefore share one database, which `App/GSDApp.swift` does.
-    func replaceAll(_ tasks: [Task], queueing items: [SyncQueueItem],
+    ///
+    /// `spared` holds ids the backup lists but the importer couldn't take. Such a task isn't left out:
+    /// its row and its queue rows stay exactly as they are. An id also in `tasks` is replaced as usual.
+    func replaceAll(_ tasks: [Task], queueing items: [SyncQueueItem], sparing spared: Set<String>,
                     deletingLeftOut makeDelete: @Sendable (String) -> SyncQueueItem) async throws
     /// Mutate an existing row from a transaction-current snapshot and enqueue its update
     /// in the same write. The closures contain domain policy; the repository supplies isolation.
@@ -254,17 +257,19 @@ public final class GRDBTaskRepository: TaskRepository {
         }
     }
 
-    public func replaceAll(_ tasks: [Task], queueing items: [SyncQueueItem],
+    public func replaceAll(_ tasks: [Task], queueing items: [SyncQueueItem], sparing spared: Set<String>,
                            deletingLeftOut makeDelete: @Sendable (String) -> SyncQueueItem) async throws {
         let records = try tasks.map { try TaskRecord($0) }
         let queued = try items.map { try SyncQueueRecord($0) }
         let kept = Set(tasks.map(\.id))
+        let spared = spared.subtracting(kept)
         try await dbWriter.write { db in
-            let leftOut = try TaskRecord.select(Column("id"), as: String.self).fetchSet(db).subtracting(kept)
+            let leftOut = try TaskRecord.select(Column("id"), as: String.self).fetchSet(db)
+                .subtracting(kept).subtracting(spared)
             for item in queued { try item.save(db) }
             for id in leftOut { try SyncQueueRecord(makeDelete(id)).save(db) }
             _ = try SyncQueueRecord.writes(of: leftOut).deleteAll(db)
-            _ = try TaskRecord.deleteAll(db)
+            _ = try TaskRecord.filter(!spared.contains(Column("id"))).deleteAll(db)
             for record in records { try record.insert(db) }
         }
     }
@@ -569,8 +574,16 @@ public final class GRDBTaskRepository: TaskRepository {
                     throw TaskDatasetMutationError.invalidPlan
                 }
                 let active = Set(plan.tasks.map(\.id))
-                let importedArchive = plan.result.archivedTasks.map { Set($0.map(\.task.id)) }
-                let importedTrash = plan.result.deletedTasks.map { Set($0.map(\.task.id)) }
+                // A task the backup lists but the parse skipped isn't left out. Replace keeps this
+                // device's copy, in whichever table holds it, and that copy wins over a backup row.
+                let spared = replacing
+                    ? plan.result.skippedTaskIDs.subtracting(active)
+                        .intersection(liveIDs.union(archiveIDs).union(trashIDs))
+                    : []
+                let archivedRows = plan.result.archivedTasks?.filter { !spared.contains($0.task.id) }
+                let deletedRows = plan.result.deletedTasks?.filter { !spared.contains($0.task.id) }
+                let importedArchive = archivedRows.map { Set($0.map(\.task.id)) }
+                let importedTrash = deletedRows.map { Set($0.map(\.task.id)) }
                 // A single imported identity cannot simultaneously be active and retained
                 // in recovery. Never resolve contradictory placement by silently deleting data.
                 guard active.isDisjoint(with: importedArchive ?? []),
@@ -579,8 +592,8 @@ public final class GRDBTaskRepository: TaskRepository {
                     throw TaskDatasetMutationError.conflictingPlacement
                 }
                 if replacing {
-                    let finalArchive = importedArchive ?? archiveIDs
-                    let finalTrash = importedTrash ?? trashIDs
+                    let finalArchive = importedArchive.map { $0.union(archiveIDs.intersection(spared)) } ?? archiveIDs
+                    let finalTrash = importedTrash.map { $0.union(trashIDs.intersection(spared)) } ?? trashIDs
                     guard active.isDisjoint(with: finalArchive),
                           active.isDisjoint(with: finalTrash),
                           finalArchive.isDisjoint(with: finalTrash) else {
@@ -598,12 +611,12 @@ public final class GRDBTaskRepository: TaskRepository {
                 let records = try plan.tasks.map {
                     try TaskRecord(PlannedDatePreservation.resolve($0, from: [.live], in: db))
                 }
-                let archiveRecords = try plan.result.archivedTasks?.map {
+                let archiveRecords = try archivedRows?.map {
                     try ArchivedTaskRecord(
                         PlannedDatePreservation.resolve($0.task, from: [.live, .archive], in: db),
                         archivedAt: $0.stampedAt)
                 }
-                let trashRecords = try plan.result.deletedTasks?.map {
+                let trashRecords = try deletedRows?.map {
                     try DeletedTaskRecord(
                         PlannedDatePreservation.resolve($0.task, from: [.live, .trash], in: db),
                         deletedAt: $0.stampedAt)
@@ -638,12 +651,16 @@ public final class GRDBTaskRepository: TaskRepository {
                 }
 
                 if replacing {
-                    let removed = liveIDs.subtracting(active)
+                    let removed = liveIDs.subtracting(active).subtracting(spared)
                     for id in removed { try enqueue(id, operation: .delete, payload: nil) }
                     _ = try SyncQueueRecord.writes(of: removed).deleteAll(db)
-                    _ = try TaskRecord.deleteAll(db)
-                    if archiveRecords != nil { _ = try ArchivedTaskRecord.deleteAll(db) }
-                    if trashRecords != nil { _ = try DeletedTaskRecord.deleteAll(db) }
+                    _ = try TaskRecord.filter(!spared.contains(Column("id"))).deleteAll(db)
+                    if archiveRecords != nil {
+                        _ = try ArchivedTaskRecord.filter(!spared.contains(Column("id"))).deleteAll(db)
+                    }
+                    if trashRecords != nil {
+                        _ = try DeletedTaskRecord.filter(!spared.contains(Column("id"))).deleteAll(db)
+                    }
                     if viewRecords != nil { _ = try SmartViewRecord.deleteAll(db) }
                 }
                 // Inserts refuse duplicated/colliding imported identities. Neither mode
