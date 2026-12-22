@@ -156,7 +156,7 @@ struct TaskPlannedDatePreservationTests {
         try F.expect(try await repo.fetch(id: incoming.id), incoming: incoming, planning: incoming)
         try await repo.upsert(F.task(.value))
         if queued {
-            try await repo.replaceAll([incoming], queueing: [F.item(incoming)], deletingLeftOut: { id in
+            try await repo.replaceAll([incoming], queueing: [F.item(incoming)], sparing: [], deletingLeftOut: { id in
                 SyncQueueItem(id: "delete-" + id, taskId: id, operation: .delete, timestamp: 99)
             })
         } else {
