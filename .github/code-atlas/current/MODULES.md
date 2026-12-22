@@ -1,6 +1,6 @@
 # gsd-iosapp · מפת תיקיות מימוש חיה (upstream-sync/gsd-iosapp-20261222)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `upstream-sync/gsd-iosapp-20261222` · גרסה `5a025ec79d` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `upstream-sync/gsd-iosapp-20261222` · גרסה `9f8493bc5f` · סונכרן `2026-12-22`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
