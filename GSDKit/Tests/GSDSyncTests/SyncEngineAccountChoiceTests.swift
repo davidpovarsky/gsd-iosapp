@@ -15,6 +15,7 @@ struct SyncEngineAccountChoiceTests {
         private var records: [String: String] = [:]   // task_id to record id
         private(set) var requests: [String] = []
         private(set) var deletedPaths: [String] = []
+        private(set) var resets = 0
         var uploadedIds: [String] { records.keys.sorted() }
 
         func hold(_ taskId: String) { records[taskId] = "rec-\(taskId)" }
@@ -26,6 +27,13 @@ struct SyncEngineAccountChoiceTests {
             }
             if request.url!.path.hasSuffix("/auth-refresh") {
                 return response(#"{"token":"fresh","record":{"id":"u2","email":"e@x"}}"#)
+            }
+            if request.url!.path.hasSuffix("/api/gsd/dataset") { return response(#"{"generation":"0"}"#) }
+            if request.url!.path.hasSuffix("/api/gsd/dataset/reset") {
+                let body = try JSONSerialization.jsonObject(with: request.httpBody ?? Data()) as? [String: Any]
+                let removed = records.count
+                records = [:]; resets += 1
+                return response(#"{"generation":"1","request_id":"\#(body?["request_id"] as? String ?? "")","deleted_tasks":\#(removed),"tombstoned_library":0}"#)
             }
             if request.httpMethod == "DELETE" {
                 let path = request.url!.path
@@ -231,7 +239,8 @@ struct SyncEngineAccountChoiceTests {
         stack.server.hold("x")
         let result = await stack.engine.eraseAllRemote()
         #expect(result.error == nil && !result.awaitingAccountChoice)
-        #expect(stack.server.deletedPaths.count == 1)
+        #expect(stack.server.resets == 1 && result.pushed == 1)
+        #expect(stack.server.uploadedIds.isEmpty)
     }
 
     @Test func aRealtimeEventLandsOnceTheAccountIsAccepted() async throws {

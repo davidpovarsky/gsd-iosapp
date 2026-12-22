@@ -591,9 +591,17 @@ public final class GRDBTaskRepository: TaskRepository {
                       (importedArchive ?? []).isDisjoint(with: importedTrash ?? []) else {
                     throw TaskDatasetMutationError.conflictingPlacement
                 }
+                // An id lives in one table. A backup that says nothing about the archive or trash
+                // leaves them in place, except an older row for an id it restores somewhere else.
+                let staleArchive = replacing
+                    ? archiveIDs.intersection(active.union(importedTrash ?? [])) : []
+                let staleTrash = replacing
+                    ? trashIDs.intersection(active.union(importedArchive ?? [])) : []
                 if replacing {
-                    let finalArchive = importedArchive.map { $0.union(archiveIDs.intersection(spared)) } ?? archiveIDs
-                    let finalTrash = importedTrash.map { $0.union(trashIDs.intersection(spared)) } ?? trashIDs
+                    let finalArchive = importedArchive.map { $0.union(archiveIDs.intersection(spared)) }
+                        ?? archiveIDs.subtracting(staleArchive)
+                    let finalTrash = importedTrash.map { $0.union(trashIDs.intersection(spared)) }
+                        ?? trashIDs.subtracting(staleTrash)
                     guard active.isDisjoint(with: finalArchive),
                           active.isDisjoint(with: finalTrash),
                           finalArchive.isDisjoint(with: finalTrash) else {
@@ -661,6 +669,8 @@ public final class GRDBTaskRepository: TaskRepository {
                     if trashRecords != nil {
                         _ = try DeletedTaskRecord.filter(!spared.contains(Column("id"))).deleteAll(db)
                     }
+                    _ = try ArchivedTaskRecord.filter(staleArchive.contains(Column("id"))).deleteAll(db)
+                    _ = try DeletedTaskRecord.filter(staleTrash.contains(Column("id"))).deleteAll(db)
                     if viewRecords != nil { _ = try SmartViewRecord.deleteAll(db) }
                 }
                 // Inserts refuse duplicated/colliding imported identities. Neither mode

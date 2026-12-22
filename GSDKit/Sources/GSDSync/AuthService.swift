@@ -152,6 +152,9 @@ public struct AuthService: Sendable {
         } catch {
             try _Concurrency.Task.checkCancellation()
             if error is CancellationError || error is AuthError { throw error }
+            // The refused token is already forgotten, so the lease check below would answer
+            // `notSignedIn` and hide the refusal.
+            if Self.isSessionRefusal(error) { throw error }
             let fallback = try sessionState.value.withLock { state -> String? in
                 if let renewed = try renewal(for: lease, in: state) { return renewed.token }
                 return JWT.expiresWithin(0, of: token, now: now()) ? nil : token

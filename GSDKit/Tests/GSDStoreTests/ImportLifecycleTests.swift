@@ -51,58 +51,35 @@ struct ImportLifecycleTests {
         Dictionary(uniqueKeysWithValues: try await rig.tasks.fetchAll().map { ($0.id, $0.title) })
     }
 
-    // MARK: Merge: the live copy wins
+    // MARK: Merge: this device's copy is untouched, and the backup's copy gets a new id
 
-    @Test func aMergeLeavesALiveTaskLiveWhenTheBackupArchivedIt() async throws {
+    /// This fork's merge treats live, archive, and trash as one id space and remaps a colliding
+    /// backup row (`mergeRemapsCollisionsAcrossLiveArchiveTrashAndInternalReferences`). Upstream
+    /// drops that row instead. Either way the device's row keeps its table, content, and clock.
+    private enum Place: CaseIterable { case live, archive, trash }
+
+    @Test(arguments: Place.allCases, [Place.archive, .trash])
+    private func aMergeKeepsTheLocalCopyAndAddsTheBackupsUnderANewID(_ local: Place, _ incoming: Place) async throws {
         let rig = try rig()
-        try await rig.tasks.upsert(task("a", "restored and edited"))
-        try await rig.store.importTasks(try backup(archived: [task("a")]), mode: .merge)
-        #expect(try await liveTitles(rig) == ["a": "restored and edited"])
-        #expect(try await rig.archive.fetchAll().isEmpty)
-    }
-
-    @Test func aMergeLeavesALiveTaskLiveWhenTheBackupTrashedIt() async throws {
-        let rig = try rig()
-        try await rig.tasks.upsert(task("a", "restored and edited"))
-        try await rig.store.importTasks(try backup(trashed: [task("a")]), mode: .merge)
-        #expect(try await liveTitles(rig) == ["a": "restored and edited"])
-        #expect(try await rig.trash.fetchAll().isEmpty)
-    }
-
-    // MARK: Merge: the device's archive and trash rows win
-
-    @Test func aMergeKeepsTheLocalArchiveCopy() async throws {
-        let rig = try rig()
-        try await rig.archive.archive(task("a", "local"), at: Date(timeIntervalSince1970: 10))
-        try await rig.store.importTasks(try backup(archived: [task("a")]), mode: .merge)
-        let rows = try await rig.archive.fetchAllStamped()
-        #expect(rows.map(\.task.title) == ["local"])
-        #expect(rows.map(\.stampedAt) == [Date(timeIntervalSince1970: 10)])
-    }
-
-    @Test func aMergeKeepsTheLocalTrashCopyAndItsClock() async throws {
-        let rig = try rig()
-        try await rig.trash.trash(task("t", "local"), at: Date(timeIntervalSince1970: 20))
-        try await rig.store.importTasks(try backup(trashed: [task("t")]), mode: .merge)
-        let rows = try await rig.trash.fetchAllStamped()
-        #expect(rows.map(\.task.title) == ["local"])
-        #expect(rows.map(\.stampedAt) == [Date(timeIntervalSince1970: 20)])
-    }
-
-    @Test func aMergeSkipsAnArchivedRowWhoseIdIsInTheTrash() async throws {
-        let rig = try rig()
-        try await rig.trash.trash(task("x", "local"), at: Date(timeIntervalSince1970: 20))
-        try await rig.store.importTasks(try backup(archived: [task("x")]), mode: .merge)
-        #expect(try await rig.archive.fetchAll().isEmpty)
-        #expect(try await rig.trash.fetchAll().map(\.id) == ["x"])
-    }
-
-    @Test func aMergeSkipsATrashedRowWhoseIdIsArchived() async throws {
-        let rig = try rig()
-        try await rig.archive.archive(task("x", "local"), at: Date(timeIntervalSince1970: 10))
-        try await rig.store.importTasks(try backup(trashed: [task("x")]), mode: .merge)
-        #expect(try await rig.trash.fetchAll().isEmpty)
-        #expect(try await rig.archive.fetchAll().map(\.id) == ["x"])
+        let stamp = Date(timeIntervalSince1970: 10)
+        switch local {
+        case .live: try await rig.tasks.upsert(task("a", "local"))
+        case .archive: try await rig.archive.archive(task("a", "local"), at: stamp)
+        case .trash: try await rig.trash.trash(task("a", "local"), at: stamp)
+        }
+        let rows = [task("a")]
+        try await rig.store.importTasks(
+            try backup(archived: incoming == .archive ? rows : nil, trashed: incoming == .trash ? rows : nil),
+            mode: .merge)
+        #expect(try await liveTitles(rig) == (local == .live ? ["a": "local"] : [:]))
+        let archived = try await rig.archive.fetchAllStamped(), trashed = try await rig.trash.fetchAllStamped()
+        for (place, stored) in [(Place.archive, archived), (.trash, trashed)] {
+            let kept = stored.filter { $0.task.id == "a" }, added = stored.filter { $0.task.id == "regen" }
+            #expect(kept.map(\.task.title) == (local == place ? ["local"] : []))
+            #expect(kept.map(\.stampedAt) == (local == place ? [stamp] : []))
+            #expect(added.map(\.task.title) == (incoming == place ? ["backup"] : []))
+            #expect(stored.count == kept.count + added.count)
+        }
     }
 
     @Test func aMergeStillAddsRowsTheDeviceDoesntHave() async throws {
@@ -132,11 +109,18 @@ struct ImportLifecycleTests {
 
     // MARK: Replace
 
-    @Test func aRowTheBackupAlsoListsAsLiveStaysLive() async throws {
+    // This fork refuses a backup that puts one id in two tables rather than picking a copy
+    // (`conflictingImportedPlacementRefusesWithoutDeletingExistingData`). Upstream picks one.
+    @Test(arguments: [(true, true, false), (true, false, true), (false, true, true)])
+    func aReplaceRefusesABackupThatListsOneIdInTwoTables(_ live: Bool, _ archived: Bool, _ trashed: Bool) async throws {
         let rig = try rig()
-        let data = try backup(live: [task("a"), task("b")], archived: [task("a")], trashed: [task("b")])
-        try await rig.store.importTasks(data, mode: .replace)
-        #expect(try await rig.tasks.fetchAll().map(\.id).sorted() == ["a", "b"])
+        try await rig.tasks.upsert(task("here", "local"))
+        let data = try backup(live: live ? [task("x")] : [], archived: archived ? [task("x")] : nil,
+                              trashed: trashed ? [task("x")] : nil)
+        await #expect(throws: TaskDatasetMutationError.conflictingPlacement) {
+            try await rig.store.importTasks(data, mode: .replace)
+        }
+        #expect(try await liveTitles(rig) == ["here": "local"])
         #expect(try await rig.archive.fetchAll().isEmpty)
         #expect(try await rig.trash.fetchAll().isEmpty)
     }
@@ -163,13 +147,6 @@ struct ImportLifecycleTests {
         try await rig.store.importTasks(try backup(archived: [task("x")]), mode: .replace)
         #expect(try await rig.archive.fetchAll().map(\.id) == ["x"])
         #expect(try await rig.trash.fetchAll().map(\.id) == ["other"])
-    }
-
-    @Test func aReplaceArchivesARowTheBackupListsInBothArchiveAndTrash() async throws {
-        let rig = try rig()
-        try await rig.store.importTasks(try backup(archived: [task("x")], trashed: [task("x")]), mode: .replace)
-        #expect(try await rig.archive.fetchAll().map(\.id) == ["x"])
-        #expect(try await rig.trash.fetchAll().isEmpty)
     }
 
     // MARK: Replace: a task the backup lists but skips keeps this device's copy, in any table

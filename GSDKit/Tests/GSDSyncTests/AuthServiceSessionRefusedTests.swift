@@ -85,7 +85,10 @@ struct AuthServiceSessionRefusedTests {
     @Test func aRefusalForAnOlderTokenReportsNothing() async throws {
         let keychain = Keychain(Self.nearExpiry); let exec = Refresh(); let reports = Reports()
         exec.whileOut = { keychain.save("a-newer-session") }
-        #expect(try await service(keychain, exec, reports).validToken() == "a-newer-session")
+        // This request's session is over, so its lease fails rather than adopting another writer's
+        // token. The newer session stays stored for the next request.
+        await #expect(throws: AuthError.sessionChanged) { _ = try await service(keychain, exec, reports).validToken() }
+        #expect(keychain.token == "a-newer-session")
         #expect(reports.count == 0)
     }
 

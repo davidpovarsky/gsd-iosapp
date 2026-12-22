@@ -1652,7 +1652,11 @@ public final class TaskStore {
     /// Omitted companion tables stay untouched; explicit empty arrays clear on Replace.
     @discardableResult
     public func importTasks(_ data: Data, mode: ImportMode) async throws -> ImportResult {
-        let parsed = try TaskImporter.replace(from: data)
+        // Only Replace refuses a file whose rows are all unreadable: a merge deletes nothing. The
+        // merge remap runs inside the write below, against the ids read there.
+        let parsed = mode == .replace
+            ? try TaskImporter.replace(from: data)
+            : try TaskImporter.merge(from: data, existingIDs: [], newID: newID)
         await beginQueuedMutation()
         defer { finishQueuedMutation() }
         try _Concurrency.Task<Never, Never>.checkCancellation()

@@ -28,6 +28,17 @@ struct SyncEngineGuestListingTests {
                     ? response(#"{"token":"fresh","record":{"id":"\#(confirmedUser)","email":"e@x"}}"#)
                     : response(#"{"message":"The request requires valid record authorization token."}"#, 401)
             }
+            // Unlike a listing, the dataset routes authenticate the token themselves.
+            if request.url!.path.contains("/api/gsd/dataset") {
+                guard alive, confirmedUser == "u1" else {
+                    return response(#"{"message":"The request requires valid record authorization token."}"#, 401)
+                }
+                guard request.url!.path.hasSuffix("/reset") else { return response(#"{"generation":"0"}"#) }
+                let body = try JSONSerialization.jsonObject(with: request.httpBody ?? Data()) as? [String: Any]
+                let removed = hasRecord ? 1 : 0
+                deletes += removed; hasRecord = false
+                return response(#"{"generation":"1","request_id":"\#(body?["request_id"] as? String ?? "")","deleted_tasks":\#(removed),"tombstoned_library":0}"#)
+            }
             if request.httpMethod == "DELETE" {
                 deletes += 1
                 return response("", 204)
